@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { bestMonths } from "@/lib/content";
 import { C2Layout } from "@/components/concepts/c2/C2Layout";
-import { C2PhotoFrame, C2Stamp } from "@/components/concepts/c2/C2Illustration";
+import { C2PhotoFrame } from "@/components/concepts/c2/C2Illustration";
 import { GuideChatInvite } from "@/components/concepts/GuideChatModal";
 import {
   bookAheadPlaces,
@@ -32,7 +32,7 @@ export async function generateMetadata({
   const [a, b] = resolved;
   return {
     title: `${a.name} vs. ${b.name} — The Field Guide`,
-    description: `A friendly, story-led comparison of ${a.name} and ${b.name} for US travelers.`,
+    description: `A warm, friendly comparison of ${a.name} and ${b.name}.`,
   };
 }
 
@@ -52,174 +52,146 @@ export default async function Concept2ComparePage({
 
   return (
     <C2Layout activeNav="compare">
-      <article className="mx-auto max-w-5xl space-y-10 px-4 pt-8 pb-12 sm:px-6">
-        <header className="space-y-4">
-          <C2Stamp label="Friendly Matchup" sub="Two great trips, compared honestly" />
-          <h1 className="c2-display text-4xl font-extrabold leading-[1.05] text-[var(--c2-ink)] sm:text-6xl">
-            {a.name} vs. {b.name}: which trip fits you right now?
+      <article className="mx-auto max-w-5xl space-y-12 px-5 pt-8 pb-16 sm:px-8">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-[var(--c2-muted)]">
+          <Link href="/concepts/2" className="inline-flex min-h-[44px] items-center hover:text-[var(--c2-forest)]">
+            Home
+          </Link>
+          <span aria-hidden>/</span>
+          <span className="font-semibold text-[var(--c2-ink)]">{a.name} vs. {b.name}</span>
+        </nav>
+
+        <header className="max-w-3xl space-y-4">
+          <h1 className="c2-display text-4xl font-bold leading-[1.08] text-[var(--c2-ink)] sm:text-5xl">
+            {a.name} vs. {b.name}
           </h1>
-          <p className="max-w-3xl text-base leading-relaxed text-[var(--c2-muted)] sm:text-lg">
-            {comp.editorsNote}
-          </p>
+          <p className="text-lg leading-relaxed text-[var(--c2-body)]">{comp.editorsNote}</p>
         </header>
 
-        {/* Side-by-side postcard photography */}
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2">
           <C2PhotoFrame
             photoKey={destinationPhotoKey(a.slug)}
             aspect="aspect-[4/3]"
             width={880}
             loadingMode="eager"
-            stampLabel={`${a.name} · Best ${bestMonths(a)}`}
+            caption={`${a.name} — best in ${bestMonths(a)}.`}
           />
           <C2PhotoFrame
             photoKey={destinationPhotoKey(b.slug)}
             aspect="aspect-[4/3]"
             width={880}
             loadingMode="eager"
-            stampLabel={`${b.name} · Best ${bestMonths(b)}`}
+            caption={`${b.name} — best in ${bestMonths(b)}.`}
           />
         </div>
 
-        {/* Pick A / Pick B cards */}
-        <section className="grid gap-5 md:grid-cols-2">
-          <div className="rounded-3xl border border-[var(--c2-border)] bg-[var(--c2-sun-soft)] p-6">
-            <span className="c2-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--c2-sun-deep)]">
-              Go with {a.name} if…
-            </span>
-            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--c2-ink)]">
+        <section className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-4 rounded-3xl bg-[var(--c2-surface)] p-6 sm:p-8">
+            <h2 className="c2-display text-2xl font-bold text-[var(--c2-ink)]">Go with {a.name} if…</h2>
+            <ul className="space-y-3 text-base leading-relaxed text-[var(--c2-body)]">
               {comp.pickAWhen.map((line) => (
-                <li key={line} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--c2-forest)]" />
+                <li key={line} className="flex gap-3">
+                  <span className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--c2-forest)]" />
                   <span>{line}</span>
                 </li>
               ))}
             </ul>
             <Link
               href={conceptGuidePath(2, a)}
-              className="mt-5 inline-block rounded-full bg-[var(--c2-forest)] px-4 py-2 text-xs font-semibold text-white"
+              className="inline-flex min-h-[44px] items-center text-base font-semibold text-[var(--c2-forest)] underline underline-offset-4"
             >
-              Read the {a.name} field guide →
+              Read the {a.name} guide →
             </Link>
           </div>
 
-          <div className="rounded-3xl border border-[var(--c2-border)] bg-[var(--c2-sky)] p-6">
-            <span className="c2-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--c2-sky-ink)]">
-              Go with {b.name} if…
-            </span>
-            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--c2-ink)]">
+          <div className="space-y-4 rounded-3xl bg-[var(--c2-surface)] p-6 sm:p-8">
+            <h2 className="c2-display text-2xl font-bold text-[var(--c2-ink)]">Go with {b.name} if…</h2>
+            <ul className="space-y-3 text-base leading-relaxed text-[var(--c2-body)]">
               {comp.pickBWhen.map((line) => (
-                <li key={line} className="flex items-start gap-2.5">
-                  <span className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--c2-sky-ink)]" />
+                <li key={line} className="flex gap-3">
+                  <span className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--c2-forest)]" />
                   <span>{line}</span>
                 </li>
               ))}
             </ul>
             <Link
               href={conceptGuidePath(2, b)}
-              className="mt-5 inline-block rounded-full bg-[var(--c2-ink)] px-4 py-2 text-xs font-semibold text-white"
+              className="inline-flex min-h-[44px] items-center text-base font-semibold text-[var(--c2-forest)] underline underline-offset-4"
             >
-              Read the {b.name} field guide →
+              Read the {b.name} guide →
             </Link>
           </div>
         </section>
 
-        {/* Conversational head-to-head chapters */}
-        <div className="space-y-6">
+        <div className="max-w-3xl space-y-8">
           {comp.chapters.map((ch) => (
-            <section key={ch.id} className="rounded-3xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-6 sm:p-8">
-              <span className="c2-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--c2-forest)]">
-                {ch.kicker}
-              </span>
-              <h2 className="c2-display mt-1.5 text-2xl font-bold text-[var(--c2-ink)] sm:text-3xl">
-                {ch.heading}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--c2-muted)]">{ch.intro}</p>
-
-              <div className="mt-5 grid gap-4 md:grid-cols-2">
-                <div className="rounded-2xl bg-[var(--c2-bg)] p-4">
-                  <h3 className="c2-display text-base font-bold text-[var(--c2-ink)]">{ch.aHeading}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--c2-muted)]">{ch.aCopy}</p>
-                </div>
-                <div className="rounded-2xl bg-[var(--c2-bg)] p-4">
-                  <h3 className="c2-display text-base font-bold text-[var(--c2-ink)]">{ch.bHeading}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--c2-muted)]">{ch.bCopy}</p>
-                </div>
-              </div>
-
-              <p className="mt-5 rounded-xl bg-[var(--c2-forest-soft)] px-4 py-3 text-sm font-medium text-[var(--c2-forest)]">
-                <strong className="c2-mono mr-1.5 text-[11px] uppercase tracking-wider">Field takeaway:</strong>
+            <section key={ch.id} className="space-y-4 rounded-3xl bg-[var(--c2-surface)] p-6 sm:p-8">
+              <h2 className="c2-display text-2xl font-bold text-[var(--c2-ink)]">{ch.heading}</h2>
+              <p className="text-base leading-relaxed text-[var(--c2-muted)]">{ch.intro}</p>
+              <p className="text-base leading-relaxed text-[var(--c2-body)]">
+                <strong className="text-[var(--c2-ink)]">{ch.aHeading}:</strong> {ch.aCopy}
+              </p>
+              <p className="text-base leading-relaxed text-[var(--c2-body)]">
+                <strong className="text-[var(--c2-ink)]">{ch.bHeading}:</strong> {ch.bCopy}
+              </p>
+              <p className="border-t border-[var(--c2-border)] pt-3 text-base leading-relaxed text-[var(--c2-ink)]">
+                <strong className="text-[var(--c2-forest)]">Takeaway: </strong>
                 {ch.takeaway}
               </p>
             </section>
           ))}
+
+          <section className="space-y-4 rounded-3xl bg-[var(--c2-surface)] p-6 sm:p-8">
+            <h2 className="c2-display text-2xl font-bold text-[var(--c2-ink)]">Quick facts side by side</h2>
+            <dl className="divide-y divide-[var(--c2-border)]">
+              {[
+                ["Best months", bestMonths(a), bestMonths(b)],
+                ["Suggested stay", `${a.daysNeeded ?? "3 to 4"} days`, `${b.daysNeeded ?? "3 to 4"} days`],
+                ["Mid daily budget", aMid ? `${currencySym(a)}${aMid}/day` : "—", bMid ? `${currencySym(b)}${bMid}/day` : "—"],
+                ["Flight (JFK)", jfkFlightLabel(a) ?? "Varies", jfkFlightLabel(b) ?? "Varies"],
+                [
+                  "Reserve ahead",
+                  bookAheadPlaces(a).map((p) => p.name).slice(0, 2).join(", ") || "Peak hotels",
+                  bookAheadPlaces(b).map((p) => p.name).slice(0, 2).join(", ") || "UK ETA & hotels",
+                ],
+              ].map(([label, aVal, bVal]) => (
+                <div key={label} className="grid gap-2 py-4 sm:grid-cols-3 sm:gap-4">
+                  <dt className="text-sm font-semibold text-[var(--c2-forest)]">{label}</dt>
+                  <dd className="text-base text-[var(--c2-body)]">
+                    <span className="font-medium text-[var(--c2-muted)]">{a.name}: </span>{aVal}
+                  </dd>
+                  <dd className="text-base text-[var(--c2-body)]">
+                    <span className="font-medium text-[var(--c2-muted)]">{b.name}: </span>{bVal}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="c2-display text-3xl font-bold text-[var(--c2-ink)]">Quick answers</h2>
+            <div className="space-y-3">
+              {comp.faqs.map((faq) => (
+                <details key={faq.question} className="group rounded-3xl bg-[var(--c2-surface)] p-6">
+                  <summary className="c2-display flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold text-[var(--c2-ink)]">
+                    <span>{faq.question}</span>
+                    <span className="shrink-0 text-lg text-[var(--c2-forest)] transition group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-3 text-base leading-relaxed text-[var(--c2-body)]">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
         </div>
-
-        {/* Clean practical summary (no scoring tallies) */}
-        <section className="rounded-3xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-6">
-          <h2 className="c2-display text-2xl font-bold text-[var(--c2-ink)]">Quick facts at a glance</h2>
-          <div className="mt-4 space-y-3">
-            {[
-              ["Best months", bestMonths(a), bestMonths(b)],
-              ["Suggested stay", `${a.daysNeeded ?? "3 to 4"} days`, `${b.daysNeeded ?? "3 to 4"} days`],
-              [
-                "Mid daily budget",
-                aMid ? `${currencySym(a)}${aMid}/day` : "—",
-                bMid ? `${currencySym(b)}${bMid}/day` : "—",
-              ],
-              ["Flight (JFK)", jfkFlightLabel(a) ?? "Varies", jfkFlightLabel(b) ?? "Varies"],
-              [
-                "Reserve ahead",
-                bookAheadPlaces(a).map((p) => p.name).slice(0, 2).join(", ") || "Peak hotels",
-                bookAheadPlaces(b).map((p) => p.name).slice(0, 2).join(", ") || "UK ETA & hotels",
-              ],
-            ].map(([label, aVal, bVal]) => (
-              <div key={label} className="grid gap-2 rounded-2xl bg-[var(--c2-bg)] p-4 sm:grid-cols-3 sm:items-baseline">
-                <span className="c2-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--c2-forest)]">
-                  {label}
-                </span>
-                <span className="text-sm text-[var(--c2-ink)]">
-                  <strong className="sm:hidden">{a.name}: </strong>{aVal}
-                </span>
-                <span className="text-sm text-[var(--c2-ink)]">
-                  <strong className="sm:hidden">{b.name}: </strong>{bVal}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Friendly FAQ accordion */}
-        <section className="space-y-3">
-          <span className="c2-mono inline-block rounded-md bg-[var(--c2-forest-soft)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--c2-forest)]">
-            Questions friends ask
-          </span>
-          <h2 className="c2-display text-3xl font-bold text-[var(--c2-ink)]">Quick answers</h2>
-          <div className="space-y-2.5">
-            {comp.faqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="group rounded-2xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-5"
-              >
-                <summary className="c2-display flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold text-[var(--c2-ink)]">
-                  <span>{faq.question}</span>
-                  <span className="c2-mono shrink-0 text-sm text-[var(--c2-forest)] transition group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--c2-muted)]">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
 
         <GuideChatInvite
           concept={2}
           slug={`${a.slug}-vs-${b.slug}`}
           name={`${a.name} vs. ${b.name}`}
           variant="field"
-          eyebrow="Still torn?"
-          heading={`Chat with us about ${a.name} or ${b.name}`}
-          description="Tell us your travel month and who's coming — we'll help you choose in two minutes and handle hotel and ticket bookings whenever you're ready."
-          ctaLabel={`Ask about ${a.name} vs. ${b.name}`}
+          heading={`Still torn between ${a.name} and ${b.name}?`}
+          description="Tell us your travel month and who's coming — we'll help you choose and handle hotel and ticket bookings whenever you're ready."
+          ctaLabel={`Chat about ${a.name} vs. ${b.name}`}
           starters={[
             `Which works better with kids in summer: ${a.name} or ${b.name}?`,
             `Sketch a 10-day trip combining ${a.name} and ${b.name}`,

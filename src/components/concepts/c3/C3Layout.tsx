@@ -1,136 +1,88 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type C3LayoutProps = {
+interface C3LayoutProps {
   children: ReactNode;
   activeNav?: "home" | "italy" | "rome" | "compare" | "signup";
-  darkHeader?: "dark" | "light";
-};
+}
 
-export function C3Layout({ children, activeNav, darkHeader = "light" }: C3LayoutProps) {
-  const nav = [
-    { id: "home", label: "Guides", href: "/concepts/3" },
-    { id: "italy", label: "Italy", href: "/concepts/3/guides/europe/italy" },
-    { id: "rome", label: "Rome", href: "/concepts/3/guides/europe/italy/rome" },
-    { id: "compare", label: "Rome vs. London", href: "/concepts/3/compare/rome-vs-london" },
+export function C3Layout({ children, activeNav }: C3LayoutProps) {
+  const navItems = [
+    { key: "italy", label: "Italy", href: "/concepts/3/guides/europe/italy" },
+    { key: "rome", label: "Rome", href: "/concepts/3/guides/europe/italy/rome" },
+    { key: "compare", label: "Rome vs. London", href: "/concepts/3/compare/rome-vs-london" },
   ] as const;
 
-  const isDark = darkHeader === "dark";
-
   return (
-    <div className="theme-c3 min-h-screen overflow-x-clip bg-[var(--c3-bg)] text-[var(--c3-ink)]">
-      <a
-        href="#c3-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-[var(--c3-dark)] focus:px-3 focus:py-2 focus:text-xs focus:text-white"
-      >
-        Skip to guide
-      </a>
-
-      {/* Quiet sample strip */}
-      <div className="border-b border-[var(--c3-border)] bg-[var(--c3-dark)] px-4 py-1.5 text-[11px] text-white/80">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
-          <span>
-            <strong className="font-semibold text-white">Concept 03 · The Postcard &amp; Friend</strong> — sample content; prices &amp; hours are illustrative
-          </span>
-          <div className="flex flex-wrap items-center gap-3 text-[11px]">
-            <Link href="/concepts" className="text-white/90 underline underline-offset-4 hover:text-white">
-              All 3 directions
-            </Link>
-            <Link href="/" className="text-white/75 hover:text-white">
-              Live site ↗
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Clean minimal gallery header */}
-      <header
-        className={
-          isDark
-            ? "border-b border-white/10 bg-[var(--c3-dark)] text-[var(--c3-dark-ink)]"
-            : "border-b border-[var(--c3-border)] bg-[var(--c3-surface)] text-[var(--c3-ink)]"
-        }
-      >
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link href="/concepts/3" className="group flex items-baseline gap-2.5">
-            <span className="text-lg font-bold tracking-tight">Somewhere Easy</span>
-            <span
-              className={`hidden text-[11px] uppercase tracking-[0.2em] sm:inline ${
-                isDark ? "text-white/55" : "text-[var(--c3-muted)]"
-              }`}
+    <div className="theme-c3 min-h-screen antialiased">
+      <header className="border-b border-[var(--c3-border)] bg-[var(--c3-surface)]">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3.5 sm:px-8">
+          <div className="flex items-baseline gap-2.5">
+            <Link
+              href="/concepts/3"
+              className="inline-flex min-h-[44px] items-center text-xl font-semibold tracking-tight text-[var(--c3-ink)]"
             >
-              Guides
-            </span>
+              Somewhere Easy
+            </Link>
+            <span className="hidden text-xs text-[var(--c3-muted)] sm:inline">Sample guide</span>
+          </div>
+
+          <Link
+            href="/concepts/3/signup"
+            aria-current={activeNav === "signup" ? "page" : undefined}
+            className={`inline-flex min-h-[44px] items-center rounded-md border px-3.5 text-sm font-medium transition md:order-3 ${
+              activeNav === "signup"
+                ? "border-[var(--c3-accent)] bg-[var(--c3-accent)] text-white"
+                : "border-[var(--c3-border)] text-[var(--c3-ink)] hover:border-[var(--c3-ink)]"
+            }`}
+          >
+            Sign in
           </Link>
 
-          <nav aria-label="Concept 3 navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            {nav.map((item) => {
-              const active = activeNav === item.id;
+          <nav
+            aria-label="Main navigation"
+            className="flex w-full items-center gap-1 border-t border-[var(--c3-border)] pt-1.5 md:order-2 md:ml-auto md:w-auto md:border-t-0 md:pt-0 sm:gap-2"
+          >
+            {navItems.map((item) => {
+              const isActive = activeNav === item.key;
               return (
                 <Link
-                  key={item.id}
+                  key={item.key}
                   href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={
-                    active
-                      ? isDark
-                        ? "border-b-2 border-[var(--c3-accent)] pb-0.5 font-semibold text-white"
-                        : "border-b-2 border-[var(--c3-accent)] pb-0.5 font-semibold text-[var(--c3-ink)]"
-                      : isDark
-                        ? "text-white/75 transition hover:text-white"
-                        : "text-[var(--c3-muted)] transition hover:text-[var(--c3-ink)]"
-                  }
+                  aria-current={isActive ? "page" : undefined}
+                  className={`inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-medium transition ${
+                    isActive
+                      ? "bg-[var(--c3-tint)] text-[var(--c3-accent)]"
+                      : "text-[var(--c3-ink)] hover:text-[var(--c3-accent)]"
+                  }`}
                 >
                   {item.label}
                 </Link>
               );
             })}
-            <Link
-              href="/concepts/3/signup"
-              className={`rounded-sm border px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] transition ${
-                isDark
-                  ? "border-white/25 text-white hover:border-white"
-                  : "border-[var(--c3-border)] text-[var(--c3-ink)] hover:border-[var(--c3-ink)]"
-              }`}
-            >
-              Sign in
-            </Link>
           </nav>
         </div>
       </header>
 
-      <main id="c3-main">{children}</main>
+      <main className="pb-20">{children}</main>
 
-      {/* Quiet Black Tomato / Indagare obsidian footer */}
-      <footer className="mt-16 bg-[var(--c3-dark)] text-[var(--c3-dark-ink)]">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 text-sm sm:grid-cols-3 sm:px-6">
-          <div>
-            <p className="text-lg font-bold tracking-tight text-white">Somewhere Easy</p>
-            <p className="mt-2 text-xs leading-relaxed text-white/65">
-              Curated destination guides written by friends who&apos;ve been — paired with quiet, human trip booking
-              whenever you&apos;d rather skip the logistics.
-            </p>
+      <footer className="border-t border-[var(--c3-border)] bg-[var(--c3-surface)]">
+        <div className="mx-auto flex max-w-5xl flex-col gap-5 px-5 py-10 text-sm text-[var(--c3-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="max-w-xl leading-relaxed">
+            <strong className="font-semibold text-[var(--c3-ink)]">Somewhere Easy</strong> · Concept 3 (The Postcard
+            &amp; Friend). Sample destination copy; figures and hotel notes are for design preview only.
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/concepts" className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[var(--c3-ink)]">
+              All concepts
+            </Link>
+            <Link href="/concepts/1" className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[var(--c3-ink)]">
+              Concept 1
+            </Link>
+            <Link href="/concepts/2" className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[var(--c3-ink)]">
+              Concept 2
+            </Link>
           </div>
-          <div className="space-y-2 text-xs">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">Inside this direction</p>
-            <ul className="space-y-1.5 text-white/80">
-              <li><Link href="/concepts/3" className="hover:text-white">Home · Curated Guides</Link></li>
-              <li><Link href="/concepts/3/guides/europe/italy" className="hover:text-white">Italy destination guide</Link></li>
-              <li><Link href="/concepts/3/guides/europe/italy/rome" className="hover:text-white">Rome insider guide</Link></li>
-              <li><Link href="/concepts/3/compare/rome-vs-london" className="hover:text-white">Rome vs. London</Link></li>
-            </ul>
-          </div>
-          <div className="space-y-2 text-xs">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">Compare all 3</p>
-            <ul className="space-y-1.5 text-white/80">
-              <li><Link href="/concepts/1" className="hover:text-white">01 · The Sunday Supplement</Link></li>
-              <li><Link href="/concepts/2" className="hover:text-white">02 · The Field Guide</Link></li>
-              <li><Link href="/concepts" className="underline underline-offset-4 hover:text-white">Direction gallery</Link></li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t border-white/10 px-4 py-4 text-center text-[11px] text-white/50">
-          Sample editorial data for design review · Photography via Unsplash (free license) with credit on each frame
         </div>
       </footer>
     </div>

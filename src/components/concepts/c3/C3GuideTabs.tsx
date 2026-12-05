@@ -13,39 +13,27 @@ import {
   editorialPlaceWhy,
   editorialWhyGo,
   factualPracticals,
-} from "@/components/concepts/guideHelpers";
-import {
-  destinationPhotoKey,
-  neighborhoodPhotoKey,
-  PHOTOS,
-  photoSrc,
-  placePhotoKey,
-} from "@/components/concepts/photos";
+} from "../guideHelpers";
+import { destinationPhotoKey, neighborhoodPhotoKey, PHOTOS, photoSrc, placePhotoKey } from "../photos";
 
-function SectionTitle({ num, kicker, title }: { num: string; kicker: string; title: string }) {
+function priceText(level: Place["priceLevel"], sym: string) {
+  return level === 0 ? "Free" : sym.repeat(level);
+}
+
+function SectionHeading({ title, moreHref, moreLabel }: { title: string; moreHref?: string; moreLabel?: string }) {
   return (
-    <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--c3-border)] pb-3">
-      <div>
-        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--c3-accent)]">
-          {num} · {kicker}
-        </span>
-        <h2 className="mt-1 text-2xl font-bold tracking-tight text-[var(--c3-ink)] sm:text-3xl">{title}</h2>
-      </div>
+    <div className="mb-7 flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--c3-border)] pb-3">
+      <h2 className="text-2xl font-semibold tracking-tight text-[var(--c3-ink)] sm:text-3xl">{title}</h2>
+      {moreHref && moreLabel && (
+        <Link
+          href={moreHref}
+          className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--c3-accent)] underline underline-offset-4 hover:opacity-80"
+        >
+          {moreLabel} →
+        </Link>
+      )}
     </div>
   );
-}
-
-function OurTake({ label = "Our take", text }: { label?: string; text: string }) {
-  return (
-    <aside className="border-l-2 border-[var(--c3-accent)] bg-[var(--c3-tint)] px-5 py-4 sm:px-6">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--c3-accent)]">{label}</p>
-      <p className="c3-quote mt-1.5 text-base leading-relaxed text-[var(--c3-ink)] sm:text-lg">{text}</p>
-    </aside>
-  );
-}
-
-function priceBadge(level: Place["priceLevel"], sym: string) {
-  return level === 0 ? "Free" : sym.repeat(level);
 }
 
 export function C3GuideTabBody({
@@ -69,93 +57,66 @@ export function C3GuideTabBody({
 
   if (tab === "") {
     return (
-      <div className="space-y-14">
-        {/* Fora-style Curator's Note + Reserve First */}
-        <section className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <SectionTitle num="01" kicker="Curator's Note" title={`Why ${d.name} still steals the show`} />
-            <p className="c3-quote text-xl leading-relaxed text-[var(--c3-ink)] sm:text-2xl">
-              “{editorialWhyGo(d)[0]}”
+      <div className="space-y-16">
+        {/* Why go — crisp gallery prose */}
+        <section className="max-w-3xl space-y-5">
+          <SectionHeading title={`Why ${d.name} is worth the trip`} />
+          <ul className="space-y-3.5 text-base leading-relaxed text-[var(--c3-body)]">
+            {editorialWhyGo(d).map((reason) => (
+              <li key={reason} className="flex gap-3">
+                <span className="mt-2.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--c3-accent)]" />
+                <span>{reason}</span>
+              </li>
+            ))}
+          </ul>
+          {d.notForNote && (
+            <p className="border-t border-[var(--c3-border)] pt-4 text-base leading-relaxed text-[var(--c3-muted)]">
+              <strong className="font-semibold text-[var(--c3-ink)]">Worth knowing first:</strong> {d.notForNote}
             </p>
-            <ul className="mt-5 space-y-3 border-t border-[var(--c3-border)] pt-5">
-              {editorialWhyGo(d).slice(1).map((line, i) => (
-                <li key={line} className="flex items-baseline gap-3 text-sm leading-relaxed text-[var(--c3-ink)] sm:text-base">
-                  <span className="text-xs font-semibold text-[var(--c3-accent)]">0{i + 2}</span>
-                  <span>{line}</span>
+          )}
+        </section>
+
+        {/* Book ahead — clean quiet list */}
+        {bookAhead.length > 0 && (
+          <section className="max-w-3xl">
+            <SectionHeading title="Reserve ahead" />
+            <ul className="divide-y divide-[var(--c3-border)]">
+              {bookAhead.map((p) => (
+                <li key={p.id} className="flex flex-col gap-1 py-4 first:pt-0 sm:flex-row sm:items-baseline sm:justify-between">
+                  <span className="text-base font-semibold text-[var(--c3-ink)]">{p.name}</span>
+                  <span className="text-sm font-medium text-[var(--c3-accent)]">{p.bookAhead}</span>
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
+        )}
 
-          <div className="lg:col-span-5">
-            <div className="bg-[var(--c3-dark)] p-6 text-[var(--c3-dark-ink)]">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
-                Before you fly
-              </p>
-              <h3 className="mt-2 text-lg font-bold text-white">Reserve these first</h3>
-              <p className="mt-2 text-xs leading-relaxed text-white/75">
-                Timed entry fills weeks ahead. As your travel partner, we can lock these in alongside your hotel so
-                you spend mornings exploring instead of queueing.
-              </p>
-              <ul className="mt-4 divide-y divide-white/10 text-sm">
-                {bookAhead.map((p) => (
-                  <li key={p.id} className="flex items-baseline justify-between gap-2 py-2.5">
-                    <span className="font-medium text-white">{p.name}</span>
-                    <span className="text-xs text-white/65">{p.bookAhead ?? "Book early"}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={conceptGuidePath(3, d, "things-to-do")}
-                className="mt-4 inline-block text-xs font-semibold uppercase tracking-[0.16em] text-white underline underline-offset-4 hover:text-white/80"
-              >
-                See all {sights.length} picks →
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* Full-bleed dark cinematic Mr & Mrs Smith photo showcase */}
+        {/* Top sights — unobstructed 2-up postcard gallery */}
         {sights.length > 0 && (
-          <section className="-mx-4 bg-[var(--c3-dark)] px-4 py-12 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-8">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
-                  02 · The Shortlist
-                </span>
-                <h2 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                  The places worth building days around
-                </h2>
-              </div>
-              <Link
-                href={conceptGuidePath(3, d, "things-to-do")}
-                className="text-xs font-semibold uppercase tracking-[0.16em] text-white/80 underline underline-offset-4 hover:text-white"
-              >
-                Full list →
-              </Link>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {sights.slice(0, 3).map((p, idx) => {
+          <section>
+            <SectionHeading
+              title="Don't miss"
+              moreHref={conceptGuidePath(3, d, "things-to-do")}
+              moreLabel={`All ${sights.length} sights`}
+            />
+            <div className="grid gap-10 md:grid-cols-2">
+              {sights.slice(0, 4).map((p) => {
                 const pKey = placePhotoKey(p.id) ?? fallbackPhoto;
                 return (
-                  <article key={p.id} className="flex flex-col">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <article key={p.id} className="space-y-3">
+                    <div className="aspect-[16/10] w-full overflow-hidden rounded-lg bg-[var(--c3-tint)]">
                       <img
-                        src={photoSrc(pKey, 760)}
+                        src={photoSrc(pKey, 860)}
                         alt={PHOTOS[pKey].alt}
                         loading="lazy"
                         className="h-full w-full object-cover"
                       />
-                      <span className="absolute top-3 left-3 bg-[var(--c3-dark)]/85 px-2 py-0.5 text-[11px] font-semibold tracking-wider text-white">
-                        0{idx + 1}
-                      </span>
                     </div>
-                    <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-white/55">
-                      {p.neighborhood} · {p.timeNeeded} · {priceBadge(p.priceLevel, sym)}
+                    <p className="text-sm font-medium text-[var(--c3-accent)]">
+                      {p.neighborhood} · {p.timeNeeded} · {priceText(p.priceLevel, sym)}
                     </p>
-                    <h3 className="mt-1 text-lg font-bold text-white">{p.name}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-white/75">{editorialPlaceWhy(p.why)}</p>
+                    <h3 className="text-xl font-semibold text-[var(--c3-ink)]">{p.name}</h3>
+                    <p className="text-base leading-relaxed text-[var(--c3-body)]">{editorialPlaceWhy(p.why)}</p>
                   </article>
                 );
               })}
@@ -163,46 +124,32 @@ export function C3GuideTabBody({
           </section>
         )}
 
-        {/* Neighborhood snapshot (Infatuation / Fora candid tone) */}
+        {/* Neighborhoods — spacious 2-up gallery */}
         {d.neighborhoods && d.neighborhoods.length > 0 && (
           <section>
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-[var(--c3-border)] pb-3">
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--c3-accent)]">
-                  03 · Base Yourself Well
-                </span>
-                <h2 className="mt-1 text-2xl font-bold tracking-tight text-[var(--c3-ink)] sm:text-3xl">
-                  Four neighborhoods, four different trips
-                </h2>
-              </div>
-              <Link
-                href={conceptGuidePath(3, d, "where-to-stay")}
-                className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--c3-accent)] hover:underline underline-offset-4"
-              >
-                Full stay guide →
-              </Link>
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {d.neighborhoods.map((n) => {
+            <SectionHeading
+              title="Where to stay"
+              moreHref={conceptGuidePath(3, d, "where-to-stay")}
+              moreLabel="All neighborhoods"
+            />
+            <div className="grid gap-10 md:grid-cols-2">
+              {d.neighborhoods.slice(0, 4).map((n) => {
                 const pKey = neighborhoodPhotoKey(d.slug, n.name);
                 return (
-                  <article key={n.name} className="group flex flex-col">
-                    <div className="aspect-[3/4] w-full overflow-hidden bg-[var(--c3-tint)]">
+                  <article key={n.name} className="space-y-3">
+                    <div className="aspect-[16/10] w-full overflow-hidden rounded-lg bg-[var(--c3-tint)]">
                       <img
-                        src={photoSrc(pKey, 640)}
-                        alt={`${n.name} in ${d.name} — ${PHOTOS[pKey].alt}`}
+                        src={photoSrc(pKey, 860)}
+                        alt={`${n.name} — ${PHOTOS[pKey].alt}`}
                         loading="lazy"
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                        className="h-full w-full object-cover"
                       />
                     </div>
-                    <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--c3-accent)]">
-                      {n.bestFor.slice(0, 2).map((t) => TRAVELER_TYPE_LABELS[t]).join(" · ")}
+                    <p className="text-sm font-medium text-[var(--c3-accent)]">
+                      Best for {n.bestFor.slice(0, 2).map((t) => TRAVELER_TYPE_LABELS[t].toLowerCase()).join(" and ")}
                     </p>
-                    <h3 className="mt-0.5 text-lg font-bold text-[var(--c3-ink)]">{n.name}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--c3-muted)]">{n.vibe}</p>
-                    <p className="mt-2 text-xs text-[var(--c3-ink)]">
-                      <strong>Watch out:</strong> {n.cons}
-                    </p>
+                    <h3 className="text-xl font-semibold text-[var(--c3-ink)]">{n.name}</h3>
+                    <p className="text-base leading-relaxed text-[var(--c3-body)]">{n.vibe}</p>
                   </article>
                 );
               })}
@@ -210,101 +157,54 @@ export function C3GuideTabBody({
           </section>
         )}
 
-        {/* Food & Drinks snapshot (The Infatuation candid list) */}
-        {(foods.length > 0 || d.food) && (
-          <section className="grid gap-8 border-t border-[var(--c3-border)] pt-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <div className="aspect-[4/3] w-full overflow-hidden">
-                <img
-                  src={photoSrc(d.slug === "rome" ? "rome-pasta" : "london-street", 860)}
-                  alt={PHOTOS[d.slug === "rome" ? "rome-pasta" : "london-street"].alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <p className="mt-2 text-[11px] text-[var(--c3-muted)]">
-                Photo by {PHOTOS[d.slug === "rome" ? "rome-pasta" : "london-street"].author} on Unsplash
-              </p>
+        {/* Food & Drink */}
+        {(d.food || foods.length > 0) && (
+          <section className="max-w-3xl space-y-6">
+            <SectionHeading
+              title="Food and drink"
+              moreHref={conceptGuidePath(3, d, "food")}
+              moreLabel="Full food guide"
+            />
+            <div className="aspect-[16/9] w-full overflow-hidden rounded-lg bg-[var(--c3-tint)]">
+              <img
+                src={photoSrc(d.slug === "rome" ? "rome-pasta" : "london-street", 1100)}
+                alt={PHOTOS[d.slug === "rome" ? "rome-pasta" : "london-street"].alt}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
             </div>
-            <div className="lg:col-span-7">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--c3-accent)]">
-                04 · Where to Eat
-              </span>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-[var(--c3-ink)] sm:text-3xl">
-                Skip the laminated menus
-              </h2>
-              {d.food?.tips && (
-                <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{d.food.tips}</p>
-              )}
-              <div className="mt-5 divide-y divide-[var(--c3-border)]">
-                {foods.map((p, idx) => (
-                  <div key={p.id} className="py-3.5">
+            {d.food?.tips && <p className="text-base leading-relaxed text-[var(--c3-body)]">{d.food.tips}</p>}
+            {foods.length > 0 && (
+              <ul className="divide-y divide-[var(--c3-border)]">
+                {foods.slice(0, 3).map((p) => (
+                  <li key={p.id} className="space-y-1 py-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-base font-bold text-[var(--c3-ink)]">
-                        <span className="mr-2 text-xs text-[var(--c3-accent)]">0{idx + 1}</span>
-                        {p.name}
-                      </h3>
-                      <span className="text-xs text-[var(--c3-muted)]">
-                        {p.neighborhood} · {priceBadge(p.priceLevel, sym)}
-                      </span>
+                      <h3 className="text-base font-semibold text-[var(--c3-ink)]">{p.name}</h3>
+                      <span className="text-sm text-[var(--c3-muted)]">{p.neighborhood}</span>
                     </div>
-                    <p className="mt-1 text-sm text-[var(--c3-muted)]">{editorialPlaceWhy(p.why)}</p>
-                  </div>
+                    <p className="text-base leading-relaxed text-[var(--c3-body)]">{editorialPlaceWhy(p.why)}</p>
+                  </li>
                 ))}
-              </div>
-              <Link
-                href={conceptGuidePath(3, d, "food")}
-                className="mt-4 inline-block text-xs font-semibold uppercase tracking-[0.16em] text-[var(--c3-accent)] hover:underline underline-offset-4"
-              >
-                Open the food &amp; drink guide →
-              </Link>
-            </div>
+              </ul>
+            )}
           </section>
         )}
 
-        {/* Practical facts + reader/expert pulse (non-ease categories only) */}
-        <section className="grid gap-8 border-t border-[var(--c3-border)] pt-10 md:grid-cols-2">
-          <div>
-            <SectionTitle num="05" kicker="Good to Know" title="Practical details" />
-            <dl className="divide-y divide-[var(--c3-border)] text-sm">
-              {factualPracticals(d).map((row) => (
-                <div key={row.key} className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-3">
-                  <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--c3-muted)]">
-                    {row.label}
-                  </dt>
-                  <dd className="text-[var(--c3-ink)] sm:col-span-2">{row.note}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div>
-            <SectionTitle num="06" kicker="Sample Impressions" title="How travelers rate it" />
-            <p className="text-xs text-[var(--c3-muted)]">
-              Combined sample score:{" "}
-              <strong className="text-sm text-[var(--c3-ink)]">{ratings.overall?.toFixed(1) ?? "—"}/5</strong>{" "}
-              across reader &amp; editorial notes.
-            </p>
-            <div className="mt-4 space-y-3">
-              {displayCategories(ratings).map((cat) => (
-                <div key={cat.key}>
-                  <div className="flex justify-between text-xs">
-                    <span className="text-[var(--c3-ink)]">{RATING_LABELS[cat.key]}</span>
-                    <span className="font-semibold text-[var(--c3-ink)]">{cat.value.toFixed(1)}</span>
-                  </div>
-                  <div className="mt-1.5 h-1.5 w-full bg-[var(--c3-tint)]">
-                    <div className="h-full bg-[var(--c3-ink)]" style={{ width: `${(cat.value / 5) * 100}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <Link
-              href={conceptGuidePath(3, d, "reviews")}
-              className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.16em] text-[var(--c3-accent)] hover:underline underline-offset-4"
-            >
-              Read sample reviews &amp; critic views →
-            </Link>
-          </div>
+        {/* Practical facts */}
+        <section className="max-w-3xl">
+          <SectionHeading
+            title="Good to know"
+            moreHref={conceptGuidePath(3, d, "getting-around")}
+            moreLabel="Flights & transit"
+          />
+          <dl className="divide-y divide-[var(--c3-border)]">
+            {factualPracticals(d).map((row) => (
+              <div key={row.key} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-3 sm:gap-6">
+                <dt className="text-sm font-medium text-[var(--c3-accent)]">{row.label}</dt>
+                <dd className="text-base leading-relaxed text-[var(--c3-body)] sm:col-span-2">{row.note}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </div>
     );
@@ -312,111 +212,89 @@ export function C3GuideTabBody({
 
   if (tab === "when-to-go") {
     const months = (d.months ?? []).map((m, idx) => ({ ...m, name: MONTH_LONG[idx] }));
-    const groups = [
-      { id: "sweet", label: "Sweet Spot", note: "Warm days, golden evenings, lively but breathable streets.", filter: (r: number) => r >= 4 },
-      { id: "shoulder", label: "Quieter Months", note: "Lower hotel rates, crisp air, pack a light layer.", filter: (r: number) => r === 3 },
-      { id: "busy", label: "Peak Heat or Chilly", note: "Book museums well ahead or dress for shorter days.", filter: (r: number) => r <= 2 },
-    ] as const;
-
+    const seasons = [
+      { title: "Best months to visit", items: months.filter((m) => m.rating >= 4) },
+      { title: "Shoulder months", items: months.filter((m) => m.rating === 3) },
+      { title: "Peak heat or winter", items: months.filter((m) => m.rating <= 2) },
+    ];
     return (
-      <div className="space-y-12">
-        <OurTake
-          label={`Our take on timing ${d.name}`}
-          text={`Aim for spring or early autumn if your calendar allows. You'll get comfortable walking weather, open terraces, and far shorter waits than midsummer.`}
-        />
-
-        {groups.map((g, gi) => {
-          const items = months.filter((m) => g.filter(m.rating));
-          if (!items.length) return null;
-          return (
-            <section key={g.id}>
-              <SectionTitle num={`0${gi + 1}`} kicker={g.label} title={g.note} />
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((m) => (
-                  <article key={m.name} className="border border-[var(--c3-border)] bg-[var(--c3-surface)] p-5">
-                    <div className="flex items-baseline justify-between">
-                      <h3 className="text-xl font-bold text-[var(--c3-ink)]">{m.name}</h3>
-                      <span className="text-xs font-semibold text-[var(--c3-accent)]">
-                        {cToF(m.highC)}°F / {cToF(m.lowC)}°F
+      <div className="max-w-3xl space-y-12">
+        {seasons.map((s) =>
+          s.items.length > 0 ? (
+            <section key={s.title}>
+              <SectionHeading title={s.title} />
+              <ul className="divide-y divide-[var(--c3-border)]">
+                {s.items.map((m) => (
+                  <li key={m.name} className="space-y-1.5 py-5 first:pt-0">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-xl font-semibold text-[var(--c3-ink)]">{m.name}</h3>
+                      <span className="text-sm font-medium text-[var(--c3-accent)]">
+                        {cToF(m.highC)}°F / {cToF(m.lowC)}°F · {m.rainDays} rain days
                       </span>
                     </div>
-                    <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[var(--c3-muted)]">
-                      {m.rainDays} rain days · Crowds {m.crowds}/5
-                    </p>
-                    {m.note && <p className="mt-3 text-sm leading-relaxed text-[var(--c3-ink)]">{m.note}</p>}
-                  </article>
+                    {m.note && <p className="text-base leading-relaxed text-[var(--c3-body)]">{m.note}</p>}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
-          );
-        })}
+          ) : null,
+        )}
       </div>
     );
   }
 
   if (tab === "where-to-stay") {
     return (
-      <div className="space-y-12">
-        <OurTake
-          label="Our take on neighborhoods"
-          text={`Where you sleep changes ${d.name} completely. Pick one neighborhood whose evening energy matches yours — you'll spend half the trip walking home through it.`}
-        />
-
+      <div className="space-y-14">
         {d.neighborhoods && (
-          <section className="space-y-8">
-            <SectionTitle num="01" kicker="Neighborhoods" title={`Four ways to experience ${d.name}`} />
-            <div className="grid gap-8 md:grid-cols-2">
-              {d.neighborhoods.map((n, idx) => {
-                const pKey = neighborhoodPhotoKey(d.slug, n.name);
-                return (
-                  <article key={n.name} className="flex flex-col border-b border-[var(--c3-border)] pb-6">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden">
-                      <img
-                        src={photoSrc(pKey, 840)}
-                        alt={`${n.name} — ${PHOTOS[pKey].alt}`}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                      <span className="absolute top-3 left-3 bg-[var(--c3-dark)]/85 px-2.5 py-1 text-[11px] font-semibold text-white">
-                        0{idx + 1} · {sym.repeat(n.priceLevel)}
-                      </span>
-                    </div>
-                    <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--c3-accent)]">
-                      Best for {n.bestFor.map((t) => TRAVELER_TYPE_LABELS[t]).join(" · ")}
+          <section className="space-y-10">
+            {d.neighborhoods.map((n) => {
+              const pKey = neighborhoodPhotoKey(d.slug, n.name);
+              return (
+                <article key={n.name} className="grid gap-7 border-b border-[var(--c3-border)] pb-10 last:border-b-0 md:grid-cols-12 md:items-center">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-lg bg-[var(--c3-tint)] md:col-span-5">
+                    <img
+                      src={photoSrc(pKey, 860)}
+                      alt={`${n.name} — ${PHOTOS[pKey].alt}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="space-y-2.5 md:col-span-7">
+                    <p className="text-sm font-medium text-[var(--c3-accent)]">
+                      Best for {n.bestFor.map((t) => TRAVELER_TYPE_LABELS[t].toLowerCase()).join(", ")} · {sym.repeat(n.priceLevel)}
                     </p>
-                    <h3 className="mt-0.5 text-2xl font-bold text-[var(--c3-ink)]">{n.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--c3-ink)]">{n.vibe}</p>
-                    <p className="mt-2 text-xs text-[var(--c3-ink)]">
-                      <strong>Why stay here:</strong> {n.pros}
+                    <h2 className="text-2xl font-semibold text-[var(--c3-ink)]">{n.name}</h2>
+                    <p className="text-base leading-relaxed text-[var(--c3-body)]">{n.vibe}</p>
+                    <p className="text-base leading-relaxed text-[var(--c3-body)]">
+                      <strong className="font-semibold text-[var(--c3-ink)]">Why stay here:</strong> {n.pros}
                     </p>
-                    <p className="mt-1 text-xs text-[var(--c3-muted)]">
-                      <strong className="text-[var(--c3-ink)]">Watch out:</strong> {n.cons}
+                    <p className="text-base leading-relaxed text-[var(--c3-muted)]">
+                      <strong className="font-semibold text-[var(--c3-ink)]">Trade-off:</strong> {n.cons}
                     </p>
-                  </article>
-                );
-              })}
-            </div>
+                  </div>
+                </article>
+              );
+            })}
           </section>
         )}
 
         {stays.length > 0 && (
-          <section className="-mx-4 bg-[var(--c3-dark)] px-4 py-10 text-white sm:-mx-6 sm:px-6 lg:mx-0 lg:px-8">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
-              02 · Sample Stays (Illustrative)
-            </span>
-            <h2 className="mt-1 text-2xl font-bold text-white">Where we&apos;d book a friend</h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+          <section className="max-w-3xl">
+            <SectionHeading title="Sample hotels" />
+            <ul className="divide-y divide-[var(--c3-border)]">
               {stays.map((s) => (
-                <div key={s.id} className="border border-white/15 bg-white/5 p-5">
+                <li key={s.id} className="space-y-1.5 py-5 first:pt-0">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-lg font-bold text-white">{s.name}</h3>
-                    <span className="text-xs font-semibold text-white/75">{priceBadge(s.priceLevel, sym)}</span>
+                    <h3 className="text-xl font-semibold text-[var(--c3-ink)]">{s.name}</h3>
+                    <span className="text-sm text-[var(--c3-muted)]">
+                      {s.neighborhood} · {priceText(s.priceLevel, sym)}
+                    </span>
                   </div>
-                  <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-white/55">{s.neighborhood}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-white/80">{editorialPlaceWhy(s.why)}</p>
-                </div>
+                  <p className="text-base leading-relaxed text-[var(--c3-body)]">{editorialPlaceWhy(s.why)}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         )}
       </div>
@@ -425,52 +303,30 @@ export function C3GuideTabBody({
 
   if (tab === "things-to-do") {
     return (
-      <div className="space-y-10">
-        <OurTake
-          label="How to pace it"
-          text={`Book two anchor sights per day — one in the morning, one late afternoon — and leave the stretch in between open for wandering, espresso, and detours.`}
-        />
-        <SectionTitle num="01" kicker="The Curated List" title={`What's genuinely worth your time in ${d.name}`} />
-        <div className="space-y-8">
-          {sights.map((p, idx) => {
+      <div className="space-y-14">
+        <div className="space-y-10">
+          {sights.map((p) => {
             const pKey = placePhotoKey(p.id) ?? fallbackPhoto;
             return (
-              <article
-                key={p.id}
-                className="grid gap-6 border-b border-[var(--c3-border)] pb-8 md:grid-cols-12 md:items-center"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden md:col-span-5">
+              <article key={p.id} className="grid gap-7 border-b border-[var(--c3-border)] pb-10 last:border-b-0 md:grid-cols-12 md:items-center">
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-lg bg-[var(--c3-tint)] md:col-span-5">
                   <img
-                    src={photoSrc(pKey, 820)}
+                    src={photoSrc(pKey, 860)}
                     alt={PHOTOS[pKey].alt}
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
-                  <span className="absolute top-3 left-3 bg-[var(--c3-dark)]/85 px-2.5 py-0.5 text-xs font-semibold text-white">
-                    0{idx + 1}
-                  </span>
                 </div>
-                <div className="md:col-span-7">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--c3-accent)]">
-                    {p.neighborhood} · {p.timeNeeded} · {priceBadge(p.priceLevel, sym)}
+                <div className="space-y-2.5 md:col-span-7">
+                  <p className="text-sm font-medium text-[var(--c3-accent)]">
+                    {p.neighborhood} · {p.timeNeeded} · {priceText(p.priceLevel, sym)}
                   </p>
-                  <h3 className="mt-1 text-2xl font-bold text-[var(--c3-ink)]">{p.name}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--c3-ink)] sm:text-base">
-                    {editorialPlaceWhy(p.why)}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                    {p.bookAhead && (
-                      <span className="bg-[var(--c3-accent-soft)] px-2.5 py-1 font-semibold text-[var(--c3-accent)]">
-                        Reserve: {p.bookAhead}
-                      </span>
-                    )}
-                    {p.kidFriendly && (
-                      <span className="bg-[var(--c3-tint)] px-2.5 py-1 text-[var(--c3-muted)]">Great with kids</span>
-                    )}
-                    {p.rainyDay && (
-                      <span className="bg-[var(--c3-tint)] px-2.5 py-1 text-[var(--c3-muted)]">Rainy-day pick</span>
-                    )}
-                  </div>
+                  <h2 className="text-2xl font-semibold text-[var(--c3-ink)]">{p.name}</h2>
+                  <p className="text-base leading-relaxed text-[var(--c3-body)]">{p.description}</p>
+                  <p className="text-base leading-relaxed text-[var(--c3-body)]">{editorialPlaceWhy(p.why)}</p>
+                  {p.bookAhead && (
+                    <p className="text-sm font-medium text-[var(--c3-accent)]">Reserve ahead: {p.bookAhead}</p>
+                  )}
                 </div>
               </article>
             );
@@ -478,19 +334,17 @@ export function C3GuideTabBody({
         </div>
 
         {d.itineraries && d.itineraries.length > 0 && (
-          <section className="space-y-4">
-            <SectionTitle num="02" kicker="Sample Pacing" title={`How ${d.itineraries[0].days} days flow well`} />
-            <div className="grid gap-4 md:grid-cols-3">
+          <section className="max-w-3xl">
+            <SectionHeading title={`A ${d.itineraries[0].days}-day rhythm`} />
+            <ol className="divide-y divide-[var(--c3-border)]">
               {d.itineraries[0].plan.map((day, idx) => (
-                <div key={day.title} className="border border-[var(--c3-border)] bg-[var(--c3-surface)] p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--c3-accent)]">
-                    Day 0{idx + 1}
-                  </p>
-                  <h3 className="mt-1 text-lg font-bold text-[var(--c3-ink)]">{day.title}</h3>
-                  {day.notes && <p className="mt-2 text-sm text-[var(--c3-muted)]">{day.notes}</p>}
-                </div>
+                <li key={day.title} className="space-y-1.5 py-5 first:pt-0">
+                  <p className="text-sm font-medium text-[var(--c3-accent)]">Day {idx + 1}</p>
+                  <h3 className="text-xl font-semibold text-[var(--c3-ink)]">{day.title}</h3>
+                  {day.notes && <p className="text-base leading-relaxed text-[var(--c3-body)]">{day.notes}</p>}
+                </li>
               ))}
-            </div>
+            </ol>
           </section>
         )}
       </div>
@@ -499,67 +353,64 @@ export function C3GuideTabBody({
 
   if (tab === "events") {
     return (
-      <div className="space-y-10">
-        <SectionTitle num="01" kicker="Calendar" title={`Annual festivals & seasons in ${d.name}`} />
-        <div className="divide-y divide-[var(--c3-border)] border-y border-[var(--c3-border)]">
+      <section className="max-w-3xl">
+        <SectionHeading title={`Annual events in ${d.name}`} />
+        <ul className="divide-y divide-[var(--c3-border)]">
           {(d.events ?? []).map((ev) => (
-            <article key={ev.name} className="grid gap-2 py-5 sm:grid-cols-4">
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--c3-accent)]">
-                {MONTH_LONG[ev.month - 1]}
-              </div>
-              <div className="sm:col-span-3">
-                <h3 className="text-lg font-bold text-[var(--c3-ink)]">{ev.name}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[var(--c3-muted)]">{ev.description}</p>
-              </div>
-            </article>
+            <li key={ev.name} className="space-y-1.5 py-5 first:pt-0">
+              <p className="text-sm font-medium text-[var(--c3-accent)]">{MONTH_LONG[ev.month - 1]}</p>
+              <h2 className="text-xl font-semibold text-[var(--c3-ink)]">{ev.name}</h2>
+              <p className="text-base leading-relaxed text-[var(--c3-body)]">{ev.description}</p>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </section>
     );
   }
 
   if (tab === "food") {
     return (
-      <div className="space-y-12">
-        {d.food?.tips && <OurTake label="Eating like a local" text={d.food.tips} />}
+      <div className="max-w-3xl space-y-12">
+        <div className="aspect-[16/9] w-full overflow-hidden rounded-lg bg-[var(--c3-tint)]">
+          <img
+            src={photoSrc(d.slug === "rome" ? "rome-pasta" : "london-street", 1100)}
+            alt={PHOTOS[d.slug === "rome" ? "rome-pasta" : "london-street"].alt}
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        {d.food?.tips && <p className="text-base leading-relaxed text-[var(--c3-body)]">{d.food.tips}</p>}
 
-        {d.food?.dishes && d.food.dishes.length > 0 && (
+        {d.food?.dishes && (
           <section>
-            <SectionTitle num="01" kicker="What to Order" title={`Dishes worth seeking out in ${d.name}`} />
-            <div className="grid gap-5 sm:grid-cols-2">
-              {d.food.dishes.map((dish, idx) => (
-                <div key={dish.name} className="border border-[var(--c3-border)] bg-[var(--c3-surface)] p-5">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--c3-accent)]">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="mt-1 text-xl font-bold text-[var(--c3-ink)]">{dish.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{dish.note}</p>
-                </div>
+            <SectionHeading title="Dishes to order" />
+            <ul className="divide-y divide-[var(--c3-border)]">
+              {d.food.dishes.map((dish) => (
+                <li key={dish.name} className="space-y-1 py-4 first:pt-0">
+                  <h3 className="text-xl font-semibold text-[var(--c3-ink)]">{dish.name}</h3>
+                  <p className="text-base leading-relaxed text-[var(--c3-body)]">{dish.note}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         )}
 
         {foods.length > 0 && (
           <section>
-            <SectionTitle num="02" kicker="Sample Tables & Bars" title={`Where we'd eat in ${d.name}`} />
-            <div className="grid gap-6 md:grid-cols-2">
-              {foods.map((p, idx) => (
-                <article key={p.id} className="border border-[var(--c3-border)] bg-[var(--c3-surface)] p-6">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--c3-accent)]">
-                      0{idx + 1} · {p.neighborhood}
+            <SectionHeading title="Sample places to eat" />
+            <ul className="divide-y divide-[var(--c3-border)]">
+              {foods.map((p) => (
+                <li key={p.id} className="space-y-1.5 py-5 first:pt-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-xl font-semibold text-[var(--c3-ink)]">{p.name}</h3>
+                    <span className="text-sm text-[var(--c3-muted)]">
+                      {p.neighborhood} · {priceText(p.priceLevel, sym)}
                     </span>
-                    <span className="text-xs text-[var(--c3-muted)]">{priceBadge(p.priceLevel, sym)}</span>
                   </div>
-                  <h3 className="mt-2 text-2xl font-bold text-[var(--c3-ink)]">{p.name}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--c3-ink)]">{editorialPlaceWhy(p.why)}</p>
-                  {p.bookAhead && (
-                    <p className="mt-3 text-xs font-semibold text-[var(--c3-accent)]">Reserve: {p.bookAhead}</p>
-                  )}
-                </article>
+                  <p className="text-base leading-relaxed text-[var(--c3-body)]">{editorialPlaceWhy(p.why)}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         )}
       </div>
@@ -568,69 +419,62 @@ export function C3GuideTabBody({
 
   if (tab === "getting-around") {
     return (
-      <div className="space-y-12">
+      <div className="max-w-3xl space-y-12">
         {d.gettingThere && (
-          <section className="space-y-6">
-            <SectionTitle num="01" kicker="Arriving from the US" title={`Flights & airport transfers into ${d.name}`} />
-            <div className="grid gap-4 sm:grid-cols-3">
-              {Object.entries(d.gettingThere.directFrom).map(([hub, hrs]) => (
-                <div key={hub} className="border border-[var(--c3-border)] bg-[var(--c3-surface)] p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--c3-accent)]">
-                    Direct from {hub}
-                  </p>
-                  <p className="mt-2 text-2xl font-bold text-[var(--c3-ink)]">~{hrs}h nonstop</p>
-                </div>
-              ))}
-            </div>
-            <div className="divide-y divide-[var(--c3-border)] border-y border-[var(--c3-border)]">
+          <section>
+            <SectionHeading title="Flights and airport transfers" />
+            <p className="mb-5 text-base leading-relaxed text-[var(--c3-body)]">
+              Nonstop US flights:{" "}
+              {Object.entries(d.gettingThere.directFrom)
+                .map(([hub, hrs]) => `${hub} (${hrs}h)`)
+                .join(", ")}
+              .
+            </p>
+            <ul className="divide-y divide-[var(--c3-border)]">
               {d.gettingThere.transfers.map((tr) => (
-                <div key={tr.option} className="flex flex-wrap items-baseline justify-between gap-2 py-3.5 text-sm">
-                  <div>
-                    <p className="font-bold text-[var(--c3-ink)]">{tr.option}</p>
-                    {tr.notes && <p className="text-xs text-[var(--c3-muted)]">{tr.notes}</p>}
+                <li key={tr.option} className="space-y-1 py-4 first:pt-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="text-base font-semibold text-[var(--c3-ink)]">{tr.option}</span>
+                    <span className="text-sm font-medium text-[var(--c3-accent)]">
+                      {tr.minutes} min · {tr.cost}
+                    </span>
                   </div>
-                  <span className="text-xs font-semibold text-[var(--c3-accent)]">
-                    {tr.minutes} min · {tr.cost}
-                  </span>
-                </div>
+                  {tr.notes && <p className="text-base text-[var(--c3-muted)]">{tr.notes}</p>}
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         )}
 
         {d.gettingAround && (
           <section className="space-y-4">
-            <SectionTitle num="02" kicker="In Town" title={`Moving around ${d.name}`} />
-            <OurTake label="Our take" text={d.gettingAround.summary} />
-            <div className="grid gap-4 sm:grid-cols-2 text-sm">
-              <div className="border border-[var(--c3-border)] bg-[var(--c3-surface)] p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--c3-muted)]">Driving</p>
-                <p className="mt-2 text-[var(--c3-ink)]">{d.gettingAround.car}</p>
-              </div>
-              {d.gettingAround.passes && (
-                <div className="border border-[var(--c3-border)] bg-[var(--c3-surface)] p-5">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--c3-muted)]">Transit passes</p>
-                  <p className="mt-2 text-[var(--c3-ink)]">{d.gettingAround.passes}</p>
-                </div>
-              )}
-            </div>
+            <SectionHeading title={`Getting around ${d.name}`} />
+            <p className="text-base leading-relaxed text-[var(--c3-body)]">{d.gettingAround.summary}</p>
+            <p className="text-base leading-relaxed text-[var(--c3-muted)]">
+              <strong className="font-semibold text-[var(--c3-ink)]">Driving:</strong> {d.gettingAround.car}
+            </p>
+            {d.gettingAround.passes && (
+              <p className="text-base leading-relaxed text-[var(--c3-muted)]">
+                <strong className="font-semibold text-[var(--c3-ink)]">Transit passes:</strong> {d.gettingAround.passes}
+              </p>
+            )}
           </section>
         )}
 
         {d.dayTrips && d.dayTrips.length > 0 && (
           <section>
-            <SectionTitle num="03" kicker="Day Trips" title={`Worth a train ride out of ${d.name}`} />
-            <div className="grid gap-4 sm:grid-cols-2">
+            <SectionHeading title={`Day trips by train from ${d.name}`} />
+            <ul className="divide-y divide-[var(--c3-border)]">
               {d.dayTrips.map((t) => (
-                <div key={t.destination} className="border border-[var(--c3-border)] bg-[var(--c3-surface)] p-5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="text-lg font-bold text-[var(--c3-ink)]">{t.destination}</h3>
-                    <span className="text-xs font-semibold text-[var(--c3-accent)]">{t.travelTime}</span>
+                <li key={t.destination} className="space-y-1 py-4 first:pt-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-lg font-semibold text-[var(--c3-ink)]">{t.destination}</h3>
+                    <span className="text-sm font-medium text-[var(--c3-accent)]">{t.travelTime}</span>
                   </div>
-                  <p className="mt-2 text-sm text-[var(--c3-muted)]">{t.how}</p>
-                </div>
+                  <p className="text-base text-[var(--c3-body)]">{t.how}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         )}
       </div>
@@ -639,54 +483,45 @@ export function C3GuideTabBody({
 
   if (tab === "costs") {
     return (
-      <div className="space-y-10">
-        <SectionTitle num="01" kicker="Sample Daily Budgets" title={`What ${d.name} costs per person, per day`} />
-        <p className="text-sm text-[var(--c3-muted)]">
-          Illustrative sample budgets in {d.currency ?? "local currency"}, excluding international flights.
-        </p>
-        {d.budget && (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {d.budget.map((c) => {
-              const total = c.stay + c.food + c.transport + c.activities;
-              const isMid = c.tier === "Mid";
-              return (
-                <article
-                  key={c.tier}
-                  className={
-                    isMid
-                      ? "bg-[var(--c3-dark)] p-6 text-white"
-                      : "border border-[var(--c3-border)] bg-[var(--c3-surface)] p-6"
-                  }
-                >
-                  <p className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${isMid ? "text-white/60" : "text-[var(--c3-accent)]"}`}>
-                    {c.tier}
-                  </p>
-                  <p className="mt-2 text-3xl font-bold">
-                    {sym}{total}
-                    <span className={`text-xs font-normal ${isMid ? "text-white/65" : "text-[var(--c3-muted)]"}`}>/day</span>
-                  </p>
-                  <dl className={`mt-5 space-y-2 border-t pt-4 text-xs ${isMid ? "border-white/15" : "border-[var(--c3-border)]"}`}>
-                    <div className="flex justify-between"><span>Stay</span><span>{sym}{c.stay}</span></div>
-                    <div className="flex justify-between"><span>Food</span><span>{sym}{c.food}</span></div>
-                    <div className="flex justify-between"><span>Transit</span><span>{sym}{c.transport}</span></div>
-                    <div className="flex justify-between"><span>Sights</span><span>{sym}{c.activities}</span></div>
-                  </dl>
-                </article>
-              );
-            })}
-          </div>
-        )}
-        {d.everydayPrices && d.everydayPrices.length > 0 && (
+      <div className="max-w-3xl space-y-12">
+        <section>
+          <SectionHeading title="Sample daily budget per person" />
+          <p className="mb-5 text-base leading-relaxed text-[var(--c3-muted)]">
+            Illustrative sample estimates in {d.currency ?? "local currency"}, excluding flights.
+          </p>
+          {d.budget && (
+            <ul className="divide-y divide-[var(--c3-border)]">
+              {d.budget.map((b) => {
+                const total = b.stay + b.food + b.transport + b.activities;
+                return (
+                  <li key={b.tier} className="space-y-1.5 py-5 first:pt-0">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="text-xl font-semibold text-[var(--c3-ink)]">{b.tier}</h3>
+                      <span className="text-lg font-semibold text-[var(--c3-accent)]">
+                        {sym}{total} / day
+                      </span>
+                    </div>
+                    <p className="text-sm text-[var(--c3-muted)]">
+                      Stay {sym}{b.stay} · Food {sym}{b.food} · Transit {sym}{b.transport} · Sights {sym}{b.activities}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+
+        {d.everydayPrices && (
           <section>
-            <SectionTitle num="02" kicker="Street Prices (Sample)" title="Everyday check-in" />
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <SectionHeading title="Everyday sample prices" />
+            <dl className="divide-y divide-[var(--c3-border)]">
               {d.everydayPrices.map((e) => (
-                <div key={e.item} className="flex items-baseline justify-between border-b border-[var(--c3-border)] py-2.5 text-sm">
-                  <span className="text-[var(--c3-muted)]">{e.item}</span>
-                  <span className="font-bold text-[var(--c3-ink)]">{sym}{e.price}</span>
+                <div key={e.item} className="flex items-baseline justify-between gap-4 py-3.5 text-base">
+                  <dt className="text-[var(--c3-body)]">{e.item}</dt>
+                  <dd className="font-semibold text-[var(--c3-ink)]">{sym}{e.price}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </section>
         )}
       </div>
@@ -695,16 +530,25 @@ export function C3GuideTabBody({
 
   if (tab === "safety") {
     return (
-      <div className="space-y-10">
-        <SectionTitle num="01" kicker="Safety & Practicalities" title={`Staying street-smart in ${d.name}`} />
+      <div className="max-w-3xl space-y-10">
         {d.advisory && (
-          <OurTake
-            label={`US Travel Advisory · Level ${d.advisory.level}`}
-            text={`${d.advisory.summary} (Checked ${d.advisory.asOf})`}
-          />
+          <section className="space-y-2 rounded-lg border border-[var(--c3-border)] bg-[var(--c3-surface)] p-6">
+            <p className="text-sm font-medium text-[var(--c3-accent)]">
+              US Travel Advisory · Level {d.advisory.level}
+            </p>
+            <p className="text-base leading-relaxed text-[var(--c3-body)]">{d.advisory.summary}</p>
+            <a
+              href={d.advisory.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--c3-accent)] underline underline-offset-4"
+            >
+              Read State Department advisory →
+            </a>
+          </section>
         )}
         {d.practical && (
-          <dl className="divide-y divide-[var(--c3-border)] border-y border-[var(--c3-border)] text-sm">
+          <dl className="divide-y divide-[var(--c3-border)]">
             {[
               ["Safety notes", d.practical.safetyNotes],
               ["Common scams", d.practical.scams],
@@ -712,12 +556,12 @@ export function C3GuideTabBody({
               ["Tap water", d.practical.tapWater],
               ["Languages", d.practical.languages],
               ["Tipping", d.practical.tipping],
-              ["Power & plugs", d.practical.plugs],
-              ["Step-free access", d.practical.accessibility],
+              ["Plugs", d.practical.plugs],
+              ["Accessibility", d.practical.accessibility],
             ].map(([label, val]) => (
-              <div key={label} className="grid gap-1 py-3.5 sm:grid-cols-3">
-                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--c3-muted)]">{label}</dt>
-                <dd className="text-[var(--c3-ink)] sm:col-span-2">{val}</dd>
+              <div key={label} className="grid gap-1 py-4 sm:grid-cols-3 sm:gap-6">
+                <dt className="text-sm font-medium text-[var(--c3-accent)]">{label}</dt>
+                <dd className="text-base leading-relaxed text-[var(--c3-body)] sm:col-span-2">{val}</dd>
               </div>
             ))}
           </dl>
@@ -727,61 +571,69 @@ export function C3GuideTabBody({
   }
 
   return (
-    <div className="space-y-10">
-      <SectionTitle num="01" kicker="Sample Impressions" title={`What travelers & critics say about ${d.name}`} />
-      <p className="text-xs text-[var(--c3-muted)]">
-        Sample editorial &amp; reader notes — critic scores marked &ldquo;Estimated&rdquo; are our own read of each
-        publication&apos;s published review with a link to their guide, never the publication&apos;s own rating.
-      </p>
+    <div className="max-w-3xl space-y-12">
+      <section>
+        <SectionHeading title="Sample rating summary" />
+        <p className="mb-5 text-base leading-relaxed text-[var(--c3-muted)]">
+          Sample blended rating: <strong className="font-semibold text-[var(--c3-ink)]">{ratings.overall?.toFixed(1) ?? "—"}/5</strong>.
+          Expert scores marked estimated are our own summary of each publication&apos;s guide with a link to their page.
+        </p>
+        <dl className="divide-y divide-[var(--c3-border)]">
+          {displayCategories(ratings).map((cat) => (
+            <div key={cat.key} className="flex items-baseline justify-between py-3.5 text-base">
+              <dt className="text-[var(--c3-body)]">{RATING_LABELS[cat.key]}</dt>
+              <dd className="font-semibold text-[var(--c3-ink)]">{cat.value.toFixed(1)} / 5</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-      {d.expertReviews && d.expertReviews.length > 0 && (
-        <div className="grid gap-5 md:grid-cols-2">
-          {d.expertReviews.map((ev) => (
-            <article key={ev.expert} className="border border-[var(--c3-border)] bg-[var(--c3-surface)] p-5">
-              <div className="flex items-baseline justify-between gap-2">
-                <div>
-                  <h3 className="text-base font-bold text-[var(--c3-ink)]">
-                    {ev.sourceUrl ? (
-                      <a href={ev.sourceUrl} target="_blank" rel="noreferrer" className="text-[var(--c3-accent)] underline underline-offset-4">
-                        {ev.expert} ↗
+      {d.expertReviews && (
+        <section>
+          <SectionHeading title="Critic views (sample)" />
+          <ul className="divide-y divide-[var(--c3-border)]">
+            {d.expertReviews.map((r) => (
+              <li key={r.expert} className="space-y-2 py-5 first:pt-0">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-xl font-semibold text-[var(--c3-ink)]">
+                    {r.sourceUrl ? (
+                      <a href={r.sourceUrl} target="_blank" rel="noreferrer" className="text-[var(--c3-accent)] underline underline-offset-4">
+                        {r.expert}
                       </a>
                     ) : (
-                      ev.expert
+                      r.expert
                     )}
                   </h3>
-                  <p className="text-xs text-[var(--c3-muted)]">{ev.role}</p>
+                  <span className="text-sm font-semibold text-[var(--c3-ink)]">{r.scores.overall.toFixed(1)}/5</span>
                 </div>
-                <span className="text-sm font-bold text-[var(--c3-ink)]">{ev.scores.overall.toFixed(1)}/5</span>
-              </div>
-              <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-[var(--c3-muted)]">
-                {ev.kind === "claimed" ? "Claimed score" : "Estimated by Somewhere Easy"} · {ev.date}
-              </p>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--c3-ink)]">{editorialExpertSummary(ev.summary)}</p>
-              <p className="mt-3 text-[11px] text-[var(--c3-muted)]">
-                {displayReviewScoreEntries(ev.scores)
-                  .map(([k, v]) => `${RATING_LABELS[k]} ${v}`)
-                  .join(" · ")}
-              </p>
-            </article>
-          ))}
-        </div>
+                <p className="text-sm text-[var(--c3-muted)]">
+                  {r.kind === "claimed" ? "Claimed score" : "Estimated by Somewhere Easy"} · {r.role}
+                </p>
+                <p className="text-base leading-relaxed text-[var(--c3-body)]">{editorialExpertSummary(r.summary)}</p>
+                <p className="text-sm text-[var(--c3-muted)]">
+                  {displayReviewScoreEntries(r.scores).map(([k, v]) => `${RATING_LABELS[k]} ${v}`).join(" · ")}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
-      {d.travelerReviews && d.travelerReviews.length > 0 && (
-        <div className="space-y-4">
-          <SectionTitle num="02" kicker="Reader Notes" title="Recent trips (sample)" />
-          {d.travelerReviews.map((rev, i) => (
-            <blockquote key={i} className="border-b border-[var(--c3-border)] pb-5">
-              <p className="c3-quote text-base leading-relaxed text-[var(--c3-ink)] sm:text-lg">&ldquo;{rev.text}&rdquo;</p>
-              <footer className="mt-2.5 flex flex-wrap items-center gap-3 text-xs text-[var(--c3-muted)]">
-                <strong className="text-[var(--c3-ink)]">{rev.scores.overall}/5</strong>
-                <span>{rev.author}</span>
-                <span>{TRAVELER_TYPE_LABELS[rev.travelerType]}</span>
-                <span>{rev.tripDays} days · {MONTH_LONG[Number(rev.month.slice(5)) - 1]} {rev.month.slice(0, 4)}</span>
-              </footer>
-            </blockquote>
-          ))}
-        </div>
+      {d.travelerReviews && (
+        <section>
+          <SectionHeading title="Traveler notes (sample)" />
+          <ul className="divide-y divide-[var(--c3-border)]">
+            {d.travelerReviews.map((r, i) => (
+              <li key={i} className="space-y-2 py-5 first:pt-0">
+                <p className="text-base leading-relaxed text-[var(--c3-body)]">&ldquo;{r.text}&rdquo;</p>
+                <p className="text-sm text-[var(--c3-muted)]">
+                  <strong className="font-semibold text-[var(--c3-ink)]">{r.scores.overall}/5</strong> · {TRAVELER_TYPE_LABELS[r.travelerType]} ·{" "}
+                  {r.tripDays} days · {MONTH_LONG[Number(r.month.slice(5)) - 1]} {r.month.slice(0, 4)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );

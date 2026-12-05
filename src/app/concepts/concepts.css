@@ -1,4 +1,4 @@
-/* Scoped design tokens & editorial utilities for /concepts/1, /concepts/2, and /concepts/3.
+/* Scoped design tokens for /concepts/1, /concepts/2, and /concepts/3.
  * Live site tokens in src/app/globals.css remain completely untouched.
  */
 
@@ -6,40 +6,35 @@
 .theme-c1,
 .theme-c2,
 .theme-c3 {
-  --font-cormorant: "Cormorant Garamond", Georgia, serif;
   --font-lora: "Lora", Georgia, serif;
   --font-inter: "Inter", system-ui, sans-serif;
   --font-bricolage: "Bricolage Grotesque", system-ui, sans-serif;
   --font-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-jetbrains: "JetBrains Mono", ui-monospace, monospace;
   --font-dmsans: "DM Sans", system-ui, sans-serif;
-  --font-playfair: "Playfair Display", Georgia, serif;
+  font-size: 16px;
 }
 
 /* ==========================================================================
    DIRECTION 1: THE SUNDAY SUPPLEMENT
-   Pure newsprint white + crisp ink black + single Roman twilight cobalt accent
-   Inspired by Condé Nast Traveler, AFAR, Cereal, Monocle & SUITCASE
+   Pure white paper + deep charcoal ink + single Roman cobalt accent
+   Fonts: Lora (editorial serif) + Inter (clean sans UI)
    ========================================================================== */
 .theme-c1 {
   --c1-bg: #ffffff;
   --c1-surface: #f7f7f5;
-  --c1-ink: #111111;
+  --c1-ink: #141413;
   --c1-body: #2a2a28;
-  --c1-muted: #595954;
-  --c1-rule: #e4e4e0;
-  --c1-rule-strong: #111111;
+  --c1-muted: #52524d;
+  --c1-rule: #e5e5e0;
   --c1-accent: #1d3c6e;
   --c1-accent-soft: #eef2f8;
-  --c1-alert: #8c2f25;
-  --c1-alert-soft: #fdf2f0;
   background-color: var(--c1-bg);
   color: var(--c1-ink);
   font-family: var(--font-lora);
 }
 
-.theme-c1 .c1-display {
-  font-family: var(--font-cormorant);
+.theme-c1 :is(h1, h2, h3, h4) {
+  font-family: var(--font-lora);
   letter-spacing: -0.015em;
 }
 .theme-c1 .c1-serif {
@@ -51,57 +46,47 @@
 
 /* ==========================================================================
    DIRECTION 2: THE FIELD GUIDE
-   Warm sunlit field-book sand + botanical forest green + sunny marigold blocks
-   Inspired by Wildsam, Atlas Obscura, Hipcamp, Headspace & Rick Steves
+   Warm sunlit sand + deep pine ink + single botanical forest green accent
+   Fonts: Bricolage Grotesque (warm display) + Plus Jakarta Sans (friendly body)
    ========================================================================== */
 .theme-c2 {
   --c2-bg: #faf6ee;
   --c2-surface: #ffffff;
   --c2-tint: #f2eadb;
   --c2-ink: #182620;
-  --c2-muted: #4a5c53;
-  --c2-border: #dfd6c5;
+  --c2-body: #25362f;
+  --c2-muted: #44544c;
+  --c2-border: #e2d9c8;
   --c2-forest: #1e5b45;
-  --c2-forest-soft: #e6f1ec;
-  --c2-sun: #f2a922;
-  --c2-sun-deep: #7a4b00;
-  --c2-sun-soft: #fef3d6;
-  --c2-sky: #e4eff5;
-  --c2-sky-ink: #1d4c68;
-  --c2-alert: #9e2f24;
-  --c2-alert-soft: #fceae8;
+  --c2-forest-soft: #e7f1ec;
   background-color: var(--c2-bg);
   color: var(--c2-ink);
   font-family: var(--font-jakarta);
 }
 
+.theme-c2 :is(h1, h2, h3, h4),
 .theme-c2 .c2-display {
   font-family: var(--font-bricolage);
   letter-spacing: -0.02em;
 }
-.theme-c2 .c2-mono {
-  font-family: var(--font-jetbrains);
-}
 
 /* ==========================================================================
    DIRECTION 3: THE POSTCARD & FRIEND
-   Gallery off-white + deep cinema obsidian photo bands + Venetian wine accent
-   Inspired by Black Tomato, Mr & Mrs Smith, Fora, Indagare, Kinfolk & Infatuation
+   Gallery off-white + quiet full-bleed dark hero + single Venetian crimson accent
+   Font: DM Sans throughout (hierarchy carried cleanly by size & weight)
    ========================================================================== */
 .theme-c3 {
   --c3-bg: #fafafa;
   --c3-surface: #ffffff;
   --c3-tint: #f2f1ed;
   --c3-dark: #141413;
-  --c3-dark-surface: #1e1e1c;
-  --c3-dark-ink: #f5f4f0;
-  --c3-dark-muted: #b8b5ad;
+  --c3-dark-ink: #f6f5f2;
   --c3-ink: #141413;
-  --c3-muted: #5a5853;
+  --c3-body: #2a2926;
+  --c3-muted: #52504b;
   --c3-border: #e6e4df;
   --c3-accent: #9e2a2b;
   --c3-accent-soft: #faecec;
-  --c3-alert: #9e2a2b;
   background-color: var(--c3-bg);
   color: var(--c3-ink);
   font-family: var(--font-dmsans);
@@ -112,14 +97,7 @@
   font-family: var(--font-dmsans);
 }
 
-.theme-c3 .c3-sans {
-  font-family: var(--font-dmsans);
-}
-.theme-c3 .c3-quote {
-  font-family: var(--font-playfair);
-}
-
-/* Hide scrollbars neatly on horizontal photo & tab rails */
+/* Hide scrollbars cleanly on horizontal tab bars */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

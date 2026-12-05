@@ -1,17 +1,9 @@
 import Link from "next/link";
-import {
-  bestMonths,
-  getDestination,
-  MONTH_LONG,
-  MONTH_NAMES,
-  placeById,
-  placesFor,
-} from "@/lib/content";
+import { MONTH_LONG, placesFor } from "@/lib/content";
 import type { RatingSummary } from "@/lib/ratings";
-import { RATING_LABELS, TRAVELER_TYPE_LABELS, type Destination, type TabKey } from "@/lib/types";
+import { RATING_LABELS, TRAVELER_TYPE_LABELS, type Destination, type Place, type TabKey } from "@/lib/types";
 import {
   bookAheadPlaces,
-  conceptComparePath,
   conceptGuidePath,
   cToF,
   currencySym,
@@ -21,852 +13,625 @@ import {
   editorialPlaceWhy,
   editorialWhyGo,
   factualPracticals,
-  midDailyTotal,
 } from "../guideHelpers";
-import { destinationPhotoKey, neighborhoodPhotoKey, placePhotoKey, PHOTOS, photoSrc } from "../photos";
+import { destinationPhotoKey, neighborhoodPhotoKey, PHOTOS, photoSrc, placePhotoKey } from "../photos";
 import { C1Photo } from "./C1Photo";
 
-function SectionRule({ num, title, href, hrefLabel }: { num: string; title: string; href?: string; hrefLabel?: string }) {
+function priceText(level: Place["priceLevel"], sym: string) {
+  return level === 0 ? "Free" : sym.repeat(level);
+}
+
+function SectionHeading({ title, moreHref, moreLabel }: { title: string; moreHref?: string; moreLabel?: string }) {
   return (
-    <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-t border-[var(--c1-rule-strong)] pt-4">
-      <div className="flex items-baseline gap-3">
-        <span className="c1-ui text-[11px] font-semibold tracking-[0.14em] text-[var(--c1-accent)]">{num}</span>
-        <h2 className="c1-display text-2xl font-semibold text-[var(--c1-ink)] sm:text-3xl">{title}</h2>
-      </div>
-      {href && hrefLabel && (
+    <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4 border-t border-[var(--c1-rule)] pt-8">
+      <h2 className="c1-serif text-2xl font-semibold text-[var(--c1-ink)] sm:text-3xl">{title}</h2>
+      {moreHref && moreLabel && (
         <Link
-          href={href}
-          className="c1-ui text-xs font-medium uppercase tracking-[0.1em] text-[var(--c1-accent)] hover:underline underline-offset-4"
+          href={moreHref}
+          className="c1-ui inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--c1-accent)] underline underline-offset-4 hover:opacity-80"
         >
-          {hrefLabel} →
+          {moreLabel} →
         </Link>
       )}
     </div>
   );
 }
 
-function C1Overview({ d }: { d: Destination }) {
-  const s = currencySym(d);
-  const sights = placesFor(d.slug).filter((p) => p.tier === "must-see").slice(0, 6);
-  const hoods = (d.neighborhoods ?? []).slice(0, 4);
-  const practicals = factualPracticals(d);
-  const whyLines = editorialWhyGo(d);
+export function C1GuideTabBody({
+  tab,
+  d,
+  ratings,
+}: {
+  tab: TabKey;
+  d: Destination;
+  ratings: RatingSummary;
+}) {
+  const sym = currencySym(d);
+  const allPlaces = placesFor(d.slug);
+  const sights = allPlaces.filter((p) =>
+    ["attraction", "museum", "park", "tour", "show", "neighborhood-walk"].includes(p.category),
+  );
+  const foods = allPlaces.filter((p) => ["restaurant", "cafe", "market"].includes(p.category));
+  const stays = allPlaces.filter((p) => p.category === "hotel");
+  const bookAhead = bookAheadPlaces(d);
+  const fallbackPhoto = destinationPhotoKey(d.slug);
 
-  return (
-    <div className="space-y-14">
-      {/* 01 Why go + honest audience note */}
-      <section aria-labelledby="c1-why">
-        <SectionRule num="01" title={`Why ${d.name} earns the flight`} />
-        <div className="grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <ol className="divide-y divide-[var(--c1-rule)] border-b border-[var(--c1-rule)]">
-              {whyLines.map((item, idx) => (
-                <li key={item} className="flex gap-4 py-4 first:pt-0">
-                  <span className="c1-display text-xl font-semibold text-[var(--c1-accent)]">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <p className="c1-serif text-base leading-relaxed text-[var(--c1-body)]">{item}</p>
+  if (tab === "") {
+    return (
+      <div className="space-y-16">
+        {/* Why go — serene single-column reading prose */}
+        <section className="max-w-3xl space-y-5">
+          <SectionHeading title={`Why ${d.name} is worth the flight`} />
+          <ul className="space-y-4 text-base leading-relaxed text-[var(--c1-body)]">
+            {editorialWhyGo(d).map((reason) => (
+              <li key={reason} className="flex gap-3">
+                <span className="text-[var(--c1-accent)]" aria-hidden>—</span>
+                <span>{reason}</span>
+              </li>
+            ))}
+          </ul>
+          {d.notForNote && (
+            <p className="pt-2 text-base leading-relaxed text-[var(--c1-muted)]">
+              <strong className="font-semibold text-[var(--c1-ink)]">Worth planning around:</strong> {d.notForNote}
+            </p>
+          )}
+        </section>
+
+        {/* Book ahead — simple scannable list (no busy sidebar cards) */}
+        {bookAhead.length > 0 && (
+          <section className="max-w-3xl">
+            <SectionHeading title="What to book before you fly" />
+            <p className="mb-6 text-base leading-relaxed text-[var(--c1-muted)]">
+              Timed tickets for these places sell out weeks ahead. Lock them in early — or ask us to arrange them with
+              your hotel.
+            </p>
+            <ul className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+              {bookAhead.map((p) => (
+                <li key={p.id} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between">
+                  <span className="c1-serif text-base font-semibold text-[var(--c1-ink)]">{p.name}</span>
+                  <span className="c1-ui text-sm text-[var(--c1-accent)]">{p.bookAhead}</span>
                 </li>
               ))}
-            </ol>
-          </div>
+            </ul>
+          </section>
+        )}
 
-          <div className="border border-[var(--c1-rule)] bg-[var(--c1-surface)] p-5 md:col-span-5">
-            <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--c1-accent)]">
-              Who loves it most
-            </p>
-            <p className="c1-serif mt-2 text-sm leading-relaxed text-[var(--c1-body)]">
-              {d.goodFor.map((t) => TRAVELER_TYPE_LABELS[t]).join(" · ")}
-            </p>
-            {d.notFor.length > 0 && (
-              <div className="mt-5 border-t border-[var(--c1-rule)] pt-4">
-                <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--c1-alert)]">
-                  Worth planning around
-                </p>
-                <p className="c1-ui mt-1 text-xs font-medium text-[var(--c1-ink)]">
-                  {d.notFor.map((t) => TRAVELER_TYPE_LABELS[t]).join(" · ")}
-                </p>
-                {d.notForNote && (
-                  <p className="c1-serif mt-1.5 text-sm leading-relaxed text-[var(--c1-muted)]">{d.notForNote}</p>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 02 Stay — Condé Nast Traveler horizontal card rail */}
-      {hoods.length > 0 && (
-        <section>
-          <SectionRule
-            num="02"
-            title="Where to stay"
-            href={conceptGuidePath(1, d, "where-to-stay")}
-            hrefLabel={`All ${d.neighborhoods?.length ?? 0} neighborhoods`}
-          />
-          <p className="c1-serif mb-6 max-w-2xl text-base leading-relaxed text-[var(--c1-muted)]">
-            Where you sleep sets the rhythm of your mornings and evenings. Start with one of these four neighborhoods.
-          </p>
-          <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0">
-            {hoods.map((n) => {
-              const pKey = neighborhoodPhotoKey(d.slug, n.name);
-              const photo = PHOTOS[pKey];
-              return (
-                <article key={n.name} className="w-[82vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none">
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--c1-surface)]">
-                    <img
-                      src={photoSrc(pKey, 760)}
-                      alt={photo.alt}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="mt-3">
-                    <p className="c1-ui text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--c1-muted)]">
-                      {n.bestFor.slice(0, 2).map((t) => TRAVELER_TYPE_LABELS[t]).join(" · ")} · {s.repeat(n.priceLevel)}
-                    </p>
-                    <h3 className="c1-display mt-1 text-2xl font-semibold text-[var(--c1-ink)]">{n.name}</h3>
-                    <p className="c1-serif mt-1 text-sm leading-relaxed text-[var(--c1-body)]">{n.vibe}</p>
-                    <p className="c1-ui mt-2 text-xs text-[var(--c1-muted)]">
-                      <span className="font-semibold text-[var(--c1-ink)]">Why:</span> {n.pros}.{" "}
-                      <span className="font-semibold text-[var(--c1-ink)]">Note:</span> {n.cons}.
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* 03 Do — CN Traveler photo rail + Monocle compact metadata lines */}
-      {sights.length > 0 && (
-        <section>
-          <SectionRule
-            num="03"
-            title="What to see first"
-            href={conceptGuidePath(1, d, "things-to-do")}
-            hrefLabel="Full things to do list"
-          />
-          <div className="grid gap-7 sm:grid-cols-2">
-            {sights.slice(0, 4).map((p) => {
-              const pKey = placePhotoKey(p.id) ?? destinationPhotoKey(d.slug);
-              return (
-                <article key={p.id} className="flex flex-col border-b border-[var(--c1-rule)] pb-6">
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--c1-surface)]">
-                    <img
-                      src={photoSrc(pKey, 720)}
-                      alt={PHOTOS[pKey].alt}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <p className="c1-ui mt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--c1-muted)]">
-                    {p.neighborhood} · {p.timeNeeded} · {p.priceLevel === 0 ? "Free" : s.repeat(p.priceLevel)}
-                  </p>
-                  <h3 className="c1-display mt-1 text-2xl font-semibold text-[var(--c1-ink)]">{p.name}</h3>
-                  <p className="c1-serif mt-1.5 text-sm leading-relaxed text-[var(--c1-body)]">{p.description}</p>
-                  <p className="c1-serif mt-1 text-sm italic text-[var(--c1-muted)]">{editorialPlaceWhy(p.why)}</p>
-                  {p.bookAhead && (
-                    <p className="c1-ui mt-3 inline-block self-start bg-[var(--c1-accent-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--c1-accent)]">
-                      Book ahead: {p.bookAhead}
-                    </p>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* 04 Eat & Drink */}
-      {d.food && (
-        <section>
-          <SectionRule
-            num="04"
-            title="Eat & drink"
-            href={conceptGuidePath(1, d, "food")}
-            hrefLabel="Full food & dining guide"
-          />
-          <div className="grid gap-8 md:grid-cols-12 md:items-start">
-            <div className="md:col-span-5">
-              <C1Photo
-                photoKey={d.slug === "rome" ? "rome-food" : "london-street"}
-                aspect="aspect-[4/3]"
-                width={800}
-              />
-            </div>
-            <div className="md:col-span-7">
-              <dl className="divide-y divide-[var(--c1-rule)] border-t border-[var(--c1-rule)]">
-                {d.food.dishes.map((dish) => (
-                  <div key={dish.name} className="grid gap-1 py-3.5 sm:grid-cols-12 sm:gap-4">
-                    <dt className="c1-display text-lg font-semibold text-[var(--c1-ink)] sm:col-span-4">{dish.name}</dt>
-                    <dd className="c1-serif text-sm leading-relaxed text-[var(--c1-muted)] sm:col-span-8">{dish.note}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="c1-serif mt-4 border-l-2 border-[var(--c1-accent)] pl-4 text-sm leading-relaxed text-[var(--c1-body)]">
-                {d.food.tips}
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 05 Suggested 3-day pace */}
-      {d.itineraries && d.itineraries.length > 0 && (
-        <section>
-          <SectionRule num="05" title={`How ${d.itineraries[0].days} unhurried days flow`} />
-          <div className="grid gap-6 md:grid-cols-3">
-            {d.itineraries[0].plan.map((day, idx) => (
-              <div key={day.title} className="border-t border-[var(--c1-rule)] pt-4">
-                <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--c1-accent)]">
-                  Day {idx + 1}
-                </p>
-                <h3 className="c1-display mt-1 text-2xl font-semibold text-[var(--c1-ink)]">{day.title}</h3>
-                <ul className="c1-ui mt-3 space-y-1 text-xs font-medium text-[var(--c1-ink)]">
-                  {day.placeIds.map((id) => (
-                    <li key={id}>· {placeById(id)?.name ?? id}</li>
-                  ))}
-                </ul>
-                {day.notes && (
-                  <p className="c1-serif mt-3 text-sm leading-relaxed text-[var(--c1-muted)]">{day.notes}</p>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 06 Practical information (AFAR plain-language facts, zero ease scores) */}
-      {practicals.length > 0 && (
-        <section>
-          <SectionRule
-            num="06"
-            title="Practical information"
-            href={conceptGuidePath(1, d, "getting-around")}
-            hrefLabel="Arrival & transit details"
-          />
-          <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            {practicals.map((item) => (
-              <div key={item.key} className="border-t border-[var(--c1-rule)] pt-3">
-                <dt className="c1-ui text-xs font-semibold uppercase tracking-[0.12em] text-[var(--c1-ink)]">
-                  {item.label}
-                </dt>
-                <dd className="c1-serif mt-1.5 text-sm leading-relaxed text-[var(--c1-muted)]">{item.note}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-    </div>
-  );
-}
-
-function C1WhenToGo({ d }: { d: Destination }) {
-  if (!d.months) return null;
-  const seasons = [
-    { name: "Spring (March – May)", indices: [2, 3, 4], lead: "Mild days, flowering terraces, and long twilight — April and May are the city's sweet spot." },
-    { name: "Summer (June – August)", indices: [5, 6, 7], lead: "Long evenings and outdoor festivals, paired with peak hotel rates and intense afternoon heat." },
-    { name: "Autumn (September – November)", indices: [8, 9, 10], lead: "Golden October warmth with calmer piazzas — the favorite window for returning travelers." },
-    { name: "Winter (December – February)", indices: [11, 0, 1], lead: "Quiet museums, crisp skies, festive lights in December, and the gentlest hotel prices of the year." },
-  ];
-
-  return (
-    <div className="space-y-12">
-      {/* Season-by-season editorial reading blocks (Lonely Planet / AFAR) */}
-      <section>
-        <SectionRule num="01" title="Season by season" />
-        <div className="grid gap-6 sm:grid-cols-2">
-          {seasons.map((s) => {
-            const highs = s.indices.map((i) => cToF(d.months![i].highC));
-            const minH = Math.min(...highs);
-            const maxH = Math.max(...highs);
-            return (
-              <article key={s.name} className="border-t border-[var(--c1-rule)] pt-4">
-                <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--c1-accent)]">
-                  Highs {minH}°–{maxH}°F
-                </p>
-                <h3 className="c1-display mt-1 text-2xl font-semibold text-[var(--c1-ink)]">{s.name}</h3>
-                <p className="c1-serif mt-2 text-sm leading-relaxed text-[var(--c1-body)]">{s.lead}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Month-by-month ledger */}
-      <section>
-        <SectionRule num="02" title="Month-by-month weather & crowds" />
-        <p className="c1-serif mb-5 text-sm text-[var(--c1-muted)]">
-          Best overall windows: <strong className="text-[var(--c1-ink)]">{bestMonths(d)}</strong>. Temperatures shown in
-          average daily highs and lows.
-        </p>
-
-        {/* Mobile stacked list (zero horizontal scroll at 320px) */}
-        <ul className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)] sm:hidden">
-          {d.months.map((m, i) => (
-            <li key={MONTH_LONG[i]} className="py-3.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="c1-display text-xl font-semibold text-[var(--c1-ink)]">{MONTH_LONG[i]}</span>
-                <span className="c1-ui text-xs font-medium text-[var(--c1-accent)]">
-                  {cToF(m.highC)}° / {cToF(m.lowC)}°F
-                </span>
-              </div>
-              <p className="c1-ui mt-1 text-xs text-[var(--c1-muted)]">
-                {m.rainDays} rain days · Crowds {m.crowds}/5 · Hotel rates {m.prices}/5
-              </p>
-              {m.note && <p className="c1-serif mt-1.5 text-sm text-[var(--c1-body)]">{m.note}</p>}
-            </li>
-          ))}
-        </ul>
-
-        {/* Desktop crisp print table */}
-        <div className="hidden overflow-x-auto sm:block">
-          <table className="c1-ui w-full border-collapse text-left text-xs">
-            <thead>
-              <tr className="border-b border-[var(--c1-rule-strong)] text-[10px] uppercase tracking-[0.14em] text-[var(--c1-muted)]">
-                <th className="py-2.5 pr-4 font-semibold">Month</th>
-                <th className="py-2.5 pr-4 font-semibold">High / Low</th>
-                <th className="py-2.5 pr-4 font-semibold">Rain days</th>
-                <th className="py-2.5 pr-4 font-semibold">Crowds</th>
-                <th className="py-2.5 pr-4 font-semibold">Prices</th>
-                <th className="py-2.5 font-semibold">Editor&apos;s note</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--c1-rule)]">
-              {d.months.map((m, i) => (
-                <tr key={MONTH_LONG[i]} className={m.rating === 5 ? "bg-[var(--c1-accent-soft)]/50" : ""}>
-                  <td className="py-3 pr-4 font-semibold text-[var(--c1-ink)]">
-                    {MONTH_LONG[i]}
-                    {m.rating === 5 && (
-                      <span className="ml-2 text-[10px] font-medium uppercase tracking-wider text-[var(--c1-accent)]">
-                        Peak pick
-                      </span>
-                    )}
-                  </td>
-                  <td className="py-3 pr-4 whitespace-nowrap text-[var(--c1-body)]">
-                    {cToF(m.highC)}° / {cToF(m.lowC)}°F{" "}
-                    <span className="text-[var(--c1-muted)]">({m.highC}°/{m.lowC}°C)</span>
-                  </td>
-                  <td className="py-3 pr-4 text-[var(--c1-muted)]">{m.rainDays}</td>
-                  <td className="py-3 pr-4 text-[var(--c1-body)]">{m.crowds}/5</td>
-                  <td className="py-3 pr-4 text-[var(--c1-body)]">{m.prices}/5</td>
-                  <td className="c1-serif py-3 text-sm text-[var(--c1-muted)]">{m.note ?? "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-function C1Stay({ d }: { d: Destination }) {
-  const s = currencySym(d);
-  return (
-    <div className="space-y-10">
-      <SectionRule num="01" title={`Neighborhoods of ${d.name}`} />
-      <div className="space-y-10">
-        {d.neighborhoods?.map((n, idx) => {
-          const pKey = neighborhoodPhotoKey(d.slug, n.name);
-          const photo = PHOTOS[pKey];
-          return (
-            <article
-              key={n.name}
-              className="grid gap-6 border-b border-[var(--c1-rule)] pb-10 md:grid-cols-12 md:items-center"
-            >
-              <div className="md:col-span-5">
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--c1-surface)]">
-                  <img
-                    src={photoSrc(pKey, 760)}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </div>
-              <div className="md:col-span-7">
-                <p className="c1-ui text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--c1-accent)]">
-                  {String(idx + 1).padStart(2, "0")} · {s.repeat(n.priceLevel)} ·{" "}
-                  {n.bestFor.map((t) => TRAVELER_TYPE_LABELS[t]).join(" · ")}
-                </p>
-                <h3 className="c1-display mt-1.5 text-3xl font-semibold text-[var(--c1-ink)]">{n.name}</h3>
-                <p className="c1-serif mt-2 text-base leading-relaxed text-[var(--c1-body)]">{n.vibe}</p>
-                <div className="c1-ui mt-4 grid gap-3 border-t border-[var(--c1-rule)] pt-3 text-xs sm:grid-cols-2">
-                  <div>
-                    <span className="font-semibold uppercase tracking-wider text-[var(--c1-ink)]">Why stay here</span>
-                    <p className="c1-serif mt-1 text-sm text-[var(--c1-muted)]">{n.pros}</p>
-                  </div>
-                  <div>
-                    <span className="font-semibold uppercase tracking-wider text-[var(--c1-ink)]">Keep in mind</span>
-                    <p className="c1-serif mt-1 text-sm text-[var(--c1-muted)]">{n.cons}</p>
-                  </div>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function C1ThingsToDo({ d }: { d: Destination }) {
-  const s = currencySym(d);
-  const all = placesFor(d.slug);
-  const groups = [
-    ["must-see", "01", "Headline sights"],
-    ["worth-it", "02", "Worth weaving in"],
-    ["interest", "03", "If you have extra time"],
-  ] as const;
-
-  return (
-    <div className="space-y-12">
-      {groups.map(([tier, num, title]) => {
-        const list = all.filter((p) => p.tier === tier);
-        if (!list.length) return null;
-        return (
-          <section key={tier}>
-            <SectionRule num={num} title={title} />
-            <div className="divide-y divide-[var(--c1-rule)] border-b border-[var(--c1-rule)]">
-              {list.map((p) => {
-                const pKey = placePhotoKey(p.id);
+        {/* Where to stay — calm 2-up gallery */}
+        {d.neighborhoods && d.neighborhoods.length > 0 && (
+          <section>
+            <SectionHeading
+              title="Where to stay"
+              moreHref={conceptGuidePath(1, d, "where-to-stay")}
+              moreLabel={`All ${d.neighborhoods.length} neighborhoods`}
+            />
+            <div className="grid gap-10 md:grid-cols-2">
+              {d.neighborhoods.slice(0, 4).map((n) => {
+                const pKey = neighborhoodPhotoKey(d.slug, n.name);
                 return (
-                  <article key={p.id} className="grid gap-5 py-6 md:grid-cols-12 md:items-start">
-                    {pKey && (
-                      <div className="md:col-span-4">
-                        <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--c1-surface)]">
-                          <img
-                            src={photoSrc(pKey, 640)}
-                            alt={PHOTOS[pKey].alt}
-                            loading="lazy"
-                            className="h-full w-full object-cover"
-                          />
-                        </div>
-                      </div>
-                    )}
-                    <div className={pKey ? "md:col-span-8" : "md:col-span-12"}>
-                      <p className="c1-ui text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--c1-muted)]">
-                        {p.neighborhood} · {p.timeNeeded} · {p.priceLevel === 0 ? "Free" : s.repeat(p.priceLevel)}
-                      </p>
-                      <h3 className="c1-display mt-1 text-2xl font-semibold text-[var(--c1-ink)]">{p.name}</h3>
-                      <p className="c1-serif mt-1.5 text-sm leading-relaxed text-[var(--c1-body)]">{p.description}</p>
-                      <p className="c1-serif mt-1 text-sm italic text-[var(--c1-muted)]">{editorialPlaceWhy(p.why)}</p>
-                      <div className="c1-ui mt-3 flex flex-wrap gap-2 text-[11px]">
-                        {p.bookAhead && (
-                          <span className="bg-[var(--c1-accent-soft)] px-2.5 py-0.5 font-medium text-[var(--c1-accent)]">
-                            Book ahead: {p.bookAhead}
-                          </span>
-                        )}
-                        {p.kidFriendly && (
-                          <span className="border border-[var(--c1-rule)] px-2 py-0.5 text-[var(--c1-muted)]">Good with kids</span>
-                        )}
-                        {p.rainyDay && (
-                          <span className="border border-[var(--c1-rule)] px-2 py-0.5 text-[var(--c1-muted)]">Rainy day</span>
-                        )}
-                        {p.stepFree && (
-                          <span className="border border-[var(--c1-rule)] px-2 py-0.5 text-[var(--c1-muted)]">Step-free</span>
-                        )}
-                      </div>
+                  <article key={n.name} className="space-y-3">
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--c1-surface)]">
+                      <img
+                        src={photoSrc(pKey, 800)}
+                        alt={`${n.name} — ${PHOTOS[pKey].alt}`}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
                     </div>
+                    <h3 className="c1-serif text-xl font-semibold text-[var(--c1-ink)]">{n.name}</h3>
+                    <p className="text-base leading-relaxed text-[var(--c1-body)]">{n.vibe}</p>
+                    <p className="c1-ui text-sm text-[var(--c1-muted)]">
+                      Best for {n.bestFor.slice(0, 2).map((t) => TRAVELER_TYPE_LABELS[t].toLowerCase()).join(" and ")}.
+                    </p>
                   </article>
                 );
               })}
             </div>
           </section>
-        );
-      })}
+        )}
 
-      {d.dayTrips && d.dayTrips.length > 0 && (
-        <section>
-          <SectionRule num="04" title={`Day trips from ${d.name}`} />
-          <div className="grid gap-6 sm:grid-cols-3">
-            {d.dayTrips.map((t) => {
-              const linked = getDestination(t.destination);
+        {/* Top sights — spacious editorial picks */}
+        {sights.length > 0 && (
+          <section>
+            <SectionHeading
+              title="What to do first"
+              moreHref={conceptGuidePath(1, d, "things-to-do")}
+              moreLabel={`All ${sights.length} sights`}
+            />
+            <div className="grid gap-10 md:grid-cols-2">
+              {sights.slice(0, 4).map((p) => {
+                const pKey = placePhotoKey(p.id) ?? fallbackPhoto;
+                return (
+                  <article key={p.id} className="space-y-3">
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--c1-surface)]">
+                      <img
+                        src={photoSrc(pKey, 800)}
+                        alt={PHOTOS[pKey].alt}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <p className="c1-ui text-sm text-[var(--c1-muted)]">
+                      {p.neighborhood} · {p.timeNeeded} · {priceText(p.priceLevel, sym)}
+                    </p>
+                    <h3 className="c1-serif text-xl font-semibold text-[var(--c1-ink)]">{p.name}</h3>
+                    <p className="text-base leading-relaxed text-[var(--c1-body)]">{editorialPlaceWhy(p.why)}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Eat & drink — single focal photograph + readable list */}
+        {(d.food || foods.length > 0) && (
+          <section className="max-w-3xl space-y-6">
+            <SectionHeading
+              title="Food and drink"
+              moreHref={conceptGuidePath(1, d, "food")}
+              moreLabel="Full food guide"
+            />
+            <C1Photo
+              photoKey={d.slug === "rome" ? "rome-pasta" : "london-street"}
+              aspect="aspect-[16/9]"
+              width={1100}
+            />
+            {d.food?.tips && <p className="text-base leading-relaxed text-[var(--c1-body)]">{d.food.tips}</p>}
+            {foods.length > 0 && (
+              <ul className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+                {foods.slice(0, 3).map((p) => (
+                  <li key={p.id} className="space-y-1 py-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="c1-serif text-lg font-semibold text-[var(--c1-ink)]">{p.name}</span>
+                      <span className="c1-ui text-sm text-[var(--c1-muted)]">{p.neighborhood}</span>
+                    </div>
+                    <p className="text-base leading-relaxed text-[var(--c1-muted)]">{editorialPlaceWhy(p.why)}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {/* Practical info — clean readable definitions */}
+        <section className="max-w-3xl">
+          <SectionHeading
+            title="Practical information"
+            moreHref={conceptGuidePath(1, d, "getting-around")}
+            moreLabel="Flights & transit"
+          />
+          <dl className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+            {factualPracticals(d).map((row) => (
+              <div key={row.key} className="grid gap-1 py-4 sm:grid-cols-3 sm:gap-6">
+                <dt className="c1-ui text-sm font-semibold text-[var(--c1-ink)]">{row.label}</dt>
+                <dd className="text-base leading-relaxed text-[var(--c1-body)] sm:col-span-2">{row.note}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+    );
+  }
+
+  if (tab === "when-to-go") {
+    const months = (d.months ?? []).map((m, idx) => ({ ...m, name: MONTH_LONG[idx] }));
+    const seasons = [
+      { title: "Best months to visit", items: months.filter((m) => m.rating >= 4) },
+      { title: "Quieter shoulder months", items: months.filter((m) => m.rating === 3) },
+      { title: "Hottest or chilliest months", items: months.filter((m) => m.rating <= 2) },
+    ];
+
+    return (
+      <div className="max-w-3xl space-y-14">
+        {seasons.map((s) =>
+          s.items.length > 0 ? (
+            <section key={s.title}>
+              <SectionHeading title={s.title} />
+              <div className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+                {s.items.map((m) => (
+                  <div key={m.name} className="space-y-1.5 py-5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="c1-serif text-xl font-semibold text-[var(--c1-ink)]">{m.name}</h3>
+                      <span className="c1-ui text-sm font-medium text-[var(--c1-accent)]">
+                        {cToF(m.highC)}°F high / {cToF(m.lowC)}°F low · {m.rainDays} rain days
+                      </span>
+                    </div>
+                    {m.note && <p className="text-base leading-relaxed text-[var(--c1-body)]">{m.note}</p>}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null,
+        )}
+      </div>
+    );
+  }
+
+  if (tab === "where-to-stay") {
+    return (
+      <div className="space-y-16">
+        {d.neighborhoods && (
+          <section className="space-y-12">
+            {d.neighborhoods.map((n) => {
+              const pKey = neighborhoodPhotoKey(d.slug, n.name);
               return (
-                <div key={t.destination} className="border-t border-[var(--c1-rule)] pt-4">
-                  <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--c1-accent)]">
-                    {t.travelTime}
-                  </p>
-                  <h3 className="c1-display mt-1 text-2xl font-semibold text-[var(--c1-ink)]">
-                    {linked ? (
-                      <Link href={conceptGuidePath(1, linked)} className="hover:text-[var(--c1-accent)]">
-                        {linked.name}
-                      </Link>
-                    ) : (
-                      t.destination
-                    )}
-                  </h3>
-                  <p className="c1-serif mt-1.5 text-sm text-[var(--c1-muted)]">{t.how}</p>
-                </div>
+                <article key={n.name} className="grid gap-8 border-t border-[var(--c1-rule)] pt-10 md:grid-cols-12 md:items-start">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--c1-surface)] md:col-span-5">
+                    <img
+                      src={photoSrc(pKey, 820)}
+                      alt={`${n.name} — ${PHOTOS[pKey].alt}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="space-y-3 md:col-span-7">
+                    <p className="c1-ui text-sm font-medium text-[var(--c1-accent)]">
+                      Best for {n.bestFor.map((t) => TRAVELER_TYPE_LABELS[t].toLowerCase()).join(", ")} · {sym.repeat(n.priceLevel)}
+                    </p>
+                    <h2 className="c1-serif text-2xl font-semibold text-[var(--c1-ink)]">{n.name}</h2>
+                    <p className="text-base leading-relaxed text-[var(--c1-body)]">{n.vibe}</p>
+                    <p className="text-base leading-relaxed text-[var(--c1-body)]">
+                      <strong className="font-semibold text-[var(--c1-ink)]">Why stay here:</strong> {n.pros}
+                    </p>
+                    <p className="text-base leading-relaxed text-[var(--c1-muted)]">
+                      <strong className="font-semibold text-[var(--c1-ink)]">Good to know:</strong> {n.cons}
+                    </p>
+                  </div>
+                </article>
               );
             })}
-          </div>
-        </section>
-      )}
-    </div>
-  );
-}
+          </section>
+        )}
 
-function C1Food({ d }: { d: Destination }) {
-  if (!d.food) return null;
-  return (
-    <div className="space-y-10">
-      <C1Photo photoKey={d.slug === "rome" ? "rome-pasta" : "london-street"} aspect="aspect-[16/9]" width={1100} />
-      <section>
-        <SectionRule num="01" title="What to order" />
-        <dl className="divide-y divide-[var(--c1-rule)] border-b border-[var(--c1-rule)]">
-          {d.food.dishes.map((dish) => (
-            <div key={dish.name} className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-6">
-              <dt className="c1-display text-2xl font-semibold text-[var(--c1-ink)] sm:col-span-4">{dish.name}</dt>
-              <dd className="c1-serif text-base leading-relaxed text-[var(--c1-body)] sm:col-span-8">{dish.note}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      <section className="border-l-2 border-[var(--c1-accent)] bg-[var(--c1-surface)] p-6">
-        <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--c1-accent)]">
-          Table manners &amp; timing
-        </p>
-        <p className="c1-serif mt-2 text-base leading-relaxed text-[var(--c1-body)]">{d.food.tips}</p>
-      </section>
-    </div>
-  );
-}
+        {stays.length > 0 && (
+          <section className="max-w-3xl">
+            <SectionHeading title="Sample hotels to consider" />
+            <ul className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+              {stays.map((s) => (
+                <li key={s.id} className="space-y-1.5 py-5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="c1-serif text-xl font-semibold text-[var(--c1-ink)]">{s.name}</h3>
+                    <span className="c1-ui text-sm text-[var(--c1-muted)]">
+                      {s.neighborhood} · {priceText(s.priceLevel, sym)}
+                    </span>
+                  </div>
+                  <p className="text-base leading-relaxed text-[var(--c1-body)]">{editorialPlaceWhy(s.why)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    );
+  }
 
-function C1Costs({ d }: { d: Destination }) {
-  const s = currencySym(d);
-  const mid = midDailyTotal(d);
-  return (
-    <div className="space-y-12">
-      <section>
-        <SectionRule num="01" title="Daily budget by travel style" />
-        <p className="c1-serif mb-6 text-sm text-[var(--c1-muted)]">
-          Estimated per person, per day (sharing a double room). Sample figures in local currency ({d.currency}).
-          {mid ? ` Mid-range averages ${s}${mid}/day.` : ""}
-        </p>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {d.budget?.map((b) => {
-            const total = b.stay + b.food + b.transport + b.activities;
+  if (tab === "things-to-do") {
+    return (
+      <div className="space-y-14">
+        <div className="space-y-12">
+          {sights.map((p) => {
+            const pKey = placePhotoKey(p.id) ?? fallbackPhoto;
             return (
-              <div
-                key={b.tier}
-                className={`border p-5 ${
-                  b.tier === "Mid"
-                    ? "border-[var(--c1-accent)] bg-[var(--c1-accent-soft)]/50"
-                    : "border-[var(--c1-rule)] bg-[var(--c1-bg)]"
-                }`}
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="c1-display text-2xl font-semibold text-[var(--c1-ink)]">{b.tier}</h3>
-                  <span className="c1-ui text-lg font-semibold text-[var(--c1-ink)]">
-                    {s}{total}
-                    <span className="text-xs font-normal text-[var(--c1-muted)]"> / day</span>
-                  </span>
+              <article key={p.id} className="grid gap-8 border-t border-[var(--c1-rule)] pt-10 md:grid-cols-12 md:items-start">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--c1-surface)] md:col-span-5">
+                  <img
+                    src={photoSrc(pKey, 820)}
+                    alt={PHOTOS[pKey].alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
-                <dl className="c1-ui mt-4 grid grid-cols-2 gap-y-2 border-t border-[var(--c1-rule)] pt-3 text-xs text-[var(--c1-muted)]">
-                  <div>Stay: <strong className="text-[var(--c1-ink)]">{s}{b.stay}</strong></div>
-                  <div>Food: <strong className="text-[var(--c1-ink)]">{s}{b.food}</strong></div>
-                  <div>Transit: <strong className="text-[var(--c1-ink)]">{s}{b.transport}</strong></div>
-                  <div>Sights: <strong className="text-[var(--c1-ink)]">{s}{b.activities}</strong></div>
-                </dl>
-              </div>
+                <div className="space-y-3 md:col-span-7">
+                  <p className="c1-ui text-sm text-[var(--c1-muted)]">
+                    {p.neighborhood} · {p.timeNeeded} · {priceText(p.priceLevel, sym)}
+                  </p>
+                  <h2 className="c1-serif text-2xl font-semibold text-[var(--c1-ink)]">{p.name}</h2>
+                  <p className="text-base leading-relaxed text-[var(--c1-body)]">{p.description}</p>
+                  <p className="text-base leading-relaxed text-[var(--c1-body)]">{editorialPlaceWhy(p.why)}</p>
+                  {p.bookAhead && (
+                    <p className="c1-ui text-sm font-medium text-[var(--c1-accent)]">Book ahead: {p.bookAhead}</p>
+                  )}
+                </div>
+              </article>
             );
           })}
         </div>
-      </section>
 
-      {d.everydayPrices && (
-        <section>
-          <SectionRule num="02" title="Everyday prices on the ground" />
-          <dl className="grid gap-x-8 divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)] sm:grid-cols-2 sm:divide-y-0">
-            {d.everydayPrices.map((p) => (
-              <div key={p.item} className="flex items-baseline justify-between gap-3 py-3 sm:border-b sm:border-[var(--c1-rule)]">
-                <dt className="c1-serif text-sm text-[var(--c1-body)]">{p.item}</dt>
-                <dd className="c1-ui shrink-0 text-sm font-semibold text-[var(--c1-ink)]">
-                  {s}{p.price}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-    </div>
-  );
-}
+        {d.itineraries && d.itineraries.length > 0 && (
+          <section className="max-w-3xl">
+            <SectionHeading title={`How ${d.itineraries[0].days} days flow well`} />
+            <ol className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+              {d.itineraries[0].plan.map((day, idx) => (
+                <li key={day.title} className="space-y-1.5 py-5">
+                  <p className="c1-ui text-sm font-medium text-[var(--c1-accent)]">Day {idx + 1}</p>
+                  <h3 className="c1-serif text-xl font-semibold text-[var(--c1-ink)]">{day.title}</h3>
+                  {day.notes && <p className="text-base leading-relaxed text-[var(--c1-body)]">{day.notes}</p>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+      </div>
+    );
+  }
 
-function C1GettingAround({ d }: { d: Destination }) {
-  const g = d.gettingThere;
-  return (
-    <div className="space-y-12">
-      {g && (
-        <section>
-          <SectionRule num="01" title="Arriving & entry rules" />
-          <div className="border-l-2 border-[var(--c1-accent)] bg-[var(--c1-surface)] p-5">
-            <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--c1-accent)]">
-              For US travelers · checked {g.entryRules.asOf}
-            </p>
-            <p className="c1-serif mt-2 text-sm leading-relaxed text-[var(--c1-body)]">{g.entryRules.summary}</p>
-            <a
-              href={g.entryRules.url}
-              target="_blank"
-              rel="noreferrer"
-              className="c1-ui mt-2 inline-block text-xs font-medium text-[var(--c1-accent)] underline underline-offset-4"
-            >
-              Read the official entry page →
-            </a>
-          </div>
-
-          <h3 className="c1-display mt-8 text-2xl font-semibold text-[var(--c1-ink)]">From the airport</h3>
-          <p className="c1-ui mt-1 text-xs text-[var(--c1-muted)]">
-            Main airports: {g.airports.map((a) => `${a.name} (${a.code})`).join(" · ")}
-          </p>
-          <div className="mt-4 divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
-            {g.transfers.map((t) => (
-              <div key={t.option} className="grid gap-1 py-4 sm:grid-cols-12 sm:items-baseline">
-                <div className="c1-serif font-medium text-[var(--c1-ink)] sm:col-span-5">{t.option}</div>
-                <div className="c1-ui text-xs text-[var(--c1-accent)] sm:col-span-3">
-                  {t.minutes} min · {t.cost}
-                </div>
-                <div className="c1-serif text-sm text-[var(--c1-muted)] sm:col-span-4">{t.notes ?? "—"}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {d.gettingAround && (
-        <section>
-          <SectionRule num="02" title={`Getting around ${d.name}`} />
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="border-t border-[var(--c1-rule)] pt-4">
-              <h3 className="c1-ui text-xs font-semibold uppercase tracking-[0.14em] text-[var(--c1-ink)]">
-                On foot &amp; transit
-              </h3>
-              <p className="c1-serif mt-2 text-sm leading-relaxed text-[var(--c1-body)]">{d.gettingAround.summary}</p>
-              {d.gettingAround.passes && (
-                <p className="c1-serif mt-2 text-sm text-[var(--c1-muted)]">{d.gettingAround.passes}</p>
-              )}
-            </div>
-            <div className="border-t border-[var(--c1-rule)] pt-4">
-              <h3 className="c1-ui text-xs font-semibold uppercase tracking-[0.14em] text-[var(--c1-ink)]">
-                Driving
-              </h3>
-              <p className="c1-serif mt-2 text-sm leading-relaxed text-[var(--c1-body)]">{d.gettingAround.car}</p>
-            </div>
-          </div>
-        </section>
-      )}
-    </div>
-  );
-}
-
-function C1Events({ d }: { d: Destination }) {
-  const events = [...(d.events ?? [])].sort((a, b) => a.month - b.month);
-  return (
-    <section>
-      <SectionRule num="01" title="Annual calendar" />
-      <ol className="divide-y divide-[var(--c1-rule)] border-b border-[var(--c1-rule)]">
-        {events.map((e) => (
-          <li key={e.name} className="grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline">
-            <span className="c1-ui text-xs font-semibold uppercase tracking-[0.16em] text-[var(--c1-accent)] sm:col-span-2">
-              {MONTH_NAMES[e.month - 1]}
-            </span>
-            <div className="sm:col-span-10">
-              <h3 className="c1-display text-2xl font-semibold text-[var(--c1-ink)]">{e.name}</h3>
-              <p className="c1-serif mt-1 text-sm leading-relaxed text-[var(--c1-muted)]">{e.description}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-function C1Safety({ d }: { d: Destination }) {
-  const p = d.practical;
-  return (
-    <div className="space-y-10">
-      {d.advisory && (
-        <div className="border-l-2 border-[var(--c1-accent)] bg-[var(--c1-surface)] p-5">
-          <p className="c1-ui text-xs font-semibold uppercase tracking-[0.12em] text-[var(--c1-accent)]">
-            US State Department Advisory · Level {d.advisory.level}
-          </p>
-          <p className="c1-serif mt-1.5 text-base text-[var(--c1-ink)]">{d.advisory.summary}</p>
-          <p className="c1-ui mt-2 text-xs text-[var(--c1-muted)]">
-            <a href={d.advisory.url} target="_blank" rel="noreferrer" className="text-[var(--c1-accent)] underline underline-offset-4">
-              Official advisory page
-            </a>{" "}
-            · checked {d.advisory.asOf}
-          </p>
-        </div>
-      )}
-      {p && (
-        <section>
-          <SectionRule num="01" title="Practical details to know before landing" />
-          <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            {(
-              [
-                ["Staying safe", p.safetyNotes],
-                ["Common scams", p.scams],
-                ["Accessibility", p.accessibility],
-                ["Emergency number", p.emergency],
-                ["Language", p.languages],
-                ["Tipping", p.tipping],
-                ["Plugs & voltage", p.plugs],
-                ["Tap water", p.tapWater],
-              ] as const
-            ).map(([label, val]) => (
-              <div key={label} className="border-t border-[var(--c1-rule)] pt-3">
-                <dt className="c1-ui text-xs font-semibold uppercase tracking-[0.12em] text-[var(--c1-ink)]">{label}</dt>
-                <dd className="c1-serif mt-1.5 text-sm leading-relaxed text-[var(--c1-muted)]">{val}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-    </div>
-  );
-}
-
-function C1Reviews({ d, ratings }: { d: Destination; ratings: RatingSummary }) {
-  const cats = displayCategories(ratings);
-  return (
-    <div className="space-y-12">
-      <section>
-        <SectionRule num="01" title="Scorecard" />
-        <div className="grid gap-8 md:grid-cols-12">
-          <div className="border border-[var(--c1-rule)] bg-[var(--c1-surface)] p-6 md:col-span-4">
-            <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--c1-muted)]">
-              Sample Overall
-            </p>
-            <p className="c1-display mt-1 text-5xl font-semibold text-[var(--c1-ink)]">
-              {ratings.overall?.toFixed(1) ?? "—"}
-              <span className="text-xl text-[var(--c1-muted)]"> / 5</span>
-            </p>
-            <p className="c1-ui mt-2 text-xs text-[var(--c1-muted)]">
-              Experts {ratings.expertOverall?.toFixed(1) ?? "—"} · Travelers {ratings.travelerOverall?.toFixed(1) ?? "—"}
-            </p>
-          </div>
-          <ul className="space-y-3 md:col-span-8">
-            {cats.map((c) => (
-              <li key={c.key} className="c1-ui flex items-center gap-4 text-xs">
-                <span className="w-28 shrink-0 font-medium text-[var(--c1-ink)]">{RATING_LABELS[c.key]}</span>
-                <span className="h-1.5 flex-1 bg-[var(--c1-rule)]">
-                  <span className="block h-full bg-[var(--c1-accent)]" style={{ width: `${(c.value / 5) * 100}%` }} />
-                </span>
-                <span className="w-8 text-right font-semibold text-[var(--c1-ink)]">{c.value.toFixed(1)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section>
-        <SectionRule num="02" title="Expert & advisor perspectives" />
-        <p className="c1-ui mb-5 text-xs text-[var(--c1-muted)]">
-          Scores labeled &ldquo;Estimated by Somewhere Easy&rdquo; reflect our reading of published reviews — never the
-          expert&apos;s own rating.
-        </p>
-        <div className="grid gap-6 md:grid-cols-2">
-          {d.expertReviews?.map((r) => (
-            <article key={r.expert} className="border border-[var(--c1-rule)] p-5">
-              <div className="flex items-baseline justify-between gap-3">
-                <div>
-                  <h3 className="c1-display text-2xl font-semibold text-[var(--c1-ink)]">{r.expert}</h3>
-                  <p className="c1-ui text-xs text-[var(--c1-muted)]">{r.role}</p>
-                </div>
-                <span className="c1-display text-2xl font-semibold text-[var(--c1-accent)]">
-                  {r.scores.overall.toFixed(1)}
-                </span>
-              </div>
-              <p className="c1-ui mt-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--c1-muted)]">
-                {r.kind === "claimed" ? "Claimed advisor score" : "Estimated by Somewhere Easy"}
-              </p>
-              <p className="c1-serif mt-3 text-sm leading-relaxed text-[var(--c1-body)]">
-                {editorialExpertSummary(r.summary)}
-              </p>
-              <p className="c1-ui mt-3 text-[11px] text-[var(--c1-muted)]">
-                {displayReviewScoreEntries(r.scores)
-                  .map(([k, v]) => `${RATING_LABELS[k]} ${v}`)
-                  .join(" · ")}
-              </p>
+  if (tab === "events") {
+    return (
+      <section className="max-w-3xl">
+        <SectionHeading title={`Annual events in ${d.name}`} />
+        <div className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+          {(d.events ?? []).map((ev) => (
+            <article key={ev.name} className="space-y-1.5 py-5">
+              <p className="c1-ui text-sm font-medium text-[var(--c1-accent)]">{MONTH_LONG[ev.month - 1]}</p>
+              <h2 className="c1-serif text-xl font-semibold text-[var(--c1-ink)]">{ev.name}</h2>
+              <p className="text-base leading-relaxed text-[var(--c1-body)]">{ev.description}</p>
             </article>
           ))}
         </div>
       </section>
-
-      <section>
-        <SectionRule num="03" title="Traveler notes" />
-        <div className="divide-y divide-[var(--c1-rule)] border-b border-[var(--c1-rule)]">
-          {d.travelerReviews?.map((r, i) => (
-            <blockquote key={i} className="py-5">
-              <p className="c1-serif text-base leading-relaxed text-[var(--c1-ink)]">&ldquo;{r.text}&rdquo;</p>
-              <footer className="c1-ui mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--c1-muted)]">
-                <strong className="text-[var(--c1-ink)]">{r.scores.overall}/5</strong>
-                <span>{TRAVELER_TYPE_LABELS[r.travelerType]}</span>
-                <span>{r.tripDays} days · {MONTH_LONG[Number(r.month.slice(5)) - 1]} {r.month.slice(0, 4)}</span>
-                {r.verified && <span className="text-[var(--c1-accent)]">Verified trip</span>}
-              </footer>
-            </blockquote>
-          ))}
-        </div>
-      </section>
-    </div>
-  );
-}
-
-export function C1GuideTabBody({ tab, d, ratings }: { tab: TabKey; d: Destination; ratings: RatingSummary }) {
-  switch (tab) {
-    case "":
-      return <C1Overview d={d} />;
-    case "when-to-go":
-      return <C1WhenToGo d={d} />;
-    case "where-to-stay":
-      return <C1Stay d={d} />;
-    case "things-to-do":
-      return <C1ThingsToDo d={d} />;
-    case "food":
-      return <C1Food d={d} />;
-    case "costs":
-      return <C1Costs d={d} />;
-    case "getting-around":
-      return <C1GettingAround d={d} />;
-    case "events":
-      return <C1Events d={d} />;
-    case "safety":
-      return <C1Safety d={d} />;
-    case "reviews":
-      return <C1Reviews d={d} ratings={ratings} />;
+    );
   }
-}
 
-export function C1BookAheadSidebarList({ d }: { d: Destination }) {
-  const list = bookAheadPlaces(d);
-  if (!list.length) return null;
-  return (
-    <div className="border-t border-[var(--c1-rule)] pt-5">
-      <p className="c1-ui text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--c1-muted)]">
-        Book ahead first
-      </p>
-      <ul className="mt-3 space-y-2.5">
-        {list.map((p) => (
-          <li key={p.id} className="c1-ui text-xs">
-            <span className="font-medium text-[var(--c1-ink)]">{p.name}</span>
-            <span className="block text-[11px] text-[var(--c1-muted)]">{p.bookAhead}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-4 pt-3 border-t border-[var(--c1-rule)]">
-        <Link
-          href={conceptComparePath(1, d.slug, d.slug === "rome" ? "london" : "rome")}
-          className="c1-ui text-xs font-medium text-[var(--c1-accent)] hover:underline underline-offset-4"
-        >
-          Compare {d.name} vs. {d.slug === "rome" ? "London" : "Rome"} →
-        </Link>
+  if (tab === "food") {
+    return (
+      <div className="max-w-3xl space-y-14">
+        <C1Photo photoKey={d.slug === "rome" ? "rome-pasta" : "london-street"} aspect="aspect-[16/9]" width={1100} />
+        {d.food?.tips && <p className="text-base leading-relaxed text-[var(--c1-body)]">{d.food.tips}</p>}
+
+        {d.food?.dishes && (
+          <section>
+            <SectionHeading title="Dishes to look for" />
+            <ul className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+              {d.food.dishes.map((dish) => (
+                <li key={dish.name} className="space-y-1 py-4">
+                  <h3 className="c1-serif text-xl font-semibold text-[var(--c1-ink)]">{dish.name}</h3>
+                  <p className="text-base leading-relaxed text-[var(--c1-body)]">{dish.note}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {foods.length > 0 && (
+          <section>
+            <SectionHeading title="Sample places to eat" />
+            <ul className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+              {foods.map((p) => (
+                <li key={p.id} className="space-y-1.5 py-5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="c1-serif text-xl font-semibold text-[var(--c1-ink)]">{p.name}</h3>
+                    <span className="c1-ui text-sm text-[var(--c1-muted)]">
+                      {p.neighborhood} · {priceText(p.priceLevel, sym)}
+                    </span>
+                  </div>
+                  <p className="text-base leading-relaxed text-[var(--c1-body)]">{editorialPlaceWhy(p.why)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
+    );
+  }
+
+  if (tab === "getting-around") {
+    return (
+      <div className="max-w-3xl space-y-14">
+        {d.gettingThere && (
+          <section>
+            <SectionHeading title="Flights and airport transfers" />
+            <p className="mb-6 text-base leading-relaxed text-[var(--c1-body)]">
+              Nonstop US flights:{" "}
+              {Object.entries(d.gettingThere.directFrom)
+                .map(([hub, hrs]) => `${hub} (${hrs}h)`)
+                .join(", ")}
+              .
+            </p>
+            <ul className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+              {d.gettingThere.transfers.map((tr) => (
+                <li key={tr.option} className="space-y-1 py-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="c1-serif text-lg font-semibold text-[var(--c1-ink)]">{tr.option}</span>
+                    <span className="c1-ui text-sm font-medium text-[var(--c1-accent)]">
+                      {tr.minutes} min · {tr.cost}
+                    </span>
+                  </div>
+                  {tr.notes && <p className="text-base text-[var(--c1-muted)]">{tr.notes}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {d.gettingAround && (
+          <section className="space-y-4">
+            <SectionHeading title={`Moving around ${d.name}`} />
+            <p className="text-base leading-relaxed text-[var(--c1-body)]">{d.gettingAround.summary}</p>
+            <p className="text-base leading-relaxed text-[var(--c1-muted)]">
+              <strong className="font-semibold text-[var(--c1-ink)]">Driving:</strong> {d.gettingAround.car}
+            </p>
+            {d.gettingAround.passes && (
+              <p className="text-base leading-relaxed text-[var(--c1-muted)]">
+                <strong className="font-semibold text-[var(--c1-ink)]">Transit passes:</strong> {d.gettingAround.passes}
+              </p>
+            )}
+          </section>
+        )}
+
+        {d.dayTrips && d.dayTrips.length > 0 && (
+          <section>
+            <SectionHeading title={`Day trips from ${d.name}`} />
+            <ul className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+              {d.dayTrips.map((t) => (
+                <li key={t.destination} className="space-y-1 py-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="c1-serif text-lg font-semibold text-[var(--c1-ink)]">{t.destination}</h3>
+                    <span className="c1-ui text-sm text-[var(--c1-accent)]">{t.travelTime}</span>
+                  </div>
+                  <p className="text-base text-[var(--c1-body)]">{t.how}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    );
+  }
+
+  if (tab === "costs") {
+    return (
+      <div className="max-w-3xl space-y-14">
+        <section>
+          <SectionHeading title="Sample daily budget per person" />
+          <p className="mb-6 text-base leading-relaxed text-[var(--c1-muted)]">
+            Illustrative sample estimates in {d.currency ?? "local currency"}, excluding flights.
+          </p>
+          {d.budget && (
+            <ul className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+              {d.budget.map((b) => {
+                const total = b.stay + b.food + b.transport + b.activities;
+                return (
+                  <li key={b.tier} className="space-y-1.5 py-5">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="c1-serif text-xl font-semibold text-[var(--c1-ink)]">{b.tier}</h3>
+                      <span className="c1-ui text-lg font-semibold text-[var(--c1-accent)]">
+                        {sym}{total} / day
+                      </span>
+                    </div>
+                    <p className="c1-ui text-sm text-[var(--c1-muted)]">
+                      Stay {sym}{b.stay} · Food {sym}{b.food} · Transit {sym}{b.transport} · Sights {sym}{b.activities}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+
+        {d.everydayPrices && (
+          <section>
+            <SectionHeading title="Everyday sample prices" />
+            <dl className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+              {d.everydayPrices.map((e) => (
+                <div key={e.item} className="flex items-baseline justify-between gap-4 py-3.5 text-base">
+                  <dt className="text-[var(--c1-body)]">{e.item}</dt>
+                  <dd className="c1-ui font-medium text-[var(--c1-ink)]">{sym}{e.price}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+      </div>
+    );
+  }
+
+  if (tab === "safety") {
+    return (
+      <div className="max-w-3xl space-y-10">
+        {d.advisory && (
+          <section className="space-y-2 border-l-2 border-[var(--c1-accent)] pl-5">
+            <p className="c1-ui text-sm font-semibold text-[var(--c1-accent)]">
+              US Travel Advisory · Level {d.advisory.level}
+            </p>
+            <p className="text-base leading-relaxed text-[var(--c1-body)]">{d.advisory.summary}</p>
+            <a
+              href={d.advisory.url}
+              target="_blank"
+              rel="noreferrer"
+              className="c1-ui inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--c1-accent)] underline underline-offset-4"
+            >
+              Read State Department advisory →
+            </a>
+          </section>
+        )}
+        {d.practical && (
+          <dl className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+            {[
+              ["Safety notes", d.practical.safetyNotes],
+              ["Common scams", d.practical.scams],
+              ["Emergency number", d.practical.emergency],
+              ["Tap water", d.practical.tapWater],
+              ["Languages", d.practical.languages],
+              ["Tipping", d.practical.tipping],
+              ["Plugs", d.practical.plugs],
+              ["Accessibility", d.practical.accessibility],
+            ].map(([label, val]) => (
+              <div key={label} className="grid gap-1 py-4 sm:grid-cols-3 sm:gap-6">
+                <dt className="c1-ui text-sm font-semibold text-[var(--c1-ink)]">{label}</dt>
+                <dd className="text-base leading-relaxed text-[var(--c1-body)] sm:col-span-2">{val}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-3xl space-y-14">
+      <section>
+        <SectionHeading title="Sample rating summary" />
+        <p className="mb-6 text-base leading-relaxed text-[var(--c1-muted)]">
+          Sample blended rating: <strong className="text-[var(--c1-ink)]">{ratings.overall?.toFixed(1) ?? "—"}/5</strong>.
+          Expert ratings marked estimated are our own summary of each publication&apos;s published guide with a link to
+          their source.
+        </p>
+        <dl className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+          {displayCategories(ratings).map((cat) => (
+            <div key={cat.key} className="flex items-baseline justify-between py-3.5 text-base">
+              <dt className="text-[var(--c1-body)]">{RATING_LABELS[cat.key]}</dt>
+              <dd className="c1-ui font-semibold text-[var(--c1-ink)]">{cat.value.toFixed(1)} / 5</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {d.expertReviews && (
+        <section>
+          <SectionHeading title="Critic views (sample)" />
+          <div className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+            {d.expertReviews.map((r) => (
+              <article key={r.expert} className="space-y-2 py-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="c1-serif text-xl font-semibold text-[var(--c1-ink)]">
+                    {r.sourceUrl ? (
+                      <a href={r.sourceUrl} target="_blank" rel="noreferrer" className="text-[var(--c1-accent)] underline underline-offset-4">
+                        {r.expert}
+                      </a>
+                    ) : (
+                      r.expert
+                    )}
+                  </h3>
+                  <span className="c1-ui text-sm font-semibold text-[var(--c1-ink)]">{r.scores.overall.toFixed(1)}/5</span>
+                </div>
+                <p className="c1-ui text-sm text-[var(--c1-muted)]">
+                  {r.kind === "claimed" ? "Claimed score" : "Estimated by Somewhere Easy"} · {r.role}
+                </p>
+                <p className="text-base leading-relaxed text-[var(--c1-body)]">{editorialExpertSummary(r.summary)}</p>
+                <p className="c1-ui text-sm text-[var(--c1-muted)]">
+                  {displayReviewScoreEntries(r.scores).map(([k, v]) => `${RATING_LABELS[k]} ${v}`).join(" · ")}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {d.travelerReviews && (
+        <section>
+          <SectionHeading title="Traveler notes (sample)" />
+          <div className="divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+            {d.travelerReviews.map((r, i) => (
+              <blockquote key={i} className="space-y-2 py-6">
+                <p className="text-base leading-relaxed text-[var(--c1-body)]">&ldquo;{r.text}&rdquo;</p>
+                <footer className="c1-ui text-sm text-[var(--c1-muted)]">
+                  <strong className="text-[var(--c1-ink)]">{r.scores.overall}/5</strong> · {TRAVELER_TYPE_LABELS[r.travelerType]} ·{" "}
+                  {r.tripDays} days · {MONTH_LONG[Number(r.month.slice(5)) - 1]} {r.month.slice(0, 4)}
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

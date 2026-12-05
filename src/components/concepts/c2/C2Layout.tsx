@@ -8,125 +8,94 @@ export function C2Layout({
   children: React.ReactNode;
   activeNav?: "home" | "italy" | "rome" | "compare" | "signup";
 }) {
+  const nav = [
+    { id: "italy", label: "Italy", href: "/concepts/2/guides/europe/italy" },
+    { id: "rome", label: "Rome", href: "/concepts/2/guides/europe/italy/rome" },
+    { id: "compare", label: "Rome vs. London", href: conceptComparePath(2, "rome", "london") },
+  ] as const;
+
   return (
     <div className="theme-c2 flex min-h-screen flex-col">
-      {/* Sample bar + concept switcher */}
-      <div className="border-b border-[var(--c2-border)] bg-[var(--c2-tint)] text-xs text-[var(--c2-muted)]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
-          <p className="min-w-0">
-            <span className="c2-mono font-medium uppercase tracking-wider text-[var(--c2-forest)]">Sample field book</span>
-            <span className="mx-1.5" aria-hidden>·</span>
-            <span>Placeholder guide notes &amp; sample figures</span>
-          </p>
-          <nav aria-label="Design concepts" className="c2-mono flex shrink-0 items-center gap-2 text-[11px]">
-            <Link href="/concepts" className="underline underline-offset-4 hover:text-[var(--c2-ink)]">
-              All concepts
-            </Link>
-            <span aria-hidden>·</span>
-            <Link href="/concepts/1" className="hover:text-[var(--c2-ink)]">01</Link>
-            <span className="rounded-full bg-[var(--c2-forest)] px-2 py-0.5 font-medium text-white">02</span>
-            <Link href="/concepts/3" className="hover:text-[var(--c2-ink)]">03</Link>
-          </nav>
-        </div>
-      </div>
+      <a
+        href="#c2-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-[var(--c2-forest)] focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+      >
+        Skip to guide
+      </a>
 
-      {/* Warm Field Guide Header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--c2-border)] bg-[var(--c2-bg)]/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <Link href="/concepts/2" className="flex items-center gap-2.5">
-            {/* Hand-drawn pocket compass stamp mark */}
-            <span
-              aria-hidden
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--c2-forest)] text-[var(--c2-sun)]"
+      {/* Single warm, uncluttered navigation bar — 2 neat rows on mobile, 1 row on desktop */}
+      <header className="border-b border-[var(--c2-border)] bg-[var(--c2-bg)]">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3.5 sm:px-8">
+          <div className="flex items-baseline gap-2.5">
+            <Link
+              href="/concepts/2"
+              className="c2-display inline-flex min-h-[44px] items-center text-2xl font-bold text-[var(--c2-ink)]"
             >
-              <svg viewBox="0 0 28 28" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="14" cy="14" r="10.5" strokeDasharray="3 2" />
-                <path d="M14 6.5 L16.4 13.4 L14 21.5 L11.6 14.6 Z" fill="currentColor" fillOpacity="0.22" />
-                <circle cx="14" cy="14" r="1.4" fill="currentColor" />
-              </svg>
-            </span>
-            <div>
-              <span className="c2-display block text-xl font-bold leading-none text-[var(--c2-ink)]">
-                Somewhere Easy
-              </span>
-              <span className="c2-mono block text-[10px] uppercase tracking-[0.14em] text-[var(--c2-forest)]">
-                The Field Guide
-              </span>
-            </div>
+              Somewhere Easy
+            </Link>
+            <span className="hidden text-xs text-[var(--c2-muted)] sm:inline">Sample guide</span>
+          </div>
+
+          <Link
+            href={conceptSignupPath(2)}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--c2-border)] bg-[var(--c2-surface)] px-4 text-sm font-semibold text-[var(--c2-ink)] transition hover:border-[var(--c2-forest)] hover:text-[var(--c2-forest)] md:order-3"
+          >
+            Sign in
           </Link>
 
-          <nav aria-label="Primary guide navigation" className="flex flex-wrap items-center gap-1.5 text-sm font-medium">
-            <Link
-              href="/concepts/2/guides/europe/italy"
-              className={`rounded-full px-3.5 py-1.5 transition ${
-                activeNav === "italy"
-                  ? "bg-[var(--c2-forest)] text-white"
-                  : "text-[var(--c2-ink)] hover:bg-[var(--c2-tint)]"
-              }`}
-            >
-              Italy
-            </Link>
-            <Link
-              href="/concepts/2/guides/europe/italy/rome"
-              className={`rounded-full px-3.5 py-1.5 transition ${
-                activeNav === "rome"
-                  ? "bg-[var(--c2-forest)] text-white"
-                  : "text-[var(--c2-ink)] hover:bg-[var(--c2-tint)]"
-              }`}
-            >
-              Rome
-            </Link>
-            <Link
-              href={conceptComparePath(2, "rome", "london")}
-              className={`rounded-full px-3.5 py-1.5 transition ${
-                activeNav === "compare"
-                  ? "bg-[var(--c2-forest)] text-white"
-                  : "text-[var(--c2-ink)] hover:bg-[var(--c2-tint)]"
-              }`}
-            >
-              Rome vs London
-            </Link>
-            <Link
-              href={conceptSignupPath(2)}
-              className="ml-1 rounded-full bg-[var(--c2-sun)] px-4 py-1.5 text-sm font-semibold text-[var(--c2-ink)] transition hover:opacity-90"
-            >
-              Sign in
-            </Link>
+          <nav
+            aria-label="Primary navigation"
+            className="flex w-full items-center gap-1 border-t border-[var(--c2-border)] pt-2 md:order-2 md:ml-auto md:w-auto md:border-t-0 md:pt-0 sm:gap-1.5"
+          >
+            {nav.map((item) => {
+              const active = activeNav === item.id;
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`inline-flex min-h-[44px] items-center rounded-full px-3.5 text-sm font-semibold transition sm:px-4 ${
+                    active
+                      ? "bg-[var(--c2-forest)] text-white"
+                      : "text-[var(--c2-ink)] hover:bg-[var(--c2-tint)]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main id="c2-main" className="flex-1">
+        {children}
+      </main>
 
-      {/* Warm illustrated footer */}
-      <footer className="mt-20 border-t border-[var(--c2-border)] bg-[var(--c2-forest)] text-[#f6f3ea]">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
-          <div>
-            <p className="c2-display text-2xl font-bold">Somewhere Easy</p>
-            <p className="mt-2 text-sm leading-relaxed text-[#d7e5de]">
-              Warm, curious destination guides written by friends who&apos;ve been — with planning and booking backup
-              from Riva whenever you&apos;d rather skip the legwork.
+      {/* Simple warm forest footer */}
+      <footer className="mt-24 bg-[var(--c2-forest)] text-[#f5f2e9]">
+        <div className="mx-auto flex max-w-5xl flex-col gap-6 px-5 py-12 sm:flex-row sm:items-start sm:justify-between sm:px-8">
+          <div className="max-w-md space-y-2">
+            <p className="c2-display text-xl font-bold">Somewhere Easy</p>
+            <p className="text-sm leading-relaxed text-[#d9e7e0]">
+              Warm, friendly sample destination guides with placeholder figures pending verification. Photography via
+              Unsplash with credit per frame.
             </p>
           </div>
-          <div className="space-y-2 text-sm">
-            <p className="c2-mono text-[11px] uppercase tracking-wider text-[var(--c2-sun)]">Inside the field book</p>
-            <ul className="space-y-1.5 text-[#d7e5de]">
-              <li><Link href="/concepts/2/guides/europe/italy" className="hover:text-white">Italy Country Guide</Link></li>
-              <li><Link href="/concepts/2/guides/europe/italy/rome" className="hover:text-white">Rome Field Guide</Link></li>
-              <li><Link href="/concepts/2/guides/europe/united-kingdom/london" className="hover:text-white">London Field Guide</Link></li>
-              <li><Link href={conceptComparePath(2, "rome", "london")} className="hover:text-white">Rome vs. London</Link></li>
-            </ul>
-          </div>
-          <div className="space-y-2 text-xs text-[#d7e5de]">
-            <p className="c2-mono text-[11px] uppercase tracking-wider text-[var(--c2-sun)]">Concept 02 · The Field Guide</p>
-            <p className="leading-relaxed">
-              Sample destination guides powered by existing placeholder content. Photography via Unsplash (credited per photo).
-            </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Link href="/concepts" className="underline underline-offset-4 hover:text-white">Compare all 3 directions</Link>
-              <Link href="/" className="underline underline-offset-4 hover:text-white">Live site</Link>
-            </div>
-          </div>
+          <nav aria-label="Directions switcher" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#d9e7e0]">
+            <Link href="/concepts" className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-white">
+              All 3 directions
+            </Link>
+            <Link href="/concepts/1" className="inline-flex min-h-[44px] items-center hover:text-white">
+              01 Sunday Supplement
+            </Link>
+            <Link href="/concepts/3" className="inline-flex min-h-[44px] items-center hover:text-white">
+              03 Postcard &amp; Friend
+            </Link>
+            <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-white">
+              Live site
+            </Link>
+          </nav>
         </div>
       </footer>
     </div>
