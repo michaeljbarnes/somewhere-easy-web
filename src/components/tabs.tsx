@@ -4,6 +4,7 @@ import { RATING_LABELS, TRAVELER_TYPE_LABELS } from "@/lib/types";
 import { getDestination, guidePath, MONTH_LONG, MONTH_NAMES, placeById, placesFor } from "@/lib/content";
 import type { RatingSummary } from "@/lib/ratings";
 import { Card, Pill, Section } from "./Chrome";
+import { comparablePlaces, hoodPairPath, placePairPath, slugify } from "@/lib/compare";
 import { Dots, Stars } from "./Stars";
 import { Money } from "./Money";
 
@@ -164,7 +165,27 @@ function Overview({ d }: { d: Destination }) {
       )}
 
       <Itineraries d={d} />
+
+      <CompareWith d={d} />
     </div>
+  );
+}
+
+function CompareWith({ d }: { d: Destination }) {
+  const others = comparablePlaces().filter((x) => x.slug !== d.slug).slice(0, 6);
+  if (!others.length) return null;
+  return (
+    <Section title={`Compare ${d.name}`}>
+      <ul className="flex flex-wrap gap-2 text-sm">
+        {others.map((o) => (
+          <li key={o.slug}>
+            <Link href={placePairPath(d.slug, o.slug)} className="block rounded-full border border-line bg-card px-3 py-1.5 hover:border-sea">
+              {d.name} vs {o.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
@@ -321,7 +342,17 @@ function Events({ d }: { d: Destination }) {
 function Stay({ d }: { d: Destination }) {
   return (
     <div className="space-y-4">
-      <p className="text-muted">Where you sleep shapes the trip. Here is where each kind of traveler tends to be happiest.</p>
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <p className="text-muted">Where you sleep shapes the trip. Here is where each kind of traveler tends to be happiest.</p>
+        {(d.neighborhoods?.length ?? 0) > 1 && (
+          <Link
+            href={hoodPairPath(`${d.slug}-${slugify(d.neighborhoods![0].name)}`, `${d.slug}-${slugify(d.neighborhoods![1].name)}`)}
+            className="text-sm text-sea underline"
+          >
+            Compare neighborhoods side by side
+          </Link>
+        )}
+      </div>
       <div className="grid gap-3 md:grid-cols-2">
         {d.neighborhoods?.map((n) => (
           <Card key={n.name} className="space-y-2">

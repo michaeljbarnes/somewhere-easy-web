@@ -14,12 +14,15 @@ export default function Home() {
           Calm, clear guides for deciding where to go, when to go and how to make the trip easy. Everything you need on one
           page, and a planner to chat with when you want help.
         </p>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Link href="/guides" className="rounded-full bg-sea px-5 py-2.5 font-medium text-white">
             Browse guides
           </Link>
           <Link href="/best" className="rounded-full border border-line bg-card px-5 py-2.5 font-medium text-ink">
             See the rankings
+          </Link>
+          <Link href="/compare" className="rounded-full border border-line bg-card px-5 py-2.5 font-medium text-ink">
+            Compare places
           </Link>
         </div>
       </section>
