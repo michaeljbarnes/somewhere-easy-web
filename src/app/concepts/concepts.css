@@ -1,0 +1,187 @@
+/* Scoped design tokens & typographic rules for the three design concepts.
+   Live pages remain completely untouched by these styles. */
+
+/* ==========================================================================
+   CONCEPT 1 — THE DISPATCH (Editorial Almanac & Margin Planner)
+   ========================================================================== */
+.concept-1 {
+  --c1-bg: #f7f4ee;
+  --c1-surface: #fcfbf8;
+  --c1-well: #efeae0;
+  --c1-ink: #171a1c;
+  --c1-muted: #4e555a;
+  --c1-rule: #ddd5c7;
+  --c1-rule-strong: #b8aea0;
+  --c1-accent: #9e3b24;
+  --c1-accent-hover: #832f1b;
+  --c1-accent-soft: #f5e6e1;
+  --c1-accent-ink: #7e2c19;
+  --c1-teal: #195457;
+  --c1-teal-soft: #e2eeed;
+  --c1-teal-ink: #144548;
+  --c1-alert: #9b2c23;
+  --c1-alert-soft: #f9e4e2;
+
+  background-color: var(--c1-bg);
+  color: var(--c1-ink);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.concept-1 h1,
+.concept-1 h2,
+.concept-1 h3,
+.concept-1 .c1-serif {
+  font-family: var(--font-newsreader), Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+.concept-1 .c1-sans {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.concept-1 .c1-mono {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+.concept-1 :focus-visible {
+  outline: 2px solid var(--c1-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   CONCEPT 2 — THE CALIBRATOR (Fit-First Decision Engine & Trip Brief)
+   ========================================================================== */
+.concept-2 {
+  --c2-bg: #f3f6f5;
+  --c2-surface: #ffffff;
+  --c2-well: #e9f0ee;
+  --c2-ink: #0f2120;
+  --c2-muted: #465957;
+  --c2-border: #d3dfdc;
+  --c2-border-strong: #b3c5c0;
+  --c2-accent: #0d5b54;
+  --c2-accent-hover: #094741;
+  --c2-accent-soft: #e1f0ec;
+  --c2-accent-ink: #0b4a44;
+  --c2-mint-light: #9ad5cc;
+  --c2-amber: #9a570e;
+  --c2-amber-soft: #fef5e7;
+  --c2-alert: #9e2f26;
+  --c2-alert-soft: #fceae8;
+
+  background-color: var(--c2-bg);
+  color: var(--c2-ink);
+  font-family: var(--font-dmsans), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.concept-2 h1,
+.concept-2 h2,
+.concept-2 h3 {
+  font-family: var(--font-dmsans), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.concept-2 .c2-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.concept-2 .c2-mono {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+.concept-2 :focus-visible {
+  outline: 2px solid var(--c2-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   CONCEPT 3 — THE ATLAS FOLIO (Spatial Wayfinding & Decision Map)
+   ========================================================================== */
+.concept-3 {
+  --c3-bg: #f2efe9;
+  --c3-surface: #faf9f5;
+  --c3-well: #e8e3d9;
+  --c3-ink: #151821;
+  --c3-muted: #4c5260;
+  --c3-border: #d8d2c6;
+  --c3-border-strong: #bab2a3;
+  --c3-accent: #1c3f7a;
+  --c3-accent-hover: #14305e;
+  --c3-accent-soft: #e4ecf7;
+  --c3-accent-ink: #163363;
+  --c3-brass: #8a5b14;
+  --c3-brass-soft: #f7efe0;
+  --c3-sage: #225a45;
+  --c3-sage-soft: #e3efe9;
+  --c3-alert: #992e25;
+  --c3-alert-soft: #f9e4e2;
+
+  background-color: var(--c3-bg);
+  color: var(--c3-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.concept-3 h1,
+.concept-3 h2,
+.concept-3 h3,
+.concept-3 .c3-serif {
+  font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.concept-3 .c3-sans {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.concept-3 .c3-mono {
+  font-family: var(--font-ibm-mono), ui-monospace, monospace;
+}
+
+.concept-3 :focus-visible {
+  outline: 2px solid var(--c3-accent);
+  outline-offset: 2px;
+}
+
+/* Gallery index page */
+.concepts-gallery {
+  --gal-bg: #f4f2ed;
+  --gal-ink: #16181c;
+  --gal-c1-accent: #9e3b24;
+  --gal-c1-surface: #fcfbf8;
+  --gal-c2-accent: #0d5b54;
+  --gal-c2-surface: #ffffff;
+  --gal-c3-accent: #1c3f7a;
+  --gal-c3-surface: #faf9f5;
+
+  background-color: var(--gal-bg);
+  color: var(--gal-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+}
+.concepts-gallery h1,
+.concepts-gallery h2 {
+  font-family: var(--font-newsreader), Georgia, serif;
+}
+
+/* Shared accessible skip link */
+.concept-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+.concept-skip:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: #111;
+  color: #fff;
+  font-size: 0.875rem;
+}
