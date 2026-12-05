@@ -1,6 +1,20 @@
 /* Scoped design tokens & typographic rules for the three design concepts.
    Live pages remain completely untouched by these styles. */
 
+.concept-1,
+.concept-2,
+.concept-3,
+.concept-gallery {
+  --font-newsreader: "Newsreader";
+  --font-jakarta: "Plus Jakarta Sans";
+  --font-jetbrains: "JetBrains Mono";
+  --font-dmsans: "DM Sans";
+  --font-instrument-serif: "Instrument Serif";
+  --font-fraunces: "Fraunces";
+  --font-inter: "Inter";
+  --font-ibm-mono: "IBM Plex Mono";
+}
+
 /* ==========================================================================
    CONCEPT 1 — THE DISPATCH (Editorial Almanac & Margin Planner)
    ========================================================================== */
