@@ -1,235 +1,239 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { RATING_LABELS, TRAVELER_TYPE_LABELS, TRAVELER_TYPES } from "@/lib/types";
-import { bestMonths, MONTH_LONG } from "@/lib/content";
-import { resolvePlacePair } from "@/lib/compare";
-import { summarize } from "@/lib/ratings";
-import { Money } from "@/components/Money";
-import { FlightCell } from "@/components/CompareTravel";
-import { C3ExperienceProfile } from "@/components/concepts/c3/C3AtlasVisuals";
-import { C3ConciergeDock } from "@/components/concepts/c3/C3ConciergeDock";
+import { bestMonths } from "@/lib/content";
+import { C3Layout } from "@/components/concepts/c3/C3Layout";
+import { GuideChatInvite } from "@/components/concepts/GuideChatModal";
 import {
-  bookAheadCount,
-  compareStarters,
+  bookAheadPlaces,
+  buildConceptCompareStaticParams,
+  buildEditorialComparison,
   conceptGuidePath,
-  conceptSummary,
-  cToF,
-  displayCategories,
-  generateConceptCompareParams,
+  currencySym,
+  jfkFlightLabel,
   midDailyTotal,
-  midDailyUsd,
-  tripLogistics,
-} from "@/components/concepts/shared";
+  resolveComparePair,
+} from "@/components/concepts/guideHelpers";
+import { destinationPhotoKey, PHOTOS, photoSrc } from "@/components/concepts/photos";
 
-type Params = { pair: string };
-
-export function generateStaticParams(): Params[] {
-  return generateConceptCompareParams();
+export function generateStaticParams() {
+  return buildConceptCompareStaticParams();
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const r = resolvePlacePair((await params).pair);
-  if (!r) return {};
-  const [a, b] = r;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ pair: string }>;
+}): Promise<Metadata> {
+  const { pair } = await params;
+  const resolved = resolveComparePair(pair);
+  if (!resolved) return { title: "Comparison not found" };
+  const [a, b] = resolved;
   return {
-    title: `${a.name} vs ${b.name} — Atlas Folio`,
-    description: `Visual Experience Profile overlay and five-decision comparison of ${a.name} and ${b.name}.`,
+    title: `${a.name} vs. ${b.name} — The Postcard & Friend`,
+    description: `An honest, photo-led comparison of ${a.name} and ${b.name} with no scorecards.`,
   };
 }
 
-function better(
-  a: number | null | undefined,
-  b: number | null | undefined,
-  direction: "higher" | "lower" = "higher",
-): "a" | "b" | null {
-  if (a == null || b == null || a === b) return null;
-  return direction === "lower" ? (a < b ? "a" : "b") : a > b ? "a" : "b";
-}
-
-function FolioCompareCard({
-  step,
-  title,
-  nameA,
-  nameB,
-  rows,
+export default async function Concept3ComparePage({
+  params,
 }: {
-  step: string;
-  title: string;
-  nameA: string;
-  nameB: string;
-  rows: { label: string; a: React.ReactNode; b: React.ReactNode; win?: "a" | "b" | null }[];
+  params: Promise<{ pair: string }>;
 }) {
-  const shown = rows.filter((r) => r.a !== null || r.b !== null);
-  if (!shown.length) return null;
+  const { pair } = await params;
+  const resolved = resolveComparePair(pair);
+  if (!resolved) notFound();
+
+  const [a, b] = resolved;
+  const comp = buildEditorialComparison(a, b);
+  const aMid = midDailyTotal(a);
+  const bMid = midDailyTotal(b);
+
   return (
-    <section className="space-y-2.5">
-      <div className="flex items-baseline gap-2">
-        <span className="c3-mono text-xs text-[var(--c3-accent)]">{step}</span>
-        <h2 className="c3-serif text-2xl font-medium">{title}</h2>
-      </div>
-      <div className="overflow-hidden rounded-xl border border-[var(--c3-border)] bg-[var(--c3-surface)]">
-        <div className="c3-mono grid grid-cols-2 border-b border-[var(--c3-border)] bg-[var(--c3-well)] text-[11px] uppercase tracking-wider sm:grid-cols-[170px_1fr_1fr]">
-          <div className="hidden px-3.5 py-2 sm:block">Decision</div>
-          <div className="px-3.5 py-2 text-[var(--c3-brass)]">{nameA}</div>
-          <div className="border-l border-[var(--c3-border)] px-3.5 py-2 text-[var(--c3-accent)]">{nameB}</div>
+    <C3Layout activeNav="compare" darkHeader="dark">
+      {/* Split Cinematic Full-Bleed Postcard Banner */}
+      <section className="bg-[var(--c3-dark)] text-white">
+        <div className="grid sm:grid-cols-2">
+          <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/11]">
+            <img
+              src={photoSrc(destinationPhotoKey(a.slug), 1000)}
+              alt={PHOTOS[destinationPhotoKey(a.slug)].alt}
+              loading="eager"
+              className="h-full w-full object-cover opacity-80"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--c3-dark)] via-transparent to-transparent" />
+            <span className="absolute bottom-4 left-4 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+              {a.name} · Best {bestMonths(a)}
+            </span>
+          </div>
+          <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/11]">
+            <img
+              src={photoSrc(destinationPhotoKey(b.slug), 1000)}
+              alt={PHOTOS[destinationPhotoKey(b.slug)].alt}
+              loading="eager"
+              className="h-full w-full object-cover opacity-80"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--c3-dark)] via-transparent to-transparent" />
+            <span className="absolute bottom-4 left-4 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+              {b.name} · Best {bestMonths(b)}
+            </span>
+          </div>
         </div>
-        {shown.map((r) => (
-          <div
-            key={r.label}
-            className="grid grid-cols-2 border-t border-[var(--c3-border)] text-sm first:border-t-0 sm:grid-cols-[170px_1fr_1fr]"
-          >
-            <div className="col-span-2 bg-[var(--c3-bg)]/60 px-3.5 py-1.5 text-xs font-medium text-[var(--c3-muted)] sm:col-span-1 sm:bg-transparent sm:py-2.5">
-              {r.label}
-            </div>
-            <div className={`min-w-0 px-3.5 py-2.5 ${r.win === "a" ? "bg-[var(--c3-brass-soft)]/70 font-medium" : ""}`}>
-              {r.a ?? "—"}
-            </div>
-            <div
-              className={`min-w-0 border-l border-[var(--c3-border)] px-3.5 py-2.5 ${
-                r.win === "b" ? "bg-[var(--c3-accent-soft)]/60 font-medium" : ""
-              }`}
-            >
-              {r.b ?? "—"}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
-export default async function Concept3ComparePage({ params }: { params: Promise<Params> }) {
-  const r = resolvePlacePair((await params).pair);
-  if (!r) notFound();
-  const [a, b] = r;
-  const ra = summarize(a);
-  const rb = summarize(b);
-
-  const basics = [
-    {
-      label: "Overall rating",
-      a: ra.overall !== null ? <span className="c3-mono">{ra.overall.toFixed(1)}/5</span> : null,
-      b: rb.overall !== null ? <span className="c3-mono">{rb.overall.toFixed(1)}/5</span> : null,
-      win: better(ra.overall, rb.overall),
-    },
-    { label: "Best months", a: a.months ? bestMonths(a) : null, b: b.months ? bestMonths(b) : null },
-    {
-      label: "Mid budget / day",
-      a: midDailyTotal(a) && a.currency ? <Money amount={midDailyTotal(a)!} currency={a.currency} /> : null,
-      b: midDailyTotal(b) && b.currency ? <Money amount={midDailyTotal(b)!} currency={b.currency} /> : null,
-      win: better(midDailyUsd(a), midDailyUsd(b), "lower"),
-    },
-    { label: "Flight from you", a: <FlightCell to={a} />, b: <FlightCell to={b} /> },
-    { label: "Days needed", a: a.daysNeeded ?? null, b: b.daysNeeded ?? null },
-    {
-      label: "Book ahead",
-      a: bookAheadCount(a) ? <span className="c3-mono text-xs">{bookAheadCount(a)} timed sights</span> : null,
-      b: bookAheadCount(b) ? <span className="c3-mono text-xs">{bookAheadCount(b)} timed sights</span> : null,
-    },
-  ];
-
-  const logA = tripLogistics(a);
-  const logB = tripLogistics(b);
-  const logKeys = [...new Set([...logA.map((x) => x.key), ...logB.map((x) => x.key)])];
-  const logisticsRows = logKeys.map((k) => {
-    const la = logA.find((x) => x.key === k);
-    const lb = logB.find((x) => x.key === k);
-    return {
-      label: la?.label ?? lb?.label ?? k,
-      a: la ? <span className="text-xs font-normal text-[var(--c3-muted)]">{la.note}</span> : null,
-      b: lb ? <span className="text-xs font-normal text-[var(--c3-muted)]">{lb.note}</span> : null,
-    };
-  });
-
-  const catsA = displayCategories(ra);
-  const catsB = displayCategories(rb);
-  const cats = [...new Set([...catsA.map((c) => c.key), ...catsB.map((c) => c.key)])];
-  const ratingRows = cats.map((k) => {
-    const va = catsA.find((c) => c.key === k)?.value;
-    const vb = catsB.find((c) => c.key === k)?.value;
-    return {
-      label: RATING_LABELS[k],
-      a: va != null ? <span className="c3-mono">{va.toFixed(1)}</span> : null,
-      b: vb != null ? <span className="c3-mono">{vb.toFixed(1)}</span> : null,
-      win: better(va, vb),
-    };
-  });
-
-  const fitRows = TRAVELER_TYPES.map((t) => ({
-    label: TRAVELER_TYPE_LABELS[t],
-    a: a.travelerFit?.[t] != null ? <span className="c3-mono">{a.travelerFit[t]}/5</span> : null,
-    b: b.travelerFit?.[t] != null ? <span className="c3-mono">{b.travelerFit[t]}/5</span> : null,
-    win: better(a.travelerFit?.[t], b.travelerFit?.[t]),
-  }));
-
-  const monthRows = MONTH_LONG.map((m, i) => {
-    const ma = a.months?.[i];
-    const mb = b.months?.[i];
-    return {
-      label: m,
-      a: ma ? <span className="c3-mono text-xs">{ma.rating}/5 · {cToF(ma.highC)}°F</span> : null,
-      b: mb ? <span className="c3-mono text-xs">{mb.rating}/5 · {cToF(mb.highC)}°F</span> : null,
-      win: better(ma?.rating, mb?.rating),
-    };
-  });
-
-  return (
-    <div className="space-y-8">
-      <header className="space-y-3">
-        <nav aria-label="Breadcrumb" className="c3-mono text-[11px] uppercase tracking-wider text-[var(--c3-muted)]">
-          <Link href="/concepts/3" className="hover:text-[var(--c3-accent)]">
-            Atlas
-          </Link>{" "}
-          / <span className="text-[var(--c3-ink)]">Compare</span>
-        </nav>
-        <h1 className="c3-serif text-4xl font-normal sm:text-5xl">
-          {a.name} <span className="italic text-[var(--c3-muted)]">vs</span> {b.name}
-        </h1>
-      </header>
-
-      {/* Dual Experience Profile Overlay + Decision Summary */}
-      <section className="grid gap-5 lg:grid-cols-[320px_1fr] lg:items-center">
-        <C3ExperienceProfile primary={a} secondary={b} />
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-[var(--c3-brass)]/40 bg-[var(--c3-surface)] p-5">
-            <div className="c3-mono text-[10px] uppercase tracking-widest text-[var(--c3-brass)]">Pick {a.name}</div>
-            <h2 className="c3-serif mt-1 text-2xl font-medium">{a.name}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{conceptSummary(a)}</p>
-            <Link
-              href={conceptGuidePath(3, a)}
-              className="mt-4 inline-block text-xs font-medium text-[var(--c3-accent)] underline"
-            >
-              Open {a.name} folio →
-            </Link>
-          </div>
-          <div className="rounded-xl border border-[var(--c3-accent)]/40 bg-[var(--c3-surface)] p-5">
-            <div className="c3-mono text-[10px] uppercase tracking-widest text-[var(--c3-accent)]">Pick {b.name}</div>
-            <h2 className="c3-serif mt-1 text-2xl font-medium">{b.name}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{conceptSummary(b)}</p>
-            <Link
-              href={conceptGuidePath(3, b)}
-              className="mt-4 inline-block text-xs font-medium text-[var(--c3-accent)] underline"
-            >
-              Open {b.name} folio →
-            </Link>
-          </div>
+        <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/60">
+            Head-to-Head · Insider Comparison
+          </p>
+          <h1 className="mt-2 text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl">
+            {a.name} vs. {b.name}
+          </h1>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+            {comp.subtitle}
+          </p>
         </div>
       </section>
 
-      <FolioCompareCard step="01" title="Core trade-offs" nameA={a.name} nameB={b.name} rows={basics} />
-      <FolioCompareCard step="02" title="Practical logistics" nameA={a.name} nameB={b.name} rows={logisticsRows} />
-      <FolioCompareCard step="03" title="Category ratings" nameA={a.name} nameB={b.name} rows={ratingRows} />
-      <FolioCompareCard step="04" title="Who each city suits" nameA={a.name} nameB={b.name} rows={fitRows} />
-      <FolioCompareCard step="05" title="Month by month" nameA={a.name} nameB={b.name} rows={monthRows} />
+      <article className="mx-auto max-w-5xl space-y-14 px-4 py-12 sm:px-6">
+        {/* Celebrity Cruises / Fora personal Author's Note */}
+        <section className="border-l-2 border-[var(--c3-accent)] bg-[var(--c3-tint)] p-6 sm:p-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--c3-accent)]">
+            Author&apos;s Note
+          </p>
+          <p className="c3-quote mt-2 text-xl leading-relaxed text-[var(--c3-ink)] sm:text-2xl">
+            “{comp.editorsNote}”
+          </p>
+        </section>
 
-      <C3ConciergeDock
-        destinationSlug={a.slug}
-        destinationName={`${a.name} vs ${b.name}`}
-        stepTitle="Head-to-head folio"
-        visitedSteps={[`${a.name} vs ${b.name}`]}
-        starters={compareStarters(a, b)}
-      />
-    </div>
+        {/* Choose your mood */}
+        <section className="grid gap-6 md:grid-cols-2">
+          <div className="border border-[var(--c3-border)] bg-[var(--c3-surface)] p-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--c3-accent)]">
+              Choose {a.name} if…
+            </p>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--c3-ink)]">
+              {comp.pickAWhen.map((line) => (
+                <li key={line}>• {line}</li>
+              ))}
+            </ul>
+            <Link
+              href={conceptGuidePath(3, a)}
+              className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.16em] text-[var(--c3-accent)] underline underline-offset-4"
+            >
+              Read the {a.name} guide →
+            </Link>
+          </div>
+          <div className="border border-[var(--c3-border)] bg-[var(--c3-surface)] p-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--c3-ink)]">
+              Choose {b.name} if…
+            </p>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--c3-ink)]">
+              {comp.pickBWhen.map((line) => (
+                <li key={line}>• {line}</li>
+              ))}
+            </ul>
+            <Link
+              href={conceptGuidePath(3, b)}
+              className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.16em] text-[var(--c3-ink)] underline underline-offset-4"
+            >
+              Read the {b.name} guide →
+            </Link>
+          </div>
+        </section>
+
+        {/* Five numbered head-to-head essays */}
+        <div className="space-y-12">
+          {comp.chapters.map((ch) => (
+            <section key={ch.id} className="border-t border-[var(--c3-border)] pt-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--c3-accent)]">
+                {ch.kicker}
+              </p>
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-[var(--c3-ink)] sm:text-3xl">
+                {ch.heading}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{ch.intro}</p>
+              <div className="mt-6 grid gap-6 md:grid-cols-2">
+                <div>
+                  <h3 className="text-base font-bold text-[var(--c3-ink)]">{ch.aHeading}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--c3-ink)]/90">{ch.aCopy}</p>
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-[var(--c3-ink)]">{ch.bHeading}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--c3-ink)]/90">{ch.bCopy}</p>
+                </div>
+              </div>
+              <p className="mt-5 border-l-2 border-[var(--c3-accent)] pl-4 text-sm text-[var(--c3-ink)]">
+                <strong className="mr-1.5 text-[11px] uppercase tracking-[0.16em] text-[var(--c3-accent)]">
+                  Our take:
+                </strong>
+                {ch.takeaway}
+              </p>
+            </section>
+          ))}
+        </div>
+
+        {/* Side-by-side practical comparison (clean typography, no score tally) */}
+        <section className="bg-[var(--c3-dark)] p-6 text-white sm:p-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">Side by Side</p>
+          <h2 className="mt-1 text-2xl font-bold text-white">Practical facts</h2>
+          <div className="mt-6 divide-y divide-white/10 text-sm">
+            {[
+              ["Best months", bestMonths(a), bestMonths(b)],
+              ["Suggested stay", `${a.daysNeeded ?? "3 to 4"} days`, `${b.daysNeeded ?? "3 to 4"} days`],
+              [
+                "Mid daily budget",
+                aMid ? `${currencySym(a)}${aMid}/day` : "—",
+                bMid ? `${currencySym(b)}${bMid}/day` : "—",
+              ],
+              ["Flight (JFK)", jfkFlightLabel(a) ?? "Varies", jfkFlightLabel(b) ?? "Varies"],
+              [
+                "Book ahead",
+                bookAheadPlaces(a).map((p) => p.name).slice(0, 2).join(", ") || "Peak hotels",
+                bookAheadPlaces(b).map((p) => p.name).slice(0, 2).join(", ") || "UK ETA & hotels",
+              ],
+            ].map(([label, aVal, bVal]) => (
+              <div key={label} className="grid gap-2 py-3.5 sm:grid-cols-3">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">{label}</span>
+                <span className="text-white/90"><strong className="sm:hidden">{a.name}: </strong>{aVal}</span>
+                <span className="text-white/90"><strong className="sm:hidden">{b.name}: </strong>{bVal}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQs */}
+        <section className="space-y-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--c3-accent)]">
+            Frequently Asked
+          </p>
+          <h2 className="text-3xl font-bold tracking-tight text-[var(--c3-ink)]">Quick questions</h2>
+          <div className="divide-y divide-[var(--c3-border)] border-y border-[var(--c3-border)]">
+            {comp.faqs.map((faq) => (
+              <details key={faq.question} className="group py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-[var(--c3-ink)]">
+                  <span>{faq.question}</span>
+                  <span className="text-sm text-[var(--c3-accent)] transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--c3-muted)]">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <GuideChatInvite
+          concept={3}
+          slug={`${a.slug}-vs-${b.slug}`}
+          name={`${a.name} vs. ${b.name}`}
+          variant="postcard"
+          eyebrow="Quiet trip planning · Optional"
+          heading={`Still deciding between ${a.name} and ${b.name}?`}
+          description="Tell us when you want to travel and what kind of days you love — we'll help you choose and can handle the hotel and ticket bookings."
+          ctaLabel={`Chat about ${a.name} vs. ${b.name}`}
+          starters={[
+            `We have 6 nights in spring — ${a.name} or ${b.name}?`,
+            `How would you combine ${a.name} and ${b.name} into one trip?`,
+          ]}
+        />
+      </article>
+    </C3Layout>
   );
 }

@@ -1,205 +1,379 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { Destination } from "@/lib/types";
-import { TABS } from "@/lib/types";
-import { ancestry, continentOf, isFullGuide } from "@/lib/content";
-import { summarize } from "@/lib/ratings";
-import { allRankings, rankBadge } from "@/lib/rankings";
-import { SITE_URL } from "@/lib/site";
-import { C2LensBar } from "@/components/concepts/c2/C2Shell";
-import { C2PersonalVerdict, C2TabContent } from "@/components/concepts/c2/C2GuideViews";
-import { C2HubClient } from "@/components/concepts/c2/C2HubClient";
 import {
+  ancestry,
+  bestMonths,
+  children,
+  getDestination,
+  isFullGuide,
+} from "@/lib/content";
+import { summarize } from "@/lib/ratings";
+import { TABS, type Destination, type TabKey } from "@/lib/types";
+import { C2Layout } from "@/components/concepts/c2/C2Layout";
+import { C2ItalyRouteSketch, C2PhotoFrame, C2Stamp } from "@/components/concepts/c2/C2Illustration";
+import { C2BookAheadBanner, C2GuideTabBody } from "@/components/concepts/c2/C2GuideTabs";
+import { GuideChatInvite } from "@/components/concepts/GuideChatModal";
+import {
+  buildConceptGuideStaticParams,
+  conceptComparePath,
   conceptGuidePath,
-  conceptSummary,
-  generateConceptGuideParams,
-  resolveConceptGuide,
-} from "@/components/concepts/shared";
+  currencySym,
+  editorialSummary,
+  editorialWhyGo,
+  friendlyChatStarters,
+  friendlyTabIntro,
+  jfkFlightLabel,
+  midDailyTotal,
+  rankDestinations,
+} from "@/components/concepts/guideHelpers";
+import { destinationPhotoKey, PHOTOS, photoSrc } from "@/components/concepts/photos";
 
-type Params = { slug: string[] };
+const TAB_SET = new Set<string>(TABS.map((t) => t.key).filter(Boolean));
 
-export function generateStaticParams(): Params[] {
-  return generateConceptGuideParams();
+function resolveRoute(slugParts: string[]): { destination: Destination; tab: TabKey } | null {
+  if (!slugParts.length) return null;
+  const last = slugParts[slugParts.length - 1];
+  const hasTab = TAB_SET.has(last);
+  const tab = (hasTab ? last : "") as TabKey;
+  const destSlug = hasTab ? slugParts[slugParts.length - 2] : last;
+  if (!destSlug) return null;
+  const destination = getDestination(destSlug);
+  if (!destination) return null;
+  if (tab && !isFullGuide(destination)) return null;
+  return { destination, tab };
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const r = resolveConceptGuide((await params).slug);
-  if (!r) return {};
-  const { d, tab } = r;
-  const tabLabel = TABS.find((t) => t.key === tab)?.label;
-  return {
-    title: tab ? `${d.name}: ${tabLabel} — The Trip Brief` : `${d.name} guide — The Trip Brief`,
-    description: conceptSummary(d),
-  };
+export function generateStaticParams() {
+  return buildConceptGuideStaticParams();
 }
 
-function C2Breadcrumbs({ d, tabLabel }: { d: Destination; tabLabel?: string }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const resolved = resolveRoute(slug);
+  if (!resolved) return { title: "Guide not found" };
+  const tabMeta = TABS.find((t) => t.key === resolved.tab);
+  const title = resolved.tab
+    ? `${resolved.destination.name}: ${tabMeta?.label ?? ""} — The Field Guide`
+    : `${resolved.destination.name} Field Guide — Somewhere Easy`;
+  return { title, description: editorialSummary(resolved.destination) };
+}
+
+function C2HubView({ d }: { d: Destination }) {
+  const kids = rankDestinations(children(d));
   const chain = ancestry(d);
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/concepts/2` },
-      ...chain.map((x, i) => ({
-        "@type": "ListItem",
-        position: i + 2,
-        name: x.name,
-        item: `${SITE_URL}${conceptGuidePath(2, x)}`,
-      })),
-    ],
-  };
 
   return (
-    <nav aria-label="Breadcrumb" className="text-xs text-[var(--c2-muted)]">
-      <ol className="flex flex-wrap items-center gap-1.5">
-        <li>
-          <Link href="/concepts/2" className="hover:text-[var(--c2-accent)]">
-            Home
-          </Link>
-        </li>
-        {chain.map((x, i) => (
-          <li key={x.slug} className="flex items-center gap-1.5">
-            <span aria-hidden>/</span>
-            {i === chain.length - 1 && !tabLabel ? (
-              <span aria-current="page" className="font-medium text-[var(--c2-ink)]">
-                {x.name}
-              </span>
-            ) : (
-              <Link href={conceptGuidePath(2, x)} className="hover:text-[var(--c2-accent)]">
-                {x.name}
-              </Link>
-            )}
-          </li>
-        ))}
-        {tabLabel && (
-          <li className="flex items-center gap-1.5">
-            <span aria-hidden>/</span>
-            <span aria-current="page" className="font-medium text-[var(--c2-accent-ink)]">
-              {tabLabel}
+    <C2Layout activeNav={d.slug === "italy" ? "italy" : undefined}>
+      <article className="mx-auto max-w-6xl space-y-10 px-4 pt-6 pb-12 sm:px-6">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="c2-mono flex flex-wrap items-center gap-2 text-xs text-[var(--c2-muted)]">
+          <Link href="/concepts/2" className="hover:text-[var(--c2-forest)]">Guides</Link>
+          {chain.slice(0, -1).map((c) => (
+            <span key={c.slug} className="inline-flex items-center gap-2">
+              <span aria-hidden>/</span>
+              <Link href={conceptGuidePath(2, c)} className="hover:text-[var(--c2-forest)]">{c.name}</Link>
             </span>
-          </li>
+          ))}
+          <span aria-hidden>/</span>
+          <span className="font-semibold text-[var(--c2-ink)]">{d.name}</span>
+        </nav>
+
+        {/* Story-led Wildsam hero */}
+        <header className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
+            <C2Stamp label={`${d.level.replace("-", " ")} field book`} sub="Sample guide notes" />
+            <h1 className="c2-display mt-4 text-5xl font-extrabold leading-none text-[var(--c2-ink)] sm:text-6xl">
+              {d.name}
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-[var(--c2-muted)] sm:text-lg">
+              {editorialSummary(d)}
+            </p>
+            <ul className="mt-5 space-y-2">
+              {editorialWhyGo(d).map((w) => (
+                <li key={w} className="flex items-start gap-2.5 text-sm text-[var(--c2-ink)]">
+                  <span className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--c2-sun)]" />
+                  <span>{w}</span>
+                </li>
+              ))}
+            </ul>
+            {d.advisory && (
+              <p className="mt-5 rounded-xl bg-[var(--c2-sky)] px-4 py-3 text-xs text-[var(--c2-ink)]">
+                <strong className="text-[var(--c2-sky-ink)]">US Advisory Level {d.advisory.level}:</strong>{" "}
+                {d.advisory.summary}{" "}
+                <a href={d.advisory.url} target="_blank" rel="noreferrer" className="font-semibold text-[var(--c2-forest)] underline">
+                  State Dept
+                </a>
+              </p>
+            )}
+          </div>
+          <div className="lg:col-span-6">
+            <C2PhotoFrame
+              photoKey={destinationPhotoKey(d.slug)}
+              aspect="aspect-[4/3]"
+              width={1100}
+              loadingMode="eager"
+              stampLabel={d.name}
+            />
+          </div>
+        </header>
+
+        {/* Hand-drawn rail route sketch on Italy hub */}
+        {d.slug === "italy" && <C2ItalyRouteSketch />}
+
+        {/* Curiosity cards for every destination inside the hub */}
+        {kids.length > 0 && (
+          <section className="space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <span className="c2-mono inline-block rounded-md bg-[var(--c2-forest-soft)] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--c2-forest)]">
+                  Stops in {d.name}
+                </span>
+                <h2 className="c2-display mt-2 text-3xl font-bold text-[var(--c2-ink)]">
+                  Where to go in {d.name}
+                </h2>
+              </div>
+              {d.slug === "italy" && (
+                <Link
+                  href={conceptComparePath(2, "rome", "london")}
+                  className="text-sm font-semibold text-[var(--c2-forest)] hover:underline underline-offset-4"
+                >
+                  Compare Rome vs. London →
+                </Link>
+              )}
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              {kids.map((place, idx) => {
+                const pKey = destinationPhotoKey(place.slug);
+                const full = isFullGuide(place);
+                const r = summarize(place);
+                return (
+                  <article
+                    key={place.slug}
+                    className="flex flex-col overflow-hidden rounded-3xl border border-[var(--c2-border)] bg-[var(--c2-surface)]"
+                  >
+                    <Link href={conceptGuidePath(2, place)} className="group block">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden">
+                        <img
+                          src={photoSrc(pKey, 820)}
+                          alt={PHOTOS[pKey].alt}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                        />
+                        <span className="c2-mono absolute top-3 left-3 rounded-full bg-[var(--c2-bg)]/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--c2-forest)]">
+                          Stop 0{idx + 1} · {full ? "Full guide" : "Preview"}
+                        </span>
+                        {r.overall && (
+                          <span className="c2-mono absolute top-3 right-3 rounded-full bg-[var(--c2-forest)] px-2.5 py-1 text-[11px] font-semibold text-white">
+                            {r.overall.toFixed(1)}/5
+                          </span>
+                        )}
+                      </div>
+                    </Link>
+                    <div className="flex flex-1 flex-col p-6">
+                      <h3 className="c2-display text-2xl font-bold text-[var(--c2-ink)]">
+                        <Link href={conceptGuidePath(2, place)} className="hover:text-[var(--c2-forest)]">
+                          {place.name}
+                        </Link>
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--c2-muted)]">{editorialSummary(place)}</p>
+                      <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+                        <Link
+                          href={conceptGuidePath(2, place)}
+                          className="rounded-full bg-[var(--c2-forest)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+                        >
+                          {full ? `Open ${place.name} guide →` : `Preview ${place.name} →`}
+                        </Link>
+                        {full && (
+                          <Link
+                            href={conceptGuidePath(2, place, "where-to-stay")}
+                            className="rounded-full bg-[var(--c2-tint)] px-3.5 py-2 text-xs font-semibold text-[var(--c2-ink)] hover:bg-[var(--c2-forest-soft)]"
+                          >
+                            Where to stay
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
         )}
-      </ol>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    </nav>
+
+        <GuideChatInvite
+          concept={2}
+          slug={d.slug}
+          name={d.name}
+          variant="field"
+          eyebrow="Route & ticket help"
+          heading={`Want help stringing ${d.name} together?`}
+          description={`Tell us how many days you have — we'll map a relaxed train route through ${d.name} and can book hotels and timed tickets for you.`}
+          ctaLabel={`Chat about ${d.name}`}
+          starters={[
+            `How should we split a week in ${d.name}?`,
+            `Which ${d.name} stop pairs best with Rome?`,
+          ]}
+        />
+      </article>
+    </C2Layout>
   );
 }
 
-export default async function Concept2GuidePage({ params }: { params: Promise<Params> }) {
-  const r = resolveConceptGuide((await params).slug);
-  if (!r) notFound();
-  const { d, tab } = r;
+export default async function Concept2GuidePage({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}) {
+  const { slug } = await params;
+  const resolved = resolveRoute(slug);
+  if (!resolved) notFound();
 
-  // Hub (Europe, Italy, UK, etc.)
-  if (d.level === "world-region" || d.level === "country") {
-    const ranking = allRankings().find((x) => x.slug === `places-to-visit-in-${d.slug}`);
-    return (
-      <div className="space-y-6">
-        <header className="space-y-2.5">
-          <C2Breadcrumbs d={d} />
-          <h1 className="c2-editorial text-4xl sm:text-5xl">{d.name}</h1>
-          <p className="max-w-2xl text-base text-[var(--c2-muted)]">{conceptSummary(d)}</p>
-        </header>
-        {d.advisory && (
-          <div className="rounded-2xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-4 text-xs text-[var(--c2-muted)]">
-            <strong className="text-[var(--c2-ink)]">US Advisory Level {d.advisory.level}:</strong> {d.advisory.summary}{" "}
-            <a href={d.advisory.url} target="_blank" rel="noreferrer" className="font-semibold text-[var(--c2-accent)] underline">
-              Details ({d.advisory.asOf})
-            </a>
-          </div>
-        )}
-        <C2HubClient hub={d} ranked={ranking?.items ?? []} />
-      </div>
-    );
-  }
+  const { destination: d, tab } = resolved;
+  if (!isFullGuide(d)) return <C2HubView d={d} />;
 
-  // Coming soon
-  if (!isFullGuide(d)) {
-    const ratings = summarize(d);
-    return (
-      <div className="max-w-3xl space-y-5">
-        <C2Breadcrumbs d={d} />
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="c2-editorial text-4xl sm:text-5xl">{d.name}</h1>
-          <span className="rounded-full bg-[var(--c2-well)] px-3 py-1 text-xs font-medium text-[var(--c2-muted)]">
-            Full guide coming soon
-          </span>
-        </div>
-        <p className="text-base text-[var(--c2-muted)]">{conceptSummary(d)}</p>
-        {ratings.overall && (
-          <p className="text-sm font-medium">Sample rating: {ratings.overall.toFixed(1)}/5</p>
-        )}
-        <div className="rounded-2xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-5">
-          <h2 className="text-lg font-semibold">Why go</h2>
-          <ul className="mt-2 space-y-1.5 text-sm">
-            {d.whyGo.map((w) => (
-              <li key={w} className="flex gap-2">
-                <span className="font-bold text-[var(--c2-accent)]">✓</span>
-                <span>{w}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    );
-  }
-
+  const chain = ancestry(d);
   const ratings = summarize(d);
-  const badge = rankBadge(d);
-  const tabLabel = TABS.find((t) => t.key === tab)?.label ?? "Overview";
+  const intro = friendlyTabIntro(d, tab);
+  const mid = midDailyTotal(d);
+  const flight = jfkFlightLabel(d);
+  const heroKey =
+    tab === "where-to-stay"
+      ? d.slug === "rome"
+        ? "rome-alley"
+        : "london-street"
+      : tab === "food"
+        ? d.slug === "rome"
+          ? "rome-pasta"
+          : "london-street"
+        : tab === "things-to-do"
+          ? d.slug === "rome"
+            ? "rome-colosseum"
+            : "london-museum"
+          : destinationPhotoKey(d.slug);
 
   return (
-    <div className="space-y-6">
-      <header className="space-y-2.5">
-        <C2Breadcrumbs d={d} tabLabel={tab ? tabLabel : undefined} />
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="c2-editorial text-4xl leading-tight sm:text-5xl">
-            {tab ? `${d.name}: ${tabLabel}` : d.name}
-          </h1>
-          {badge && (
-            <span className="rounded-full bg-[var(--c2-amber-soft)] px-3 py-1 text-xs font-semibold text-[var(--c2-amber)]">
-              #{badge.rank} {badge.label}
+    <C2Layout activeNav={d.slug === "rome" ? "rome" : undefined}>
+      <article className="mx-auto max-w-6xl space-y-8 px-4 pt-6 pb-12 sm:px-6">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="c2-mono flex flex-wrap items-center gap-2 text-xs text-[var(--c2-muted)]">
+          <Link href="/concepts/2" className="hover:text-[var(--c2-forest)]">Guides</Link>
+          {chain.slice(0, -1).map((c) => (
+            <span key={c.slug} className="inline-flex items-center gap-2">
+              <span aria-hidden>/</span>
+              <Link href={conceptGuidePath(2, c)} className="hover:text-[var(--c2-forest)]">{c.name}</Link>
             </span>
-          )}
-        </div>
-        <p className="max-w-3xl text-base text-[var(--c2-muted)]">{conceptSummary(d)}</p>
-      </header>
+          ))}
+          <span aria-hidden>/</span>
+          <span className="font-semibold text-[var(--c2-ink)]">{d.name}</span>
+        </nav>
 
-      {/* Compact Trip Profile Bar right on every spoke tab so Google arrivals tailor instantly */}
-      <C2LensBar localCurrency={d.currency} compact />
+        {/* Warm Wildsam/Rick Steves Header + Postcard Photo */}
+        <header className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
+            <C2Stamp
+              label={tab ? `${d.name} · ${TABS.find((t) => t.key === tab)?.label}` : `${chain[chain.length - 2]?.name ?? "Europe"} Field Guide`}
+              sub={`Rated ${ratings.overall?.toFixed(1) ?? "—"}/5 sample`}
+            />
+            <h1 className="c2-display mt-4 text-4xl font-extrabold leading-[1.05] text-[var(--c2-ink)] sm:text-6xl">
+              {tab ? `${d.name}: ${TABS.find((t) => t.key === tab)?.label}` : d.name}
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-[var(--c2-muted)] sm:text-lg">{intro.answer}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link
+                href={conceptComparePath(2, d.slug, d.slug === "rome" ? "london" : "rome")}
+                className="rounded-full border border-[var(--c2-border)] bg-[var(--c2-surface)] px-4 py-1.5 text-xs font-semibold text-[var(--c2-ink)] hover:border-[var(--c2-forest)] hover:text-[var(--c2-forest)]"
+              >
+                Compare {d.name} vs. {d.slug === "rome" ? "London" : "Rome"} →
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-6">
+            <C2PhotoFrame
+              photoKey={heroKey}
+              aspect="aspect-[16/10]"
+              width={1100}
+              loadingMode="eager"
+              stampLabel={PHOTOS[heroKey].location}
+            />
+          </div>
+        </header>
 
-      {/* Live Trip-Brief Fit Verdict + 5 Metric Tiles */}
-      <C2PersonalVerdict d={d} ratings={ratings} continent={continentOf(d)} tab={tab} />
+        {/* Rick Steves-inspired friendly "At a Glance" orientation strip (zero ease scores) */}
+        <section
+          aria-label={`${d.name} at a glance`}
+          className="grid grid-cols-2 gap-3 rounded-2xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-4 sm:grid-cols-4 sm:p-5"
+        >
+          <div className="rounded-xl bg-[var(--c2-bg)] p-3">
+            <p className="c2-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--c2-forest)]">Best time</p>
+            <p className="c2-display mt-1 text-base font-bold text-[var(--c2-ink)] sm:text-lg">{bestMonths(d)}</p>
+          </div>
+          <div className="rounded-xl bg-[var(--c2-bg)] p-3">
+            <p className="c2-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--c2-forest)]">Days needed</p>
+            <p className="c2-display mt-1 text-base font-bold text-[var(--c2-ink)] sm:text-lg">{d.daysNeeded ?? "3 to 4"} days</p>
+          </div>
+          <div className="rounded-xl bg-[var(--c2-bg)] p-3">
+            <p className="c2-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--c2-forest)]">Mid budget</p>
+            <p className="c2-display mt-1 text-base font-bold text-[var(--c2-ink)] sm:text-lg">
+              {mid ? `${currencySym(d)}${mid}/day` : "—"}
+            </p>
+          </div>
+          <div className="rounded-xl bg-[var(--c2-bg)] p-3">
+            <p className="c2-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--c2-forest)]">Flight</p>
+            <p className="c2-display mt-1 text-base font-bold text-[var(--c2-ink)] sm:text-lg">
+              {flight ?? "Direct from US"}
+            </p>
+          </div>
+        </section>
 
-      {/* Real SEO Pill Tab Navigation */}
-      <nav aria-label={`${d.name} guide tabs`} className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <ul className="no-scrollbar flex gap-1.5 pb-1">
+        {/* SEO Pill Tab Navigation — one URL per tab */}
+        <nav
+          aria-label={`${d.name} guide chapters`}
+          className="no-scrollbar flex gap-2 overflow-x-auto pb-1"
+        >
           {TABS.map((t) => {
-            const on = t.key === tab;
+            const active = t.key === tab;
             return (
-              <li key={t.key} className="shrink-0">
-                <Link
-                  href={conceptGuidePath(2, d, t.key)}
-                  aria-current={on ? "page" : undefined}
-                  className={`block rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors sm:text-sm ${
-                    on
-                      ? "bg-[var(--c2-ink)] text-white"
-                      : "border border-[var(--c2-border)] bg-[var(--c2-surface)] text-[var(--c2-muted)] hover:border-[var(--c2-accent)] hover:text-[var(--c2-ink)]"
-                  }`}
-                >
-                  {t.label}
-                </Link>
-              </li>
+              <Link
+                key={t.key || "overview"}
+                href={conceptGuidePath(2, d, t.key)}
+                aria-current={active ? "page" : undefined}
+                className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                  active
+                    ? "bg-[var(--c2-forest)] text-white"
+                    : "border border-[var(--c2-border)] bg-[var(--c2-surface)] text-[var(--c2-ink)] hover:border-[var(--c2-forest)]"
+                }`}
+              >
+                {t.label}
+              </Link>
             );
           })}
-        </ul>
-      </nav>
+        </nav>
 
-      {/* Tab Body */}
-      <C2TabContent tab={tab} d={d} ratings={ratings} />
+        {/* Main Guide Tab Content */}
+        <C2GuideTabBody tab={tab} d={d} ratings={ratings} />
 
-      <p className="pt-4 text-xs text-[var(--c2-muted)]">Last checked {d.lastVerified} · Sample content.</p>
-    </div>
+        {/* Book-ahead checklist on overview/things-to-do */}
+        {(tab === "" || tab === "things-to-do") && <C2BookAheadBanner d={d} />}
+
+        {/* Sunny, friendly Headspace/Hipcamp-inspired inline chat invitation */}
+        <GuideChatInvite
+          concept={2}
+          slug={d.slug}
+          name={d.name}
+          variant="field"
+          eyebrow={`Chat with us about ${d.name}`}
+          heading={`Want us to plan ${d.name} and handle the tickets?`}
+          description="Tell us when you're thinking of going and what you love — we'll help narrow neighborhoods and take care of hotels and timed reservations."
+          ctaLabel={`Chat about ${d.name}`}
+          starters={friendlyChatStarters(d, tab)}
+        />
+      </article>
+    </C2Layout>
   );
 }

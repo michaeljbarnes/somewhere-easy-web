@@ -1,419 +1,422 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { Destination, TabKey } from "@/lib/types";
-import { TABS, TRAVELER_TYPE_LABELS } from "@/lib/types";
-import { ancestry, bestMonths, children, continentOf, descendants, isFullGuide } from "@/lib/content";
-import { summarize } from "@/lib/ratings";
-import { allRankings, rankBadge } from "@/lib/rankings";
-import { SITE_URL } from "@/lib/site";
-import { C1DeskLayout } from "@/components/concepts/c1/C1Desk";
-import { C1KeyFacts } from "@/components/concepts/c1/C1KeyFacts";
-import { C1TabBody } from "@/components/concepts/c1/C1Tabs";
-import { C1ItalyCorridor } from "@/components/concepts/c1/C1Visuals";
 import {
-  bookAheadCount,
+  ancestry,
+  bestMonths,
+  children,
+  getDestination,
+  isFullGuide,
+} from "@/lib/content";
+import { summarize } from "@/lib/ratings";
+import { TABS, type Destination, type TabKey } from "@/lib/types";
+import { C1Layout } from "@/components/concepts/c1/C1Layout";
+import { C1Photo } from "@/components/concepts/c1/C1Photo";
+import { C1BookAheadSidebarList, C1GuideTabBody } from "@/components/concepts/c1/C1GuideTabs";
+import { GuideChatInvite } from "@/components/concepts/GuideChatModal";
+import {
+  buildConceptGuideStaticParams,
   conceptComparePath,
   conceptGuidePath,
-  conceptSummary,
-  formatCoords,
-  generateConceptGuideParams,
-  resolveConceptGuide,
-  tabQuickAnswer,
-  tabStarters,
-} from "@/components/concepts/shared";
+  currencySym,
+  editorialSummary,
+  editorialWhyGo,
+  friendlyChatStarters,
+  friendlyTabIntro,
+  jfkFlightLabel,
+  midDailyTotal,
+  rankDestinations,
+} from "@/components/concepts/guideHelpers";
+import { destinationPhotoKey, PHOTOS, photoSrc } from "@/components/concepts/photos";
 
-type Params = { slug: string[] };
+const TAB_SET = new Set<string>(TABS.map((t) => t.key).filter(Boolean));
 
-export function generateStaticParams(): Params[] {
-  return generateConceptGuideParams();
+function resolveRoute(slugParts: string[]): { destination: Destination; tab: TabKey } | null {
+  if (!slugParts.length) return null;
+  const last = slugParts[slugParts.length - 1];
+  const hasTab = TAB_SET.has(last);
+  const tab = (hasTab ? last : "") as TabKey;
+  const destSlug = hasTab ? slugParts[slugParts.length - 2] : last;
+  if (!destSlug) return null;
+  const destination = getDestination(destSlug);
+  if (!destination) return null;
+  if (tab && !isFullGuide(destination)) return null;
+  return { destination, tab };
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const r = resolveConceptGuide((await params).slug);
-  if (!r) return {};
-  const { d, tab } = r;
-  const tabLabel = TABS.find((t) => t.key === tab)?.label;
-  return {
-    title: tab ? `${d.name}: ${tabLabel} — The Dispatch` : `${d.name} guide — The Dispatch`,
-    description: conceptSummary(d),
-  };
+export function generateStaticParams() {
+  return buildConceptGuideStaticParams();
 }
 
-function C1Breadcrumbs({ d, tabLabel }: { d: Destination; tabLabel?: string }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const resolved = resolveRoute(slug);
+  if (!resolved) return { title: "Guide not found" };
+  const tabMeta = TABS.find((t) => t.key === resolved.tab);
+  const title = resolved.tab
+    ? `${resolved.destination.name}: ${tabMeta?.label ?? ""} — The Sunday Supplement`
+    : `${resolved.destination.name} Travel Guide — The Sunday Supplement`;
+  return { title, description: editorialSummary(resolved.destination) };
+}
+
+function C1HubView({ d }: { d: Destination }) {
+  const kids = rankDestinations(children(d));
   const chain = ancestry(d);
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/concepts/1` },
-      ...chain.map((x, i) => ({
-        "@type": "ListItem",
-        position: i + 2,
-        name: x.name,
-        item: `${SITE_URL}${conceptGuidePath(1, x)}`,
-      })),
-    ],
-  };
+  const heroKey = destinationPhotoKey(d.slug);
 
   return (
-    <nav aria-label="Breadcrumb" className="c1-mono text-[11px] uppercase tracking-wider text-[var(--c1-muted)]">
-      <ol className="flex flex-wrap items-center gap-1.5">
-        <li>
-          <Link href="/concepts/1" className="hover:text-[var(--c1-accent)]">
-            Almanac
-          </Link>
-        </li>
-        {chain.map((x, i) => (
-          <li key={x.slug} className="flex items-center gap-1.5">
-            <span aria-hidden>/</span>
-            {i === chain.length - 1 && !tabLabel ? (
-              <span aria-current="page" className="text-[var(--c1-ink)]">
-                {x.name}
-              </span>
-            ) : (
-              <Link href={conceptGuidePath(1, x)} className="hover:text-[var(--c1-accent)]">
-                {x.name}
-              </Link>
-            )}
-          </li>
-        ))}
-        {tabLabel && (
-          <li className="flex items-center gap-1.5">
-            <span aria-hidden>/</span>
-            <span aria-current="page" className="text-[var(--c1-accent)]">
-              {tabLabel}
+    <C1Layout activeNav={d.slug === "italy" ? "italy" : undefined}>
+      <article className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6">
+        <nav aria-label="Breadcrumb" className="c1-ui mb-5 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[var(--c1-muted)]">
+          <Link href="/concepts/1" className="hover:text-[var(--c1-ink)]">Guides</Link>
+          {chain.slice(0, -1).map((c) => (
+            <span key={c.slug} className="inline-flex items-center gap-2">
+              <span aria-hidden>/</span>
+              <Link href={conceptGuidePath(1, c)} className="hover:text-[var(--c1-ink)]">{c.name}</Link>
             </span>
-          </li>
-        )}
-      </ol>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    </nav>
-  );
-}
+          ))}
+          <span aria-hidden>/</span>
+          <span className="text-[var(--c1-ink)]">{d.name}</span>
+        </nav>
 
-function C1HubPage({ d }: { d: Destination }) {
-  const kids = children(d);
-  const ranking = allRankings().find((r) => r.slug === `places-to-visit-in-${d.slug}`);
-  const ranked = ranking?.items ?? [];
+        <C1Photo photoKey={heroKey} aspect="aspect-[16/9] sm:aspect-[21/9]" width={1500} loadingMode="eager" />
 
-  return (
-    <C1DeskLayout
-      destinationSlug={d.slug}
-      destinationName={d.name}
-      sectionLabel={`${d.name} country dossier`}
-      localCurrency={d.currency}
-      starters={[
-        `How should I split 7 days in ${d.name} without rushing?`,
-        `Which city in ${d.name} makes the best base for a first visit?`,
-        d.slug === "italy"
-          ? "Build a Rome + Florence rail route and list what to book early"
-          : `What is the best time of year to visit ${d.name}?`,
-      ]}
-    >
-      <header className="space-y-3 border-b border-[var(--c1-rule-strong)] pb-6">
-        <C1Breadcrumbs d={d} />
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h1 className="c1-serif text-4xl font-normal leading-tight sm:text-5xl">{d.name}</h1>
-          <span className="c1-mono text-[11px] uppercase tracking-wider text-[var(--c1-muted)]">
-            {formatCoords(d)} · {d.currency ?? "Multi-currency"}
-          </span>
-        </div>
-        <p className="max-w-2xl text-base leading-relaxed text-[var(--c1-muted)] sm:text-lg">{conceptSummary(d)}</p>
-      </header>
-
-      {/* Editorial Short Answer / Advisory */}
-      {d.advisory && (
-        <div className="border-l-2 border-[var(--c1-teal)] bg-[var(--c1-teal-soft)]/60 p-4 text-sm">
-          <span className="c1-mono text-xs font-semibold uppercase tracking-wider text-[var(--c1-teal-ink)]">
-            US Advisory Level {d.advisory.level}
-          </span>{" "}
-          <span>{d.advisory.summary}</span>{" "}
-          <a href={d.advisory.url} target="_blank" rel="noreferrer" className="text-xs font-medium text-[var(--c1-teal-ink)] underline">
-            State Dept ({d.advisory.asOf})
-          </a>
-        </div>
-      )}
-
-      {d.slug === "italy" && <C1ItalyCorridor />}
-
-      {/* Why go & fit */}
-      <section className="grid gap-4 md:grid-cols-5">
-        <div className="border border-[var(--c1-rule)] bg-[var(--c1-surface)] p-4 md:col-span-3">
-          <h2 className="c1-serif text-xl font-medium">Why go to {d.name}</h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            {d.whyGo.map((w, i) => (
-              <li key={w} className="flex gap-2.5">
-                <span className="c1-mono text-xs text-[var(--c1-accent)]">0{i + 1}</span>
-                <span>{w}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="space-y-3 border border-[var(--c1-rule)] bg-[var(--c1-surface)] p-4 md:col-span-2">
-          <div>
-            <h3 className="c1-mono text-[11px] uppercase tracking-wider text-[var(--c1-teal-ink)]">Best suited to</h3>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {d.goodFor.map((t) => (
-                <span key={t} className="bg-[var(--c1-teal-soft)] px-2 py-0.5 text-xs text-[var(--c1-teal-ink)]">
-                  {TRAVELER_TYPE_LABELS[t]}
-                </span>
-              ))}
-            </div>
+        <header className="mt-8 grid gap-6 border-t border-[var(--c1-rule-strong)] pt-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--c1-accent)]">
+              Destination Hub · {d.level.replace("-", " ")}
+            </p>
+            <h1 className="c1-display mt-2 text-5xl font-semibold leading-none text-[var(--c1-ink)] sm:text-6xl">
+              {d.name}
+            </h1>
           </div>
-          {d.notFor.length > 0 && (
-            <div className="border-t border-[var(--c1-rule)] pt-2.5">
-              <h3 className="c1-mono text-[11px] uppercase tracking-wider text-[var(--c1-accent-ink)]">
-                Worth planning around
-              </h3>
-              <div className="mt-1.5 flex flex-wrap gap-1.5">
-                {d.notFor.map((t) => (
-                  <span key={t} className="bg-[var(--c1-accent-soft)] px-2 py-0.5 text-xs text-[var(--c1-accent-ink)]">
-                    {TRAVELER_TYPE_LABELS[t]}
-                  </span>
-                ))}
+          <div className="lg:col-span-5">
+            <p className="c1-serif text-base leading-relaxed text-[var(--c1-body)]">{editorialSummary(d)}</p>
+            {d.advisory && (
+              <p className="c1-ui mt-4 border-l-2 border-[var(--c1-accent)] pl-3 text-xs text-[var(--c1-muted)]">
+                <strong className="text-[var(--c1-ink)]">US Travel Advisory Level {d.advisory.level}:</strong>{" "}
+                {d.advisory.summary}{" "}
+                <a href={d.advisory.url} target="_blank" rel="noreferrer" className="text-[var(--c1-accent)] underline underline-offset-2">
+                  State Dept
+                </a>
+              </p>
+            )}
+          </div>
+        </header>
+
+        <section className="mt-12 grid gap-8 border-t border-[var(--c1-rule)] pt-8 md:grid-cols-3">
+          {editorialWhyGo(d).map((reason, idx) => (
+            <div key={reason}>
+              <span className="c1-ui text-[11px] font-semibold tracking-[0.14em] text-[var(--c1-accent)]">
+                0{idx + 1}
+              </span>
+              <p className="c1-serif mt-2 text-base leading-relaxed text-[var(--c1-body)]">{reason}</p>
+            </div>
+          ))}
+        </section>
+
+        {kids.length > 0 && (
+          <section className="mt-14">
+            <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3 border-t border-[var(--c1-rule-strong)] pt-4">
+              <div>
+                <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--c1-accent)]">
+                  Where to go
+                </p>
+                <h2 className="c1-display mt-1 text-3xl font-semibold text-[var(--c1-ink)] sm:text-4xl">
+                  Places to visit in {d.name}
+                </h2>
               </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Ranked destinations ledger */}
-      {ranked.length > 0 && (
-        <section className="space-y-4 border-t border-[var(--c1-rule-strong)] pt-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="c1-serif text-2xl font-medium">Ranked places in {d.name}</h2>
-            <Link href={conceptComparePath(1, "rome", "london")} className="c1-mono text-xs text-[var(--c1-accent)] underline">
-              Compare Rome vs London →
-            </Link>
-          </div>
-
-          <div className="divide-y divide-[var(--c1-rule)] border border-[var(--c1-rule)] bg-[var(--c1-surface)]">
-            {ranked.map((item, idx) => {
-              const dest = item.destination;
-              const full = isFullGuide(dest);
-              const ahead = bookAheadCount(dest);
-              return (
-                <article
-                  key={dest.slug}
-                  className="grid gap-3 p-4 sm:grid-cols-[40px_1fr_auto] sm:items-start"
+              {d.slug === "italy" && (
+                <Link
+                  href={conceptComparePath(1, "rome", "london")}
+                  className="c1-ui text-xs font-medium uppercase tracking-[0.12em] text-[var(--c1-accent)] hover:underline underline-offset-4"
                 >
-                  <div className="c1-serif text-2xl font-medium text-[var(--c1-accent)]">#{idx + 1}</div>
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-baseline gap-2">
-                      <h3 className="c1-serif text-xl font-medium">
-                        <Link href={conceptGuidePath(1, dest)} className="hover:text-[var(--c1-accent)]">
-                          {dest.name}
+                  Compare Rome vs. London →
+                </Link>
+              )}
+            </div>
+
+            <div className="divide-y divide-[var(--c1-rule)] border-b border-[var(--c1-rule)]">
+              {kids.map((place, idx) => {
+                const pKey = destinationPhotoKey(place.slug);
+                const full = isFullGuide(place);
+                const r = summarize(place);
+                return (
+                  <article key={place.slug} className="grid gap-6 py-8 md:grid-cols-12 md:items-center">
+                    <div className="md:col-span-5">
+                      <Link href={conceptGuidePath(1, place)} className="group block overflow-hidden bg-[var(--c1-surface)]">
+                        <div className="aspect-[16/10] w-full overflow-hidden">
+                          <img
+                            src={photoSrc(pKey, 800)}
+                            alt={PHOTOS[pKey].alt}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                          />
+                        </div>
+                      </Link>
+                    </div>
+                    <div className="md:col-span-7">
+                      <p className="c1-ui text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--c1-muted)]">
+                        <span className="text-[var(--c1-accent)]">No. {String(idx + 1).padStart(2, "0")}</span>
+                        {" · "}
+                        {full ? "Complete 10-part guide" : "Destination overview"}
+                        {r.overall ? ` · Rated ${r.overall.toFixed(1)}/5` : ""}
+                      </p>
+                      <h3 className="c1-display mt-1.5 text-3xl font-semibold text-[var(--c1-ink)] sm:text-4xl">
+                        <Link href={conceptGuidePath(1, place)} className="hover:text-[var(--c1-accent)]">
+                          {place.name}
                         </Link>
                       </h3>
-                      <span
-                        className={`c1-mono px-2 py-0.5 text-[10px] uppercase ${
-                          full
-                            ? "bg-[var(--c1-teal-soft)] text-[var(--c1-teal-ink)]"
-                            : "bg-[var(--c1-well)] text-[var(--c1-muted)]"
-                        }`}
-                      >
-                        {full ? "Full 10-tab guide" : "Summary preview"}
-                      </span>
+                      <p className="c1-serif mt-2 text-base leading-relaxed text-[var(--c1-body)]">
+                        {editorialSummary(place)}
+                      </p>
+                      <ul className="c1-ui mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--c1-muted)]">
+                        {editorialWhyGo(place).slice(0, 2).map((w) => (
+                          <li key={w}>· {w}</li>
+                        ))}
+                      </ul>
+                      <div className="c1-ui mt-5 flex flex-wrap items-center gap-4 text-xs font-medium">
+                        <Link
+                          href={conceptGuidePath(1, place)}
+                          className="text-[var(--c1-accent)] underline underline-offset-4"
+                        >
+                          {full ? `Read the ${place.name} guide →` : `Preview ${place.name} →`}
+                        </Link>
+                        {full && (
+                          <>
+                            <Link href={conceptGuidePath(1, place, "when-to-go")} className="text-[var(--c1-muted)] hover:text-[var(--c1-ink)]">
+                              When to go
+                            </Link>
+                            <Link href={conceptGuidePath(1, place, "where-to-stay")} className="text-[var(--c1-muted)] hover:text-[var(--c1-ink)]">
+                              Where to stay
+                            </Link>
+                          </>
+                        )}
+                      </div>
                     </div>
-                    <p className="text-sm text-[var(--c1-muted)]">{conceptSummary(dest)}</p>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs">
-                      <span className="c1-mono">
-                        Rating <strong className="text-[var(--c1-ink)]">{item.score.toFixed(1)}</strong>/5
-                      </span>
-                      {full && (
-                        <>
-                          <span className="c1-mono text-[var(--c1-muted)]">Best: {bestMonths(dest)}</span>
-                          <span className="c1-mono text-[var(--c1-teal-ink)]">{ahead} timed sights to book</span>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex sm:flex-col sm:items-end gap-2">
-                    <Link
-                      href={conceptGuidePath(1, dest)}
-                      className="border border-[var(--c1-ink)] px-3 py-1.5 text-xs font-medium text-[var(--c1-ink)] hover:bg-[var(--c1-ink)] hover:text-white"
-                    >
-                      {full ? "Open guide" : "Preview"}
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      )}
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
-      {d.level === "world-region" && kids.length > 0 && (
-        <section className="space-y-3 border-t border-[var(--c1-rule-strong)] pt-6">
-          <h2 className="c1-serif text-2xl font-medium">Countries in {d.name}</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {kids.map((k) => (
-              <Link
-                key={k.slug}
-                href={conceptGuidePath(1, k)}
-                className="border border-[var(--c1-rule)] bg-[var(--c1-surface)] p-4 hover:border-[var(--c1-accent)]"
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="c1-serif text-xl font-medium">{k.name}</span>
-                  <span className="c1-mono text-xs text-[var(--c1-muted)]">{descendants(k).length} places</span>
-                </div>
-                <p className="mt-1 text-sm text-[var(--c1-muted)]">{conceptSummary(k)}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-    </C1DeskLayout>
-  );
-}
+        {d.slug === "italy" && (
+          <section className="mt-14 border-t border-[var(--c1-rule-strong)] pt-6">
+            <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--c1-accent)]">
+              Rome and beyond
+            </p>
+            <h2 className="c1-display mt-1 text-3xl font-semibold text-[var(--c1-ink)]">
+              How first-timers connect Italy by train
+            </h2>
+            <div className="mt-6 grid gap-6 sm:grid-cols-3">
+              <div className="border-t border-[var(--c1-rule)] pt-4">
+                <p className="c1-ui text-xs font-semibold text-[var(--c1-accent)]">1h 30m high-speed rail</p>
+                <h3 className="c1-display mt-1 text-2xl font-semibold text-[var(--c1-ink)]">Rome ↔ Florence</h3>
+                <p className="c1-serif mt-1.5 text-sm text-[var(--c1-muted)]">
+                  Frequent direct trains from Roma Termini to Santa Maria Novella — works as an overnight pairing or full day trip.
+                </p>
+              </div>
+              <div className="border-t border-[var(--c1-rule)] pt-4">
+                <p className="c1-ui text-xs font-semibold text-[var(--c1-accent)]">3h 45m high-speed rail</p>
+                <h3 className="c1-display mt-1 text-2xl font-semibold text-[var(--c1-ink)]">Rome ↔ Venice</h3>
+                <p className="c1-serif mt-1.5 text-sm text-[var(--c1-muted)]">
+                  The classic north-to-south arc pairs Venice, Florence, and Rome without ever touching a rental car.
+                </p>
+              </div>
+              <div className="border-t border-[var(--c1-rule)] pt-4">
+                <p className="c1-ui text-xs font-semibold text-[var(--c1-accent)]">Train + coastal ferry</p>
+                <h3 className="c1-display mt-1 text-2xl font-semibold text-[var(--c1-ink)]">Rome ↔ Amalfi Coast</h3>
+                <p className="c1-serif mt-1.5 text-sm text-[var(--c1-muted)]">
+                  Take the fast train to Naples or Salerno, then finish by private transfer or ferry to Positano.
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
 
-function C1ComingSoon({ d }: { d: Destination }) {
-  const r = summarize(d);
-  return (
-    <C1DeskLayout
-      destinationSlug={d.slug}
-      destinationName={d.name}
-      sectionLabel="Summary preview"
-      localCurrency={d.currency}
-      starters={[
-        `How does ${d.name} pair with Rome in one week?`,
-        `How many days do I need in ${d.name}?`,
-        `Can I visit ${d.name} by train without renting a car?`,
-      ]}
-    >
-      <header className="space-y-3 border-b border-[var(--c1-rule-strong)] pb-6">
-        <C1Breadcrumbs d={d} />
-        <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="c1-serif text-4xl font-normal sm:text-5xl">{d.name}</h1>
-          <span className="c1-mono bg-[var(--c1-well)] px-2.5 py-0.5 text-xs uppercase text-[var(--c1-muted)]">
-            Full almanac coming soon
-          </span>
+        <div className="mt-14 max-w-3xl">
+          <GuideChatInvite
+            concept={1}
+            slug={d.slug}
+            name={d.name}
+            variant="editorial"
+            eyebrow="Route & booking help"
+            heading={`Planning a route through ${d.name}?`}
+            description={`Tell us how many days you have and when you're flying — we'll suggest how to pair ${d.name}'s highlights and can handle hotel and train bookings for you.`}
+            ctaLabel={`Chat with us about ${d.name}`}
+            starters={[
+              `How should we split 7 days in ${d.name} without rushing?`,
+              `Which ${d.name} city makes the best base for a first visit?`,
+            ]}
+          />
         </div>
-        <p className="text-base leading-relaxed text-[var(--c1-muted)]">{conceptSummary(d)}</p>
-      </header>
-      {r.overall && (
-        <p className="c1-mono text-xs text-[var(--c1-muted)]">
-          Preliminary rating: <strong className="text-[var(--c1-ink)]">{r.overall.toFixed(1)}/5</strong> ({r.count}{" "}
-          sample assessment)
-        </p>
-      )}
-      <div className="border border-[var(--c1-rule)] bg-[var(--c1-surface)] p-5">
-        <h2 className="c1-serif text-xl font-medium">Why go</h2>
-        <ul className="mt-3 space-y-2 text-sm">
-          {d.whyGo.map((w, i) => (
-            <li key={w} className="flex gap-2.5">
-              <span className="c1-mono text-xs text-[var(--c1-accent)]">0{i + 1}</span>
-              <span>{w}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </C1DeskLayout>
+      </article>
+    </C1Layout>
   );
 }
 
-export default async function Concept1GuidePage({ params }: { params: Promise<Params> }) {
-  const r = resolveConceptGuide((await params).slug);
-  if (!r) notFound();
-  const { d, tab } = r;
+export default async function Concept1GuidePage({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}) {
+  const { slug } = await params;
+  const resolved = resolveRoute(slug);
+  if (!resolved) notFound();
 
-  if (d.level === "world-region" || d.level === "country") return <C1HubPage d={d} />;
-  if (!isFullGuide(d)) return <C1ComingSoon d={d} />;
+  const { destination: d, tab } = resolved;
+  if (!isFullGuide(d)) return <C1HubView d={d} />;
 
+  const chain = ancestry(d);
   const ratings = summarize(d);
-  const badge = rankBadge(d);
-  const tabMeta = TABS.find((t) => t.key === tab)!;
-  const tabIdx = TABS.findIndex((t) => t.key === tab) + 1;
-  const quick = tabQuickAnswer(d, tab);
+  const intro = friendlyTabIntro(d, tab);
+  const mid = midDailyTotal(d);
+  const flight = jfkFlightLabel(d);
+  const tabHeroPhoto =
+    tab === "food"
+      ? "rome-food"
+      : tab === "where-to-stay"
+        ? d.slug === "rome"
+          ? "rome-alley"
+          : "london-street"
+        : tab === "things-to-do"
+          ? d.slug === "rome"
+            ? "rome-colosseum"
+            : "london-museum"
+          : destinationPhotoKey(d.slug);
 
   return (
-    <C1DeskLayout
-      destinationSlug={d.slug}
-      destinationName={d.name}
-      sectionLabel={tabMeta.label}
-      localCurrency={d.currency}
-      starters={tabStarters(d, tab)}
-    >
-      {/* Dateline + Title */}
-      <header className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <C1Breadcrumbs d={d} tabLabel={tab ? tabMeta.label : undefined} />
-          <span className="c1-mono text-[11px] text-[var(--c1-muted)]">{formatCoords(d)}</span>
-        </div>
-
-        <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="c1-serif text-4xl font-normal leading-tight text-[var(--c1-ink)] sm:text-5xl">
-            {tab ? `${d.name}: ${tabMeta.label}` : d.name}
-          </h1>
-          {badge && (
-            <span className="c1-mono border border-[var(--c1-accent)]/40 bg-[var(--c1-accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--c1-accent-ink)]">
-              #{badge.rank} {badge.label}
+    <C1Layout activeNav={d.slug === "rome" ? "rome" : undefined}>
+      <article className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6">
+        <nav aria-label="Breadcrumb" className="c1-ui mb-5 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[var(--c1-muted)]">
+          <Link href="/concepts/1" className="hover:text-[var(--c1-ink)]">Guides</Link>
+          {chain.slice(0, -1).map((c) => (
+            <span key={c.slug} className="inline-flex items-center gap-2">
+              <span aria-hidden>/</span>
+              <Link href={conceptGuidePath(1, c)} className="hover:text-[var(--c1-ink)]">{c.name}</Link>
             </span>
-          )}
-        </div>
+          ))}
+          <span aria-hidden>/</span>
+          <span className="text-[var(--c1-ink)]">{d.name}</span>
+        </nav>
 
-        {/* Immediate Short Answer box — designed for travelers arriving straight from Google */}
-        <div className="border-l-2 border-[var(--c1-accent)] bg-[var(--c1-surface)] px-4 py-3.5">
-          <div className="c1-mono text-[10px] font-medium uppercase tracking-widest text-[var(--c1-accent)]">
-            Short answer · Section {String(tabIdx).padStart(2, "0")}
-          </div>
-          <p className="c1-serif mt-1 text-lg font-medium leading-snug text-[var(--c1-ink)] sm:text-xl">
-            {quick.lead}
+        <C1Photo photoKey={tabHeroPhoto} aspect="aspect-[16/9] sm:aspect-[21/9]" width={1500} loadingMode="eager" />
+
+        <header className="mt-8 border-t border-[var(--c1-rule-strong)] pt-6">
+          <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--c1-accent)]">
+            {tab ? `${d.name} Guide · ${TABS.find((t) => t.key === tab)?.label}` : `Complete City Guide · ${chain[chain.length - 2]?.name ?? "Europe"}`}
           </p>
-          <p className="mt-1 text-sm leading-relaxed text-[var(--c1-muted)]">{quick.detail}</p>
-        </div>
-      </header>
+          <h1 className="c1-display mt-2 text-5xl font-semibold leading-[1.03] text-[var(--c1-ink)] sm:text-6xl">
+            {tab ? `${d.name}: ${TABS.find((t) => t.key === tab)?.label}` : d.name}
+          </h1>
+          <p className="c1-serif mt-4 max-w-3xl text-lg leading-relaxed text-[var(--c1-body)] sm:text-xl">
+            {intro.answer}
+          </p>
+        </header>
 
-      {/* Ruled Key Facts Ledger */}
-      <C1KeyFacts
-        d={d}
-        ratings={ratings}
-        bestMonthsLabel={bestMonths(d)}
-        continent={continentOf(d)}
-        reviewsHref={conceptGuidePath(1, d, "reviews")}
-      />
-
-      {/* Numbered SEO Section Navigation (every tab is a real link & URL) */}
-      <nav
-        aria-label={`${d.name} guide sections`}
-        className="sticky top-0 z-10 -mx-4 border-y border-[var(--c1-rule-strong)] bg-[var(--c1-bg)]/95 px-4 backdrop-blur sm:mx-0 sm:px-0"
-      >
-        <ul className="no-scrollbar flex gap-1 overflow-x-auto">
-          {TABS.map((t, i) => {
-            const on = t.key === tab;
+        <nav
+          aria-label={`${d.name} guide sections`}
+          className="no-scrollbar sticky top-0 z-20 -mx-4 mt-8 flex gap-6 overflow-x-auto border-y border-[var(--c1-rule)] bg-[var(--c1-bg)]/95 px-4 backdrop-blur-xs sm:mx-0 sm:px-0"
+        >
+          {TABS.map((t) => {
+            const active = t.key === tab;
             return (
-              <li key={t.key} className="shrink-0">
-                <Link
-                  href={conceptGuidePath(1, d, t.key)}
-                  aria-current={on ? "page" : undefined}
-                  className={`flex items-baseline gap-1.5 border-b-2 px-3 py-3 text-xs whitespace-nowrap transition-colors sm:text-sm ${
-                    on
-                      ? "border-[var(--c1-accent)] font-semibold text-[var(--c1-ink)]"
-                      : "border-transparent text-[var(--c1-muted)] hover:text-[var(--c1-ink)]"
-                  }`}
-                >
-                  <span className="c1-mono text-[10px] text-[var(--c1-accent)]">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{t.label}</span>
-                </Link>
-              </li>
+              <Link
+                key={t.key || "overview"}
+                href={conceptGuidePath(1, d, t.key)}
+                aria-current={active ? "page" : undefined}
+                className={`c1-ui shrink-0 border-b-2 py-3.5 text-xs font-medium tracking-[0.06em] transition ${
+                  active
+                    ? "border-[var(--c1-accent)] text-[var(--c1-ink)]"
+                    : "border-transparent text-[var(--c1-muted)] hover:text-[var(--c1-ink)]"
+                }`}
+              >
+                {t.label}
+              </Link>
             );
           })}
-        </ul>
-      </nav>
+        </nav>
 
-      {/* Tab Body */}
-      <div className="pt-1">
-        <C1TabBody tab={tab} d={d} ratings={ratings} />
-      </div>
+        <div className="mt-10 grid gap-12 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-8">
+            <C1GuideTabBody tab={tab} d={d} ratings={ratings} />
 
-      {/* Colophon footer for this guide */}
-      <div className="c1-mono flex flex-wrap items-center justify-between gap-2 border-t border-[var(--c1-rule)] pt-4 text-[11px] text-[var(--c1-muted)]">
-        <span>Last checked {d.lastVerified} · Sample data</span>
-        <Link href={conceptComparePath(1, d.slug, d.slug === "rome" ? "london" : "rome")} className="text-[var(--c1-accent)] underline">
-          Compare {d.name} vs {d.slug === "rome" ? "London" : "Rome"} →
-        </Link>
-      </div>
-    </C1DeskLayout>
+            <div className="mt-14 lg:hidden">
+              <GuideChatInvite
+                concept={1}
+                slug={d.slug}
+                name={d.name}
+                variant="editorial"
+                eyebrow="Need a hand?"
+                heading={`Want us to plan ${d.name} for you?`}
+                description="Ask anything about neighborhoods, dates, or what to book ahead — or let Riva handle your hotel and timed tickets."
+                ctaLabel={`Chat with us about ${d.name}`}
+                starters={friendlyChatStarters(d, tab)}
+              />
+            </div>
+          </div>
+
+          <aside className="min-w-0 lg:col-span-4">
+            <div className="space-y-7 lg:sticky lg:top-20">
+              <div className="border-t-2 border-[var(--c1-rule-strong)] pt-4">
+                <p className="c1-ui text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--c1-muted)]">
+                  {d.name} at a glance
+                </p>
+                <dl className="mt-4 divide-y divide-[var(--c1-rule)]">
+                  <div className="flex items-baseline justify-between gap-3 py-2.5">
+                    <dt className="c1-ui text-xs text-[var(--c1-muted)]">Best months</dt>
+                    <dd className="c1-ui text-xs font-semibold text-[var(--c1-ink)]">{bestMonths(d)}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 py-2.5">
+                    <dt className="c1-ui text-xs text-[var(--c1-muted)]">Suggested stay</dt>
+                    <dd className="c1-ui text-xs font-semibold text-[var(--c1-ink)]">{d.daysNeeded ?? "3 to 4"} days</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 py-2.5">
+                    <dt className="c1-ui text-xs text-[var(--c1-muted)]">Mid daily budget</dt>
+                    <dd className="c1-ui text-xs font-semibold text-[var(--c1-ink)]">
+                      {mid ? `${currencySym(d)}${mid} / person` : "—"}
+                    </dd>
+                  </div>
+                  {flight && (
+                    <div className="flex items-baseline justify-between gap-3 py-2.5">
+                      <dt className="c1-ui text-xs text-[var(--c1-muted)]">Flight time</dt>
+                      <dd className="c1-ui text-xs font-semibold text-[var(--c1-ink)]">{flight}</dd>
+                    </div>
+                  )}
+                  <div className="flex items-baseline justify-between gap-3 py-2.5">
+                    <dt className="c1-ui text-xs text-[var(--c1-muted)]">Sample rating</dt>
+                    <dd className="c1-ui text-xs font-semibold text-[var(--c1-accent)]">
+                      {ratings.overall?.toFixed(1) ?? "—"}/5
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <C1BookAheadSidebarList d={d} />
+
+              <div className="hidden lg:block">
+                <GuideChatInvite
+                  concept={1}
+                  slug={d.slug}
+                  name={d.name}
+                  variant="editorial"
+                  compact
+                  eyebrow="Friendly planning help"
+                  heading={`Want us to plan ${d.name} for you?`}
+                  description="Skip the spreadsheet. Ask a quick question or let our advisors handle hotels and timed tickets."
+                  ctaLabel={`Chat about ${d.name}`}
+                  starters={friendlyChatStarters(d, tab)}
+                />
+              </div>
+            </div>
+          </aside>
+        </div>
+      </article>
+    </C1Layout>
   );
 }

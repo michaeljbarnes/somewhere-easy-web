@@ -1,299 +1,245 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { Destination } from "@/lib/types";
-import { RATING_LABELS, TRAVELER_TYPE_LABELS, TRAVELER_TYPES } from "@/lib/types";
-import { bestMonths, isFullGuide, MONTH_LONG } from "@/lib/content";
-import { summarize } from "@/lib/ratings";
-import { comparablePlaces, resolvePlacePair } from "@/lib/compare";
-import { Money } from "@/components/Money";
-import { FlightCell } from "@/components/CompareTravel";
-import { C1DeskLayout } from "@/components/concepts/c1/C1Desk";
-import { C1PairSwitcher } from "@/components/concepts/c1/C1CompareView";
+import { bestMonths } from "@/lib/content";
+import { C1Layout } from "@/components/concepts/c1/C1Layout";
+import { C1Photo } from "@/components/concepts/c1/C1Photo";
+import { GuideChatInvite } from "@/components/concepts/GuideChatModal";
 import {
-  bookAheadCount,
-  compareStarters,
+  bookAheadPlaces,
+  buildConceptCompareStaticParams,
+  buildEditorialComparison,
   conceptGuidePath,
-  conceptSummary,
-  cToF,
-  displayCategories,
-  generateConceptCompareParams,
+  currencySym,
+  jfkFlightLabel,
   midDailyTotal,
-  midDailyUsd,
-  tripLogistics,
-} from "@/components/concepts/shared";
+  resolveComparePair,
+} from "@/components/concepts/guideHelpers";
+import { destinationPhotoKey } from "@/components/concepts/photos";
 
-type Params = { pair: string };
-
-export function generateStaticParams(): Params[] {
-  return generateConceptCompareParams();
+export function generateStaticParams() {
+  return buildConceptCompareStaticParams();
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const r = resolvePlacePair((await params).pair);
-  if (!r) return {};
-  const [a, b] = r;
-  return {
-    title: `${a.name} vs ${b.name} — The Dispatch`,
-    description: `Side-by-side broadsheet scorecard comparing ${a.name} and ${b.name}.`,
-  };
-}
-
-interface LedgerRow {
-  label: string;
-  a: React.ReactNode;
-  b: React.ReactNode;
-  win?: "a" | "b" | null;
-  note?: string;
-}
-
-function better(
-  a: number | null | undefined,
-  b: number | null | undefined,
-  direction: "higher" | "lower" = "higher",
-): "a" | "b" | null {
-  if (a == null || b == null || a === b) return null;
-  return direction === "lower" ? (a < b ? "a" : "b") : a > b ? "a" : "b";
-}
-
-function BroadsheetScorecard({
-  index,
-  title,
-  nameA,
-  nameB,
-  rows,
+export async function generateMetadata({
+  params,
 }: {
-  index: string;
-  title: string;
-  nameA: string;
-  nameB: string;
-  rows: LedgerRow[];
-}) {
-  const shown = rows.filter((r) => r.a !== null || r.b !== null);
-  if (!shown.length) return null;
-  return (
-    <section className="space-y-3 border-t border-[var(--c1-rule-strong)] pt-5">
-      <div className="flex items-baseline gap-2.5">
-        <span className="c1-mono text-xs text-[var(--c1-accent)]">{index}</span>
-        <h2 className="c1-serif text-2xl font-medium">{title}</h2>
-      </div>
-      <div className="border border-[var(--c1-rule)] bg-[var(--c1-surface)]">
-        <div className="c1-mono grid grid-cols-2 border-b border-[var(--c1-rule-strong)] bg-[var(--c1-well)]/70 text-[11px] font-medium uppercase tracking-wider text-[var(--c1-ink)] sm:grid-cols-[150px_1fr_1fr]">
-          <div className="hidden px-3 py-2 sm:block">Measure</div>
-          <div className="px-3 py-2">{nameA}</div>
-          <div className="border-l border-[var(--c1-rule)] px-3 py-2">{nameB}</div>
-        </div>
-        {shown.map((r) => (
-          <div
-            key={r.label}
-            className="grid grid-cols-2 border-t border-[var(--c1-rule)] text-sm first:border-t-0 sm:grid-cols-[150px_1fr_1fr]"
-          >
-            <div className="col-span-2 bg-[var(--c1-bg)]/50 px-3 py-1.5 text-xs font-medium text-[var(--c1-muted)] sm:col-span-1 sm:bg-transparent sm:py-2.5">
-              <span>{r.label}</span>
-              {r.note && <span className="block text-[11px] font-normal text-[var(--c1-muted)]">{r.note}</span>}
-            </div>
-            <div
-              className={`min-w-0 px-3 py-2.5 ${
-                r.win === "a" ? "bg-[var(--c1-teal-soft)]/50 font-medium text-[var(--c1-ink)]" : ""
-              }`}
-            >
-              {r.win === "a" && (
-                <span aria-hidden className="mr-1.5 text-[var(--c1-teal)]">
-                  ●
-                </span>
-              )}
-              {r.a ?? "—"}
-            </div>
-            <div
-              className={`min-w-0 border-l border-[var(--c1-rule)] px-3 py-2.5 ${
-                r.win === "b" ? "bg-[var(--c1-teal-soft)]/50 font-medium text-[var(--c1-ink)]" : ""
-              }`}
-            >
-              {r.win === "b" && (
-                <span aria-hidden className="mr-1.5 text-[var(--c1-teal)]">
-                  ●
-                </span>
-              )}
-              {r.b ?? "—"}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function shortVerdict(rows: LedgerRow[]) {
-  const normalize = (label: string) => {
-    const l = label.toLowerCase();
-    if (l === "mid budget") return "lower daily cost";
-    return l;
-  };
-  const wins = (side: "a" | "b") =>
-    [...new Set(rows.filter((r) => r.win === side).map((r) => normalize(r.label)))].slice(0, 4);
-  const fmt = (list: string[]) => list.join(", ").replace(/, ([^,]*)$/, " and $1");
+  params: Promise<{ pair: string }>;
+}): Promise<Metadata> {
+  const { pair } = await params;
+  const resolved = resolveComparePair(pair);
+  if (!resolved) return { title: "Comparison not found" };
+  const [a, b] = resolved;
   return {
-    a: wins("a").length ? `Leads on ${fmt(wins("a"))}.` : "Tied across core basics.",
-    b: wins("b").length ? `Leads on ${fmt(wins("b"))}.` : "Tied across core basics.",
+    title: `${a.name} vs. ${b.name} — The Sunday Supplement`,
+    description: `A friendly, honest guide comparing ${a.name} and ${b.name}: weather, food, neighborhoods, costs, and logistics.`,
   };
 }
 
-export default async function Concept1ComparePage({ params }: { params: Promise<Params> }) {
-  const r = resolvePlacePair((await params).pair);
-  if (!r) notFound();
-  const [a, b] = r;
-  const ra = summarize(a);
-  const rb = summarize(b);
+export default async function Concept1ComparePage({
+  params,
+}: {
+  params: Promise<{ pair: string }>;
+}) {
+  const { pair } = await params;
+  const resolved = resolveComparePair(pair);
+  if (!resolved) notFound();
 
-  const basics: LedgerRow[] = [
-    {
-      label: "Overall rating",
-      a: ra.overall !== null ? <span className="c1-mono">{ra.overall.toFixed(1)}/5</span> : null,
-      b: rb.overall !== null ? <span className="c1-mono">{rb.overall.toFixed(1)}/5</span> : null,
-      win: better(ra.overall, rb.overall),
-    },
-    { label: "Best months", a: a.months ? bestMonths(a) : null, b: b.months ? bestMonths(b) : null },
-    {
-      label: "Mid budget",
-      note: "per person / day",
-      a: midDailyTotal(a) !== null && a.currency ? <Money amount={midDailyTotal(a)!} currency={a.currency} /> : null,
-      b: midDailyTotal(b) !== null && b.currency ? <Money amount={midDailyTotal(b)!} currency={b.currency} /> : null,
-      win: better(midDailyUsd(a), midDailyUsd(b), "lower"),
-    },
-    { label: "Flight from you", a: <FlightCell to={a} />, b: <FlightCell to={b} /> },
-    { label: "Days needed", a: a.daysNeeded ?? null, b: b.daysNeeded ?? null },
-    {
-      label: "Book ahead",
-      note: "timed sights",
-      a: isFullGuide(a) ? <span className="c1-mono text-xs">{bookAheadCount(a)} timed sights</span> : null,
-      b: isFullGuide(b) ? <span className="c1-mono text-xs">{bookAheadCount(b)} timed sights</span> : null,
-    },
-  ];
-
-  const logA = tripLogistics(a);
-  const logB = tripLogistics(b);
-  const logKeys = [...new Set([...logA.map((x) => x.key), ...logB.map((x) => x.key)])];
-  const logisticsRows: LedgerRow[] = logKeys.map((k) => {
-    const la = logA.find((x) => x.key === k);
-    const lb = logB.find((x) => x.key === k);
-    return {
-      label: la?.label ?? lb?.label ?? k,
-      a: la ? <span className="text-xs font-normal text-[var(--c1-muted)]">{la.note}</span> : null,
-      b: lb ? <span className="text-xs font-normal text-[var(--c1-muted)]">{lb.note}</span> : null,
-    };
-  });
-
-  const catsA = displayCategories(ra);
-  const catsB = displayCategories(rb);
-  const cats = [...new Set([...catsA.map((c) => c.key), ...catsB.map((c) => c.key)])];
-  const ratingRows: LedgerRow[] = cats.map((k) => {
-    const va = catsA.find((c) => c.key === k)?.value;
-    const vb = catsB.find((c) => c.key === k)?.value;
-    return {
-      label: RATING_LABELS[k],
-      a: va != null ? <span className="c1-mono">{va.toFixed(1)}</span> : null,
-      b: vb != null ? <span className="c1-mono">{vb.toFixed(1)}</span> : null,
-      win: better(va, vb),
-    };
-  });
-
-  const fitRows: LedgerRow[] = TRAVELER_TYPES.map((t) => ({
-    label: TRAVELER_TYPE_LABELS[t],
-    a: a.travelerFit?.[t] != null ? <span className="c1-mono">{a.travelerFit[t]}/5</span> : null,
-    b: b.travelerFit?.[t] != null ? <span className="c1-mono">{b.travelerFit[t]}/5</span> : null,
-    win: better(a.travelerFit?.[t], b.travelerFit?.[t]),
-  }));
-
-  const monthRows: LedgerRow[] = MONTH_LONG.map((m, i) => {
-    const ma = a.months?.[i];
-    const mb = b.months?.[i];
-    return {
-      label: m,
-      a: ma ? (
-        <span className="c1-mono text-xs">
-          {ma.rating}/5 · {cToF(ma.highC)}°F
-        </span>
-      ) : null,
-      b: mb ? (
-        <span className="c1-mono text-xs">
-          {mb.rating}/5 · {cToF(mb.highC)}°F
-        </span>
-      ) : null,
-      win: better(ma?.rating, mb?.rating),
-    };
-  });
-
-  const verdict = shortVerdict([...basics, ...ratingRows]);
-  const options = comparablePlaces().map((d) => ({ slug: d.slug, name: d.name }));
+  const [a, b] = resolved;
+  const comp = buildEditorialComparison(a, b);
+  const aMid = midDailyTotal(a);
+  const bMid = midDailyTotal(b);
 
   return (
-    <C1DeskLayout
-      destinationSlug={a.slug}
-      destinationName={`${a.name} vs ${b.name}`}
-      sectionLabel="Comparison scorecard"
-      localCurrency={a.currency}
-      starters={compareStarters(a, b)}
-    >
-      <header className="space-y-4">
-        <nav aria-label="Breadcrumb" className="c1-mono text-[11px] uppercase tracking-wider text-[var(--c1-muted)]">
-          <Link href="/concepts/1" className="hover:text-[var(--c1-accent)]">
-            Almanac
-          </Link>{" "}
-          / <span className="text-[var(--c1-ink)]">Compare</span>
-        </nav>
+    <C1Layout activeNav="compare">
+      <article className="mx-auto max-w-5xl px-4 pt-8 pb-12 sm:px-6">
+        <header className="text-center">
+          <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--c1-accent)]">
+            Editorial Comparison · Friend-to-Friend
+          </p>
+          <h1 className="c1-display mt-3 text-5xl font-semibold leading-[1.03] text-[var(--c1-ink)] sm:text-6xl">
+            {a.name} vs. {b.name}
+          </h1>
+          <p className="c1-serif mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[var(--c1-muted)]">
+            {comp.editorsNote}
+          </p>
+        </header>
 
-        <h1 className="c1-serif text-4xl font-normal leading-tight sm:text-5xl">
-          {a.name} <span className="italic text-[var(--c1-muted)]">vs</span> {b.name}
-        </h1>
-
-        {/* Split Bottom Line Verdict */}
-        <div className="grid gap-3 border-y border-[var(--c1-rule-strong)] bg-[var(--c1-surface)] p-4 sm:grid-cols-2">
-          <div>
-            <div className="c1-mono text-[10px] uppercase tracking-widest text-[var(--c1-accent)]">
-              Choose {a.name}
-            </div>
-            <p className="mt-1 text-sm leading-relaxed text-[var(--c1-ink)]">{verdict.a}</p>
-            <p className="mt-1 text-xs text-[var(--c1-muted)]">{conceptSummary(a)}</p>
-          </div>
-          <div className="border-t border-[var(--c1-rule)] pt-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
-            <div className="c1-mono text-[10px] uppercase tracking-widest text-[var(--c1-teal-ink)]">
-              Choose {b.name}
-            </div>
-            <p className="mt-1 text-sm leading-relaxed text-[var(--c1-ink)]">{verdict.b}</p>
-            <p className="mt-1 text-xs text-[var(--c1-muted)]">{conceptSummary(b)}</p>
-          </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          <C1Photo
+            photoKey={destinationPhotoKey(a.slug)}
+            aspect="aspect-[4/3]"
+            width={900}
+            loadingMode="eager"
+            caption={`${a.name} — best in ${bestMonths(a)}.`}
+          />
+          <C1Photo
+            photoKey={destinationPhotoKey(b.slug)}
+            aspect="aspect-[4/3]"
+            width={900}
+            loadingMode="eager"
+            caption={`${b.name} — best in ${bestMonths(b)}.`}
+          />
         </div>
 
-        {(!isFullGuide(a) || !isFullGuide(b)) && (
-          <p className="text-xs text-[var(--c1-muted)]">
-            Note: one destination is still in preview, so partial rows show &ldquo;—&rdquo;.
-          </p>
-        )}
-      </header>
-
-      <BroadsheetScorecard index="01" title="At a glance" nameA={a.name} nameB={b.name} rows={basics} />
-      <BroadsheetScorecard index="02" title="Practical logistics" nameA={a.name} nameB={b.name} rows={logisticsRows} />
-      <BroadsheetScorecard index="03" title="Category ratings" nameA={a.name} nameB={b.name} rows={ratingRows} />
-      <BroadsheetScorecard index="04" title="Who each city fits" nameA={a.name} nameB={b.name} rows={fitRows} />
-      <BroadsheetScorecard index="05" title="Month by month" nameA={a.name} nameB={b.name} rows={monthRows} />
-
-      {/* Next step: dive into either full guide or swap pair */}
-      <section className="space-y-4 border-t border-[var(--c1-rule-strong)] pt-6">
-        <h2 className="c1-serif text-2xl font-medium">Read the full guides</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {[a, b].map((d) => (
+        <section className="mt-12 grid gap-6 border-y border-[var(--c1-rule-strong)] py-8 md:grid-cols-2">
+          <div className="md:border-r md:border-[var(--c1-rule)] md:pr-8">
+            <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--c1-accent)]">
+              Choose {a.name} if…
+            </p>
+            <ul className="c1-serif mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--c1-body)]">
+              {comp.pickAWhen.map((line) => (
+                <li key={line} className="flex gap-2.5">
+                  <span className="text-[var(--c1-accent)]" aria-hidden>—</span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
             <Link
-              key={d.slug}
-              href={conceptGuidePath(1, d)}
-              className="border border-[var(--c1-rule)] bg-[var(--c1-surface)] p-4 hover:border-[var(--c1-accent)]"
+              href={conceptGuidePath(1, a)}
+              className="c1-ui mt-5 inline-block text-xs font-medium uppercase tracking-[0.1em] text-[var(--c1-accent)] underline underline-offset-4"
             >
-              <span className="c1-serif text-xl font-medium">{d.name} guide →</span>
-              <span className="mt-1 block text-xs text-[var(--c1-muted)]">{conceptSummary(d)}</span>
+              Read the {a.name} guide →
             </Link>
+          </div>
+
+          <div className="border-t border-[var(--c1-rule)] pt-6 md:border-t-0 md:pl-2 md:pt-0">
+            <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--c1-accent)]">
+              Choose {b.name} if…
+            </p>
+            <ul className="c1-serif mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--c1-body)]">
+              {comp.pickBWhen.map((line) => (
+                <li key={line} className="flex gap-2.5">
+                  <span className="text-[var(--c1-accent)]" aria-hidden>—</span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={conceptGuidePath(1, b)}
+              className="c1-ui mt-5 inline-block text-xs font-medium uppercase tracking-[0.1em] text-[var(--c1-accent)] underline underline-offset-4"
+            >
+              Read the {b.name} guide →
+            </Link>
+          </div>
+        </section>
+
+        <div className="mt-14 space-y-14">
+          {comp.chapters.map((ch) => (
+            <section key={ch.id} className="border-b border-[var(--c1-rule)] pb-12">
+              <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--c1-accent)]">
+                {ch.kicker}
+              </p>
+              <h2 className="c1-display mt-1.5 text-3xl font-semibold text-[var(--c1-ink)] sm:text-4xl">
+                {ch.heading}
+              </h2>
+              <p className="c1-serif mt-3 max-w-3xl text-base leading-relaxed text-[var(--c1-muted)]">
+                {ch.intro}
+              </p>
+              <div className="mt-6 grid gap-6 md:grid-cols-2">
+                <div className="border-t border-[var(--c1-rule)] pt-4">
+                  <h3 className="c1-ui text-xs font-semibold uppercase tracking-[0.14em] text-[var(--c1-ink)]">
+                    {ch.aHeading}
+                  </h3>
+                  <p className="c1-serif mt-2 text-sm leading-relaxed text-[var(--c1-body)]">{ch.aCopy}</p>
+                </div>
+                <div className="border-t border-[var(--c1-rule)] pt-4">
+                  <h3 className="c1-ui text-xs font-semibold uppercase tracking-[0.14em] text-[var(--c1-ink)]">
+                    {ch.bHeading}
+                  </h3>
+                  <p className="c1-serif mt-2 text-sm leading-relaxed text-[var(--c1-body)]">{ch.bCopy}</p>
+                </div>
+              </div>
+              <p className="c1-serif mt-6 border-l-2 border-[var(--c1-accent)] bg-[var(--c1-surface)] px-4 py-3 text-sm text-[var(--c1-ink)]">
+                <strong className="c1-ui mr-1.5 text-[11px] uppercase tracking-[0.12em] text-[var(--c1-accent)]">
+                  The short of it:
+                </strong>
+                {ch.takeaway}
+              </p>
+            </section>
           ))}
         </div>
-        <C1PairSwitcher options={options} initialA={a.slug} initialB={b.slug} />
-      </section>
-    </C1DeskLayout>
+
+        <section className="mt-14">
+          <h2 className="c1-display text-3xl font-semibold text-[var(--c1-ink)]">Practical facts side by side</h2>
+          <div className="mt-5 overflow-x-auto border-y border-[var(--c1-rule-strong)]">
+            <table className="c1-ui w-full border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-[var(--c1-rule)] text-[10px] uppercase tracking-[0.14em] text-[var(--c1-muted)]">
+                  <th className="py-3 pr-4 font-semibold">Detail</th>
+                  <th className="py-3 pr-4 font-semibold text-[var(--c1-ink)]">{a.name}</th>
+                  <th className="py-3 font-semibold text-[var(--c1-ink)]">{b.name}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--c1-rule)]">
+                <tr>
+                  <td className="py-3 pr-4 font-medium text-[var(--c1-muted)]">Best months</td>
+                  <td className="py-3 pr-4 text-[var(--c1-ink)]">{bestMonths(a)}</td>
+                  <td className="py-3 text-[var(--c1-ink)]">{bestMonths(b)}</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-medium text-[var(--c1-muted)]">Typical trip length</td>
+                  <td className="py-3 pr-4 text-[var(--c1-ink)]">{a.daysNeeded ?? "3 to 4"} days</td>
+                  <td className="py-3 text-[var(--c1-ink)]">{b.daysNeeded ?? "3 to 4"} days</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-medium text-[var(--c1-muted)]">Mid-range daily budget</td>
+                  <td className="py-3 pr-4 text-[var(--c1-ink)]">{aMid ? `${currencySym(a)}${aMid} / person` : "—"}</td>
+                  <td className="py-3 text-[var(--c1-ink)]">{bMid ? `${currencySym(b)}${bMid} / person` : "—"}</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-medium text-[var(--c1-muted)]">Nonstop flight (JFK)</td>
+                  <td className="py-3 pr-4 text-[var(--c1-ink)]">{jfkFlightLabel(a) ?? "Varies"}</td>
+                  <td className="py-3 text-[var(--c1-ink)]">{jfkFlightLabel(b) ?? "Varies"}</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-medium text-[var(--c1-muted)]">Reserve ahead</td>
+                  <td className="py-3 pr-4 text-[var(--c1-ink)]">
+                    {bookAheadPlaces(a).map((p) => p.name).slice(0, 3).join(", ") || "Hotels in peak months"}
+                  </td>
+                  <td className="py-3 text-[var(--c1-ink)]">
+                    {bookAheadPlaces(b).map((p) => p.name).slice(0, 3).join(", ") || "Hotels & UK ETA"}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="mt-14">
+          <p className="c1-ui text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--c1-accent)]">
+            Common questions
+          </p>
+          <h2 className="c1-display mt-1 text-3xl font-semibold text-[var(--c1-ink)]">
+            Quick answers before you book
+          </h2>
+          <dl className="mt-6 divide-y divide-[var(--c1-rule)] border-y border-[var(--c1-rule)]">
+            {comp.faqs.map((faq) => (
+              <div key={faq.question} className="py-5">
+                <dt className="c1-display text-2xl font-semibold text-[var(--c1-ink)]">{faq.question}</dt>
+                <dd className="c1-serif mt-2 text-sm leading-relaxed text-[var(--c1-body)]">{faq.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <div className="mt-14">
+          <GuideChatInvite
+            concept={1}
+            slug={`${a.slug}-vs-${b.slug}`}
+            name={`${a.name} or ${b.name}`}
+            variant="editorial"
+            eyebrow="Still deciding?"
+            heading={`Let us help pick between ${a.name} and ${b.name}`}
+            description="Tell us when you can travel and who's coming — we'll help you settle on the right fit and take care of the hotel and ticket bookings."
+            ctaLabel={`Chat about ${a.name} vs. ${b.name}`}
+            starters={[
+              `Help us choose between ${a.name} and ${b.name} for an October trip`,
+              `Can we combine ${a.name} and ${b.name} into a 9-day itinerary?`,
+            ]}
+          />
+        </div>
+      </article>
+    </C1Layout>
   );
 }

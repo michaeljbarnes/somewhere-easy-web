@@ -1,393 +1,361 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { Destination } from "@/lib/types";
-import { TABS } from "@/lib/types";
-import { ancestry, bestMonths, continentOf, isFullGuide } from "@/lib/content";
-import { summarize } from "@/lib/ratings";
-import { allRankings, rankBadge } from "@/lib/rankings";
-import { SITE_URL } from "@/lib/site";
-import { C3FolioMetrics, C3TabBody } from "@/components/concepts/c3/C3GuideViews";
-import { C3ConciergeDock } from "@/components/concepts/c3/C3ConciergeDock";
 import {
-  bookAheadCount,
+  ancestry,
+  bestMonths,
+  children,
+  getDestination,
+  isFullGuide,
+} from "@/lib/content";
+import { summarize } from "@/lib/ratings";
+import { TABS, type Destination, type TabKey } from "@/lib/types";
+import { C3Layout } from "@/components/concepts/c3/C3Layout";
+import { C3GuideTabBody } from "@/components/concepts/c3/C3GuideTabs";
+import { GuideChatInvite } from "@/components/concepts/GuideChatModal";
+import {
+  buildConceptGuideStaticParams,
   conceptComparePath,
   conceptGuidePath,
-  conceptSummary,
-  formatCoords,
-  generateConceptGuideParams,
-  resolveConceptGuide,
-  tabQuickAnswer,
-  tabStarters,
-} from "@/components/concepts/shared";
+  currencySym,
+  editorialSummary,
+  editorialWhyGo,
+  friendlyChatStarters,
+  friendlyTabIntro,
+  jfkFlightLabel,
+  midDailyTotal,
+  rankDestinations,
+} from "@/components/concepts/guideHelpers";
+import { destinationPhotoKey, PHOTOS, photoSrc } from "@/components/concepts/photos";
 
-type Params = { slug: string[] };
+const TAB_SET = new Set<string>(TABS.map((t) => t.key).filter(Boolean));
 
-export function generateStaticParams(): Params[] {
-  return generateConceptGuideParams();
+function resolveRoute(slugParts: string[]): { destination: Destination; tab: TabKey } | null {
+  if (!slugParts.length) return null;
+  const last = slugParts[slugParts.length - 1];
+  const hasTab = TAB_SET.has(last);
+  const tab = (hasTab ? last : "") as TabKey;
+  const destSlug = hasTab ? slugParts[slugParts.length - 2] : last;
+  if (!destSlug) return null;
+  const destination = getDestination(destSlug);
+  if (!destination) return null;
+  if (tab && !isFullGuide(destination)) return null;
+  return { destination, tab };
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const r = resolveConceptGuide((await params).slug);
-  if (!r) return {};
-  const { d, tab } = r;
-  const tabLabel = TABS.find((t) => t.key === tab)?.label;
-  return {
-    title: tab ? `${d.name}: ${tabLabel} — Atlas Folio` : `${d.name} folio — Atlas Folio`,
-    description: conceptSummary(d),
-  };
+export function generateStaticParams() {
+  return buildConceptGuideStaticParams();
 }
 
-function C3Breadcrumbs({ d, tabLabel }: { d: Destination; tabLabel?: string }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const resolved = resolveRoute(slug);
+  if (!resolved) return { title: "Guide not found" };
+  const tabMeta = TABS.find((t) => t.key === resolved.tab);
+  const title = resolved.tab
+    ? `${resolved.destination.name}: ${tabMeta?.label ?? ""} — The Postcard & Friend`
+    : `${resolved.destination.name} Insider Guide — Somewhere Easy`;
+  return { title, description: editorialSummary(resolved.destination) };
+}
+
+function C3HubView({ d }: { d: Destination }) {
+  const kids = rankDestinations(children(d));
   const chain = ancestry(d);
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Atlas", item: `${SITE_URL}/concepts/3` },
-      ...chain.map((x, i) => ({
-        "@type": "ListItem",
-        position: i + 2,
-        name: x.name,
-        item: `${SITE_URL}${conceptGuidePath(3, x)}`,
-      })),
-    ],
-  };
+  const heroKey = destinationPhotoKey(d.slug);
 
   return (
-    <nav aria-label="Breadcrumb" className="c3-mono text-[11px] uppercase tracking-wider text-[var(--c3-muted)]">
-      <ol className="flex flex-wrap items-center gap-1.5">
-        <li>
-          <Link href="/concepts/3" className="hover:text-[var(--c3-accent)]">
-            Atlas
-          </Link>
-        </li>
-        {chain.map((x, i) => (
-          <li key={x.slug} className="flex items-center gap-1.5">
-            <span aria-hidden>/</span>
-            {i === chain.length - 1 && !tabLabel ? (
-              <span aria-current="page" className="text-[var(--c3-ink)]">
-                {x.name}
-              </span>
-            ) : (
-              <Link href={conceptGuidePath(3, x)} className="hover:text-[var(--c3-accent)]">
-                {x.name}
-              </Link>
-            )}
-          </li>
-        ))}
-        {tabLabel && (
-          <li className="flex items-center gap-1.5">
-            <span aria-hidden>/</span>
-            <span aria-current="page" className="text-[var(--c3-accent)]">
-              {tabLabel}
-            </span>
-          </li>
-        )}
-      </ol>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    </nav>
-  );
-}
-
-function C3ItalyMap({ ranked }: { ranked: { destination: Destination; score: number }[] }) {
-  // Coordinate-accurate Italy schematic (lng 10.5..15.5, lat 46.2..40.0)
-  const proj = (lat: number, lng: number) => ({
-    x: 42 + ((lng - 10.5) / (15.5 - 10.5)) * 226,
-    y: 26 + ((46.2 - lat) / (46.2 - 40.0)) * 218,
-  });
-  const venice = proj(45.4408, 12.3155);
-  const florence = proj(43.7696, 11.2558);
-  const rome = proj(41.9028, 12.4964);
-  const amalfi = proj(40.634, 14.6027);
-
-  return (
-    <div className="rounded-2xl border border-[var(--c3-border)] bg-[var(--c3-surface)] p-4">
-      <div className="c3-mono mb-2 text-[10px] uppercase tracking-wider text-[var(--c3-muted)]">
-        Italy corridor · Geographic coordinates
-      </div>
-      <svg viewBox="0 0 310 268" className="mx-auto h-auto w-full max-w-[310px]" role="img" aria-label="Map of Italy showing Venice, Florence, Rome and Amalfi Coast">
-        {[65, 135, 205].map((y) => (
-          <line key={y} x1="16" y1={y} x2="294" y2={y} stroke="var(--c3-border)" strokeWidth="0.7" />
-        ))}
-        {/* High-speed rail spine */}
-        <polyline
-          points={`${venice.x},${venice.y} ${florence.x},${florence.y} ${rome.x},${rome.y}`}
-          fill="none"
-          stroke="var(--c3-accent)"
-          strokeWidth="2.2"
-        />
-        <line
-          x1={rome.x}
-          y1={rome.y}
-          x2={amalfi.x}
-          y2={amalfi.y}
-          stroke="var(--c3-brass)"
-          strokeWidth="1.6"
-          strokeDasharray="4 4"
-        />
-        <text x={(florence.x + rome.x) / 2 + 12} y={(florence.y + rome.y) / 2 - 2} fontSize="9" fill="var(--c3-accent)" className="c3-mono">
-          1h 30m rail
-        </text>
-
-        {ranked.map(({ destination: d }) => {
-          const pos = proj(d.coordinates.lat, d.coordinates.lng);
-          const full = isFullGuide(d);
-          return (
-            <g key={d.slug}>
-              {full && <circle cx={pos.x} cy={pos.y} r="12" fill="var(--c3-accent)" fillOpacity="0.16" />}
-              <circle
-                cx={pos.x}
-                cy={pos.y}
-                r={full ? 6 : 4.5}
-                fill={full ? "var(--c3-accent)" : "var(--c3-surface)"}
-                stroke="var(--c3-accent)"
-                strokeWidth="2"
-              />
-              <text
-                x={pos.x + (d.slug === "amalfi-coast" ? -10 : 10)}
-                y={pos.y + (d.slug === "amalfi-coast" ? 16 : 4)}
-                textAnchor={d.slug === "amalfi-coast" ? "end" : "start"}
-                fontSize="11"
-                fontWeight={full ? "600" : "500"}
-                fill="var(--c3-ink)"
-              >
-                {d.name}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-    </div>
-  );
-}
-
-export default async function Concept3GuidePage({ params }: { params: Promise<Params> }) {
-  const r = resolveConceptGuide((await params).slug);
-  if (!r) notFound();
-  const { d, tab } = r;
-
-  // Hub Page (Italy, Europe, UK, etc.)
-  if (d.level === "world-region" || d.level === "country") {
-    const ranking = allRankings().find((x) => x.slug === `places-to-visit-in-${d.slug}`);
-    const ranked = ranking?.items ?? [];
-
-    return (
-      <div className="space-y-8">
-        <header className="space-y-3 border-b border-[var(--c3-border)] pb-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <C3Breadcrumbs d={d} />
-            <span className="c3-mono text-[11px] text-[var(--c3-muted)]">{formatCoords(d)}</span>
-          </div>
-          <h1 className="c3-serif text-4xl font-normal sm:text-5xl">{d.name}</h1>
-          <p className="max-w-2xl text-base leading-relaxed text-[var(--c3-muted)]">{conceptSummary(d)}</p>
-        </header>
-
-        <div className={`grid gap-6 ${d.slug === "italy" ? "lg:grid-cols-[330px_1fr]" : ""} lg:items-start`}>
-          {d.slug === "italy" && <C3ItalyMap ranked={ranked} />}
-
-          <div className="space-y-5">
-            {d.advisory && (
-              <div className="rounded-xl border border-[var(--c3-accent)]/30 bg-[var(--c3-accent-soft)]/50 p-4 text-sm">
-                <span className="c3-mono text-xs font-semibold uppercase text-[var(--c3-accent-ink)]">
-                  US Advisory Level {d.advisory.level}
-                </span>{" "}
-                · {d.advisory.summary}{" "}
-                <a href={d.advisory.url} target="_blank" rel="noreferrer" className="text-xs font-medium text-[var(--c3-accent)] underline">
-                  Official details
-                </a>
-              </div>
-            )}
-
-            <section className="space-y-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="c3-serif text-2xl font-medium">Places in {d.name}, ranked</h2>
-                <Link href={conceptComparePath(3, "rome", "london")} className="c3-mono text-xs text-[var(--c3-accent)] underline">
-                  Rome vs London →
-                </Link>
-              </div>
-              <div className="space-y-3">
-                {ranked.map((item, i) => {
-                  const dest = item.destination;
-                  const full = isFullGuide(dest);
-                  const ahead = full ? bookAheadCount(dest) : 0;
-                  return (
-                    <article
-                      key={dest.slug}
-                      className="flex flex-col justify-between gap-3 rounded-xl border border-[var(--c3-border)] bg-[var(--c3-surface)] p-4 sm:flex-row sm:items-center"
-                    >
-                      <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="c3-mono text-xs font-semibold text-[var(--c3-accent)]">0{i + 1}</span>
-                          <h3 className="c3-serif text-xl font-medium">
-                            <Link href={conceptGuidePath(3, dest)} className="hover:text-[var(--c3-accent)]">
-                              {dest.name}
-                            </Link>
-                          </h3>
-                          <span className="c3-mono rounded-full bg-[var(--c3-well)] px-2 py-0.5 text-[10px]">
-                            Rating {item.score.toFixed(1)}
-                          </span>
-                          <span
-                            className={`c3-mono rounded-full px-2 py-0.5 text-[10px] ${
-                              full
-                                ? "bg-[var(--c3-sage-soft)] text-[var(--c3-sage)]"
-                                : "bg-[var(--c3-well)] text-[var(--c3-muted)]"
-                            }`}
-                          >
-                            {full ? `${ahead} timed sights` : "Preview folio"}
-                          </span>
-                        </div>
-                        <p className="text-xs leading-relaxed text-[var(--c3-muted)]">{conceptSummary(dest)}</p>
-                      </div>
-                      <Link
-                        href={conceptGuidePath(3, dest)}
-                        className="shrink-0 rounded-full border border-[var(--c3-accent)] px-4 py-1.5 text-center text-xs font-medium text-[var(--c3-accent)] hover:bg-[var(--c3-accent)] hover:text-white"
-                      >
-                        {full ? "Open folio →" : "Preview →"}
-                      </Link>
-                    </article>
-                  );
-                })}
-              </div>
-            </section>
+    <C3Layout activeNav={d.slug === "italy" ? "italy" : undefined} darkHeader="dark">
+      {/* Cinematic full-bleed country hero */}
+      <section className="relative overflow-hidden bg-[var(--c3-dark)] text-white">
+        <div className="relative min-h-[420px] w-full sm:min-h-[480px]">
+          <img
+            src={photoSrc(heroKey, 1600)}
+            alt={PHOTOS[heroKey].alt}
+            loading="eager"
+            className="absolute inset-0 h-full w-full object-cover opacity-75"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--c3-dark)] via-[var(--c3-dark)]/40 to-[var(--c3-dark)]/20" />
+          <div className="relative mx-auto flex min-h-[420px] max-w-6xl flex-col justify-end px-4 py-10 sm:min-h-[480px] sm:px-6 sm:py-14">
+            <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs text-white/75">
+              <Link href="/concepts/3" className="hover:text-white">Guides</Link>
+              {chain.slice(0, -1).map((c) => (
+                <span key={c.slug} className="inline-flex items-center gap-2">
+                  <span aria-hidden>/</span>
+                  <Link href={conceptGuidePath(3, c)} className="hover:text-white">{c.name}</Link>
+                </span>
+              ))}
+              <span aria-hidden>/</span>
+              <span className="text-white">{d.name}</span>
+            </nav>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">
+              Destination Hub · {d.level.replace("-", " ")}
+            </p>
+            <h1 className="mt-2 text-5xl font-bold tracking-tight text-white sm:text-7xl">{d.name}</h1>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+              {editorialSummary(d)}
+            </p>
+            <p className="mt-5 text-[11px] text-white/55">
+              {PHOTOS[heroKey].location} · Photo by {PHOTOS[heroKey].author} on Unsplash
+            </p>
           </div>
         </div>
+      </section>
 
-        <C3ConciergeDock
-          destinationSlug={d.slug}
-          destinationName={d.name}
-          stepTitle={`${d.name} country hub`}
-          visitedSteps={[`${d.name} Hub`]}
+      <div className="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:px-6">
+        {/* Fora-style Curator's Note */}
+        <section className="grid gap-8 border-b border-[var(--c3-border)] pb-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--c3-accent)]">
+              Curator&apos;s Note
+            </span>
+            <p className="c3-quote mt-3 text-xl leading-relaxed text-[var(--c3-ink)] sm:text-2xl">
+              “{editorialWhyGo(d)[0]}”
+            </p>
+            <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-[var(--c3-ink)]">
+              {editorialWhyGo(d).slice(1).map((w) => (
+                <li key={w}>• {w}</li>
+              ))}
+            </ul>
+          </div>
+          {d.advisory && (
+            <aside className="border-l-2 border-[var(--c3-accent)] bg-[var(--c3-tint)] p-5 lg:col-span-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--c3-accent)]">
+                Before you go · US Advisory Level {d.advisory.level}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--c3-ink)]">{d.advisory.summary}</p>
+              <a
+                href={d.advisory.url}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-block text-xs font-semibold text-[var(--c3-accent)] underline underline-offset-4"
+              >
+                US State Department →
+              </a>
+            </aside>
+          )}
+        </section>
+
+        {/* Stops across the hub */}
+        {kids.length > 0 && (
+          <section>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-[var(--c3-border)] pb-3">
+              <div>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--c3-accent)]">
+                  Where to go in {d.name}
+                </span>
+                <h2 className="mt-1 text-3xl font-bold tracking-tight text-[var(--c3-ink)]">
+                  The places we send friends first
+                </h2>
+              </div>
+              {d.slug === "italy" && (
+                <Link
+                  href={conceptComparePath(3, "rome", "london")}
+                  className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--c3-accent)] hover:underline underline-offset-4"
+                >
+                  Rome vs. London →
+                </Link>
+              )}
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-2">
+              {kids.map((place, idx) => {
+                const pKey = destinationPhotoKey(place.slug);
+                const full = isFullGuide(place);
+                const r = summarize(place);
+                return (
+                  <article key={place.slug} className="group flex flex-col border-b border-[var(--c3-border)] pb-6">
+                    <Link href={conceptGuidePath(3, place)} className="block">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--c3-dark)]">
+                        <img
+                          src={photoSrc(pKey, 900)}
+                          alt={PHOTOS[pKey].alt}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                        />
+                        <span className="absolute top-3 left-3 bg-[var(--c3-dark)]/85 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                          0{idx + 1} · {full ? "Full guide" : "Overview"}
+                        </span>
+                      </div>
+                    </Link>
+                    <div className="mt-4 flex items-baseline justify-between gap-2">
+                      <h3 className="text-2xl font-bold text-[var(--c3-ink)]">
+                        <Link href={conceptGuidePath(3, place)} className="hover:text-[var(--c3-accent)]">
+                          {place.name}
+                        </Link>
+                      </h3>
+                      {r.overall && <span className="text-xs font-semibold text-[var(--c3-muted)]">{r.overall.toFixed(1)}/5 sample</span>}
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{editorialSummary(place)}</p>
+                    <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-[0.14em]">
+                      <Link href={conceptGuidePath(3, place)} className="text-[var(--c3-accent)] hover:underline underline-offset-4">
+                        {full ? `Open ${place.name} guide →` : `Read preview →`}
+                      </Link>
+                      {full && (
+                        <>
+                          <Link href={conceptGuidePath(3, place, "where-to-stay")} className="text-[var(--c3-ink)] hover:text-[var(--c3-accent)]">
+                            Stay
+                          </Link>
+                          <Link href={conceptGuidePath(3, place, "things-to-do")} className="text-[var(--c3-ink)] hover:text-[var(--c3-accent)]">
+                            Do
+                          </Link>
+                        </>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        <GuideChatInvite
+          concept={3}
+          slug={d.slug}
+          name={d.name}
+          variant="postcard"
+          eyebrow={`Quiet trip planning · ${d.name}`}
+          heading={`Want help stitching ${d.name} into one seamless trip?`}
+          description={`Tell us how many nights you have — we'll match cities and hotels and handle train & timed-entry tickets.`}
+          ctaLabel={`Chat about ${d.name}`}
           starters={[
-            `How many days do I need to combine Rome and Florence?`,
-            `Which city in ${d.name} makes the best base for a first visit?`,
-            `Sketch a 7-day Rome + Florence + Amalfi Coast route with transfers handled`,
+            `How many days do I need in Rome vs. Florence?`,
+            `Build a 9-day ${d.name} route by train`,
           ]}
         />
       </div>
-    );
-  }
+    </C3Layout>
+  );
+}
 
-  // Coming soon city
-  if (!isFullGuide(d)) {
-    const ratings = summarize(d);
-    return (
-      <div className="max-w-3xl space-y-6">
-        <C3Breadcrumbs d={d} />
-        <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="c3-serif text-4xl font-normal sm:text-5xl">{d.name}</h1>
-          <span className="c3-mono rounded-full bg-[var(--c3-well)] px-3 py-0.5 text-xs text-[var(--c3-muted)]">
-            Full folio coming soon
-          </span>
-        </div>
-        <p className="text-base text-[var(--c3-muted)]">{conceptSummary(d)}</p>
-        {ratings.overall && (
-          <p className="c3-mono text-xs text-[var(--c3-muted)]">Preliminary sample rating: {ratings.overall.toFixed(1)}/5</p>
-        )}
-        <div className="rounded-xl border border-[var(--c3-border)] bg-[var(--c3-surface)] p-5">
-          <h2 className="c3-serif text-xl font-medium">Why go</h2>
-          <ul className="mt-2.5 space-y-1.5 text-sm">
-            {d.whyGo.map((w) => (
-              <li key={w}>— {w}</li>
-            ))}
-          </ul>
-        </div>
-        <C3ConciergeDock
-          destinationSlug={d.slug}
-          destinationName={d.name}
-          stepTitle="Preview"
-          visitedSteps={[d.name]}
-          starters={[`How should I pair ${d.name} with Rome?`, `How many days do I need in ${d.name}?`]}
-        />
-      </div>
-    );
-  }
+export default async function Concept3GuidePage({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}) {
+  const { slug } = await params;
+  const resolved = resolveRoute(slug);
+  if (!resolved) notFound();
 
-  // Full City Folio (Rome / London)
+  const { destination: d, tab } = resolved;
+  if (!isFullGuide(d)) return <C3HubView d={d} />;
+
+  const chain = ancestry(d);
   const ratings = summarize(d);
-  const badge = rankBadge(d);
-  const tabMeta = TABS.find((t) => t.key === tab)!;
-  const tabIndex = TABS.findIndex((t) => t.key === tab) + 1;
-  const quick = tabQuickAnswer(d, tab);
+  const intro = friendlyTabIntro(d, tab);
+  const mid = midDailyTotal(d);
+  const flight = jfkFlightLabel(d);
+  const heroKey =
+    tab === "where-to-stay"
+      ? d.slug === "rome"
+        ? "rome-trastevere"
+        : "london-street"
+      : tab === "food"
+        ? d.slug === "rome"
+          ? "rome-food"
+          : "london-street"
+        : tab === "things-to-do"
+          ? d.slug === "rome"
+            ? "rome-colosseum"
+            : "london-museum"
+          : destinationPhotoKey(d.slug);
 
   return (
-    <div className="space-y-6">
-      <header className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <C3Breadcrumbs d={d} tabLabel={tab ? tabMeta.label : undefined} />
-          <span className="c3-mono text-[11px] text-[var(--c3-muted)]">{formatCoords(d)}</span>
-        </div>
-        <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="c3-serif text-4xl font-normal leading-tight sm:text-5xl">
-            {tab ? `${d.name}: ${tabMeta.label}` : d.name}
-          </h1>
-          {badge && (
-            <span className="c3-mono rounded-full bg-[var(--c3-brass-soft)] px-3 py-0.5 text-xs font-medium text-[var(--c3-brass)]">
-              #{badge.rank} {badge.label}
-            </span>
-          )}
-        </div>
+    <C3Layout activeNav={d.slug === "rome" ? "rome" : undefined} darkHeader="dark">
+      {/* Cinematic full-bleed city guide hero */}
+      <section className="relative overflow-hidden bg-[var(--c3-dark)] text-white">
+        <div className="relative min-h-[380px] w-full sm:min-h-[440px]">
+          <img
+            src={photoSrc(heroKey, 1600)}
+            alt={PHOTOS[heroKey].alt}
+            loading="eager"
+            className="absolute inset-0 h-full w-full object-cover opacity-70"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--c3-dark)] via-[var(--c3-dark)]/45 to-[var(--c3-dark)]/20" />
+          <div className="relative mx-auto flex min-h-[380px] max-w-6xl flex-col justify-end px-4 py-10 sm:min-h-[440px] sm:px-6 sm:py-12">
+            <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-2 text-xs text-white/75">
+              <Link href="/concepts/3" className="hover:text-white">Guides</Link>
+              {chain.slice(0, -1).map((c) => (
+                <span key={c.slug} className="inline-flex items-center gap-2">
+                  <span aria-hidden>/</span>
+                  <Link href={conceptGuidePath(3, c)} className="hover:text-white">{c.name}</Link>
+                </span>
+              ))}
+              <span aria-hidden>/</span>
+              <span className="text-white">{d.name}</span>
+            </nav>
 
-        {/* Decision Summary Card right at the top for Google arrivals */}
-        <div className="rounded-xl border border-[var(--c3-accent)]/30 bg-[var(--c3-surface)] p-4">
-          <div className="c3-mono text-[10px] uppercase tracking-widest text-[var(--c3-accent)]">
-            Decision {String(tabIndex).padStart(2, "0")} of {TABS.length} · {tabMeta.label}
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/75">
+              {tab ? `${d.name} · ${TABS.find((t) => t.key === tab)?.label}` : `The Insider Guide · ${chain[chain.length - 2]?.name ?? "Europe"}`}
+            </p>
+            <h1 className="mt-2 text-4xl font-bold leading-[1.04] tracking-tight text-white sm:text-6xl">
+              {tab ? `${d.name}: ${TABS.find((t) => t.key === tab)?.label}` : `Your insider guide to ${d.name}`}
+            </h1>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">{intro.answer}</p>
+
+            {/* Minimal photographic key-facts strip (zero ease scores) */}
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-4 text-xs text-white/80">
+              <span><strong className="text-white">Best time:</strong> {bestMonths(d)}</span>
+              <span><strong className="text-white">Stay:</strong> {d.daysNeeded ?? "3 to 4"} days</span>
+              {mid && <span><strong className="text-white">Mid budget:</strong> ~{currencySym(d)}{mid}/day</span>}
+              {flight && <span><strong className="text-white">Flight:</strong> {flight}</span>}
+              <Link
+                href={conceptComparePath(3, d.slug, d.slug === "rome" ? "london" : "rome")}
+                className="underline underline-offset-4 hover:text-white"
+              >
+                Compare vs. {d.slug === "rome" ? "London" : "Rome"} →
+              </Link>
+            </div>
           </div>
-          <p className="c3-serif mt-1 text-xl font-medium leading-snug text-[var(--c3-ink)]">{quick.lead}</p>
-          <p className="mt-1 text-sm text-[var(--c3-muted)]">{quick.detail}</p>
         </div>
-      </header>
+      </section>
 
-      <C3FolioMetrics
-        d={d}
-        ratings={ratings}
-        continent={continentOf(d)}
-        reviewsHref={conceptGuidePath(3, d, "reviews")}
-      />
-
-      {/* Sequential Wayfinding Step Rail (real SEO Links) */}
-      <nav aria-label={`${d.name} decision sequence`} className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <ol className="no-scrollbar flex gap-1.5 border-y border-[var(--c3-border)] py-2">
-          {TABS.map((t, i) => {
-            const on = t.key === tab;
+      {/* Clean Gallery SEO Tab Bar (one URL per tab) */}
+      <div className="border-b border-[var(--c3-border)] bg-[var(--c3-surface)]">
+        <nav
+          aria-label={`${d.name} guide chapters`}
+          className="no-scrollbar mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 sm:px-6"
+        >
+          {TABS.map((t) => {
+            const active = t.key === tab;
             return (
-              <li key={t.key} className="shrink-0">
-                <Link
-                  href={conceptGuidePath(3, d, t.key)}
-                  aria-current={on ? "page" : undefined}
-                  className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs whitespace-nowrap transition-colors ${
-                    on
-                      ? "bg-[var(--c3-accent)] font-medium text-white"
-                      : "text-[var(--c3-muted)] hover:bg-[var(--c3-surface)] hover:text-[var(--c3-ink)]"
-                  }`}
-                >
-                  <span className={`c3-mono text-[10px] ${on ? "text-white/80" : "text-[var(--c3-accent)]"}`}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span>{t.label}</span>
-                </Link>
-              </li>
+              <Link
+                key={t.key || "overview"}
+                href={conceptGuidePath(3, d, t.key)}
+                aria-current={active ? "page" : undefined}
+                className={`shrink-0 border-b-2 px-3.5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] transition ${
+                  active
+                    ? "border-[var(--c3-accent)] text-[var(--c3-ink)]"
+                    : "border-transparent text-[var(--c3-muted)] hover:text-[var(--c3-ink)]"
+                }`}
+              >
+                {t.label}
+              </Link>
             );
           })}
-        </ol>
-      </nav>
-
-      <C3TabBody tab={tab} d={d} ratings={ratings} />
-
-      <div className="c3-mono flex flex-wrap items-center justify-between gap-2 border-t border-[var(--c3-border)] pt-4 text-[11px] text-[var(--c3-muted)]">
-        <span>Last verified {d.lastVerified} · Sample folio · Best window: {bestMonths(d)}</span>
-        <Link href={conceptComparePath(3, "rome", "london")} className="text-[var(--c3-accent)] underline">
-          Compare Rome vs London →
-        </Link>
+        </nav>
       </div>
 
-      <C3ConciergeDock
-        destinationSlug={d.slug}
-        destinationName={d.name}
-        stepTitle={`${String(tabIndex).padStart(2, "0")} · ${tabMeta.label}`}
-        visitedSteps={[d.name, tabMeta.label]}
-        starters={tabStarters(d, tab)}
-      />
-    </div>
+      {/* Main Guide Content */}
+      <article className="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:px-6">
+        <C3GuideTabBody tab={tab} d={d} ratings={ratings} />
+
+        {/* Quiet Fora/Black Tomato advisor offer */}
+        <GuideChatInvite
+          concept={3}
+          slug={d.slug}
+          name={d.name}
+          variant="postcard"
+          eyebrow={`Chat with us about ${d.name}`}
+          heading={`Want us to plan ${d.name} and lock in the tickets?`}
+          description="Top museums and great boutique hotels book out weeks ahead. Tell us your dates and style — we'll handle the reservations so you just land and enjoy."
+          ctaLabel={`Chat about ${d.name}`}
+          starters={friendlyChatStarters(d, tab)}
+        />
+      </article>
+    </C3Layout>
   );
 }
