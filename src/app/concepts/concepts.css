@@ -4,7 +4,8 @@
 .concept-1,
 .concept-2,
 .concept-3,
-.concept-gallery {
+.concept-gallery,
+.concepts-gallery {
   --font-newsreader: "Newsreader";
   --font-jakarta: "Plus Jakarta Sans";
   --font-jetbrains: "JetBrains Mono";
@@ -65,7 +66,7 @@
 }
 
 /* ==========================================================================
-   CONCEPT 2 — THE CALIBRATOR (Fit-First Decision Engine & Trip Brief)
+   CONCEPT 2 — THE TRIP BRIEF (Adaptive Planning Workspace & Shared Trip Brief)
    ========================================================================== */
 .concept-2 {
   --c2-bg: #f3f6f5;

@@ -10,8 +10,10 @@ import { SITE_URL } from "@/lib/site";
 import { C3FolioMetrics, C3TabBody } from "@/components/concepts/c3/C3GuideViews";
 import { C3ConciergeDock } from "@/components/concepts/c3/C3ConciergeDock";
 import {
+  bookAheadCount,
   conceptComparePath,
   conceptGuidePath,
+  conceptSummary,
   formatCoords,
   generateConceptGuideParams,
   resolveConceptGuide,
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const tabLabel = TABS.find((t) => t.key === tab)?.label;
   return {
     title: tab ? `${d.name}: ${tabLabel} — Atlas Folio` : `${d.name} folio — Atlas Folio`,
-    description: d.summary,
+    description: conceptSummary(d),
   };
 }
 
@@ -178,7 +180,7 @@ export default async function Concept3GuidePage({ params }: { params: Promise<Pa
             <span className="c3-mono text-[11px] text-[var(--c3-muted)]">{formatCoords(d)}</span>
           </div>
           <h1 className="c3-serif text-4xl font-normal sm:text-5xl">{d.name}</h1>
-          <p className="max-w-2xl text-base leading-relaxed text-[var(--c3-muted)]">{d.summary}</p>
+          <p className="max-w-2xl text-base leading-relaxed text-[var(--c3-muted)]">{conceptSummary(d)}</p>
         </header>
 
         <div className={`grid gap-6 ${d.slug === "italy" ? "lg:grid-cols-[330px_1fr]" : ""} lg:items-start`}>
@@ -208,7 +210,7 @@ export default async function Concept3GuidePage({ params }: { params: Promise<Pa
                 {ranked.map((item, i) => {
                   const dest = item.destination;
                   const full = isFullGuide(dest);
-                  const ease = dest.ease?.overall ?? dest.expertReviews?.[0]?.scores.ease;
+                  const ahead = full ? bookAheadCount(dest) : 0;
                   return (
                     <article
                       key={dest.slug}
@@ -225,19 +227,17 @@ export default async function Concept3GuidePage({ params }: { params: Promise<Pa
                           <span className="c3-mono rounded-full bg-[var(--c3-well)] px-2 py-0.5 text-[10px]">
                             Rating {item.score.toFixed(1)}
                           </span>
-                          {ease != null && (
-                            <span
-                              className={`c3-mono rounded-full px-2 py-0.5 text-[10px] ${
-                                ease <= 2
-                                  ? "bg-[var(--c3-brass-soft)] text-[var(--c3-brass)]"
-                                  : "bg-[var(--c3-sage-soft)] text-[var(--c3-sage)]"
-                              }`}
-                            >
-                              Ease {ease}/5
-                            </span>
-                          )}
+                          <span
+                            className={`c3-mono rounded-full px-2 py-0.5 text-[10px] ${
+                              full
+                                ? "bg-[var(--c3-sage-soft)] text-[var(--c3-sage)]"
+                                : "bg-[var(--c3-well)] text-[var(--c3-muted)]"
+                            }`}
+                          >
+                            {full ? `${ahead} timed sights` : "Preview folio"}
+                          </span>
                         </div>
-                        <p className="text-xs leading-relaxed text-[var(--c3-muted)]">{dest.summary}</p>
+                        <p className="text-xs leading-relaxed text-[var(--c3-muted)]">{conceptSummary(dest)}</p>
                       </div>
                       <Link
                         href={conceptGuidePath(3, dest)}
@@ -260,8 +260,8 @@ export default async function Concept3GuidePage({ params }: { params: Promise<Pa
           visitedSteps={[`${d.name} Hub`]}
           starters={[
             `How many days do I need to combine Rome and Florence?`,
-            `Which city in ${d.name} is easiest for a first visit?`,
-            `Is Amalfi Coast worth the extra transit friction?`,
+            `Which city in ${d.name} makes the best base for a first visit?`,
+            `Sketch a 7-day Rome + Florence + Amalfi Coast route with transfers handled`,
           ]}
         />
       </div>
@@ -280,7 +280,7 @@ export default async function Concept3GuidePage({ params }: { params: Promise<Pa
             Full folio coming soon
           </span>
         </div>
-        <p className="text-base text-[var(--c3-muted)]">{d.summary}</p>
+        <p className="text-base text-[var(--c3-muted)]">{conceptSummary(d)}</p>
         {ratings.overall && (
           <p className="c3-mono text-xs text-[var(--c3-muted)]">Preliminary sample rating: {ratings.overall.toFixed(1)}/5</p>
         )}

@@ -7,8 +7,7 @@ import { TRAVELER_TYPE_LABELS } from "@/lib/types";
 import { bestMonths, isFullGuide } from "@/lib/content";
 import { C2LensBar } from "./C2Shell";
 import { useC2Brief } from "./C2BriefContext";
-import { C2Meter } from "./C2GuideViews";
-import { conceptComparePath, conceptGuidePath } from "../shared";
+import { bookAheadCount, conceptComparePath, conceptGuidePath, conceptSummary } from "../shared";
 
 export function C2HubClient({
   hub,
@@ -52,7 +51,7 @@ export function C2HubClient({
             <p className="c2-editorial text-2xl text-[var(--c2-ink)]">
               {warnsHub
                 ? `${hub.name} has historic cobbles and steps — pick flatter bases or compare London.`
-                : `${hub.name} pairs easily by high-speed rail: start in Rome, add Florence or Venice.`}
+                : `Start in Rome and link Florence or Venice by direct high-speed rail — ask the planner to sequence your dates.`}
             </p>
           </div>
           <button
@@ -85,7 +84,7 @@ export function C2HubClient({
               const full = isFullGuide(dest);
               const fitsDest = dest.goodFor.includes(traveler);
               const warnsDest = dest.notFor.includes(traveler);
-              const easeVal = dest.ease?.overall ?? dest.expertReviews?.[0]?.scores.ease;
+              const ahead = full ? bookAheadCount(dest) : 0;
               const pinned = isPinned(`dest-${dest.slug}`);
 
               return (
@@ -115,21 +114,22 @@ export function C2HubClient({
                         )}
                         {warnsDest && (
                           <span className="rounded-full bg-[var(--c2-amber-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--c2-amber)]">
-                            Harder fit
+                            Plan ahead
                           </span>
                         )}
                       </div>
                       <span className="c2-mono text-sm font-bold">{score.toFixed(1)}</span>
                     </div>
-                    <p className="text-sm text-[var(--c2-muted)]">{dest.summary}</p>
+                    <p className="text-sm text-[var(--c2-muted)]">{conceptSummary(dest)}</p>
                     <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
-                      {easeVal != null && (
-                        <span className="inline-flex items-center gap-1.5">
-                          <span className="text-[var(--c2-muted)]">Ease</span>
-                          <C2Meter value={easeVal} tone={easeVal <= 2 ? "amber" : "accent"} />
-                        </span>
+                      {full ? (
+                        <>
+                          <span className="text-[var(--c2-muted)]">Best: {bestMonths(dest)}</span>
+                          <span className="font-medium text-[var(--c2-accent-ink)]">{ahead} timed sights to book</span>
+                        </>
+                      ) : (
+                        <span className="text-[var(--c2-muted)]">Summary preview · add to brief to plan with chat</span>
                       )}
-                      {full && <span className="text-[var(--c2-muted)]">Best: {bestMonths(dest)}</span>}
                     </div>
                   </div>
                   <div className="mt-4 flex items-center justify-between border-t border-[var(--c2-border)] pt-3 text-xs">

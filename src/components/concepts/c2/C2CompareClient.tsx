@@ -12,7 +12,17 @@ import { FlightCell } from "@/components/CompareTravel";
 import { C2LensBar } from "./C2Shell";
 import { useC2Brief } from "./C2BriefContext";
 import { C2Meter } from "./C2GuideViews";
-import { conceptComparePath, conceptGuidePath, cToF, midDailyTotal, midDailyUsd } from "../shared";
+import {
+  bookAheadCount,
+  conceptComparePath,
+  conceptGuidePath,
+  conceptSummary,
+  cToF,
+  displayCategories,
+  midDailyTotal,
+  midDailyUsd,
+  tripLogistics,
+} from "../shared";
 
 function better(
   a: number | null | undefined,
@@ -104,8 +114,8 @@ export function C2CompareClient({
   const monthA = month !== null && a.months ? a.months[month] : null;
   const monthB = month !== null && b.months ? b.months[month] : null;
 
-  const scoreA = fitA * 2 + (a.ease?.overall ?? 3) + (monthA?.rating ?? 3);
-  const scoreB = fitB * 2 + (b.ease?.overall ?? 3) + (monthB?.rating ?? 3);
+  const scoreA = fitA * 2 + (monthA?.rating ?? 3) + (ra.overall ?? 4);
+  const scoreB = fitB * 2 + (monthB?.rating ?? 3) + (rb.overall ?? 4);
   const leader = scoreA > scoreB ? a : scoreB > scoreA ? b : null;
 
   const headline = leader
@@ -114,10 +124,10 @@ export function C2CompareClient({
 
   const subline =
     leader === b
-      ? `${b.name} leads on ${fitB > fitA ? `${TRAVELER_TYPE_LABELS[traveler].toLowerCase()} fit (${fitB} vs ${fitA}) and overall ease` : "overall ease"} (${b.ease?.overall ?? "—"}/5 vs ${a.ease?.overall ?? "—"}/5). ${a.name} still wins if lower daily cost or food is your top priority.`
+      ? `${b.name} leads on ${fitB > fitA ? `${TRAVELER_TYPE_LABELS[traveler].toLowerCase()} fit (${fitB} vs ${fitA})` : "overall rating"}${monthA && monthB && monthB.rating > monthA.rating ? ` and ${MONTH_LONG[month!]} weather (${monthB.rating}/5 vs ${monthA.rating}/5)` : ""}. ${a.name} wins on lower daily budget and food — ask the planner to map either itinerary.`
       : leader === a
-        ? `${a.name} leads on ${monthA && monthB && monthA.rating > monthB.rating ? `${MONTH_LONG[month!]} weather (${monthA.rating} vs ${monthB.rating})` : "overall value & fit"}. ${b.name} still wins if effortless transit & English matter most.`
-        : `Choose ${a.name} for lower daily budget and food; choose ${b.name} for ease (${b.ease?.overall}/5) and free major museums.`;
+        ? `${a.name} leads on ${monthA && monthB && monthA.rating > monthB.rating ? `${MONTH_LONG[month!]} weather (${monthA.rating}/5 vs ${monthB.rating}/5)` : "traveler fit and daily value"}. ${b.name} still wins on shorter East Coast flights and free major museums.`
+        : `Choose ${a.name} for lower daily budget and food; choose ${b.name} for free major museums and shorter East Coast flights.`;
 
   const basics = [
     {
@@ -145,12 +155,6 @@ export function C2CompareClient({
       win: better(ra.overall, rb.overall),
     },
     {
-      label: "Ease overall",
-      a: a.ease ? <span className="c2-mono">{a.ease.overall}/5</span> : null,
-      b: b.ease ? <span className="c2-mono">{b.ease.overall}/5</span> : null,
-      win: better(a.ease?.overall, b.ease?.overall),
-    },
-    {
       label: "Mid budget (per day)",
       a: midDailyTotal(a) && a.currency ? <Money amount={midDailyTotal(a)!} currency={a.currency} /> : null,
       b: midDailyTotal(b) && b.currency ? <Money amount={midDailyTotal(b)!} currency={b.currency} /> : null,
@@ -159,42 +163,32 @@ export function C2CompareClient({
     { label: "Flight from you", a: <FlightCell to={a} />, b: <FlightCell to={b} /> },
     { label: "Best months", a: a.months ? bestMonths(a) : null, b: b.months ? bestMonths(b) : null },
     { label: "Days needed", a: a.daysNeeded ?? null, b: b.daysNeeded ?? null },
+    {
+      label: "Book ahead",
+      a: bookAheadCount(a) ? <span className="c2-mono text-xs">{bookAheadCount(a)} timed sights</span> : null,
+      b: bookAheadCount(b) ? <span className="c2-mono text-xs">{bookAheadCount(b)} timed sights</span> : null,
+    },
   ];
 
-  const easeRows = (
-    [
-      ["arrival", "Arrival"],
-      ["gettingAround", "Getting around"],
-      ["language", "Language"],
-      ["safety", "Safety"],
-      ["accessibility", "Accessibility"],
-      ["planning", "Planning"],
-    ] as const
-  ).map(([k, label]) => {
-    const ea = a.ease?.[k];
-    const eb = b.ease?.[k];
+  const logA = tripLogistics(a);
+  const logB = tripLogistics(b);
+  const logKeys = [...new Set([...logA.map((x) => x.key), ...logB.map((x) => x.key)])];
+  const logisticsRows = logKeys.map((k) => {
+    const la = logA.find((x) => x.key === k);
+    const lb = logB.find((x) => x.key === k);
     return {
-      label,
-      a: ea ? (
-        <div>
-          <span className="c2-mono text-xs">{ea[0]}/5</span>
-          <span className="mt-0.5 block text-xs font-normal text-[var(--c2-muted)]">{ea[1]}</span>
-        </div>
-      ) : null,
-      b: eb ? (
-        <div>
-          <span className="c2-mono text-xs">{eb[0]}/5</span>
-          <span className="mt-0.5 block text-xs font-normal text-[var(--c2-muted)]">{eb[1]}</span>
-        </div>
-      ) : null,
-      win: better(ea?.[0], eb?.[0]),
+      label: la?.label ?? lb?.label ?? k,
+      a: la ? <span className="text-xs font-normal text-[var(--c2-muted)]">{la.note}</span> : null,
+      b: lb ? <span className="text-xs font-normal text-[var(--c2-muted)]">{lb.note}</span> : null,
     };
   });
 
-  const cats = [...new Set([...ra.categories.map((c) => c.key), ...rb.categories.map((c) => c.key)])];
+  const catsA = displayCategories(ra);
+  const catsB = displayCategories(rb);
+  const cats = [...new Set([...catsA.map((c) => c.key), ...catsB.map((c) => c.key)])];
   const ratingRows = cats.map((k) => {
-    const va = ra.categories.find((c) => c.key === k)?.value;
-    const vb = rb.categories.find((c) => c.key === k)?.value;
+    const va = catsA.find((c) => c.key === k)?.value;
+    const vb = catsB.find((c) => c.key === k)?.value;
     return {
       label: RATING_LABELS[k],
       a: va != null ? <span className="c2-mono">{va.toFixed(1)}</span> : null,
@@ -208,19 +202,19 @@ export function C2CompareClient({
     a: a.travelerFit?.[t] != null ? <span className="c2-mono">{a.travelerFit[t]}/5</span> : null,
     b: b.travelerFit?.[t] != null ? <span className="c2-mono">{b.travelerFit[t]}/5</span> : null,
     win: better(a.travelerFit?.[t], b.travelerFit?.[t]),
-    highlight: t === traveler,
+    emphasis: t === traveler ? ("lens" as const) : undefined,
   }));
 
   return (
     <div className="space-y-6">
       <C2LensBar />
 
-      {/* Live Calibrated Recommendation */}
+      {/* Live Trip-Brief Recommendation */}
       <div className="rounded-2xl border border-[var(--c2-accent)]/35 bg-[var(--c2-accent-soft)]/70 p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl space-y-1.5">
             <span className="inline-block rounded-full bg-[var(--c2-accent)] px-2.5 py-0.5 text-[11px] font-semibold text-white">
-              Calibrated recommendation
+              Matched to your brief
             </span>
             <p className="c2-editorial text-2xl text-[var(--c2-ink)] sm:text-3xl">{headline}</p>
             <p className="text-sm leading-relaxed text-[var(--c2-ink)]/85">{subline}</p>
@@ -240,8 +234,8 @@ export function C2CompareClient({
         </div>
       </div>
 
-      <CompareBlock title="Your lens & essentials" nameA={a.name} nameB={b.name} rows={basics} />
-      <CompareBlock title="Ease breakdown" nameA={a.name} nameB={b.name} rows={easeRows} />
+      <CompareBlock title="Your profile & essentials" nameA={a.name} nameB={b.name} rows={basics} />
+      <CompareBlock title="Logistics side by side" nameA={a.name} nameB={b.name} rows={logisticsRows} />
       <CompareBlock title="Ratings" nameA={a.name} nameB={b.name} rows={ratingRows} />
       <CompareBlock title="All traveler profiles" nameA={a.name} nameB={b.name} rows={fitRows} />
 
@@ -254,7 +248,7 @@ export function C2CompareClient({
             className="rounded-2xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-4 hover:border-[var(--c2-accent)]"
           >
             <span className="text-base font-bold text-[var(--c2-ink)]">Open {d.name} guide →</span>
-            <span className="mt-1 block text-xs text-[var(--c2-muted)]">{d.summary}</span>
+            <span className="mt-1 block text-xs text-[var(--c2-muted)]">{conceptSummary(d)}</span>
           </Link>
         ))}
       </div>

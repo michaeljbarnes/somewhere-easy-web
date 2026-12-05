@@ -23,7 +23,7 @@ function C2SignupInner() {
         <span className="text-xs font-semibold uppercase tracking-wider text-[var(--c2-accent-ink)]">
           Saved with your account
         </span>
-        <h2 className="c2-editorial mt-1 text-2xl text-[var(--c2-ink)]">Your calibrated brief</h2>
+        <h2 className="c2-editorial mt-1 text-2xl text-[var(--c2-ink)]">Your trip brief</h2>
         <dl className="mt-4 space-y-2.5 text-xs">
           <div>
             <dt className="text-[var(--c2-muted)]">Traveler type</dt>
@@ -66,7 +66,7 @@ function C2SignupInner() {
           <div className="mt-5 space-y-3 rounded-xl bg-[var(--c2-accent-soft)] p-4 text-sm">
             <div className="font-semibold text-[var(--c2-accent-ink)]">Brief saved (preview)</div>
             <p className="text-xs text-[var(--c2-ink)]">
-              Sign-in lands in the next build. Your calibrated profile for <strong>{email}</strong> stays active in this
+              Sign-in lands in the next build. Your trip profile for <strong>{email}</strong> stays active in this
               browser right now.
             </p>
             <Link

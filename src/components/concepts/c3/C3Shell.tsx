@@ -80,8 +80,8 @@ export function C3Shell({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-[var(--c3-border)] bg-[var(--c3-surface)] pb-24">
         <div className="mx-auto grid max-w-6xl gap-4 px-4 py-8 text-xs text-[var(--c3-muted)] sm:grid-cols-2 sm:px-6">
           <p className="leading-relaxed">
-            Somewhere Easy organizes every destination around the decisions that actually shape a calm trip. Verify
-            official entry rules before you fly.
+            Somewhere Easy takes the hassle out of planning and booking — five clear decisions, plus a concierge
+            planner ready to handle the itinerary. Verify official entry rules before you fly.
           </p>
           <p className="leading-relaxed sm:text-right">
             Some trips are sold by Riva, our sister travel agency — always disclosed when quoted.

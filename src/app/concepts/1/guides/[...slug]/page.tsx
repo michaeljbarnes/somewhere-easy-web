@@ -10,10 +10,12 @@ import { SITE_URL } from "@/lib/site";
 import { C1DeskLayout } from "@/components/concepts/c1/C1Desk";
 import { C1KeyFacts } from "@/components/concepts/c1/C1KeyFacts";
 import { C1TabBody } from "@/components/concepts/c1/C1Tabs";
-import { C1ItalyCorridor, C1Pips } from "@/components/concepts/c1/C1Visuals";
+import { C1ItalyCorridor } from "@/components/concepts/c1/C1Visuals";
 import {
+  bookAheadCount,
   conceptComparePath,
   conceptGuidePath,
+  conceptSummary,
   formatCoords,
   generateConceptGuideParams,
   resolveConceptGuide,
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const tabLabel = TABS.find((t) => t.key === tab)?.label;
   return {
     title: tab ? `${d.name}: ${tabLabel} — The Dispatch` : `${d.name} guide — The Dispatch`,
-    description: d.summary,
+    description: conceptSummary(d),
   };
 }
 
@@ -102,10 +104,10 @@ function C1HubPage({ d }: { d: Destination }) {
       sectionLabel={`${d.name} country dossier`}
       localCurrency={d.currency}
       starters={[
-        `How should I split 7 days in ${d.name}?`,
-        `Which city in ${d.name} is easiest for a first visit?`,
+        `How should I split 7 days in ${d.name} without rushing?`,
+        `Which city in ${d.name} makes the best base for a first visit?`,
         d.slug === "italy"
-          ? "Should I pair Rome with Florence or Venice?"
+          ? "Build a Rome + Florence rail route and list what to book early"
           : `What is the best time of year to visit ${d.name}?`,
       ]}
     >
@@ -117,7 +119,7 @@ function C1HubPage({ d }: { d: Destination }) {
             {formatCoords(d)} · {d.currency ?? "Multi-currency"}
           </span>
         </div>
-        <p className="max-w-2xl text-base leading-relaxed text-[var(--c1-muted)] sm:text-lg">{d.summary}</p>
+        <p className="max-w-2xl text-base leading-relaxed text-[var(--c1-muted)] sm:text-lg">{conceptSummary(d)}</p>
       </header>
 
       {/* Editorial Short Answer / Advisory */}
@@ -161,7 +163,9 @@ function C1HubPage({ d }: { d: Destination }) {
           </div>
           {d.notFor.length > 0 && (
             <div className="border-t border-[var(--c1-rule)] pt-2.5">
-              <h3 className="c1-mono text-[11px] uppercase tracking-wider text-[var(--c1-accent-ink)]">Harder for</h3>
+              <h3 className="c1-mono text-[11px] uppercase tracking-wider text-[var(--c1-accent-ink)]">
+                Worth planning around
+              </h3>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {d.notFor.map((t) => (
                   <span key={t} className="bg-[var(--c1-accent-soft)] px-2 py-0.5 text-xs text-[var(--c1-accent-ink)]">
@@ -188,7 +192,7 @@ function C1HubPage({ d }: { d: Destination }) {
             {ranked.map((item, idx) => {
               const dest = item.destination;
               const full = isFullGuide(dest);
-              const easeScore = dest.ease?.overall ?? dest.expertReviews?.[0]?.scores.ease;
+              const ahead = bookAheadCount(dest);
               return (
                 <article
                   key={dest.slug}
@@ -212,19 +216,16 @@ function C1HubPage({ d }: { d: Destination }) {
                         {full ? "Full 10-tab guide" : "Summary preview"}
                       </span>
                     </div>
-                    <p className="text-sm text-[var(--c1-muted)]">{dest.summary}</p>
+                    <p className="text-sm text-[var(--c1-muted)]">{conceptSummary(dest)}</p>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs">
                       <span className="c1-mono">
                         Rating <strong className="text-[var(--c1-ink)]">{item.score.toFixed(1)}</strong>/5
                       </span>
-                      {easeScore != null && (
-                        <span className="inline-flex items-center gap-1.5">
-                          <span className="c1-mono text-[var(--c1-muted)]">Ease</span>
-                          <C1Pips value={easeScore} tone={easeScore <= 2 ? "accent" : "teal"} />
-                        </span>
-                      )}
                       {full && (
-                        <span className="c1-mono text-[var(--c1-muted)]">Best: {bestMonths(dest)}</span>
+                        <>
+                          <span className="c1-mono text-[var(--c1-muted)]">Best: {bestMonths(dest)}</span>
+                          <span className="c1-mono text-[var(--c1-teal-ink)]">{ahead} timed sights to book</span>
+                        </>
                       )}
                     </div>
                   </div>
@@ -257,7 +258,7 @@ function C1HubPage({ d }: { d: Destination }) {
                   <span className="c1-serif text-xl font-medium">{k.name}</span>
                   <span className="c1-mono text-xs text-[var(--c1-muted)]">{descendants(k).length} places</span>
                 </div>
-                <p className="mt-1 text-sm text-[var(--c1-muted)]">{k.summary}</p>
+                <p className="mt-1 text-sm text-[var(--c1-muted)]">{conceptSummary(k)}</p>
               </Link>
             ))}
           </div>
@@ -278,7 +279,7 @@ function C1ComingSoon({ d }: { d: Destination }) {
       starters={[
         `How does ${d.name} pair with Rome in one week?`,
         `How many days do I need in ${d.name}?`,
-        `Is ${d.name} easy without a car?`,
+        `Can I visit ${d.name} by train without renting a car?`,
       ]}
     >
       <header className="space-y-3 border-b border-[var(--c1-rule-strong)] pb-6">
@@ -289,7 +290,7 @@ function C1ComingSoon({ d }: { d: Destination }) {
             Full almanac coming soon
           </span>
         </div>
-        <p className="text-base leading-relaxed text-[var(--c1-muted)]">{d.summary}</p>
+        <p className="text-base leading-relaxed text-[var(--c1-muted)]">{conceptSummary(d)}</p>
       </header>
       {r.overall && (
         <p className="c1-mono text-xs text-[var(--c1-muted)]">

@@ -10,7 +10,7 @@ import { FlightCell } from "@/components/CompareTravel";
 import { C2LensBar } from "./C2Shell";
 import { useC2Brief } from "./C2BriefContext";
 import { C2Meter } from "./C2GuideViews";
-import { conceptComparePath, conceptGuidePath, cToF, midDailyTotal } from "../shared";
+import { bookAheadCount, conceptComparePath, conceptGuidePath, conceptSummary, cToF, midDailyTotal } from "../shared";
 
 export function C2HomeClient({
   fullGuides,
@@ -35,18 +35,18 @@ export function C2HomeClient({
       {/* Opening thesis — zero giant stock photo, zero empty search box */}
       <header className="space-y-3">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--c2-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--c2-accent-ink)]">
-          Fit-first travel guides
+          Set once · Handled everywhere
         </span>
         <h1 className="c2-editorial text-4xl leading-[1.08] text-[var(--c2-ink)] sm:text-5xl">
-          How easy is this trip — for <span className="italic text-[var(--c2-accent)]">your</span> trip?
+          Set your trip once. Let every guide do the <span className="italic text-[var(--c2-accent)]">sorting</span>.
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-[var(--c2-muted)]">
-          Set who is traveling, when, and your home airport once. Every guide, neighborhood, and comparison calibrates
-          live — and hands your context straight to the planner chat.
+          Choose who is traveling, when, and your home airport once. Every city, neighborhood, and budget narrows down
+          to what fits — and flows straight into your planner chat and booking brief.
         </p>
       </header>
 
-      {/* Interactive Trip Lens Calibrator */}
+      {/* Interactive Trip Profile Bar */}
       <C2LensBar />
 
       {/* Live-Scored Full Guides */}
@@ -151,10 +151,10 @@ export function C2HomeClient({
                       ? d.notForNote
                       : mInfo?.note
                         ? `${MONTH_LONG[month!]}: ${mInfo.note}. ${bestHood ? `Best base: ${bestHood.name}.` : ""}`
-                        : d.summary}
+                        : conceptSummary(d)}
                   </p>
 
-                  {/* Live budget + flight strip */}
+                  {/* Live budget + flight + booking strip */}
                   <div className="flex flex-wrap gap-x-5 gap-y-1 border-t border-[var(--c2-border)] pt-3 text-xs text-[var(--c2-muted)]">
                     <span>
                       Mid budget:{" "}
@@ -167,7 +167,8 @@ export function C2HomeClient({
                       Flight: <strong className="c2-mono text-[var(--c2-ink)]"><FlightCell to={d} /></strong>
                     </span>
                     <span>
-                      Ease: <strong className="c2-mono text-[var(--c2-ink)]">{d.ease?.overall}/5</strong>
+                      Book ahead:{" "}
+                      <strong className="c2-mono text-[var(--c2-ink)]">{bookAheadCount(d)} sights</strong>
                     </span>
                   </div>
                 </div>
@@ -239,11 +240,11 @@ export function C2HomeClient({
                   )}
                   {warn && (
                     <span className="rounded-full bg-[var(--c2-amber-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--c2-amber)]">
-                      Harder fit
+                      Plan ahead
                     </span>
                   )}
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--c2-muted)]">{c.summary}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--c2-muted)]">{conceptSummary(c)}</p>
                 <span className="mt-2 inline-block text-xs font-semibold text-[var(--c2-accent)]">
                   {isFullGuide(c) ? "Open guide →" : "View country hub →"}
                 </span>

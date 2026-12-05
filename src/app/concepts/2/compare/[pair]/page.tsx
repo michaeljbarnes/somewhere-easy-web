@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!r) return {};
   const [a, b] = r;
   return {
-    title: `${a.name} vs ${b.name} — The Calibrator`,
-    description: `Calibrated side-by-side comparison of ${a.name} and ${b.name} by traveler profile and month.`,
+    title: `${a.name} vs ${b.name} — The Trip Brief`,
+    description: `Side-by-side comparison of ${a.name} and ${b.name} tailored to your trip profile and travel month.`,
   };
 }
 
@@ -41,7 +41,8 @@ export default async function Concept2ComparePage({ params }: { params: Promise<
           {a.name} <span className="italic text-[var(--c2-muted)]">vs</span> {b.name}
         </h1>
         <p className="max-w-2xl text-base text-[var(--c2-muted)]">
-          Switch traveler profile or month below to watch the recommendation and highlights recalibrate in real time.
+          Switch traveler profile or month below so the guide sorts the trade-offs for your trip and hands them to the
+          planner.
         </p>
       </header>
       <C2CompareClient a={a} b={b} ra={summarize(a)} rb={summarize(b)} options={options} />

@@ -20,7 +20,7 @@ export default function Concept3Home() {
       step: "01",
       question: "Deciding between two capitals?",
       title: "Rome vs London",
-      note: "Compare ease compasses, flight hours, daily costs, and October weather side by side.",
+      note: "Compare experience profiles, flight hours, daily costs, and October weather side by side.",
       href: conceptComparePath(3, "rome", "london"),
     },
     {
@@ -41,7 +41,7 @@ export default function Concept3Home() {
       step: "04",
       question: "Planning an Italy rail route?",
       title: "Italy corridor folio",
-      note: "See how Rome, Florence, Venice, and the Amalfi Coast connect — and where ease drops.",
+      note: "See how Rome, Florence, Venice, and the Amalfi Coast link up by rail and ferry.",
       href: conceptGuidePath(3, italy),
     },
   ];
@@ -50,14 +50,14 @@ export default function Concept3Home() {
     <div className="space-y-10">
       <header className="max-w-2xl space-y-3">
         <div className="c3-mono text-[11px] uppercase tracking-[0.18em] text-[var(--c3-accent)]">
-          Atlas Folio · Five decisions, calmly mapped
+          Atlas Folio · Five decisions, calmly handled
         </div>
         <h1 className="c3-serif text-4xl font-normal leading-[1.08] text-[var(--c3-ink)] sm:text-5xl">
           Every trip comes down to five clear decisions.
         </h1>
         <p className="text-base leading-relaxed text-[var(--c3-muted)]">
-          Where to go, when, which neighborhood fits your pace, what must be booked early, and what it realistically
-          costs. Explore the Europe atlas below or type a question in the bar at the bottom.
+          Skip twenty open tabs. Use the Europe atlas to narrow down where, when, where to stay, what to book early,
+          and what it costs — or ask the concierge bar below to assemble the whole plan for you.
         </p>
       </header>
 

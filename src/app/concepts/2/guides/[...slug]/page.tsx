@@ -10,7 +10,12 @@ import { SITE_URL } from "@/lib/site";
 import { C2LensBar } from "@/components/concepts/c2/C2Shell";
 import { C2PersonalVerdict, C2TabContent } from "@/components/concepts/c2/C2GuideViews";
 import { C2HubClient } from "@/components/concepts/c2/C2HubClient";
-import { conceptGuidePath, generateConceptGuideParams, resolveConceptGuide } from "@/components/concepts/shared";
+import {
+  conceptGuidePath,
+  conceptSummary,
+  generateConceptGuideParams,
+  resolveConceptGuide,
+} from "@/components/concepts/shared";
 
 type Params = { slug: string[] };
 
@@ -24,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { d, tab } = r;
   const tabLabel = TABS.find((t) => t.key === tab)?.label;
   return {
-    title: tab ? `${d.name}: ${tabLabel} — The Calibrator` : `${d.name} guide — The Calibrator`,
-    description: d.summary,
+    title: tab ? `${d.name}: ${tabLabel} — The Trip Brief` : `${d.name} guide — The Trip Brief`,
+    description: conceptSummary(d),
   };
 }
 
@@ -94,7 +99,7 @@ export default async function Concept2GuidePage({ params }: { params: Promise<Pa
         <header className="space-y-2.5">
           <C2Breadcrumbs d={d} />
           <h1 className="c2-editorial text-4xl sm:text-5xl">{d.name}</h1>
-          <p className="max-w-2xl text-base text-[var(--c2-muted)]">{d.summary}</p>
+          <p className="max-w-2xl text-base text-[var(--c2-muted)]">{conceptSummary(d)}</p>
         </header>
         {d.advisory && (
           <div className="rounded-2xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-4 text-xs text-[var(--c2-muted)]">
@@ -121,7 +126,7 @@ export default async function Concept2GuidePage({ params }: { params: Promise<Pa
             Full guide coming soon
           </span>
         </div>
-        <p className="text-base text-[var(--c2-muted)]">{d.summary}</p>
+        <p className="text-base text-[var(--c2-muted)]">{conceptSummary(d)}</p>
         {ratings.overall && (
           <p className="text-sm font-medium">Sample rating: {ratings.overall.toFixed(1)}/5</p>
         )}
@@ -158,13 +163,13 @@ export default async function Concept2GuidePage({ params }: { params: Promise<Pa
             </span>
           )}
         </div>
-        <p className="max-w-3xl text-base text-[var(--c2-muted)]">{d.summary}</p>
+        <p className="max-w-3xl text-base text-[var(--c2-muted)]">{conceptSummary(d)}</p>
       </header>
 
-      {/* Compact Lens Bar right on every spoke tab so Google arrivals calibrate instantly */}
+      {/* Compact Trip Profile Bar right on every spoke tab so Google arrivals tailor instantly */}
       <C2LensBar localCurrency={d.currency} compact />
 
-      {/* Live Calibrated Verdict + 5 Metric Tiles */}
+      {/* Live Trip-Brief Fit Verdict + 5 Metric Tiles */}
       <C2PersonalVerdict d={d} ratings={ratings} continent={continentOf(d)} tab={tab} />
 
       {/* Real SEO Pill Tab Navigation */}

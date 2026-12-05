@@ -10,14 +10,17 @@ import { Money } from "@/components/Money";
 import { FlightCell } from "@/components/CompareTravel";
 import { C1DeskLayout } from "@/components/concepts/c1/C1Desk";
 import { C1PairSwitcher } from "@/components/concepts/c1/C1CompareView";
-import { C1Pips } from "@/components/concepts/c1/C1Visuals";
 import {
+  bookAheadCount,
   compareStarters,
   conceptGuidePath,
+  conceptSummary,
   cToF,
+  displayCategories,
   generateConceptCompareParams,
   midDailyTotal,
   midDailyUsd,
+  tripLogistics,
 } from "@/components/concepts/shared";
 
 type Params = { pair: string };
@@ -120,10 +123,9 @@ function BroadsheetScorecard({
   );
 }
 
-function shortVerdict(rows: LedgerRow[], a: Destination, b: Destination) {
+function shortVerdict(rows: LedgerRow[]) {
   const normalize = (label: string) => {
     const l = label.toLowerCase();
-    if (l === "ease overall") return "ease";
     if (l === "mid budget") return "lower daily cost";
     return l;
   };
@@ -150,22 +152,6 @@ export default async function Concept1ComparePage({ params }: { params: Promise<
       b: rb.overall !== null ? <span className="c1-mono">{rb.overall.toFixed(1)}/5</span> : null,
       win: better(ra.overall, rb.overall),
     },
-    {
-      label: "Ease overall",
-      a: a.ease ? (
-        <span className="inline-flex items-center gap-2">
-          <C1Pips value={a.ease.overall} />
-          <span className="c1-mono text-xs">{a.ease.overall}/5</span>
-        </span>
-      ) : null,
-      b: b.ease ? (
-        <span className="inline-flex items-center gap-2">
-          <C1Pips value={b.ease.overall} />
-          <span className="c1-mono text-xs">{b.ease.overall}/5</span>
-        </span>
-      ) : null,
-      win: better(a.ease?.overall, b.ease?.overall),
-    },
     { label: "Best months", a: a.months ? bestMonths(a) : null, b: b.months ? bestMonths(b) : null },
     {
       label: "Mid budget",
@@ -176,41 +162,33 @@ export default async function Concept1ComparePage({ params }: { params: Promise<
     },
     { label: "Flight from you", a: <FlightCell to={a} />, b: <FlightCell to={b} /> },
     { label: "Days needed", a: a.daysNeeded ?? null, b: b.daysNeeded ?? null },
+    {
+      label: "Book ahead",
+      note: "timed sights",
+      a: isFullGuide(a) ? <span className="c1-mono text-xs">{bookAheadCount(a)} timed sights</span> : null,
+      b: isFullGuide(b) ? <span className="c1-mono text-xs">{bookAheadCount(b)} timed sights</span> : null,
+    },
   ];
 
-  const easeKeys = [
-    ["arrival", "Arrival"],
-    ["gettingAround", "Getting around"],
-    ["language", "Language"],
-    ["safety", "Safety"],
-    ["accessibility", "Accessibility"],
-    ["planning", "Planning"],
-  ] as const;
-  const easeRows: LedgerRow[] = easeKeys.map(([k, label]) => {
-    const ea = a.ease?.[k];
-    const eb = b.ease?.[k];
+  const logA = tripLogistics(a);
+  const logB = tripLogistics(b);
+  const logKeys = [...new Set([...logA.map((x) => x.key), ...logB.map((x) => x.key)])];
+  const logisticsRows: LedgerRow[] = logKeys.map((k) => {
+    const la = logA.find((x) => x.key === k);
+    const lb = logB.find((x) => x.key === k);
     return {
-      label,
-      a: ea ? (
-        <div>
-          <span className="c1-mono text-xs">{ea[0]}/5</span>
-          <span className="mt-0.5 block text-xs font-normal text-[var(--c1-muted)]">{ea[1]}</span>
-        </div>
-      ) : null,
-      b: eb ? (
-        <div>
-          <span className="c1-mono text-xs">{eb[0]}/5</span>
-          <span className="mt-0.5 block text-xs font-normal text-[var(--c1-muted)]">{eb[1]}</span>
-        </div>
-      ) : null,
-      win: better(ea?.[0], eb?.[0]),
+      label: la?.label ?? lb?.label ?? k,
+      a: la ? <span className="text-xs font-normal text-[var(--c1-muted)]">{la.note}</span> : null,
+      b: lb ? <span className="text-xs font-normal text-[var(--c1-muted)]">{lb.note}</span> : null,
     };
   });
 
-  const cats = [...new Set([...ra.categories.map((c) => c.key), ...rb.categories.map((c) => c.key)])];
+  const catsA = displayCategories(ra);
+  const catsB = displayCategories(rb);
+  const cats = [...new Set([...catsA.map((c) => c.key), ...catsB.map((c) => c.key)])];
   const ratingRows: LedgerRow[] = cats.map((k) => {
-    const va = ra.categories.find((c) => c.key === k)?.value;
-    const vb = rb.categories.find((c) => c.key === k)?.value;
+    const va = catsA.find((c) => c.key === k)?.value;
+    const vb = catsB.find((c) => c.key === k)?.value;
     return {
       label: RATING_LABELS[k],
       a: va != null ? <span className="c1-mono">{va.toFixed(1)}</span> : null,
@@ -245,7 +223,7 @@ export default async function Concept1ComparePage({ params }: { params: Promise<
     };
   });
 
-  const verdict = shortVerdict([...basics, ...ratingRows, ...easeRows], a, b);
+  const verdict = shortVerdict([...basics, ...ratingRows]);
   const options = comparablePlaces().map((d) => ({ slug: d.slug, name: d.name }));
 
   return (
@@ -275,14 +253,14 @@ export default async function Concept1ComparePage({ params }: { params: Promise<
               Choose {a.name}
             </div>
             <p className="mt-1 text-sm leading-relaxed text-[var(--c1-ink)]">{verdict.a}</p>
-            <p className="mt-1 text-xs text-[var(--c1-muted)]">{a.summary}</p>
+            <p className="mt-1 text-xs text-[var(--c1-muted)]">{conceptSummary(a)}</p>
           </div>
           <div className="border-t border-[var(--c1-rule)] pt-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
             <div className="c1-mono text-[10px] uppercase tracking-widest text-[var(--c1-teal-ink)]">
               Choose {b.name}
             </div>
             <p className="mt-1 text-sm leading-relaxed text-[var(--c1-ink)]">{verdict.b}</p>
-            <p className="mt-1 text-xs text-[var(--c1-muted)]">{b.summary}</p>
+            <p className="mt-1 text-xs text-[var(--c1-muted)]">{conceptSummary(b)}</p>
           </div>
         </div>
 
@@ -294,7 +272,7 @@ export default async function Concept1ComparePage({ params }: { params: Promise<
       </header>
 
       <BroadsheetScorecard index="01" title="At a glance" nameA={a.name} nameB={b.name} rows={basics} />
-      <BroadsheetScorecard index="02" title="How easy is each trip?" nameA={a.name} nameB={b.name} rows={easeRows} />
+      <BroadsheetScorecard index="02" title="Practical logistics" nameA={a.name} nameB={b.name} rows={logisticsRows} />
       <BroadsheetScorecard index="03" title="Category ratings" nameA={a.name} nameB={b.name} rows={ratingRows} />
       <BroadsheetScorecard index="04" title="Who each city fits" nameA={a.name} nameB={b.name} rows={fitRows} />
       <BroadsheetScorecard index="05" title="Month by month" nameA={a.name} nameB={b.name} rows={monthRows} />
@@ -310,7 +288,7 @@ export default async function Concept1ComparePage({ params }: { params: Promise<
               className="border border-[var(--c1-rule)] bg-[var(--c1-surface)] p-4 hover:border-[var(--c1-accent)]"
             >
               <span className="c1-serif text-xl font-medium">{d.name} guide →</span>
-              <span className="mt-1 block text-xs text-[var(--c1-muted)]">{d.summary}</span>
+              <span className="mt-1 block text-xs text-[var(--c1-muted)]">{conceptSummary(d)}</span>
             </Link>
           ))}
         </div>

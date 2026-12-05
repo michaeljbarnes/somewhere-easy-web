@@ -5,8 +5,13 @@ import { summarize } from "@/lib/ratings";
 import { Money } from "@/components/Money";
 import { FlightCell } from "@/components/CompareTravel";
 import { C1DeskLayout } from "@/components/concepts/c1/C1Desk";
-import { C1Pips } from "@/components/concepts/c1/C1Visuals";
-import { conceptComparePath, conceptGuidePath, easeWord, midDailyTotal } from "@/components/concepts/shared";
+import {
+  bookAheadCount,
+  conceptComparePath,
+  conceptGuidePath,
+  conceptSummary,
+  midDailyTotal,
+} from "@/components/concepts/shared";
 
 export const metadata: Metadata = {
   title: "The Dispatch (Concept 1) — Somewhere Easy",
@@ -26,8 +31,8 @@ export default function Concept1Home() {
       sectionLabel="Front page"
       starters={[
         "Rome vs London for a first 4-day trip from the US",
-        "Where in Europe is easiest to visit in October?",
-        "Which city is better with young kids: Rome or London?",
+        "Plan a calm October week in Europe and tell me what to book first",
+        "Which city works better with young kids: Rome or London?",
       ]}
     >
       {/* Editorial Front-Page Lead (No giant stock photo or empty search bar) */}
@@ -35,14 +40,14 @@ export default function Concept1Home() {
         <div className="c1-mono flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-wider text-[var(--c1-muted)]">
           <span className="text-[var(--c1-accent)]">Vol. 01 · Sample Edition</span>
           <span aria-hidden>·</span>
-          <span>Calm planning for US &amp; world travelers</span>
+          <span>Planning made effortless · US &amp; world travelers</span>
         </div>
         <h1 className="c1-serif text-4xl font-normal leading-[1.08] text-[var(--c1-ink)] sm:text-5xl">
-          Know how easy the trip is before you book a flight.
+          Fewer decisions, clearer answers — before you book.
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-[var(--c1-muted)] sm:text-lg">
-          Structured destination almanacs built around clear trade-offs: best months, daily budgets, honest friction,
-          and a calm planner waiting in the margin whenever you want help deciding.
+          Concise destination almanacs built to take the hassle out of trip planning: best months, realistic budgets,
+          what to reserve early, and a calm planner in the margin ready to build the itinerary for you.
         </p>
 
         {/* Direct index jumps */}
@@ -111,15 +116,16 @@ export default function Concept1Home() {
                     </div>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-[var(--c1-ink)]">{d.summary}</p>
+                  <p className="text-sm leading-relaxed text-[var(--c1-ink)]">{conceptSummary(d)}</p>
 
                   {/* Structured ledger strip */}
                   <dl className="grid grid-cols-2 gap-3 border-t border-[var(--c1-rule)] pt-3 text-xs">
                     <div>
-                      <dt className="c1-mono text-[10px] uppercase tracking-wider text-[var(--c1-muted)]">Ease</dt>
-                      <dd className="mt-1 flex items-center gap-2 font-medium">
-                        {d.ease && <C1Pips value={d.ease.overall} />}
-                        <span>{d.ease ? easeWord(d.ease.overall) : "—"}</span>
+                      <dt className="c1-mono text-[10px] uppercase tracking-wider text-[var(--c1-muted)]">
+                        Book ahead
+                      </dt>
+                      <dd className="mt-1 font-medium text-[var(--c1-ink)]">
+                        {bookAheadCount(d)} timed sights · {d.daysNeeded ?? "3–5"} days
                       </dd>
                     </div>
                     <div>
@@ -205,7 +211,7 @@ export default function Concept1Home() {
                 Pick London for
               </span>
               <p className="mt-1 text-[var(--c1-muted)]">
-                Higher ease (4/5), English language, shorter East Coast flights, and free world-class museums.
+                Shorter East Coast flights, free world-class museums, West End theatre, and contactless Tube transit.
               </p>
             </div>
           </div>
@@ -228,7 +234,7 @@ export default function Concept1Home() {
               <span className="c1-serif text-xl font-medium text-[var(--c1-ink)] group-hover:text-[var(--c1-accent)]">
                 {c.name}
               </span>
-              <span className="text-sm text-[var(--c1-muted)]">{c.summary}</span>
+              <span className="text-sm text-[var(--c1-muted)]">{conceptSummary(c)}</span>
               <span className="c1-mono text-xs text-[var(--c1-accent)]">Open →</span>
             </Link>
           ))}

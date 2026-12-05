@@ -10,8 +10,18 @@ import { airportByCode, driveTime, flightTime, formatHours, HOME_AIRPORTS } from
 import { CURRENCIES } from "@/lib/currency";
 import { usePrefs } from "@/components/Prefs";
 import { Money } from "@/components/Money";
-import { C3EaseCompass, C3NeighborhoodMap } from "./C3AtlasVisuals";
-import { conceptComparePath, conceptGuidePath, conceptSignupPath, cToF, currencySym, easeItems, midDailyTotal } from "../shared";
+import { C3ExperienceProfile, C3NeighborhoodMap } from "./C3AtlasVisuals";
+import {
+  bookAheadCount,
+  conceptComparePath,
+  conceptGuidePath,
+  conceptSignupPath,
+  cToF,
+  currencySym,
+  displayCategories,
+  midDailyTotal,
+  tripLogistics,
+} from "../shared";
 
 export function C3FolioMetrics({
   d,
@@ -74,9 +84,9 @@ export function C3FolioMetrics({
         </div>
 
         <div className="rounded-xl border border-[var(--c3-border)] bg-[var(--c3-surface)] p-3.5">
-          <div className="c3-mono text-[10px] uppercase tracking-wider text-[var(--c3-muted)]">Ease score</div>
-          <div className="c3-serif mt-1 text-lg font-medium tabular-nums">{d.ease?.overall ?? "—"}/5</div>
-          <div className="mt-0.5 text-xs text-[var(--c3-muted)]">Walkability {d.gettingAround?.walkability ?? "—"}/5</div>
+          <div className="c3-mono text-[10px] uppercase tracking-wider text-[var(--c3-muted)]">Book ahead</div>
+          <div className="c3-serif mt-1 text-lg font-medium tabular-nums">{bookAheadCount(d)} sights</div>
+          <div className="mt-0.5 text-xs text-[var(--c3-muted)]">Timed entry needed</div>
         </div>
       </div>
 
@@ -115,7 +125,7 @@ export function C3FolioMetrics({
         </label>
       </div>
 
-      {open && ratings.categories.length > 0 && (
+      {open && displayCategories(ratings).length > 0 && (
         <div className="rounded-xl border border-[var(--c3-border)] bg-[var(--c3-surface)] p-4">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="c3-serif text-lg font-medium">Category ratings</h2>
@@ -124,7 +134,7 @@ export function C3FolioMetrics({
             </span>
           </div>
           <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
-            {ratings.categories.map((c) => (
+            {displayCategories(ratings).map((c) => (
               <li key={c.key} className="flex items-center gap-3 text-xs">
                 <span className="w-28 shrink-0 text-[var(--c3-muted)]">{RATING_LABELS[c.key]}</span>
                 <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--c3-well)]">
@@ -147,7 +157,7 @@ export function C3TabBody({ tab, d, ratings }: { tab: TabKey; d: Destination; ra
   const sym = currencySym(d.currency);
 
   if (tab === "") {
-    const items = easeItems(d);
+    const logistics = tripLogistics(d);
     const musts = placesFor(d.slug).filter((p) => p.tier === "must-see").slice(0, 6);
     const bookNow = placesFor(d.slug).filter((p) => p.bookAhead);
 
@@ -159,9 +169,9 @@ export function C3TabBody({ tab, d, ratings }: { tab: TabKey; d: Destination; ra
           </div>
         )}
 
-        {/* Spatial Ease Compass + 6 Dimensions */}
+        {/* Experience Profile + Factual Trip Logistics */}
         <section className="grid gap-5 lg:grid-cols-[310px_1fr] lg:items-start">
-          <C3EaseCompass primary={d} />
+          <C3ExperienceProfile primary={d} />
           <div className="space-y-4">
             <div className="rounded-xl border border-[var(--c3-border)] bg-[var(--c3-surface)] p-5">
               <h2 className="c3-serif text-xl font-medium">Why {d.name} earns the flight</h2>
@@ -181,7 +191,7 @@ export function C3TabBody({ tab, d, ratings }: { tab: TabKey; d: Destination; ra
                 ))}
                 {d.notFor.map((t) => (
                   <span key={t} className="rounded-full bg-[var(--c3-brass-soft)] px-2.5 py-0.5 text-xs text-[var(--c3-brass)]">
-                    Harder: {TRAVELER_TYPE_LABELS[t]}
+                    Plan ahead: {TRAVELER_TYPE_LABELS[t]}
                   </span>
                 ))}
               </div>
@@ -189,17 +199,10 @@ export function C3TabBody({ tab, d, ratings }: { tab: TabKey; d: Destination; ra
             </div>
 
             <div className="grid gap-2.5 sm:grid-cols-2">
-              {items.map((item) => (
+              {logistics.map((item) => (
                 <div key={item.key} className="rounded-xl border border-[var(--c3-border)] bg-[var(--c3-surface)] p-3.5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-xs font-semibold text-[var(--c3-ink)]">{item.label}</span>
-                    <span
-                      className={`c3-mono text-xs font-semibold ${
-                        item.score <= 2 ? "text-[var(--c3-brass)]" : "text-[var(--c3-accent)]"
-                      }`}
-                    >
-                      {item.score}/5
-                    </span>
+                  <div className="c3-mono text-[11px] uppercase tracking-wider text-[var(--c3-accent)]">
+                    {item.label}
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-[var(--c3-muted)]">{item.note}</p>
                 </div>

@@ -83,7 +83,8 @@ export function C1Shell({ children }: { children: React.ReactNode }) {
           <div className="space-y-1.5">
             <div className="c1-serif text-lg text-[var(--c1-ink)]">Somewhere Easy</div>
             <p className="text-xs leading-relaxed">
-              Calm, structured travel guides built around one question: how easy is this trip, and for whom.
+              Calm, structured travel guides built to take the hassle out of planning and booking — clear answers first,
+              planner in the margin.
             </p>
           </div>
           <div className="space-y-1.5 text-xs">

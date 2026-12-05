@@ -28,14 +28,14 @@ export function C2LensBar({ localCurrency, compact = false }: { localCurrency?: 
 
   return (
     <section
-      aria-label="Calibrate this page to your trip"
+      aria-label="Set your trip brief filters"
       className="rounded-2xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-4 shadow-xs"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="inline-block h-2 w-2 rounded-full bg-[var(--c2-accent)]" aria-hidden />
           <span className="text-xs font-semibold uppercase tracking-wider text-[var(--c2-accent-ink)]">
-            Your trip lens
+            Your trip profile
           </span>
           <span className="text-xs text-[var(--c2-muted)]">
             {TRAVELER_TYPE_LABELS[traveler]} · {month !== null ? MONTH_NAMES[month] : "Any month"}
@@ -202,7 +202,7 @@ export function C2Shell({ children }: { children: React.ReactNode }) {
             </span>
             <span className="min-w-0 leading-tight">
               <span className="block text-sm font-semibold text-[var(--c2-ink)] sm:text-base">Somewhere Easy</span>
-              <span className="hidden text-[11px] text-[var(--c2-muted)] min-[380px]:block">The Calibrator</span>
+              <span className="hidden text-[11px] text-[var(--c2-muted)] min-[380px]:block">The Trip Brief</span>
             </span>
           </Link>
 
@@ -251,8 +251,8 @@ export function C2Shell({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-[var(--c2-border)] bg-[var(--c2-surface)]">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-xs text-[var(--c2-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            Somewhere Easy adapts calm, structured travel data to who is going and when. Verify official entry rules
-            before flying.
+            Somewhere Easy trims each guide to your trip profile and passes your brief straight to the planner so
+            planning and booking take far less work. Verify official entry rules before flying.
           </p>
           <p>Some trips are sold by Riva, our sister travel agency — always disclosed when quoted.</p>
         </div>

@@ -8,43 +8,58 @@ import { bestMonths, isFullGuide } from "@/lib/content";
 import { summarize } from "@/lib/ratings";
 import { airportByCode, flightTime, formatHours } from "@/lib/geo";
 import { usePrefs } from "@/components/Prefs";
-import { conceptComparePath, conceptGuidePath, currencySym, easeItems } from "../shared";
+import {
+  bookAheadCount,
+  conceptComparePath,
+  conceptGuidePath,
+  conceptSummary,
+  currencySym,
+  experienceAxes,
+  midDailyTotal,
+} from "../shared";
 
 /**
- * Custom 6-axis Hexagonal Ease Compass (single city or dual comparison overlay).
+ * Custom multi-axis Destination Experience Profile (single city or dual comparison overlay)
+ * built purely from editorial & traveler ratings (Atmosphere, Sights, Food, Value, Safety, Weather).
+ * In comparison mode, plots the axes scored by both destinations so both overlays always draw cleanly.
  */
-export function C3EaseCompass({
+export function C3ExperienceProfile({
   primary,
   secondary,
 }: {
   primary: Destination;
   secondary?: Destination;
 }) {
-  const axes = easeItems(primary);
-  if (axes.length < 6) return null;
+  const primaryAll = experienceAxes(primary);
+  const secondaryAll = secondary ? experienceAxes(secondary) : [];
+  const secMap = new Map(secondaryAll.map((a) => [a.key, a]));
+  const axes = secondary ? primaryAll.filter((a) => secMap.has(a.key)) : primaryAll;
+  const secAxes = secondary ? axes.map((a) => secMap.get(a.key)!) : [];
+  if (axes.length < 3) return null;
+
+  const count = axes.length;
   const cx = 140;
   const cy = 122;
   const maxR = 72;
 
   const pt = (idx: number, val: number) => {
-    const angle = (-90 + idx * 60) * (Math.PI / 180);
+    const angle = (-90 + idx * (360 / count)) * (Math.PI / 180);
     const r = (val / 5) * maxR;
     return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r];
   };
 
-  const polyFor = (d: Destination) => {
-    const list = easeItems(d);
-    if (list.length < 6) return "";
-    return list.map((item, i) => pt(i, item.score).map((n) => n.toFixed(1)).join(",")).join(" ");
-  };
+  const polyPoints = (list: typeof axes) =>
+    list.map((item, i) => pt(i, item.score).map((n) => n.toFixed(1)).join(",")).join(" ");
 
-  const secItems = secondary ? easeItems(secondary) : [];
+  const primaryRating = summarize(primary).overall;
 
   return (
     <figure className="rounded-xl border border-[var(--c3-border)] bg-[var(--c3-surface)] p-4">
       <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
         <figcaption className="c3-mono text-[11px] uppercase tracking-wider text-[var(--c3-muted)]">
-          {secondary ? "Ease compass · Overlay" : `Ease compass · ${primary.ease?.overall}/5 overall`}
+          {secondary
+            ? "Experience profile · Overlay"
+            : `Experience profile · ${primaryRating?.toFixed(1) ?? "—"}/5 overall`}
         </figcaption>
         {secondary && (
           <div className="c3-mono flex items-center gap-3 text-[10px]">
@@ -63,15 +78,15 @@ export function C3EaseCompass({
         role="img"
         aria-label={
           secondary
-            ? `Ease compass comparing ${primary.name} and ${secondary.name} across 6 dimensions`
-            : `Ease compass for ${primary.name} across 6 dimensions`
+            ? `Experience profile comparing ${primary.name} and ${secondary.name} across ${count} rating dimensions`
+            : `Experience profile for ${primary.name} across ${count} rating dimensions`
         }
       >
         {/* Concentric rings */}
         {[1, 2, 3, 4, 5].map((ring) => (
           <polygon
             key={ring}
-            points={Array.from({ length: 6 }, (_, i) => pt(i, ring).map((n) => n.toFixed(1)).join(",")).join(" ")}
+            points={Array.from({ length: count }, (_, i) => pt(i, ring).map((n) => n.toFixed(1)).join(",")).join(" ")}
             fill="none"
             stroke="var(--c3-border)"
             strokeWidth={ring === 5 ? "1.2" : "0.75"}
@@ -94,7 +109,7 @@ export function C3EaseCompass({
                 fill="var(--c3-muted)"
                 className="c3-mono"
               >
-                {item.label === "Getting around" ? "Transit" : item.label}
+                {item.label}
               </text>
             </g>
           );
@@ -102,7 +117,7 @@ export function C3EaseCompass({
 
         {/* Primary polygon */}
         <polygon
-          points={polyFor(primary)}
+          points={polyPoints(axes)}
           fill={secondary ? "var(--c3-brass)" : "var(--c3-accent)"}
           fillOpacity="0.18"
           stroke={secondary ? "var(--c3-brass)" : "var(--c3-accent)"}
@@ -110,9 +125,9 @@ export function C3EaseCompass({
         />
 
         {/* Secondary polygon for comparison */}
-        {secondary && secItems.length === 6 && (
+        {secondary && secAxes.length === count && (
           <polygon
-            points={polyFor(secondary)}
+            points={polyPoints(secAxes)}
             fill="var(--c3-accent)"
             fillOpacity="0.18"
             stroke="var(--c3-accent)"
@@ -125,14 +140,31 @@ export function C3EaseCompass({
           const [px, py] = pt(i, item.score);
           return (
             <circle
-              key={item.key}
+              key={`p-${item.key}`}
               cx={px}
               cy={py}
               r="3.2"
               fill={secondary ? "var(--c3-brass)" : "var(--c3-accent)"}
+              stroke="var(--c3-surface)"
+              strokeWidth="1.2"
             />
           );
         })}
+        {secondary &&
+          secAxes.map((item, i) => {
+            const [px, py] = pt(i, item.score);
+            return (
+              <circle
+                key={`s-${item.key}`}
+                cx={px}
+                cy={py}
+                r="3.2"
+                fill="var(--c3-accent)"
+                stroke="var(--c3-surface)"
+                strokeWidth="1.2"
+              />
+            );
+          })}
       </svg>
     </figure>
   );
@@ -309,14 +341,20 @@ export function C3EuropeAtlas({ places }: { places: Destination[] }) {
 
         <div>
           <h2 className="c3-serif text-3xl font-medium text-[var(--c3-ink)]">{active.name}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{active.summary}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{conceptSummary(active)}</p>
         </div>
 
         <dl className="grid grid-cols-2 gap-3 border-y border-[var(--c3-border)] py-3 text-xs">
           <div>
-            <dt className="c3-mono uppercase tracking-wider text-[var(--c3-muted)]">Ease</dt>
+            <dt className="c3-mono uppercase tracking-wider text-[var(--c3-muted)]">
+              {isFullGuide(active) ? "Book ahead" : "Guide status"}
+            </dt>
             <dd className="mt-0.5 text-sm font-semibold text-[var(--c3-ink)]">
-              {active.ease?.overall ?? active.expertReviews?.[0]?.scores.ease ?? "—"}/5
+              {isFullGuide(active)
+                ? `${bookAheadCount(active)} timed sights`
+                : midDailyTotal(active)
+                  ? `${currencySym(active.currency)}${midDailyTotal(active)}/day`
+                  : "Summary preview"}
             </dd>
           </div>
           <div>

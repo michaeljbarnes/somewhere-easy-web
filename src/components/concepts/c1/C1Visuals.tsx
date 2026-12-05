@@ -110,10 +110,10 @@ export function C1ClimateStrip({ months }: { months: MonthInfo[] }) {
 /** Editorial rail corridor schematic for the Italy hub. */
 export function C1ItalyCorridor() {
   const stops = [
-    { name: "Venice", note: "4.3 · Ease 3/5", x: 75, kind: "preview" },
-    { name: "Florence", note: "4.5 · Ease 4/5", x: 225, kind: "preview" },
+    { name: "Venice", note: "4.3 · 3h 45m rail", x: 75, kind: "preview" },
+    { name: "Florence", note: "4.5 · 1h 30m rail", x: 225, kind: "preview" },
     { name: "Rome", note: "#1 · Full guide", x: 385, kind: "full" },
-    { name: "Amalfi Coast", note: "4.4 · Ease 2/5", x: 530, kind: "preview" },
+    { name: "Amalfi Coast", note: "4.4 · Train + ferry", x: 530, kind: "preview" },
   ] as const;
 
   return (

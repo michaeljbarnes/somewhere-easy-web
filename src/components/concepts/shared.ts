@@ -12,7 +12,7 @@ import {
 } from "@/lib/content";
 import { placePairs } from "@/lib/compare";
 import { convert, formatMoney } from "@/lib/currency";
-import { summarize } from "@/lib/ratings";
+import { summarize, type RatingSummary } from "@/lib/ratings";
 
 export type ConceptId = 1 | 2 | 3;
 
@@ -99,23 +99,63 @@ export function formatCoords(d: Destination): string {
   return `${lat} · ${lng}`;
 }
 
-export function easeWord(score: number): string {
-  if (score >= 4.5) return "Effortless";
-  if (score >= 4) return "Easy";
-  if (score >= 3) return "Moderate";
-  return "Takes planning";
+/**
+ * Concept-scoped blurbs that preserve live src/content untouched while removing
+ * legacy copy that described a destination itself as "easy" or "the easiest".
+ */
+const CONCEPT_SUMMARIES: Record<string, string> = {
+  italy:
+    "Art, food and coastline connected by fast rail. Most first trips pair Rome with Florence or Venice.",
+  london:
+    "English-speaking, direct flights from most US hubs, world-class free museums, and contactless Tube transit across one of Europe's great capitals.",
+  portugal:
+    "Mild coastal weather, strong value, and compact cities linked by fast trains — a welcoming first stop in Europe.",
+  "amalfi-coast":
+    "Cliffside towns, lemon groves, and ferry days along the sea — rewarding once transfers and hotel locations are arranged ahead.",
+};
+
+export function conceptSummary(d: Destination): string {
+  return CONCEPT_SUMMARIES[d.slug] ?? d.summary;
 }
 
-export function easeItems(d: Destination): { key: string; label: string; score: number; note: string }[] {
+/** Pure factual trip logistics (no numeric destination ease scores). */
+export function tripLogistics(d: Destination): { key: string; label: string; note: string }[] {
   if (!d.ease) return [];
   return [
-    { key: "arrival", label: "Arrival", score: d.ease.arrival[0], note: d.ease.arrival[1] },
-    { key: "gettingAround", label: "Getting around", score: d.ease.gettingAround[0], note: d.ease.gettingAround[1] },
-    { key: "language", label: "Language", score: d.ease.language[0], note: d.ease.language[1] },
-    { key: "safety", label: "Safety", score: d.ease.safety[0], note: d.ease.safety[1] },
-    { key: "accessibility", label: "Accessibility", score: d.ease.accessibility[0], note: d.ease.accessibility[1] },
-    { key: "planning", label: "Planning", score: d.ease.planning[0], note: d.ease.planning[1] },
+    { key: "arrival", label: "Airport arrival", note: d.ease.arrival[1] },
+    { key: "gettingAround", label: "Getting around", note: d.ease.gettingAround[1] },
+    { key: "planning", label: "Book ahead", note: d.ease.planning[1] },
+    { key: "language", label: "Language", note: d.ease.language[1] },
+    { key: "safety", label: "Street awareness", note: d.ease.safety[1] },
+    { key: "accessibility", label: "Accessibility", note: d.ease.accessibility[1] },
   ];
+}
+
+export function bookAheadCount(d: Destination): number {
+  return placesFor(d.slug).filter((p) => Boolean(p.bookAhead)).length;
+}
+
+/** Editorial + traveler rating categories excluding legacy "ease" scoring. */
+export function displayCategories(ratings: RatingSummary) {
+  return ratings.categories.filter((c) => c.key !== "ease");
+}
+
+const EXPERIENCE_AXIS_KEYS = [
+  { key: "atmosphere", label: "Atmosphere" },
+  { key: "thingsToDo", label: "Sights" },
+  { key: "food", label: "Food" },
+  { key: "value", label: "Value" },
+  { key: "safety", label: "Safety" },
+  { key: "weather", label: "Weather" },
+] as const;
+
+/** 6-axis Destination Experience Profile from published editorial & traveler ratings (no ease axis). */
+export function experienceAxes(d: Destination): { key: string; label: string; score: number }[] {
+  const cats = displayCategories(summarize(d));
+  return EXPERIENCE_AXIS_KEYS.map(({ key, label }) => {
+    const found = cats.find((c) => c.key === key);
+    return { key, label, score: found ? found.value : 0 };
+  }).filter((x) => x.score > 0);
 }
 
 /** Calm, factual 1–2 sentence answer derived purely from structured Destination fields. */
@@ -128,14 +168,14 @@ export function tabQuickAnswer(d: Destination, tab: TabKey): { lead: string; det
   switch (tab) {
     case "": {
       const r = summarize(d);
-      const easeTxt = d.ease ? `Ease ${d.ease.overall}/5 (${easeWord(d.ease.overall).toLowerCase()})` : "";
       const good = d.goodFor.slice(0, 3).map((t) => TRAVELER_TYPE_LABELS[t].toLowerCase()).join(", ");
-      const harder = d.notFor.length
-        ? ` Harder for ${d.notFor.map((t) => TRAVELER_TYPE_LABELS[t].toLowerCase()).join(", ")}.`
+      const bookTxt = bookAhead.length ? ` ${bookAhead.length} key sights need timed tickets ahead.` : "";
+      const note = d.notFor.length
+        ? ` Plan extra care for ${d.notFor.map((t) => TRAVELER_TYPE_LABELS[t].toLowerCase()).join(", ")}.`
         : "";
       return {
         lead: `${d.name} works best for ${d.daysNeeded ?? "3 to 5"} days in ${bestMonths(d)}.`,
-        detail: `${r.overall ? `Rated ${r.overall.toFixed(1)}/5 overall. ` : ""}${easeTxt ? `${easeTxt}. ` : ""}Best suited to ${good}.${harder}`,
+        detail: `${r.overall ? `Rated ${r.overall.toFixed(1)}/5 overall. ` : ""}Strong match for ${good}.${bookTxt}${note}`,
       };
     }
     case "when-to-go": {
@@ -264,21 +304,21 @@ export function tabStarters(d: Destination, tab: TabKey, traveler?: TravelerType
       ];
     case "getting-around":
       return [
-        `What is the easiest way from the airport to central ${d.name}?`,
+        `What is the simplest way from the airport to central ${d.name}?`,
         `Do I need a transit pass or should I walk in ${d.name}?`,
         `What entry rules apply for US travelers visiting ${d.name}?`,
       ];
     case "safety":
       return [
         `What practical safety or scam habits matter most in ${d.name}?`,
-        `How manageable is ${d.name} with limited mobility or a stroller?`,
+        `How should we plan ${d.name} with limited mobility or a stroller?`,
         `Explain the Level ${d.advisory?.level ?? 2} advisory for ${d.name} in plain English`,
       ];
     default:
       return [
-        `Plan ${d.daysNeeded ?? "3 to 4"} calm days in ${d.name}${who}${when}`,
-        `Is ${d.name} a good choice${who || " for a first trip abroad"}?`,
-        `What are the biggest mistakes first-time visitors make in ${d.name}?`,
+        `Build a ${d.daysNeeded ?? "3 to 4"}-day ${d.name} plan${who}${when} and tell me what to book first`,
+        `Which neighborhood and hotel area in ${d.name} fits best${who}?`,
+        `What booking deadlines should I lock in early for ${d.name}?`,
       ];
   }
 }
@@ -288,8 +328,8 @@ export function compareStarters(a: Destination, b: Destination, traveler?: Trave
   const when = monthIdx != null ? ` in ${MONTH_LONG[monthIdx]}` : "";
   return [
     `Help me pick between ${a.name} and ${b.name}${who}${when}`,
-    `Which is easier on a 4-day first trip from the US: ${a.name} or ${b.name}?`,
-    `Could we combine ${a.name} and ${b.name} in one 10-day trip?`,
+    `Which fits a 4-day first trip from the US better: ${a.name} or ${b.name}?`,
+    `Draft a calm 10-day itinerary combining ${a.name} and ${b.name}`,
   ];
 }
 
@@ -309,16 +349,16 @@ export function buildGroundedPreviewReply(slug: string, question: string, contex
     const rMid = midDailyTotal(rome);
     const lMid = midDailyTotal(london);
     lines.push(
-      `If ease is your top priority, London leads (${london.ease?.overall}/5 ease vs Rome's ${rome.ease?.overall}/5): shared language, direct flights from more US hubs, tap-to-pay Tube, and free major museums.`,
+      `Choose London for shorter East Coast flights, free major museums, theatre, and contactless Tube transit across the city. Peak window: ${bestMonths(london)}.`,
     );
     lines.push(
-      `Choose Rome if food, evening outdoor atmosphere, and lower daily costs matter more (sample mid budget ${rMid ? formatMoney(rMid, "EUR") : "220 EUR"}/day vs London's ${lMid ? formatMoney(lMid, "GBP") : "252 GBP"}/day). Rome shines in ${bestMonths(rome)}; London peaks in ${bestMonths(london)}.`,
+      `Choose Rome for lower daily budgets (sample mid budget ${rMid ? formatMoney(rMid, "EUR") : "220 EUR"}/day vs London's ${lMid ? formatMoney(lMid, "GBP") : "252 GBP"}/day), outdoor piazzas, and everyday food. Peak window: ${bestMonths(rome)}. Share your dates and I'll map the full booking checklist.`,
     );
     return lines.join("\n\n");
   }
 
   if (d.level === "country" || d.level === "world-region") {
-    lines.push(`${d.name}: ${d.summary}`);
+    lines.push(`${d.name}: ${conceptSummary(d)}`);
     if (d.whyGo.length) lines.push(`Highlights: ${d.whyGo.join("; ")}.`);
     if (d.advisory) lines.push(`US advisory: Level ${d.advisory.level} (${d.advisory.summary}).`);
     return lines.join("\n\n");
@@ -328,7 +368,7 @@ export function buildGroundedPreviewReply(slug: string, question: string, contex
     const best = bestMonths(d);
     const oct = d.months?.[9];
     const jul = d.months?.[6];
-    lines.push(`The easiest months for ${d.name} are ${best}.`);
+    lines.push(`The sweet-spot months for ${d.name} are ${best}.`);
     if (oct) {
       lines.push(`In October, expect highs near ${cToF(oct.highC)}°F (${oct.highC}°C), ${oct.rainDays} rain days, and crowds ${oct.crowds}/5${oct.note ? ` — ${oct.note}` : ""}.`);
     }
@@ -369,7 +409,7 @@ export function buildGroundedPreviewReply(slug: string, question: string, contex
   } else if (q.includes("airport") || q.includes("around") || q.includes("entry") || q.includes("safe") || q.includes("scam") || q.includes("mobility") || q.includes("stroller")) {
     if (d.gettingThere?.transfers[0]) {
       const t = d.gettingThere.transfers[0];
-      lines.push(`Easiest airport transfer: ${t.option} (${t.minutes} min, ${t.cost}).`);
+      lines.push(`Fastest standard airport transfer: ${t.option} (${t.minutes} min, ${t.cost}).`);
     }
     if (d.gettingAround) {
       lines.push(`${d.gettingAround.summary} ${d.gettingAround.car}`);
@@ -378,12 +418,12 @@ export function buildGroundedPreviewReply(slug: string, question: string, contex
       lines.push(`Accessibility note: ${d.practical.accessibility}`);
     }
   } else {
-    lines.push(`${d.name} takes ${d.daysNeeded ?? "3 to 4"} days and works best in ${bestMonths(d)}. ${d.summary}`);
+    lines.push(`${d.name} works well for ${d.daysNeeded ?? "3 to 4"} days in ${bestMonths(d)}. ${conceptSummary(d)}`);
     if (d.ease) {
-      lines.push(`Overall ease is ${d.ease.overall}/5. Planning note: ${d.ease.planning[1]}.`);
+      lines.push(`Booking priority: ${d.ease.planning[1]}. Tell me your dates and I'll assemble the itinerary and timed tickets.`);
     }
     if (d.notForNote) {
-      lines.push(`Worth knowing upfront: ${d.notForNote}`);
+      lines.push(`Worth planning around: ${d.notForNote}`);
     }
   }
 

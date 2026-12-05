@@ -3,8 +3,8 @@ import { destinations, isFullGuide } from "@/lib/content";
 import { C2HomeClient } from "@/components/concepts/c2/C2HomeClient";
 
 export const metadata: Metadata = {
-  title: "The Calibrator (Concept 2) — Somewhere Easy",
-  description: "Fit-first travel decision engine that adapts every page to who is going, when, and from where.",
+  title: "The Trip Brief (Concept 2) — Somewhere Easy",
+  description: "Adaptive trip-planning workspace that narrows every guide to your trip profile and passes your brief straight into the planner.",
 };
 
 export default function Concept2Home() {

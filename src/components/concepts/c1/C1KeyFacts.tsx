@@ -9,7 +9,7 @@ import { airportByCode, driveTime, flightTime, formatHours, HOME_AIRPORTS } from
 import { CURRENCIES } from "@/lib/currency";
 import { usePrefs } from "@/components/Prefs";
 import { Money } from "@/components/Money";
-import { midDailyTotal } from "../shared";
+import { displayCategories, midDailyTotal } from "../shared";
 
 interface Props {
   d: Destination;
@@ -122,7 +122,7 @@ export function C1KeyFacts({ d, ratings, bestMonthsLabel, continent, reviewsHref
       </div>
 
       {/* Expandable rating ledger */}
-      {open && ratings.categories.length > 0 && (
+      {open && displayCategories(ratings).length > 0 && (
         <div className="border border-[var(--c1-rule)] bg-[var(--c1-surface)] p-4">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--c1-rule)] pb-2">
             <h2 className="c1-serif text-lg font-medium">Category ratings</h2>
@@ -132,7 +132,7 @@ export function C1KeyFacts({ d, ratings, bestMonthsLabel, continent, reviewsHref
             </span>
           </div>
           <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
-            {ratings.categories.map((c) => (
+            {displayCategories(ratings).map((c) => (
               <li key={c.key} className="flex items-center gap-3 text-xs">
                 <span className="w-28 shrink-0 text-[var(--c1-muted)]">{RATING_LABELS[c.key]}</span>
                 <span className="h-1.5 flex-1 bg-[var(--c1-well)]">

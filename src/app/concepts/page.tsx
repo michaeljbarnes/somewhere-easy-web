@@ -3,7 +3,8 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Three Design Directions | Somewhere Easy",
-  description: "Three fundamentally different design concepts for Somewhere Easy: The Dispatch, The Calibrator, and The Atlas Folio.",
+  description:
+    "Three fundamentally different design concepts for Somewhere Easy: The Dispatch, The Trip Brief, and The Atlas Folio.",
 };
 
 const CONCEPTS = [
@@ -15,7 +16,7 @@ const CONCEPTS = [
     accentVar: "var(--gal-c1-accent)",
     surfaceVar: "var(--gal-c1-surface)",
     thesis:
-      "Travelers trust a guide that reads like a sharp, unhurried print almanac — and makes the planner sit quietly in the margin beside the facts.",
+      "Planning feels effortless when every page leads with the clear answer first — and a calm planner sits quietly in the margin ready to build the itinerary and handle booking details.",
     plannerModel: "Persistent right-margin reading desk on desktop; inline verdict prompt + bottom reading bar on mobile.",
     links: [
       { label: "Home", href: "/concepts/1" },
@@ -31,13 +32,13 @@ const CONCEPTS = [
   {
     id: 2,
     number: "02",
-    name: "The Calibrator",
-    subtitle: "Interactive Fit-First Decision Engine & Trip Brief",
+    name: "The Trip Brief",
+    subtitle: "Adaptive Planning Workspace & Shared Trip Brief",
     accentVar: "var(--gal-c2-accent)",
     surfaceVar: "var(--gal-c2-surface)",
     thesis:
-      "Ease isn't absolute — it depends on who is going, when, and from where; every page adapts live to your trip profile and carries that context straight into the planner.",
-    plannerModel: "Live Trip Lens + pinned neighborhoods/sights carried automatically into a brief-backed slide-over planner.",
+      "Tell us once who is traveling, when, and where you fly from — every guide trims down to what fits your trip, collects your pins into a live brief, and hands the whole plan to the planner.",
+    plannerModel: "Live Trip Profile + pinned neighborhoods/sights carried automatically into a brief-backed slide-over planner.",
     links: [
       { label: "Home", href: "/concepts/2" },
       { label: "Italy hub", href: "/concepts/2/guides/europe/italy" },
@@ -54,11 +55,11 @@ const CONCEPTS = [
     id: 3,
     number: "03",
     name: "The Atlas Folio",
-    subtitle: "Spatial Wayfinding & Decision-Card Journey",
+    subtitle: "Spatial Wayfinding & Five-Decision Journey",
     accentVar: "var(--gal-c3-accent)",
     surfaceVar: "var(--gal-c3-surface)",
     thesis:
-      "Planning a trip is a sequence of five concrete decisions — when, where to base yourself, what to book early, how much it costs, and whether it beats your backup — mapped clearly in space and time.",
+      "Getting somewhere easily means collapsing twenty open tabs into five concrete decisions — when, where to stay, what to book early, what it costs, and which city wins — with a concierge bar ready to assemble the plan.",
     plannerModel: "Direct command-style concierge input dock + full-focus folio modal tied to custom cartographic visuals.",
     links: [
       { label: "Home", href: "/concepts/3" },

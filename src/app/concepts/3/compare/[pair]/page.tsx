@@ -7,15 +7,19 @@ import { resolvePlacePair } from "@/lib/compare";
 import { summarize } from "@/lib/ratings";
 import { Money } from "@/components/Money";
 import { FlightCell } from "@/components/CompareTravel";
-import { C3EaseCompass } from "@/components/concepts/c3/C3AtlasVisuals";
+import { C3ExperienceProfile } from "@/components/concepts/c3/C3AtlasVisuals";
 import { C3ConciergeDock } from "@/components/concepts/c3/C3ConciergeDock";
 import {
+  bookAheadCount,
   compareStarters,
   conceptGuidePath,
+  conceptSummary,
   cToF,
+  displayCategories,
   generateConceptCompareParams,
   midDailyTotal,
   midDailyUsd,
+  tripLogistics,
 } from "@/components/concepts/shared";
 
 type Params = { pair: string };
@@ -30,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const [a, b] = r;
   return {
     title: `${a.name} vs ${b.name} — Atlas Folio`,
-    description: `Visual Ease Compass overlay and five-decision comparison of ${a.name} and ${b.name}.`,
+    description: `Visual Experience Profile overlay and five-decision comparison of ${a.name} and ${b.name}.`,
   };
 }
 
@@ -109,12 +113,6 @@ export default async function Concept3ComparePage({ params }: { params: Promise<
       b: rb.overall !== null ? <span className="c3-mono">{rb.overall.toFixed(1)}/5</span> : null,
       win: better(ra.overall, rb.overall),
     },
-    {
-      label: "Ease overall",
-      a: a.ease ? <span className="c3-mono">{a.ease.overall}/5</span> : null,
-      b: b.ease ? <span className="c3-mono">{b.ease.overall}/5</span> : null,
-      win: better(a.ease?.overall, b.ease?.overall),
-    },
     { label: "Best months", a: a.months ? bestMonths(a) : null, b: b.months ? bestMonths(b) : null },
     {
       label: "Mid budget / day",
@@ -124,12 +122,32 @@ export default async function Concept3ComparePage({ params }: { params: Promise<
     },
     { label: "Flight from you", a: <FlightCell to={a} />, b: <FlightCell to={b} /> },
     { label: "Days needed", a: a.daysNeeded ?? null, b: b.daysNeeded ?? null },
+    {
+      label: "Book ahead",
+      a: bookAheadCount(a) ? <span className="c3-mono text-xs">{bookAheadCount(a)} timed sights</span> : null,
+      b: bookAheadCount(b) ? <span className="c3-mono text-xs">{bookAheadCount(b)} timed sights</span> : null,
+    },
   ];
 
-  const cats = [...new Set([...ra.categories.map((c) => c.key), ...rb.categories.map((c) => c.key)])];
+  const logA = tripLogistics(a);
+  const logB = tripLogistics(b);
+  const logKeys = [...new Set([...logA.map((x) => x.key), ...logB.map((x) => x.key)])];
+  const logisticsRows = logKeys.map((k) => {
+    const la = logA.find((x) => x.key === k);
+    const lb = logB.find((x) => x.key === k);
+    return {
+      label: la?.label ?? lb?.label ?? k,
+      a: la ? <span className="text-xs font-normal text-[var(--c3-muted)]">{la.note}</span> : null,
+      b: lb ? <span className="text-xs font-normal text-[var(--c3-muted)]">{lb.note}</span> : null,
+    };
+  });
+
+  const catsA = displayCategories(ra);
+  const catsB = displayCategories(rb);
+  const cats = [...new Set([...catsA.map((c) => c.key), ...catsB.map((c) => c.key)])];
   const ratingRows = cats.map((k) => {
-    const va = ra.categories.find((c) => c.key === k)?.value;
-    const vb = rb.categories.find((c) => c.key === k)?.value;
+    const va = catsA.find((c) => c.key === k)?.value;
+    const vb = catsB.find((c) => c.key === k)?.value;
     return {
       label: RATING_LABELS[k],
       a: va != null ? <span className="c3-mono">{va.toFixed(1)}</span> : null,
@@ -170,14 +188,14 @@ export default async function Concept3ComparePage({ params }: { params: Promise<
         </h1>
       </header>
 
-      {/* Dual Ease Compass Overlay + Decision Summary */}
+      {/* Dual Experience Profile Overlay + Decision Summary */}
       <section className="grid gap-5 lg:grid-cols-[320px_1fr] lg:items-center">
-        <C3EaseCompass primary={a} secondary={b} />
+        <C3ExperienceProfile primary={a} secondary={b} />
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-[var(--c3-brass)]/40 bg-[var(--c3-surface)] p-5">
             <div className="c3-mono text-[10px] uppercase tracking-widest text-[var(--c3-brass)]">Pick {a.name}</div>
             <h2 className="c3-serif mt-1 text-2xl font-medium">{a.name}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{a.summary}</p>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{conceptSummary(a)}</p>
             <Link
               href={conceptGuidePath(3, a)}
               className="mt-4 inline-block text-xs font-medium text-[var(--c3-accent)] underline"
@@ -188,7 +206,7 @@ export default async function Concept3ComparePage({ params }: { params: Promise<
           <div className="rounded-xl border border-[var(--c3-accent)]/40 bg-[var(--c3-surface)] p-5">
             <div className="c3-mono text-[10px] uppercase tracking-widest text-[var(--c3-accent)]">Pick {b.name}</div>
             <h2 className="c3-serif mt-1 text-2xl font-medium">{b.name}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{b.summary}</p>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--c3-muted)]">{conceptSummary(b)}</p>
             <Link
               href={conceptGuidePath(3, b)}
               className="mt-4 inline-block text-xs font-medium text-[var(--c3-accent)] underline"
@@ -200,9 +218,10 @@ export default async function Concept3ComparePage({ params }: { params: Promise<
       </section>
 
       <FolioCompareCard step="01" title="Core trade-offs" nameA={a.name} nameB={b.name} rows={basics} />
-      <FolioCompareCard step="02" title="Category ratings" nameA={a.name} nameB={b.name} rows={ratingRows} />
-      <FolioCompareCard step="03" title="Who each city suits" nameA={a.name} nameB={b.name} rows={fitRows} />
-      <FolioCompareCard step="04" title="Month by month" nameA={a.name} nameB={b.name} rows={monthRows} />
+      <FolioCompareCard step="02" title="Practical logistics" nameA={a.name} nameB={b.name} rows={logisticsRows} />
+      <FolioCompareCard step="03" title="Category ratings" nameA={a.name} nameB={b.name} rows={ratingRows} />
+      <FolioCompareCard step="04" title="Who each city suits" nameA={a.name} nameB={b.name} rows={fitRows} />
+      <FolioCompareCard step="05" title="Month by month" nameA={a.name} nameB={b.name} rows={monthRows} />
 
       <C3ConciergeDock
         destinationSlug={a.slug}

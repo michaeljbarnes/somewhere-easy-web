@@ -10,7 +10,18 @@ import { airportByCode, driveTime, flightTime, formatHours } from "@/lib/geo";
 import { usePrefs } from "@/components/Prefs";
 import { Money } from "@/components/Money";
 import { useC2Brief } from "./C2BriefContext";
-import { conceptComparePath, conceptGuidePath, conceptSignupPath, cToF, currencySym, easeItems, midDailyTotal } from "../shared";
+import {
+  bookAheadCount,
+  conceptComparePath,
+  conceptGuidePath,
+  conceptSignupPath,
+  conceptSummary,
+  cToF,
+  currencySym,
+  displayCategories,
+  midDailyTotal,
+  tripLogistics,
+} from "../shared";
 
 export function C2Meter({ value, tone = "accent" }: { value: number; tone?: "accent" | "amber" | "alert" }) {
   const fill =
@@ -72,8 +83,8 @@ export function C2PersonalVerdict({
   const headline =
     tone === "amber"
       ? fit <= 2
-        ? `${d.name} takes extra work for ${TRAVELER_TYPE_LABELS[traveler].toLowerCase()}.`
-        : `${MONTH_LONG[month!]} is a tougher month for ${d.name}.`
+        ? `${d.name} takes extra planning for ${TRAVELER_TYPE_LABELS[traveler].toLowerCase()}.`
+        : `${MONTH_LONG[month!]} is a busier, hotter window for ${d.name}.`
       : `${d.name} is a strong match for ${TRAVELER_TYPE_LABELS[traveler].toLowerCase()}${month !== null ? ` in ${MONTH_LONG[month]}` : ""}.`;
 
   const guidance =
@@ -83,7 +94,7 @@ export function C2PersonalVerdict({
         ? `${cToF(monthData.highC)}°F highs, crowds ${monthData.crowds}/5${monthData.note ? ` — ${monthData.note}` : ""}. Consider ${bestMonths(d)} instead.`
         : bestHood
           ? `Base yourself in ${bestHood.name} (${bestHood.pros.toLowerCase()}). Plan ${d.daysNeeded ?? "3 to 4"} days.`
-          : d.summary;
+          : conceptSummary(d);
 
   return (
     <div className="space-y-4">
@@ -167,9 +178,9 @@ export function C2PersonalVerdict({
         </button>
 
         <div className="rounded-2xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-3.5">
-          <div className="text-[11px] font-medium text-[var(--c2-muted)]">Ease score</div>
-          <div className="mt-1 text-xl font-bold tabular-nums">{d.ease?.overall ?? "—"}/5</div>
-          <div className="mt-0.5 text-xs text-[var(--c2-muted)]">Arrival to transit</div>
+          <div className="text-[11px] font-medium text-[var(--c2-muted)]">Book ahead</div>
+          <div className="mt-1 text-xl font-bold tabular-nums">{bookAheadCount(d)} sights</div>
+          <div className="mt-0.5 text-xs text-[var(--c2-muted)]">Timed entry needed</div>
         </div>
 
         <div className="rounded-2xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-3.5">
@@ -197,7 +208,7 @@ export function C2PersonalVerdict({
         </div>
       </div>
 
-      {breakdownOpen && ratings.categories.length > 0 && (
+      {breakdownOpen && displayCategories(ratings).length > 0 && (
         <div className="rounded-2xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-4">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-base font-semibold">Category breakdown</h2>
@@ -206,7 +217,7 @@ export function C2PersonalVerdict({
             </span>
           </div>
           <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
-            {ratings.categories.map((c) => (
+            {displayCategories(ratings).map((c) => (
               <li key={c.key} className="flex items-center gap-3 text-xs">
                 <span className="w-28 shrink-0 text-[var(--c2-muted)]">{RATING_LABELS[c.key]}</span>
                 <span className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--c2-well)]">
@@ -225,7 +236,7 @@ export function C2PersonalVerdict({
   );
 }
 
-/** Interactive tabs tuned to Concept 2's Calibrator model. */
+/** Interactive tabs tuned to Concept 2's Trip Brief model. */
 export function C2TabContent({ tab, d, ratings }: { tab: TabKey; d: Destination; ratings: RatingSummary }) {
   const { traveler, month, setMonth, togglePin, isPinned, openDrawer } = useC2Brief();
   const [sightFilter, setSightFilter] = useState<"all" | "must-see" | "book" | "kids" | "stepFree" | "rainy" | "free">("all");
@@ -233,7 +244,7 @@ export function C2TabContent({ tab, d, ratings }: { tab: TabKey; d: Destination;
   const sym = currencySym(d.currency);
 
   if (tab === "") {
-    const items = easeItems(d);
+    const logistics = tripLogistics(d);
     const musts = placesFor(d.slug).filter((p) => p.tier === "must-see").slice(0, 6);
     const matchingHoods = (d.neighborhoods ?? []).filter((n) => n.bestFor.includes(traveler));
     return (
@@ -244,18 +255,31 @@ export function C2TabContent({ tab, d, ratings }: { tab: TabKey; d: Destination;
           </div>
         )}
 
-        {/* Ease Matrix */}
-        {items.length > 0 && (
+        {/* Practical Logistics — What to know & what the planner handles */}
+        {logistics.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold">Ease breakdown</h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-xl font-semibold">Planning essentials</h2>
+              <button
+                type="button"
+                onClick={() =>
+                  openDrawer(
+                    { slug: d.slug, name: d.name },
+                    `Turn these ${d.name} logistics and advance bookings into a step-by-step checklist for ${TRAVELER_TYPE_LABELS[traveler].toLowerCase()}.`,
+                  )
+                }
+                className="text-xs font-semibold text-[var(--c2-accent)] underline"
+              >
+                Turn into a checklist in chat →
+              </button>
+            </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {items.map((item) => (
+              {logistics.map((item) => (
                 <div key={item.key} className="rounded-2xl border border-[var(--c2-border)] bg-[var(--c2-surface)] p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold">{item.label}</span>
-                    <C2Meter value={item.score} tone={item.score <= 2 ? "amber" : "accent"} />
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--c2-accent-ink)]">
+                    {item.label}
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--c2-muted)]">{item.note}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--c2-ink)]">{item.note}</p>
                 </div>
               ))}
             </div>
@@ -366,7 +390,8 @@ export function C2TabContent({ tab, d, ratings }: { tab: TabKey; d: Destination;
           <div>
             <h2 className="text-lg font-semibold">Deciding between {d.name} and {d.slug === "rome" ? "London" : "Rome"}?</h2>
             <p className="text-sm text-[var(--c2-muted)]">
-              Run your {TRAVELER_TYPE_LABELS[traveler].toLowerCase()} lens side by side across ease, weather, and budget.
+              Compare your {TRAVELER_TYPE_LABELS[traveler].toLowerCase()} profile side by side across weather, daily
+              budget, and booking logistics.
             </p>
           </div>
           <Link

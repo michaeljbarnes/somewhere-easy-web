@@ -59,7 +59,7 @@ export function C2PlannerDrawer() {
   const starters = isCompare
     ? [
         `Settle ${drawerDestination.name} for ${TRAVELER_TYPE_LABELS[traveler].toLowerCase()}${month !== null ? ` in ${MONTH_LONG[month]}` : ""}`,
-        `Which city is easier on a 5-day first trip from ${airport}?`,
+        `Which fits a 5-day first trip from ${airport} better — and what should we book first?`,
         `Compare realistic mid-range budgets for ${drawerDestination.name}`,
       ]
     : isCountry
@@ -86,7 +86,7 @@ export function C2PlannerDrawer() {
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2 text-[11px] font-medium text-[var(--c2-mint-light)]">
-                <span>Your calibrated brief</span>
+                <span>Your trip brief</span>
                 {pins.length > 0 && (
                   <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] text-white">
                     {pins.length} pinned
@@ -203,7 +203,7 @@ export function C2PlannerDrawer() {
                 <div className="space-y-4">
                   <div className="rounded-2xl border border-[var(--c2-accent)]/30 bg-[var(--c2-accent-soft)]/50 p-4">
                     <div className="text-xs font-semibold uppercase tracking-wider text-[var(--c2-accent-ink)]">
-                      Your calibrated brief is ready to save
+                      Your trip brief is ready to save
                     </div>
                     <h3 className="c2-editorial mt-1 text-2xl text-[var(--c2-ink)]">
                       Keep planning with a free account

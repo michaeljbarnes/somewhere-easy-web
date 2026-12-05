@@ -18,7 +18,7 @@ interface Props {
 /**
  * Concept 3's signature Direct Concierge Input Bar:
  * Instead of an opaque "Chat" button, a serene command-style input bar sits at the bottom center
- * so a reader can type or click a guided decision question with zero friction.
+ * so a reader can ask the planner to build an itinerary, narrow choices, or list bookings directly.
  */
 export function C3ConciergeDock({ destinationSlug, destinationName, stepTitle, starters, visitedSteps = [] }: Props) {
   const [modalState, setModalState] = useState<"closed" | "open">("closed");

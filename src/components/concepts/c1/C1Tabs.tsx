@@ -5,7 +5,15 @@ import { getDestination, MONTH_LONG, MONTH_NAMES, placeById, placesFor } from "@
 import type { RatingSummary } from "@/lib/ratings";
 import { comparablePlaces } from "@/lib/compare";
 import { Money } from "@/components/Money";
-import { conceptComparePath, conceptGuidePath, conceptSignupPath, cToF, currencySym, easeItems } from "../shared";
+import {
+  conceptComparePath,
+  conceptGuidePath,
+  conceptSignupPath,
+  cToF,
+  currencySym,
+  displayCategories,
+  tripLogistics,
+} from "../shared";
 import { C1ClimateStrip, C1Pips } from "./C1Visuals";
 
 function SectionRule({ index, title, children }: { index: string; title: string; children: React.ReactNode }) {
@@ -83,7 +91,7 @@ function PlaceDossier({ p, sym }: { p: Place; sym: string }) {
 function Overview({ d }: { d: Destination }) {
   const mustSees = placesFor(d.slug).filter((p) => p.tier === "must-see").slice(0, 6);
   const sym = currencySym(d.currency);
-  const items = easeItems(d);
+  const logistics = tripLogistics(d);
   const others = comparablePlaces()
     .filter((x) => x.slug !== d.slug)
     .slice(0, 4);
@@ -109,7 +117,7 @@ function Overview({ d }: { d: Destination }) {
           <div className="space-y-4 border border-[var(--c1-rule)] bg-[var(--c1-surface)] p-4 md:col-span-2">
             <div>
               <h3 className="c1-mono text-[11px] font-medium uppercase tracking-wider text-[var(--c1-teal-ink)]">
-                Works effortlessly for
+                Best suited to
               </h3>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {d.goodFor.map((t) => (
@@ -122,7 +130,7 @@ function Overview({ d }: { d: Destination }) {
             {d.notFor.length > 0 && (
               <div className="border-t border-[var(--c1-rule)] pt-3">
                 <h3 className="c1-mono text-[11px] font-medium uppercase tracking-wider text-[var(--c1-accent-ink)]">
-                  Takes extra care for
+                  Worth planning around
                 </h3>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {d.notFor.map((t) => (
@@ -138,17 +146,13 @@ function Overview({ d }: { d: Destination }) {
         </div>
       </SectionRule>
 
-      {/* 02 Ease Ledger */}
-      {items.length > 0 && (
-        <SectionRule index="02" title="Ease ledger">
+      {/* 02 Practical Logistics — Facts handled before you fly */}
+      {logistics.length > 0 && (
+        <SectionRule index="02" title="Practical briefing">
           <div className="divide-y divide-[var(--c1-rule)] border border-[var(--c1-rule)] bg-[var(--c1-surface)]">
-            {items.map((item) => (
-              <div key={item.key} className="grid gap-1.5 p-3.5 sm:grid-cols-[150px_96px_1fr] sm:items-center sm:gap-4">
-                <div className="text-sm font-semibold text-[var(--c1-ink)]">{item.label}</div>
-                <div className="flex items-center gap-2">
-                  <C1Pips value={item.score} tone={item.score <= 2 ? "accent" : "teal"} />
-                  <span className="c1-mono text-xs text-[var(--c1-muted)]">{item.score}/5</span>
-                </div>
+            {logistics.map((item) => (
+              <div key={item.key} className="grid gap-1 p-3.5 sm:grid-cols-[160px_1fr] sm:items-baseline sm:gap-4">
+                <div className="c1-mono text-xs uppercase tracking-wider text-[var(--c1-ink)]">{item.label}</div>
                 <p className="text-sm text-[var(--c1-muted)]">{item.note}</p>
               </div>
             ))}
@@ -384,7 +388,7 @@ function ThingsToDo({ d }: { d: Destination }) {
       })}
 
       {d.dayTrips?.length ? (
-        <SectionRule index="05" title="Easy day trips">
+        <SectionRule index="05" title="Day trips by train">
           <div className="grid gap-3 sm:grid-cols-3">
             {d.dayTrips.map((t) => {
               const linked = getDestination(t.destination);
@@ -655,7 +659,7 @@ function Reviews({ d, ratings }: { d: Destination; ratings: RatingSummary }) {
           </p>
         </div>
         <ul className="grid gap-x-6 gap-y-2 sm:col-span-2 sm:grid-cols-2">
-          {ratings.categories.map((c) => (
+          {displayCategories(ratings).map((c) => (
             <li key={c.key} className="flex items-center gap-2.5 text-xs">
               <span className="w-24 shrink-0 text-[var(--c1-muted)]">{RATING_LABELS[c.key]}</span>
               <span className="h-1.5 flex-1 bg-[var(--c1-well)]">
