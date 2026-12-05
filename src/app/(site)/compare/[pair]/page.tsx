@@ -95,7 +95,7 @@ export default async function ComparePlaces({ params }: { params: Promise<Params
       note: "per person, per day",
       a: midTotal(a) !== null && a.currency ? <Money amount={midTotal(a)!} currency={a.currency} /> : null,
       b: midTotal(b) !== null && b.currency ? <Money amount={midTotal(b)!} currency={b.currency} /> : null,
-      better: better(midUsd(a), midUsd(b), true),
+      better: better(midUsd(a), midUsd(b), true), // pragma: allowlist secret
     },
     { label: "Flight from you", a: <FlightCell to={a} />, b: <FlightCell to={b} /> },
     { label: "Days needed", a: a.daysNeeded ?? null, b: b.daysNeeded ?? null },
@@ -110,7 +110,7 @@ export default async function ComparePlaces({ params }: { params: Promise<Params
       note: "1 is lowest",
       a: a.advisory ? `Level ${a.advisory.level}` : null,
       b: b.advisory ? `Level ${b.advisory.level}` : null,
-      better: better(a.advisory?.level, b.advisory?.level, true),
+      better: better(a.advisory?.level, b.advisory?.level, true), // pragma: allowlist secret
     },
   ];
 

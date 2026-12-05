@@ -40,3 +40,115 @@ a {
 .no-scrollbar {
   scrollbar-width: none;
 }
+
+/* Concept directions. Tokens stay in this file; pages only use the utilities. */
+.theme-dial {
+  --color-paper: #f3f0e7;
+  --color-card: #fbfaf6;
+  --color-ink: #1b1914;
+  --color-muted: #4e4940;
+  --color-line: #ddd6c8;
+  --color-sea: #1c4d38;
+  --color-sea-soft: #e4efe8;
+  --color-sun: #7a5420;
+  --color-sun-soft: #f4e7d2;
+  --color-alert: #8a332c;
+  --color-alert-soft: #f8e4e0;
+  --font-sans: var(--font-dial-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-dial-serif), Georgia, serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.theme-almanac {
+  --color-paper: #f4f0e6;
+  --color-card: #faf6ee;
+  --color-ink: #1e1914;
+  --color-muted: #534b42;
+  --color-line: #ddd4c4;
+  --color-sea: #7c2e26;
+  --color-sea-soft: #f6e7e3;
+  --color-sun: #6d542c;
+  --color-sun-soft: #f3ead6;
+  --color-alert: #7c2e26;
+  --color-alert-soft: #f6e7e3;
+  --font-sans: var(--font-alma-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-alma-text), Georgia, serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+}
+
+.theme-almanac h1,
+.theme-almanac h2,
+.theme-almanac h3 {
+  font-family: var(--font-alma-display), Georgia, serif;
+  font-weight: 460;
+  letter-spacing: -0.02em;
+}
+
+.theme-board {
+  --color-paper: #e8eeea;
+  --color-card: #f7f8f6;
+  --color-ink: #14211c;
+  --color-muted: #3c4b44;
+  --color-line: #c9d4cd;
+  --color-sea: #14543d;
+  --color-sea-soft: #dceae3;
+  --color-sun: #7a5624;
+  --color-sun-soft: #f4ead8;
+  --color-alert: #8a332c;
+  --color-alert-soft: #f8e4e0;
+  --font-sans: var(--font-board-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-board-serif), Georgia, serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.theme-board h1,
+.theme-board h2,
+.theme-board h3 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.03em;
+}
+
+.theme-board .font-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.theme-dial :focus-visible:not(.sr-only),
+.theme-almanac :focus-visible:not(.sr-only),
+.theme-board :focus-visible:not(.sr-only) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.theme-almanac .drop::first-letter {
+  float: left;
+  font-family: var(--font-alma-display), Georgia, serif;
+  font-size: 3.15rem;
+  line-height: 0.8;
+  padding: 0.28rem 0.4rem 0 0;
+  color: var(--color-sea);
+}
+
+body:has(.theme-dial) {
+  background: #f3f0e7;
+}
+body:has(.theme-almanac) {
+  background: #f4f0e6;
+}
+body:has(.theme-board) {
+  background: #e8eeea;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-dial *,
+  .theme-almanac *,
+  .theme-board * {
+    scroll-behavior: auto !important;
+  }
+}

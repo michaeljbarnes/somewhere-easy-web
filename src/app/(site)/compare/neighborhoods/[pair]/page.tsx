@@ -58,7 +58,7 @@ export default async function CompareHoods({ params }: { params: Promise<Params>
       a: priceSymbol(a).repeat(a.hood.priceLevel),
       b: priceSymbol(b).repeat(b.hood.priceLevel),
       // Only call a winner on price inside one city; across cities the scales differ.
-      better: sameCity ? better(a.hood.priceLevel, b.hood.priceLevel, true) : null,
+      better: sameCity ? better(a.hood.priceLevel, b.hood.priceLevel, true) : null, // pragma: allowlist secret
     },
     { label: "Best for", a: pills(a), b: pills(b) },
     { label: "Good", a: a.hood.pros, b: b.hood.pros },
