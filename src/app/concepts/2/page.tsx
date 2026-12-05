@@ -5,7 +5,7 @@ import { cCompare, cGuide } from "../_shared/paths";
 import { AskButton } from "./_ui/AskDock";
 import { fitSource } from "./_ui/fit";
 import { FitMatrix, MonthRibbons, RankedPlaces, type RankItem } from "./_ui/islands";
-import { Arrow, card, Eyebrow, lineButton, Section, solidButton } from "./_ui/kit";
+import { Arrow, card, Eyebrow, Section } from "./_ui/kit";
 import { LensSentence } from "./_ui/lens";
 
 export default function Home() {
