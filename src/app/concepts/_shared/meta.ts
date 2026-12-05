@@ -61,7 +61,7 @@ export const CONCEPTS: Record<ConceptId, Concept> = {
       { name: "Kinfolk", url: "https://www.kinfolk.com", takes: "Small, calm captions that say what you're looking at." },
     ],
     artDirection:
-      "Photographs carry the page. Openers are full-width at fixed shapes (4:5 on phones, 16:9 or 21:9 on desktop): blue hour, dusk or early light, a clear horizon, no faces to camera. Tiles are 4:5, 1:1 and 3:2 in a fixed mosaic. Food is shot close and plain. Every caption sits on a dark band so it reads on any picture.",
+      "Photographs carry the page. Each guide opens on one edge-to-edge picture at a fixed shape (4:5 on phones, 16:9 on tablets, 21:9 on desktop; chapters use 3:2, 21:9 and 3:1): blue hour, dusk or early light, a clear horizon, no faces to camera. Tiles are 4:5, 1:1 and 3:2 in a fixed mosaic, and food is shot close and plain. Nothing is ever printed on a photograph: the caption and credit sit underneath, on the dark page.",
   },
 };
 

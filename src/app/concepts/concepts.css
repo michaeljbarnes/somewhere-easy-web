@@ -159,6 +159,7 @@ html:has([data-concept="3"]) {
     display: flex;
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;
     scrollbar-color: var(--color-p-seam) transparent;
