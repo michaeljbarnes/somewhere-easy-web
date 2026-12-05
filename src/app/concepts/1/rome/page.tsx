@@ -1,56 +1,52 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { C1RomeHead, C1ChatCTA } from "@/components/concepts/C1RomeShell";
-import { rome, SampleNote } from "@/components/concepts/shared";
-import { TRAVELER_TYPE_LABELS } from "@/lib/types";
+import { SupRomeHead, SupGlance, SupHero, SupChat } from "@/components/concepts/SupShell";
+import { PHOTOS, PhotoImg, rome, romePlaces, SampleLine } from "@/components/concepts/shared";
 
-export const metadata: Metadata = { title: "Rome travel guide: the verdict — concept 1", description: "Rome in one verdict: go in October for 3 to 4 days, base in Monti, and let us handle the two tickets that sell out. Costs and who it suits.", robots: { index: false } };
+export const metadata: Metadata = { title: "Rome travel guide — the complete, friendly guide", description: "Rome in five short parts: when to go, what to see, where to stay, what to eat and what it costs. Start here.", robots: { index: false } };
 
-export default function C1Rome() {
+export default function RomeOverview() {
+  const must = romePlaces.filter((p) => p.tier === "must-see").slice(0, 4);
   return (
-    <div className="space-y-8">
-      <C1RomeHead title="Rome"><p className="mt-2 text-lg leading-relaxed opacity-80">{rome.summary}</p></C1RomeHead>
+    <div>
+      <SupRomeHead active="Overview" kicker="City guide · No. 01" title="Rome, the complete guide" standfirst="Three thousand years, one walkable city, and the best everyday eating in Europe. Here is Rome, in five short parts." />
+      <div className="mt-6"><SupGlance /></div>
+      <SupHero />
 
-      <section aria-labelledby="verdict" className="rounded-[1.75rem] border-l-8 border-vaccent bg-white p-6 ring-1 ring-vink/10 sm:p-8">
-        <p className="font-mono text-[11px] tracking-[0.25em] uppercase text-vaccent">The verdict</p>
-        <h2 id="verdict" className="mt-2 font-serif text-3xl leading-snug font-bold">Go. In October, for 3 to 4 days, based in Monti — and book two tickets this week.</h2>
-        <p className="mt-3 max-w-prose leading-relaxed opacity-85">That sentence is the guide. Everything below is the evidence, in the order you’ll decide it: when, where to sleep, what to book, what it costs. Book those two tickets for October and most of the planning is done — the rest of this page is just the evidence.</p>
-      </section>
-
-      <section className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-[1.5rem] bg-white p-6 ring-1 ring-vink/10">
-          <h2 className="font-serif text-2xl font-bold">Why it earns the yes</h2>
-          <ul className="mt-3 space-y-2">{rome.whyGo.map((w) => <li key={w} className="flex gap-2 leading-relaxed"><span aria-hidden className="font-bold text-vpine">✓</span>{w}</li>)}</ul>
-          <h3 className="mt-5 font-serif text-xl font-bold">Good for</h3>
-          <p className="mt-1 leading-relaxed opacity-85">{rome.goodFor.map((k) => TRAVELER_TYPE_LABELS[k]).join(" · ")}</p>
-        </div>
-        <div className="rounded-[1.5rem] bg-vsoft p-6">
-          <h2 className="font-serif text-2xl font-bold">The honest catch</h2>
-          <p className="mt-3 leading-relaxed">{rome.notForNote}</p>
-          <p className="mt-3 leading-relaxed opacity-85">July and August mean 31°C, the busiest streets and the highest prices; October is warm, calmer and mid-priced. When is most of the decision — so we make it for you below.</p>
-          <Link href="/concepts/1/rome/when-to-go" className="mt-4 inline-block font-semibold text-vaccent underline underline-offset-4">See every month judged →</Link>
+      <section aria-labelledby="why" className="border-b border-sup-ink/20 py-10">
+        <h2 id="why" className="font-serif text-3xl font-black">Why Rome?</h2>
+        <div className="prose-guide mt-4 max-w-3xl font-serif text-lg">
+          <p>{rome.summary} The Colosseum, the Vatican and the Pantheon sit within a walk of one another, and between them is the real pleasure of the place: piazzas at aperitivo hour, pizza by the slice, and dinners that do not need dressing up.</p>
+          <p>Give it three to four days. Base yourself in Monti if it is your first visit — villagey, central, full of wine bars — and book the two big tickets before you fly. Everything else can unfold as you go.</p>
         </div>
       </section>
 
-      <section aria-labelledby="handled" className="rounded-[1.5rem] bg-white p-6 ring-1 ring-vink/10 sm:p-7">
-        <h2 id="handled" className="font-serif text-2xl font-bold">The parts people usually wrestle with — handled here</h2>
-        <ul className="mt-4 divide-y divide-vink/10">
-          {[["Getting there", "Train from Fiumicino to Termini in about 32 minutes — we’d book the Leonardo Express and skip the taxi queue."], ["Around the city", "Walk the center; metro for the Vatican and Termini. No car, no parking fines to decode."], ["Tickets", "Colosseum, Vatican and Borghese need booking 1–4 weeks ahead. That list is on us — it’s in the planner."], ["Language", "English is common anywhere visitors go; a few Italian phrases are in the Food tab."], ["Staying safe", "Generally safe; watch bags in crowded sights and on bus 64. The Safety tab has the short version."], ["Step-free needs", "Cobbles and older buildings mean routes need choosing. Tell us and we’ll plan step-free where it exists."]].map(([k, note]) => (
-            <li key={k} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3">
-              <span className="w-36 shrink-0 font-bold">{k}</span>
-              <span aria-hidden className="font-bold text-vpine">✓ Handled</span>
-              <span className="min-w-0 flex-1 leading-relaxed opacity-85">{note}</span>
-            </li>
+      <section aria-labelledby="see" className="py-10">
+        <div className="flex items-baseline justify-between gap-4"><h2 id="see" className="font-serif text-3xl font-black">02 · What to see first</h2><Link href="/concepts/1/rome/things-to-do" className="shrink-0 text-sm font-bold text-sup-red underline underline-offset-4">All things to do →</Link></div>
+        <div className="no-scrollbar mt-6 flex snap-x gap-6 overflow-x-auto pb-2">
+          {must.map((p) => (
+            <article key={p.id} className="w-64 shrink-0 snap-start">
+              <PhotoImg photo={p.id.includes("vatican") || p.id.includes("peters") ? PHOTOS.romeDome : p.id.includes("trevi") ? PHOTOS.romeStreet : PHOTOS.romeHero} ratio="aspect-[4/3]" />
+              <h3 className="mt-3 font-serif text-xl leading-snug font-bold">{p.name}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-sup-muted">{p.description}</p>
+              <p className="mt-1 text-xs font-bold tracking-wide uppercase">{p.timeNeeded}{p.bookAhead ? ` · Book ahead` : ""}</p>
+            </article>
           ))}
-        </ul>
+        </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-3">
-        {[["When", "October first, April–May second", "/concepts/1/rome/when-to-go"], ["What to book", "Colosseum + Vatican, 2–4 weeks ahead", "/concepts/1/rome/things-to-do"], ["What it costs", "Mid trip ≈ €220 a day, all in", "/concepts/1/rome/costs"]].map(([h, b, href]) => (
-          <Link key={h} href={href} className="rounded-[1.5rem] bg-vink p-5 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-vaccent"><h2 className="font-serif text-xl font-bold">{h}</h2><p className="mt-1 text-sm leading-relaxed text-white/80">{b}</p><span className="mt-3 inline-block font-semibold underline underline-offset-4">Decide →</span></Link>
-        ))}
+      <section aria-labelledby="chapters" className="border-t border-sup-ink/20 py-10">
+        <h2 id="chapters" className="font-serif text-3xl font-black">The guide, chapter by chapter</h2>
+        <ol className="mt-4 divide-y divide-sup-ink/15">
+          {[["When to go", "October, if you can. April and May run it close; July is for the heat-proof.", "/concepts/1/rome/when-to-go"], ["Things to do", "Six sights that earn their fame, and the evenings that matter more.", "/concepts/1/rome/things-to-do"], ["Where to stay", "Monti, Trastevere, Prati or Testaccio — four bases, honestly compared.", "/concepts/1/rome/where-to-stay"], ["Food & drink", "Cacio e pepe, supplì, and why lunch is the main event.", "/concepts/1/rome/food"]].map(([t, d, h], i) => (
+            <li key={h}><Link href={h} className="group flex items-baseline gap-4 py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-sup-red"><span className="font-serif text-xl font-black text-sup-red">{String(i + 1).padStart(2, "0")}</span><span className="font-serif text-2xl font-bold group-hover:text-sup-red">{t}</span><span className="hidden flex-1 text-sup-muted md:block">{d}</span><span aria-hidden className="text-sup-red">→</span></Link></li>
+          ))}
+        </ol>
       </section>
-      <C1ChatCTA /><SampleNote />
+
+      <blockquote className="border-y-2 border-sup-ink py-8 text-center"><p className="mx-auto max-w-2xl font-serif text-3xl leading-snug italic">“Booking the Colosseum early was the best tip we got.”</p><cite className="mt-3 block text-sm font-bold tracking-[0.15em] uppercase not-italic text-sup-muted">A first-time visitor, April (sample review)</cite></blockquote>
+      <SupChat />
+      <div className="mt-6"><SampleLine /></div>
     </div>
   );
 }

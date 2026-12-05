@@ -1,44 +1,52 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getDestination } from "@/lib/content";
-import { placeById } from "@/lib/content";
-import { rome, london, SampleNote } from "@/components/concepts/shared";
+import { PHOTOS, PhotoImg, midTotal, rome, london, SampleLine } from "@/components/concepts/shared";
+import { Stamp } from "@/components/concepts/FldShell";
+import { ChatInvite } from "@/components/concepts/ChatInvite";
 
-export const metadata: Metadata = { title: "Rome vs London as trips — concept 2", description: "Rome and London compared as lived trips: day one to last evening, days needed, pace and cost.", robots: { index: false } };
+export const metadata: Metadata = { title: "Rome or London? Friendly notes on both", description: "Rome vs London from friends who love both: food, weather, days out, costs and which suits your trip.", robots: { index: false } };
 
-function Trip({ d, accent }: { d: typeof rome; accent: boolean }) {
-  const plan = d.itineraries?.[0];
+const CHAPTERS: [string, string, string][] = [
+  ["The feeling", "Golden, ancient, deliciously lived-in. History at the end of every street and dinner as the evening’s main event.", "Grand and familiar, with a museum for every mood and a show for every night. It looks after first-timers beautifully."],
+  ["Weather notes", "Real seasons. Glorious spring and autumn; summer is hot (31°C in July) and proud of it.", "Mild, moody, four-seasons-in-a-day. May and June evenings go on forever."],
+  ["Eating out", "Our favourite everyday eating anywhere. Trattorias, markets, pizza by the slice.", "Pub lunches, afternoon tea, and curries worth crossing the city for."],
+  ["Days out", `${rome.daysNeeded} days of ancient sights, galleries and piazzas. Book two things ahead; wander the rest.`, `${london.daysNeeded} days of free museums, river walks and theatre. Book the show; the rest unfolds.`],
+  ["The bill, roughly", `About €${midTotal(rome)} a day in the middle range — beds cost, food rewards.`, `About £${midTotal(london)} a day in the middle range — museums are free, hotels are not.`],
+];
+
+export default function Compare() {
   return (
-    <article className={`rounded-[1.75rem] p-6 ${accent ? "bg-dnight text-white" : "bg-white ring-1 ring-dink/10"}`}>
-      <p className="font-mono text-[11px] tracking-widest uppercase opacity-60">{d.daysNeeded} days · {d.currency === "EUR" ? "Euro" : "Pound"}</p>
-      <h2 className="mt-1 font-serif text-3xl font-bold">{d.name} as a trip</h2>
-      <p className={`mt-2 leading-relaxed ${accent ? "text-white/85" : "opacity-85"}`}>{d.summary}</p>
-      <ol className={`mt-4 space-y-3 border-t pt-4 ${accent ? "border-white/15" : "border-dink/10"}`}>
-        {plan?.plan.map((day, i) => (
-          <li key={day.title}><p className="font-mono text-xs font-bold tracking-widest uppercase opacity-60">Day {i + 1}</p>
-            <h3 className="font-bold">{day.title}</h3>
-            <p className={`text-sm leading-relaxed ${accent ? "text-white/70" : "opacity-75"}`}>{day.placeIds.map((id) => placeById(id)?.name).filter(Boolean).join(" → ")}</p></li>
-        ))}
-      </ol>
-    </article>
-  );
-}
-
-export default function C2Compare() {
-  void getDestination;
-  return (
-    <div className="space-y-8 pt-7">
-      <nav aria-label="Breadcrumb" className="font-mono text-xs tracking-widest uppercase opacity-60"><Link href="/concepts/2" className="underline">Home</Link> / Compare trips</nav>
-      <h1 className="font-serif text-5xl font-bold">Don’t compare cities. Compare trips.</h1>
-      <p className="max-w-3xl text-lg leading-relaxed opacity-80">A feature list will not tell you how Tuesday feels. These will: the shape of the days, what we sort out for you in each, and what the last evening looks like.</p>
-      <div className="grid gap-4 lg:grid-cols-2"><Trip d={rome} accent /><Trip d={london} accent={false} /></div>
-      <section className="grid gap-4 md:grid-cols-3">
-        {[["What we sort first", "Tickets vs budget", "In Rome we lock the two timed tickets and choose routes around cobbles. In London we watch the hotel bill and book the show. Either way, that list is handled before you fly."], ["The last evening", "Trastevere vs the South Bank", "Rome ends outside, at a trattoria table. London ends at a show, then a river walk. Pick the evening you want to remember."], ["If you have 4 days", "London, probably", "Rome fits 3 to 4 days neatly. London’s 4 to 5 rewards the extra day — and Paris is 2h 20m away when you want a sequel."]].map(([h, s, b]) => (
-          <article key={h} className="rounded-[1.5rem] bg-white p-5 ring-1 ring-dink/10"><h2 className="font-serif text-xl font-bold">{h}</h2><p className="mt-1 font-mono text-xs tracking-wide text-daccent uppercase">{s}</p><p className="mt-2 leading-relaxed opacity-85">{b}</p></article>
+    <div>
+      <header className="pt-7">
+        <Stamp>A friendly argument · No. 02</Stamp>
+        <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-[1.05] font-black text-fld-green-deep sm:text-6xl">Rome or London?</h1>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-fld-ink/85">Dear reader: we adore both, we argue about both, and the honest answer is “tell us about your trip.” Until then, here are our notes, side by side.</p>
+      </header>
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <figure className="rounded-3xl bg-white p-3 ring-1 ring-fld-green/25"><PhotoImg photo={PHOTOS.romeHero} ratio="aspect-[16/10]" /><figcaption className="px-2 py-2 font-serif text-lg font-bold text-fld-green-deep">Rome — come hungry, come in October</figcaption></figure>
+        <figure className="rounded-3xl bg-white p-3 ring-1 ring-fld-green/25"><PhotoImg photo={PHOTOS.london} ratio="aspect-[16/10]" /><figcaption className="px-2 py-2 font-serif text-lg font-bold text-fld-green-deep">London — come curious, stay for a show</figcaption></figure>
+      </div>
+      <section aria-labelledby="chapters" className="mt-8">
+        <h2 id="chapters" className="sr-only">Rome and London, topic by topic</h2>
+        {CHAPTERS.map(([t, r, l]) => (
+          <article key={t} className="grid gap-4 border-t-2 border-dashed border-fld-green/35 py-6 md:grid-cols-[11rem_1fr_1fr]">
+            <h3 className="font-serif text-2xl font-bold text-fld-green-deep">{t}</h3>
+            <p className="leading-relaxed"><strong>Rome:</strong> {r}</p>
+            <p className="leading-relaxed"><strong>London:</strong> {l}</p>
+          </article>
         ))}
       </section>
-      <section className="rounded-[1.5rem] bg-daccent p-6 text-white"><h2 className="font-serif text-2xl font-bold">Describe your trip. We’ll pick the city.</h2><p className="mt-1 text-white/90">Dates, who is coming, how you like a day to feel — the planner chooses and builds the days. First chat free.</p><Link href="/concepts/2/chat" className="mt-4 inline-block rounded-full bg-white px-5 py-2.5 font-bold text-daccent">Start with the planner →</Link></section>
-      <SampleNote />
+      <section aria-labelledby="ask" className="rounded-3xl bg-fld-green-deep p-6 text-white sm:p-7">
+        <h2 id="ask" className="font-serif text-3xl font-bold">Questions from the notebook’s margins</h2>
+        <div className="mt-4 grid gap-5 md:grid-cols-3 text-sm leading-relaxed">
+          <div><h3 className="font-bold text-fld-sun">First trip abroad?</h3><p className="mt-1 text-white/90">London, gently — same language, tap-and-go everything. Rome makes a glorious second trip.</p></div>
+          <div><h3 className="font-bold text-fld-sun">Kids in tow?</h3><p className="mt-1 text-white/90">London’s free museums are a gift. Rome with kids loves spring, gelato stops, and one big sight a day.</p></div>
+          <div><h3 className="font-bold text-fld-sun">Both, somehow?</h3><p className="mt-1 text-white/90">Yes! In one door and out the other, three-plus days each. Ask us — sequencing trips is our favourite thing.</p></div>
+        </div>
+      </section>
+      <p className="mt-6 max-w-2xl leading-relaxed">Ready when you are: <Link href="/concepts/2/rome" className="font-bold text-fld-green underline">the Rome notes</Link>, or <a href="/guides/europe/united-kingdom/london" className="font-bold text-fld-green underline">London on today’s site</a>.</p>
+      <div className="mt-6"><ChatInvite concept={2} base="/concepts/2" /></div>
+      <div className="mt-5"><SampleLine /></div>
     </div>
   );
 }

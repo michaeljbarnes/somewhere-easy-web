@@ -1,25 +1,23 @@
 import Link from "next/link";
-
-const NAV = [["Home", "/concepts/1"], ["Italy", "/concepts/1/italy"], ["Rome guide", "/concepts/1/rome"], ["Rome vs London", "/concepts/1/compare"], ["Planner chat", "/concepts/1/chat"]] as const;
-
-export default function C1Layout({ children }: { children: React.ReactNode }) {
+const NAV = [["Guides", "/concepts/1"], ["Italy", "/concepts/1/italy"], ["Rome", "/concepts/1/rome"], ["Rome vs London", "/concepts/1/compare"]] as const;
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="-mx-4 overflow-x-clip bg-vpaper px-4 py-5 text-vink sm:rounded-[2rem] sm:px-7 sm:py-7 lg:-mx-8 lg:px-10">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-vink pb-4">
-        <Link href="/concepts/1" className="focus:outline-none focus-visible:ring-2 focus-visible:ring-vaccent">
-          <span className="font-serif text-2xl font-bold tracking-tight">Somewhere Easy</span>
-          <span className="ml-2 font-mono text-[11px] tracking-[0.2em] uppercase text-vaccent">The Verdict · 01</span>
-        </Link>
-        <nav aria-label="Concept 1" className="flex flex-wrap gap-1">
-          {NAV.map(([label, href]) => (
-            <Link key={href} href={href} className="rounded-full px-3 py-1.5 text-sm font-medium hover:bg-vink hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-vaccent">{label}</Link>
-          ))}
+    <div className="-mx-4 overflow-x-clip bg-sup-paper px-4 py-5 text-sup-ink sm:px-7 lg:-mx-8 lg:px-10">
+      <header>
+        <div className="flex items-center justify-between border-b-4 border-double border-sup-ink/80 pb-3">
+          <Link href="/concepts/1" className="font-serif text-2xl font-black tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-sup-red">Somewhere Easy</Link>
+          <p className="hidden font-serif text-sm italic sm:block">The Sunday travel supplement · Est. for slow mornings</p>
+          <span className="bg-sup-red px-2 py-1 font-serif text-xs font-bold text-white uppercase">Guides</span>
+        </div>
+        <nav aria-label="Sunday Supplement" className="flex flex-wrap gap-x-5 gap-y-1 border-b border-sup-ink/20 py-2.5 text-[13px] font-bold tracking-[0.14em] uppercase">
+          {NAV.map(([l, h]) => <Link key={h} href={h} className="hover:text-sup-red focus:outline-none focus-visible:ring-2 focus-visible:ring-sup-red">{l}</Link>)}
+          <Link href="/concepts" className="ml-auto font-normal normal-case opacity-60 underline">All directions</Link>
         </nav>
       </header>
       {children}
-      <footer className="mt-10 flex flex-wrap justify-between gap-3 border-t border-vink/15 pt-4 text-xs opacity-70">
-        <span>Direction 01 — The Verdict. A guide should answer, not list.</span>
-        <Link href="/concepts" className="font-semibold underline underline-offset-4">All three directions</Link>
+      <footer className="mt-12 border-t border-sup-ink/20 pt-4 pb-2 text-xs text-sup-muted">
+        <p className="font-serif text-base text-sup-ink italic">Somewhere Easy — we take the hassle out of planning and booking, so all you take is the trip.</p>
+        <p className="mt-2">Direction 01 · The Sunday Supplement. References: Condé Nast Traveler (section order and card rails), AFAR (plain-language questions), SUITCASE (home rhythm), Cereal (whitespace).</p>
       </footer>
     </div>
   );

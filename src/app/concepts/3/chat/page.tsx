@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ConceptChat } from "@/components/concepts/ConceptChat";
-import { SampleNote } from "@/components/concepts/shared";
-export const metadata: Metadata = { title: "Chat that already knows how you travel — concept 3", description: "The planner chat that starts from your settings and does the planning work. First conversation free, then a free account.", robots: { index: false } };
-export default function C3Chat() {
+import { ChatInvite } from "@/components/concepts/ChatInvite";
+import { SampleLine } from "@/components/concepts/shared";
+export const metadata: Metadata = { title: "Chat with us about Rome", description: "A quiet invitation: ask us about Rome, or let us plan it for you. First chat free.", robots: { index: false } };
+export default function ChatPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-6 pt-6">
-      <nav aria-label="Breadcrumb" className="font-mono text-xs tracking-widest uppercase opacity-60"><Link href="/concepts/3/rome" className="underline">Your Rome plan</Link> / Planner chat</nav>
-      <h1 className="text-4xl font-black tracking-tight sm:text-5xl">Chat that already knows how you travel.</h1>
-      <p className="max-w-prose text-lg leading-relaxed opacity-80">No “as an AI, please provide details.” Pick a starting card or type — the planner works inside them: it picks the month, the base, the pace and the booking list.</p>
-      <ConceptChat concept={3} base="/concepts/3" starters={["Plan Rome with little walking, please", "October on a lean budget — handle it", "Rome or London? Decide for me"]} />
-      <SampleNote />
+    <div className="bg-pst-night -mx-4 px-4 py-10 text-white sm:-mx-7 sm:px-7 lg:-mx-10 lg:px-10">
+      <div className="mx-auto max-w-2xl">
+        <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-white/70"><Link href="/concepts/3/rome" className="underline">Rome guide</Link> · Quietly, here if you want us</p>
+        <h1 className="mt-3 font-serif text-5xl leading-tight font-bold">Shall we plan Rome for you?</h1>
+        <p className="mt-3 leading-relaxed text-white/80">This is the small invitation you’ll have seen at the foot of the guide. Tap it, and a friendly chat opens — ask a question, or hand us the whole trip and simply arrive.</p>
+        <div className="mt-6"><ChatInvite concept={3} base="/concepts/3" dark /></div>
+        <div className="mt-8 opacity-80"><SampleLine /></div>
+      </div>
     </div>
   );
 }

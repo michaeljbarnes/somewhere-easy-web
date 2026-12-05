@@ -14,28 +14,28 @@
   --color-alert-soft: #f6e3e0;
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  /* Concept 1 — The Verdict (editorial briefing) */
-  --color-vpaper: #f6f1e7;
-  --color-vink: #1b2420;
-  --color-vaccent: #9a3412;
-  --color-vsoft: #f0e2cf;
-  --color-vpine: #1e4d3b;
-  --color-vpine-soft: #dde8df;
-  /* Concept 2 — Three Days (itinerary in time) */
-  --color-dpaper: #edf2f5;
-  --color-dink: #10233b;
-  --color-daccent: #1e40af;
-  --color-dsoft: #dbeafe;
-  --color-dsun: #92400e;
-  --color-dnight: #0c1a2e;
-  /* Concept 3 — The Ease Dial (tune your trip) */
-  --color-epaper: #fdf6ec;
-  --color-eink: #31135e;
-  --color-eaccent: #6d28d9;
-  --color-esoft: #ede9fe;
-  --color-emint: #065f46;
-  --color-emint-soft: #d1fae5;
+  /* Concept 1 — The Sunday Supplement (CNT / AFAR / SUITCASE) */
+  --color-sup-paper: #ffffff;
+  --color-sup-ink: #141414;
+  --color-sup-red: #b42318;
+  --color-sup-soft: #f4f4f2;
+  --color-sup-muted: #595959;
+  /* Concept 2 — The Field Guide (Wildsam / Atlas Obscura / Rick Steves) */
+  --color-fld-paper: #fff6dd;
+  --color-fld-ink: #25331f;
+  --color-fld-green: #2f5233;
+  --color-fld-green-deep: #1f3a24;
+  --color-fld-sun: #e9b44c;
+  --color-fld-sky: #dcebe4;
+  /* Concept 3 — The Postcard (Black Tomato / Mr & Mrs Smith / Lonely Planet) */
+  --color-pst-paper: #fbfbf9;
+  --color-pst-ink: #12161c;
+  --color-pst-night: #0d1117;
+  --color-pst-muted: #4b5563;
 }
+
+.prose-guide p { margin-bottom: 1.1em; line-height: 1.75; }
+.prose-guide p:last-child { margin-bottom: 0; }
 
 html {
   background: var(--color-paper);

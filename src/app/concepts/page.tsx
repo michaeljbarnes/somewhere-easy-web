@@ -1,28 +1,34 @@
 import type { Metadata } from "next";
-import { ConceptIndexCard } from "@/components/concepts/shared";
+import Link from "next/link";
+import { PHOTOS } from "@/components/concepts/shared";
 
-export const metadata: Metadata = { title: "Three design directions", description: "Three competing redesigns of Somewhere Easy, built as real pages on the Rome and London sample guides.", robots: { index: false } };
+export const metadata: Metadata = { title: "Three guide directions", description: "Three editorial redesigns of the Somewhere Easy destination guides, on the Rome and London sample content.", robots: { index: false } };
+
+const DIRS = [
+  { n: "01", name: "The Sunday Supplement", thesis: "A guide should read like the best magazine you keep — beautiful first, useful all the way down.", href: "/concepts/1", img: PHOTOS.romeHero, refs: "Condé Nast Traveler · AFAR · SUITCASE · Cereal" },
+  { n: "02", name: "The Field Guide", thesis: "A guide should feel like a friend’s annotated notebook — warm, curious, full of small discoveries.", href: "/concepts/2", img: PHOTOS.romeWalk, refs: "Wildsam · Atlas Obscura · Rick Steves · Hipcamp" },
+  { n: "03", name: "The Postcard", thesis: "Let the place do the talking — photography first, and only the words that help you go.", href: "/concepts/3", img: PHOTOS.romeDome, refs: "Black Tomato · Mr & Mrs Smith · Lonely Planet · Kinfolk" },
+];
 
 export default function ConceptsIndex() {
   return (
-    <div className="space-y-8 py-4">
+    <div className="space-y-10 py-4">
       <header className="max-w-3xl space-y-3">
-        <p className="font-mono text-xs tracking-[0.25em] uppercase text-muted">Design competition · Sample content</p>
-        <h1 className="text-4xl leading-tight md:text-5xl">Three ways to get somewhere, handled. Pick the one that hands you the least to do.</h1>
-        <p className="text-lg text-muted">Each direction is a working site on the same Rome and London guides: home, Italy, the Rome guide and its tabs, Rome vs London, the planner chat and the free-account gate. Same facts. Different idea of who does the work — in all three, it’s us, not you.</p>
+        <p className="text-xs font-bold tracking-[0.25em] uppercase text-muted">Design competition v2 · The guide site, three ways</p>
+        <h1 className="text-4xl leading-tight md:text-5xl">Same Rome. Three lovely ways to read about it.</h1>
+        <p className="text-lg text-muted">Each direction is a working guide site on the same sample content: a home page, the Italy hub, the Rome guide and its tabs, a friendly Rome vs London, and a small “want us to plan this for you?” invitation that opens the chat. No apps, no dashboards — just pages you’ll enjoy reading.</p>
       </header>
-      <div className="grid gap-4 lg:grid-cols-3">
-        <ConceptIndexCard n="01" name="The Verdict" thesis="A guide should answer, not list. Tell us who you are — we decide where, when and what to book, and hand you the short version." href="/concepts/1" className="bg-vpaper text-vink ring-1 ring-vink/10 focus-visible:ring-vaccent">
-          <p className="font-serif text-lg">“Couples? Go. October, Monti, two tickets booked for you. Done.”</p>
-        </ConceptIndexCard>
-        <ConceptIndexCard n="02" name="Three Days" thesis="People don’t plan destinations. They plan days. The guide is the trip, hour by hour, already walkable." href="/concepts/2" className="bg-dnight text-white focus-visible:ring-daccent">
-          <p className="font-mono text-sm text-white/80">09:00 Colosseum → 13:00 Monti → 19:30 Trastevere</p>
-        </ConceptIndexCard>
-        <ConceptIndexCard n="03" name="Set Once, Handled" thesis="Tell us how you travel, once. We turn it into dates, a base, a pace and a booking list — for Rome and every trip after." href="/concepts/3" className="bg-epaper text-eink ring-1 ring-eink/10 focus-visible:ring-eaccent">
-          <p className="font-serif text-lg">Set how you travel → <strong>we’d book October, base you in Monti, and handle the tickets.</strong></p>
-        </ConceptIndexCard>
+      <div className="grid gap-6 md:grid-cols-3">
+        {DIRS.map((d) => (
+          <Link key={d.n} href={d.href} className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-sea">
+            <img src={d.img.src} alt={d.img.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+            <p className="mt-4 text-xs font-bold tracking-[0.25em] uppercase text-muted">Direction {d.n} · {d.refs}</p>
+            <h2 className="mt-1 text-3xl leading-tight">{d.name}</h2>
+            <p className="mt-2 leading-relaxed text-muted">{d.thesis}</p>
+            <span className="mt-3 inline-block font-semibold text-sea underline underline-offset-4 group-hover:no-underline">Read this direction →</span>
+          </Link>
+        ))}
       </div>
-      <p className="max-w-3xl text-sm text-muted">Start anywhere. Every direction keeps each guide tab on its own URL with real headings and text, works at 320 px, and leads to the same promise: first planner chat free, then a free account.</p>
     </div>
   );
 }

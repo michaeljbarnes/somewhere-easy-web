@@ -1,30 +1,44 @@
 import type { Metadata } from "next";
-import { C1RomeHead, C1ChatCTA } from "@/components/concepts/C1RomeShell";
-import { romePlaces, SampleNote } from "@/components/concepts/shared";
+import { SupRomeHead, SupChat } from "@/components/concepts/SupShell";
+import { PHOTOS, PhotoImg, romePlaces, SampleLine } from "@/components/concepts/shared";
 
-export const metadata: Metadata = { title: "Things to do in Rome — concept 1", description: "Rome things to do as decisions: the must-sees, what to book ahead, and what to skip if time is short.", robots: { index: false } };
+export const metadata: Metadata = { title: "Things to do in Rome — what to see, in a friendly order", description: "The best things to do in Rome: the sights that earn their fame, lovely walks, and the evenings that matter.", robots: { index: false } };
 
-export default function C1Do() {
-  const must = romePlaces.filter((p) => p.tier === "must-see"); const rest = romePlaces.filter((p) => p.tier !== "must-see");
+export default function DoPage() {
+  const must = romePlaces.filter((p) => p.tier === "must-see");
+  const more = romePlaces.filter((p) => p.tier !== "must-see");
+  const imgFor = (id: string) => id.includes("vatican") || id.includes("peters") ? PHOTOS.romeDome : id.includes("food") ? PHOTOS.pasta : id.includes("trevi") || id.includes("monti") || id.includes("trastevere") ? PHOTOS.romeStreet : PHOTOS.romeHero;
   return (
-    <div className="space-y-8">
-      <C1RomeHead title="Things to do"><p className="mt-2 text-lg opacity-80">Six must-sees. Everything else is a bonus.</p></C1RomeHead>
-      <section className="rounded-[1.75rem] border-l-8 border-vaccent bg-white p-6 ring-1 ring-vink/10 sm:p-8">
-        <h2 className="font-serif text-3xl font-bold">Verdict: one big sight each morning. Book two of them now.</h2>
-        <p className="mt-2 max-w-prose leading-relaxed opacity-85">The Colosseum and the Vatican sell out weeks ahead. The rest of Rome — piazzas, Trastevere at dusk, the Pantheon — is free, walkable and better unplanned.</p>
+    <div>
+      <SupRomeHead active="Things to do" kicker="Rome · Things to do" title="What to see in Rome" standfirst="Start with the six that earn their fame. Then wander — Rome rewards it." />
+      <section aria-labelledby="must" className="mt-8">
+        <h2 id="must" className="font-serif text-3xl font-black">The essentials</h2>
+        <ol className="mt-6 grid gap-x-8 gap-y-10 md:grid-cols-2">
+          {must.map((p, i) => (
+            <li key={p.id}>
+              <PhotoImg photo={imgFor(p.id)} ratio="aspect-[16/9]" />
+              <p className="mt-3 text-xs font-bold tracking-[0.2em] uppercase text-sup-red">{String(i + 1).padStart(2, "0")} · {p.neighborhood}</p>
+              <h3 className="mt-1 font-serif text-2xl leading-snug font-bold">{p.name}</h3>
+              <p className="mt-1 leading-relaxed text-sup-muted">{p.why} {p.description}</p>
+              <p className="mt-1 text-sm font-bold">{p.timeNeeded}{p.bookAhead ? ` · Book ahead (${p.bookAhead.toLowerCase()})` : p.priceLevel === 0 ? " · Free" : ""}</p>
+            </li>
+          ))}
+        </ol>
       </section>
-      <section aria-labelledby="must"><h2 id="must" className="font-serif text-3xl font-bold">The must-sees, judged</h2>
-        <ul className="mt-4 grid gap-3 md:grid-cols-2">{must.map((p) => (
-          <li key={p.id} className="rounded-[1.25rem] bg-white p-5 ring-1 ring-vink/10">
-            <h3 className="font-serif text-xl font-bold">{p.name}</h3><p className="mt-1 leading-relaxed opacity-85">{p.why}</p>
-            <p className="mt-2 font-mono text-xs opacity-60">{p.timeNeeded} · {p.neighborhood}{p.bookAhead ? ` · Book: ${p.bookAhead}` : " · No booking"}{p.priceLevel === 0 ? " · Free" : ""}</p>
-          </li>))}</ul>
+      <section aria-labelledby="more" className="mt-12 border-t border-sup-ink/20 pt-8">
+        <h2 id="more" className="font-serif text-3xl font-black">And when you’ve done those…</h2>
+        <ul className="mt-4 divide-y divide-sup-ink/15">
+          {more.map((p) => (
+            <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-2 py-4">
+              <p className="max-w-2xl leading-relaxed"><strong className="font-serif text-lg">{p.name}.</strong> <span className="text-sup-muted">{p.description}</span></p>
+              <span className="text-sm font-bold whitespace-nowrap">{p.timeNeeded}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 max-w-2xl leading-relaxed text-sup-muted">A gentle rhythm works best: one big sight in the morning, a long lunch, and the evening outside. Rome is a city to be in, not just to see.</p>
       </section>
-      <section aria-labelledby="rest"><h2 id="rest" className="font-serif text-3xl font-bold">If you have energy left</h2>
-        <ul className="mt-4 divide-y divide-vink/10 rounded-[1.25rem] bg-white px-5 ring-1 ring-vink/10">{rest.map((p) => (
-          <li key={p.id} className="flex flex-wrap justify-between gap-2 py-3"><span><strong>{p.name}.</strong> <span className="opacity-80">{p.description}</span></span><span className="font-mono text-xs whitespace-nowrap opacity-60">{p.timeNeeded}</span></li>))}</ul>
-      </section>
-      <C1ChatCTA /><SampleNote />
+      <SupChat />
+      <div className="mt-6"><SampleLine /></div>
     </div>
   );
 }

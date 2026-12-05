@@ -76,14 +76,19 @@ Shipped and deployed (PRs 1 to 4, all merged to `main`):
   real content.
 - **Responsive.** Checked at 320 and 375 px with no sideways scrolling on any page. Wide tables
   turn into stacked cards on phones.
-- **Design competition (2026-12-05, draft PR, not merged).** Three redesign directions built as
-  real pages on the Rome/London sample content at `/concepts/1` (The Verdict: decision-first,
-  we decide by traveler type), `/concepts/2` (Three Days: itinerary-first, the guide as walkable
-  days) and `/concepts/3` (Set Once, Handled: say how you travel once — weather, crowds,
-  walking, spending — and we handle dates, base, pace and bookings). Per Mike's brand correction
-  (2026-12-05), "Somewhere Easy" means getting somewhere easily: the effortlessness is in the
-  planning and booking we do for the traveler, never a claim that a destination itself is easy.
-  No direction rates, scores or ranks places by ease.
+- **Design competition v2 (2026-12-05, draft PR, not merged; replaces the first concepts).**
+  This is the CONTENT GUIDES site, not the planner app. Three editorial directions on the
+  Rome/London sample content at `/concepts/1` (The Sunday Supplement: magazine guide, after
+  Condé Nast Traveler / AFAR / SUITCASE), `/concepts/2` (The Field Guide: warm illustrated
+  notebook, after Wildsam / Atlas Obscura / Rick Steves) and `/concepts/3` (The Postcard:
+  photo-first, after Black Tomato / Mr & Mrs Smith / Lonely Planet). Each has home, Italy hub,
+  Rome Overview + tab pages on their own URLs, a friendly editorial Rome vs London, a small
+  "Want us to plan this for you?" invitation that opens the existing chat and free-account
+  gate (restyled per direction), and sample Unsplash imagery with credits. Per Mike's brand
+  correction (2026-12-05), "Somewhere Easy" means getting somewhere easily: the effortlessness
+  is in the planning and booking we do for the traveler, never a claim that a destination
+  itself is easy. No direction rates, scores or ranks places by ease. Voice here is a friendly,
+  knowledgeable friend who has been there. Live pages are untouched; Mike picks a winner.
   Each mirrors home, Italy hub, Rome Overview + When to go / Things to do / Costs tabs,
   Rome vs London, planner chat (streams from `/api/chat`) and the sign-up gate. Live pages are
   untouched; Mike picks a direction before any of it replaces the current design.

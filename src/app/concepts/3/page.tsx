@@ -1,34 +1,45 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HandledPlan } from "@/components/concepts/Widgets";
-import { SampleNote } from "@/components/concepts/shared";
+import { PhotoBand } from "@/components/concepts/PstShell";
+import { PHOTOS, rome, london, SampleLine } from "@/components/concepts/shared";
+import { ChatInvite } from "@/components/concepts/ChatInvite";
 
-export const metadata: Metadata = { title: "Set Once, Handled — Somewhere Easy concept 3", description: "Tell us how you travel once — weather, crowds, walking, spending — and we handle dates, base, pace and bookings for Rome and beyond.", robots: { index: false } };
+export const metadata: Metadata = { title: "Somewhere Easy — places, in pictures", description: "Photo-first destination guides: Rome and Italy to begin, with short, honest words where they help.", robots: { index: false } };
 
-export default function C3Home() {
+export default function Home() {
   return (
-    <div className="space-y-10 pt-6">
-      <section className="max-w-3xl space-y-4">
-        <p className="font-mono text-xs tracking-[0.25em] uppercase text-eaccent">You say how you travel. We do the planning.</p>
-        <h1 className="text-5xl leading-[1.02] font-black tracking-tight sm:text-6xl">Set it once. <span className="text-eaccent">We handle the trip.</span></h1>
-        <p className="max-w-2xl text-lg leading-relaxed opacity-80">Planning a trip is a hundred small decisions: when, where to sleep, what to book, how much walking, what it should cost. Tell us four things about how you travel — below — and we make those decisions for Rome, and keep making them for every place after.</p>
-      </section>
-      <section aria-labelledby="set-once"><h2 id="set-once" className="sr-only">Set how you travel and see your handled Rome plan</h2><HandledPlan /></section>
-      <section className="grid gap-4 md:grid-cols-3">
-        {[["Four settings, not forty tabs", "Set once", "Weather, crowds, walking, spending. That is the whole form. No accounts, no questionnaires — and you can change them any time and watch the plan rewrite itself."], ["Italy, planned to your settings", "See it handled", "Rome, Florence, Venice and the Amalfi Coast — sequenced, based and booked-around for the way you travel.", "/concepts/3/italy", "Handle Italy for me →"], ["Rome or London? We’ll choose.", "One decision, made", "Tell us the trip and we pick the city, the month and the base — and show our working. No comparison tables to decode.", "/concepts/3/compare", "Decide for me →"]].map((a) => (
-          <article key={a[0]} className="flex flex-col rounded-[2rem] bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-black">{a[0]}</h2><p className="mt-1 font-mono text-xs tracking-widest text-eaccent uppercase">{a[1]}</p>
-            <p className="mt-2 flex-1 leading-relaxed opacity-80">{a[2]}</p>
-            {a[3] && <Link href={a[3]} className="mt-4 font-bold text-eaccent underline underline-offset-4">{a[4]}</Link>}
+    <div>
+      <h1 className="sr-only">Somewhere Easy — destination guides in pictures, starting with Rome and Italy</h1>
+      <PhotoBand photo={PHOTOS.romeHero} eyebrow="Rome · Italy" title="Go somewhere beautiful." sub="Short, honest guides under photographs that make you want to pack. Start with Rome." />
+      <div className="flex flex-wrap gap-3 py-6">
+        <Link href="/concepts/3/rome" className="bg-pst-ink px-6 py-3 text-sm font-bold text-white focus:outline-none focus-visible:ring-2">Read the Rome guide</Link>
+        <Link href="/concepts/3/italy" className="border border-pst-ink px-6 py-3 text-sm font-bold focus:outline-none focus-visible:ring-2">Browse Italy</Link>
+      </div>
+
+      <section aria-labelledby="places" className="py-4">
+        <h2 id="places" className="text-[11px] font-bold tracking-[0.3em] uppercase text-pst-muted">Places we’re writing about</h2>
+        <div className="mt-5 grid gap-8 sm:grid-cols-2">
+          <Link href="/concepts/3/rome" className="group focus:outline-none focus-visible:ring-2">
+            <img src={PHOTOS.romeDome.src} alt={PHOTOS.romeDome.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <h3 className="mt-3 font-serif text-3xl font-bold group-hover:underline">Rome</h3>
+            <p className="mt-1 max-w-md leading-relaxed text-pst-muted">{rome.summary}</p>
+          </Link>
+          <article>
+            <img src={PHOTOS.london.src} alt={PHOTOS.london.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <h3 className="mt-3 font-serif text-3xl font-bold">London</h3>
+            <p className="mt-1 max-w-md leading-relaxed text-pst-muted">{london.summary}</p>
+            <Link href="/concepts/3/compare" className="mt-2 inline-block text-sm font-bold underline underline-offset-4">Rome or London, in pictures →</Link>
           </article>
-        ))}
+        </div>
       </section>
-      <section className="rounded-[2rem] bg-emint p-6 text-white sm:p-8">
-        <h2 className="text-3xl font-black">Then talk to the planner that already knows you.</h2>
-        <p className="mt-2 max-w-prose leading-relaxed text-white/90">The chat starts from these settings — no re-explaining yourself, no blank page. First conversation free; a free account keeps your settings for every trip after.</p>
-        <Link href="/concepts/3/chat" className="mt-5 inline-block rounded-full bg-white px-6 py-3 font-black text-emint focus:outline-none focus-visible:ring-2">Chat — my settings are set →</Link>
-      </section>
-      <SampleNote />
+
+      <figure className="relative mt-8">
+        <img src={PHOTOS.italyCoast.src} alt={PHOTOS.italyCoast.alt} loading="lazy" className="aspect-[16/9] w-full object-cover sm:aspect-[16/7]" />
+        <figcaption className="absolute bottom-4 left-4 max-w-sm text-white"><p className="text-[11px] font-bold tracking-[0.3em] uppercase">Italy</p><p className="mt-1 font-serif text-2xl leading-snug font-bold">One country, a dozen postcards. <Link href="/concepts/3/italy" className="underline underline-offset-4">See them in order →</Link></p></figcaption>
+      </figure>
+
+      <div className="mt-10"><ChatInvite concept={3} base="/concepts/3" /></div>
+      <div className="mt-6"><SampleLine /></div>
     </div>
   );
 }

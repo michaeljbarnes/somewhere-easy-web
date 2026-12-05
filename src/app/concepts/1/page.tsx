@@ -1,52 +1,53 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { VerdictPicker } from "@/components/concepts/Widgets";
-import { rome, london, romeRating, londonRating, SampleNote, midBudget } from "@/components/concepts/shared";
+import { PHOTOS, PhotoImg, rome, london, SampleLine } from "@/components/concepts/shared";
+import { ChatInvite } from "@/components/concepts/ChatInvite";
 
-export const metadata: Metadata = { title: "The Verdict — Somewhere Easy concept 1", description: "Home as a decision: pick who you are and get a plain verdict on where to go.", robots: { index: false } };
+export const metadata: Metadata = { title: "Somewhere Easy — travel guides, beautifully told (Sunday Supplement concept)", description: "Destination guides that read like a Sunday magazine: Rome, London and Italy, with the practical answers in plain sight.", robots: { index: false } };
 
-export default function C1Home() {
+export default function Home() {
   return (
-    <div className="space-y-10 pt-7">
-      <section className="max-w-3xl space-y-4">
-        <p className="font-mono text-xs tracking-[0.25em] uppercase text-vaccent">Travel guides that decide with you</p>
-        <h1 className="font-serif text-5xl leading-[1.02] font-bold sm:text-6xl">Where should you go? Here’s the answer.</h1>
-        <p className="max-w-2xl text-lg leading-relaxed opacity-80">No lists of 47 things. You tell us who is traveling, we give you a verdict — where, when, how long, what it costs — and we handle the booking list that comes with it.</p>
+    <div>
+      <section className="pt-8 pb-10 text-center">
+        <p className="text-xs font-bold tracking-[0.3em] uppercase text-sup-red">This week’s guides</p>
+        <h1 className="mx-auto mt-4 max-w-3xl font-serif text-5xl leading-[1.03] font-black sm:text-7xl">Go somewhere lovely. We’ll handle the rest.</h1>
+        <p className="mx-auto mt-5 max-w-xl font-serif text-xl leading-relaxed text-sup-muted italic">Guides written like a magazine, answers written like a friend — and when you’re ready, we can plan and book the whole thing for you.</p>
       </section>
 
-      <VerdictPicker />
+      <figure>
+        <img src={PHOTOS.romeHero.src} alt={PHOTOS.romeHero.alt} className="aspect-[16/8] w-full object-cover" />
+        <figcaption className="mt-2 text-xs text-sup-muted">Rome, late afternoon. Photo: Unsplash · sample imagery</figcaption>
+      </figure>
 
-      <section aria-labelledby="c1-shortlist" className="space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="c1-shortlist" className="font-serif text-3xl font-bold">The shortlist, judged</h2>
-          <Link href="/concepts/1/italy" className="font-semibold text-vaccent underline underline-offset-4">Judge Italy →</Link>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {[rome, london].map((d) => {
-            const r = d.slug === "rome" ? romeRating : londonRating; const mid = midBudget(d);
-            return (
-              <article key={d.slug} className="flex flex-col rounded-[1.75rem] bg-white p-6 ring-1 ring-vink/10">
-                <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-vaccent">{d.slug === "rome" ? "Our call: October" : "Our call: May"}</p>
-                <h3 className="mt-2 font-serif text-3xl font-bold">{d.name} <span className="text-lg font-normal opacity-60">{r.overall?.toFixed(1)} / 5 overall</span></h3>
-                <p className="mt-2 flex-1 leading-relaxed opacity-80">{d.summary}</p>
-                <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-vink/10 pt-4 text-center text-sm">
-                  <div><dt className="text-[11px] tracking-widest uppercase opacity-60">We book</dt><dd className="font-serif text-xl font-bold">{d.slug === "rome" ? "2 tickets" : "Show + ETA"}</dd></div>
-                  <div><dt className="text-[11px] tracking-widest uppercase opacity-60">Days</dt><dd className="font-serif text-xl font-bold">{d.daysNeeded}</dd></div>
-                  <div><dt className="text-[11px] tracking-widest uppercase opacity-60">Mid / day</dt><dd className="font-serif text-xl font-bold">{d.currency === "EUR" ? "€" : "£"}{mid?.total}</dd></div>
-                </dl>
-                <Link href={d.slug === "rome" ? "/concepts/1/rome" : "/concepts/1/compare"} className="mt-5 rounded-full bg-vink px-5 py-2.5 text-center font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-vaccent">Read the {d.name} verdict →</Link>
-              </article>
-            );
-          })}
+      <section aria-labelledby="featured" className="border-b border-sup-ink/20 py-10">
+        <div className="flex items-baseline justify-between gap-4"><h2 id="featured" className="font-serif text-3xl font-black">01 · Start with Rome</h2><Link href="/concepts/1/rome" className="shrink-0 text-sm font-bold text-sup-red underline underline-offset-4">The full guide →</Link></div>
+        <div className="mt-5 grid gap-8 md:grid-cols-[1.4fr_1fr]">
+          <div className="prose-guide font-serif text-lg">
+            <p>{rome.summary} It is, quite simply, one of the great first trips — and in October, when the light turns honey-coloured and the crowds thin, it might be the best one.</p>
+            <p>Our guide is in five short parts: when to go, what to see, where to stay, what to eat, and what it all costs. Read the lot over coffee, or dip into the one part you need.</p>
+          </div>
+          <ul className="space-y-3">
+            {rome.whyGo.map((w) => <li key={w} className="border-l-2 border-sup-red pl-4 leading-relaxed">{w}</li>)}
+          </ul>
         </div>
       </section>
 
-      <section className="rounded-[1.75rem] bg-vpine p-6 text-white sm:p-8">
-        <h2 className="font-serif text-3xl font-bold">Still torn? That’s the planner’s job.</h2>
-        <p className="mt-2 max-w-prose leading-relaxed text-white/85">Tell the planner who is coming and when. It judges Rome against your trip, not an average trip. First conversation free.</p>
-        <Link href="/concepts/1/chat" className="mt-5 inline-block rounded-full bg-white px-6 py-3 font-bold text-vpine focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Chat about Rome — free →</Link>
+      <section aria-labelledby="explore" className="py-10">
+        <h2 id="explore" className="font-serif text-3xl font-black">02 · Explore by place</h2>
+        <div className="mt-6 grid gap-8 sm:grid-cols-3">
+          <Link href="/concepts/1/italy" className="group focus:outline-none focus-visible:ring-2 focus-visible:ring-sup-red"><PhotoImg photo={PHOTOS.italyCoast} ratio="aspect-[4/3]" /><h3 className="mt-3 font-serif text-2xl font-bold group-hover:text-sup-red">Italy</h3><p className="mt-1 leading-relaxed text-sup-muted">Rome first, then the train north. Our country guide, in story order.</p></Link>
+          <article><PhotoImg photo={PHOTOS.london} ratio="aspect-[4/3]" /><h3 className="mt-3 font-serif text-2xl font-bold">London</h3><p className="mt-1 leading-relaxed text-sup-muted">{london.summary}</p><Link href="/concepts/1/compare" className="mt-2 inline-block font-bold text-sup-red underline underline-offset-4">Rome or London? Our take →</Link></article>
+          <article><PhotoImg photo={PHOTOS.venice} ratio="aspect-[4/3]" /><h3 className="mt-3 font-serif text-2xl font-bold">Venice</h3><p className="mt-1 leading-relaxed text-sup-muted">Unlike anywhere else, and best after the day-trippers leave. The guide is on its way.</p></article>
+        </div>
       </section>
-      <SampleNote />
+
+      <blockquote className="border-y-2 border-sup-ink py-8 text-center">
+        <p className="mx-auto max-w-2xl font-serif text-3xl leading-snug italic">“Walked everywhere and ate better than anywhere we’ve been.”</p>
+        <cite className="mt-3 block text-sm font-bold tracking-[0.15em] uppercase not-italic text-sup-muted">A traveler, Rome in October (sample review)</cite>
+      </blockquote>
+
+      <div className="py-8"><ChatInvite concept={1} base="/concepts/1" /></div>
+      <SampleLine />
     </div>
   );
 }

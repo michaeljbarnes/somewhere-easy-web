@@ -1,41 +1,52 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { C3RomeHead, C3ChatCTA } from "@/components/concepts/C3RomeShell";
-import { HandledPlan } from "@/components/concepts/Widgets";
-import { rome, SampleNote } from "@/components/concepts/shared";
+import { PstHead, QuietChat } from "@/components/concepts/PstShell";
+import { PHOTOS, rome, romePlaces, SampleLine } from "@/components/concepts/shared";
 
-export const metadata: Metadata = { title: "Rome travel guide, handled for you — concept 3", description: "Your Rome plan made for you: month, base, pace and bookings decided from how you travel.", robots: { index: false } };
+export const metadata: Metadata = { title: "Rome travel guide — in pictures, with the words that help", description: "Rome, photo-first: what to see, when to go, where to stay, with short honest notes throughout.", robots: { index: false } };
 
-const HANDLED: [string, string][] = [
-  ["Getting there", "Leonardo Express from Fiumicino to Termini, about 32 minutes — booked, with the cheaper regional train as the backup."],
-  ["Getting around", "Walk the center, metro for the Vatican and Termini. No car to rent, no restricted-zone fines to decode."],
-  ["Tickets", "Colosseum (1–3 weeks ahead), Vatican (2–4 weeks) and Borghese (required) — on a booking list with dates, not on your mind."],
-  ["Speaking", "English is common anywhere visitors go. We’ll keep a few Italian phrases in your plan anyway."],
-  ["Staying safe", "Watch bags in crowded sights and on bus 64; official white taxis from the rank. Short version, in your plan."],
-  ["Step-free routes", "Cobbles and older buildings mean routes need choosing in advance. Say the word and we choose them."],
-];
-
-export default function C3Rome() {
+export default function Rome() {
+  const must = romePlaces.filter((p) => p.tier === "must-see");
   return (
-    <div className="space-y-8">
-      <C3RomeHead title="Rome, handled for you" active="Your Rome plan">
-        <p className="mt-2 max-w-2xl text-lg leading-relaxed opacity-80">{rome.summary} You don’t need to research it — set how you travel and the plan below is yours.</p>
-      </C3RomeHead>
-      <HandledPlan />
-      <section className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-[2rem] bg-white p-6 shadow-sm">
-          <h2 className="text-2xl font-black">Everything else, already thought through</h2>
-          <ul className="mt-4 space-y-3">{HANDLED.map(([k, note]) => (
-            <li key={k} className="flex gap-3"><span aria-hidden className="font-black text-emint">✓</span><p className="min-w-0 leading-relaxed"><strong>{k}.</strong> <span className="opacity-80">{note}</span></p></li>
-          ))}</ul>
-          <p className="mt-4 rounded-xl bg-epaper p-4 text-sm leading-relaxed"><strong>Step-free matters?</strong> {rome.notForNote} Tell the planner and your base, routes and sights are chosen with that first — not as an afterthought.</p>
+    <div>
+      <PstHead active="Overview" eyebrow="City guide · Rome" title="Rome, slowly." sub="Three thousand years, best taken at walking pace — with lunch in the middle." />
+      <section className="grid gap-8 py-10 md:grid-cols-[1fr_16rem]">
+        <div className="prose-guide max-w-2xl text-lg">
+          <p>{rome.summary} The famous things are famous for a reason, and they are all close together: an ancient arena, a painted ceiling, a dome with a hole in it that has let the rain in for two thousand years.</p>
+          <p>What the photographs cannot show is the rhythm. Mornings are for the big sights, lunch is long, and evenings belong to the piazzas. Give Rome three to four days and that rhythm, and it will look after you.</p>
         </div>
-        <div className="space-y-4">
-          <div className="rounded-[2rem] bg-emint-soft p-6"><h2 className="text-2xl font-black text-emint">Change a setting, the plan follows</h2><p className="mt-2 leading-relaxed">Less walking? Your base moves to Prati and taxis appear between sights. Cooler weather? We move the month, not the city. It’s the same trip, replanned — by us.</p><Link href="/concepts/3/rome/when-to-go" className="mt-3 inline-block font-bold text-emint underline underline-offset-4">See how we pick your month →</Link></div>
-          <div className="rounded-[2rem] bg-white p-6 shadow-sm"><h2 className="text-2xl font-black">Things to do, pre-sorted for you</h2><p className="mt-2 leading-relaxed opacity-80">Step-free, rainy-day and book-ahead facts on every place, so your plan only includes what fits how you travel.</p><Link href="/concepts/3/rome/things-to-do" className="mt-3 inline-block font-bold text-eaccent underline underline-offset-4">Things to do, sorted →</Link></div>
-        </div>
+        <dl className="space-y-4 border-l border-pst-ink/15 pl-5" aria-label="Rome essentials">
+          {[["Come in", "October, or Apr–May"], ["Stay", rome.daysNeeded + " days"], ["Sleep in", "Monti, first time"], ["Book ahead", "Colosseum · Vatican"], ["Budget, roughly", "€220 a day, mid-range"]].map(([k, v]) => <div key={k}><dt className="text-[10px] font-bold tracking-[0.28em] uppercase text-pst-muted">{k}</dt><dd className="mt-0.5 font-serif text-lg font-bold">{v}</dd></div>)}
+        </dl>
       </section>
-      <C3ChatCTA /><SampleNote />
+
+      <section aria-labelledby="see">
+        <h2 id="see" className="text-[11px] font-bold tracking-[0.3em] uppercase text-pst-muted">See this first</h2>
+        <div className="mt-5 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {must.map((p) => (
+            <article key={p.id}>
+              <img src={(p.id.includes("vatican") || p.id.includes("peters") ? PHOTOS.romeDome : p.id.includes("trevi") ? PHOTOS.romeStreet : PHOTOS.romeHero).src} alt={(p.id.includes("vatican") || p.id.includes("peters") ? PHOTOS.romeDome : PHOTOS.romeHero).alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <h3 className="mt-3 font-serif text-2xl font-bold">{p.name}</h3>
+              <p className="mt-1 leading-relaxed text-pst-muted">{p.why}</p>
+              <p className="mt-1 text-[11px] font-bold tracking-[0.2em] uppercase">{p.timeNeeded} · {p.neighborhood}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-6"><Link href="/concepts/3/rome/things-to-do" className="text-sm font-bold underline underline-offset-4">Everything to do, with notes →</Link></p>
+      </section>
+
+      <figure className="relative mt-12">
+        <img src={PHOTOS.romeStreet.src} alt={PHOTOS.romeStreet.alt} loading="lazy" className="aspect-[16/9] w-full object-cover sm:aspect-[16/7]" />
+        <figcaption className="absolute bottom-4 left-4 text-white"><p className="text-[11px] font-bold tracking-[0.3em] uppercase">Evenings</p><p className="mt-1 max-w-sm font-serif text-2xl leading-snug font-bold">Trastevere at dusk is Rome’s favourite hour — and it is free.</p></figcaption>
+      </figure>
+
+      <section className="grid gap-6 py-10 sm:grid-cols-3">
+        {[["When to go", "October’s light, month by month.", "/concepts/3/rome/when-to-go"], ["Things to do", "The full list, quietly ordered.", "/concepts/3/rome/things-to-do"], ["Where to stay", "Four neighborhoods, in pictures.", "/concepts/3/rome/where-to-stay"]].map(([t, d, h]) => (
+          <Link key={h} href={h} className="border-t-2 border-pst-ink pt-4 focus:outline-none focus-visible:ring-2"><h2 className="font-serif text-2xl font-bold">{t}</h2><p className="mt-1 leading-relaxed text-pst-muted">{d}</p></Link>
+        ))}
+      </section>
+      <QuietChat />
+      <div className="mt-6"><SampleLine /></div>
     </div>
   );
 }

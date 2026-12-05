@@ -1,45 +1,61 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { rome, london, romeRating, londonRating, midBudget, SampleNote } from "@/components/concepts/shared";
+import { PHOTOS, PhotoImg, rome, london, midTotal, SampleLine } from "@/components/concepts/shared";
+import { ChatInvite } from "@/components/concepts/ChatInvite";
 
-export const metadata: Metadata = { title: "Rome vs London — concept 1", description: "Rome or London? Rome for food, weather and a first classic trip in October; London for the easiest first trip abroad and families.", robots: { index: false } };
+export const metadata: Metadata = { title: "Rome or London? A friendly head-to-head", description: "Rome vs London for a first trip: weather, food, what to see, costs and which we’d choose for whom.", robots: { index: false } };
 
-const ROWS: [string, (d: typeof rome) => string][] = [
-  ["Travelers rate it", (d) => `${(d.slug === "rome" ? romeRating : londonRating).overall?.toFixed(1)}/5`],
-  ["You book ahead", (d) => (d.slug === "rome" ? "Colosseum + Vatican tickets" : "Theatre tickets + UK ETA")],
-  ["We handle", (d) => (d.slug === "rome" ? "Dates, base, ticket timing" : "ETA reminder, show bookings, transit")],
-  ["Days needed", (d) => d.daysNeeded ?? ""],
-  ["Best months", (d) => (d.slug === "rome" ? "Apr–May, Oct" : "May–Jun, Sep")],
-  ["Mid budget / day", (d) => `${d.currency === "EUR" ? "€" : "£"}${midBudget(d)?.total}`],
-  ["Watch out for", (d) => d.notForNote ?? ""],
+const CHAPTERS: [string, string, string][] = [
+  ["First impressions", "You step out and the past is simply there — ruins at the end of ordinary streets, laundry above, somebody’s nonna watching it all. Rome feels lived-in and golden.", "Grand, orderly and instantly familiar. The landmarks arrive one after another — river, abbey, palace — and the city feels made for first trips."],
+  ["The weather, honestly", "Proper seasons: crisp winters, lovely springs, and summers that mean business (31°C in July). October is our favourite month of the year here.", "Mild and changeable in every month. May and June bring long, light evenings; pack a layer and an open mind in any season."],
+  ["Eating", "The best everyday eating of any city we know. A €4 slice and a €35 trattoria dinner can both be the meal you remember.", "Pub lunches, brilliant curries, afternoon tea — and some of the best Indian food outside India. Eating out costs more than Rome."],
+  ["What fills your days", "Ancient sights in the morning, piazzas in the evening, one gallery you will never forget. Three to four days is a sweet spot.", "Free museums of world class, theatre at night, royal London along the river. Four to five days barely scratches it."],
+  ["What it costs", `Around €${midTotal(rome)} a day at a comfortable mid-range level, eating very well indeed. Beds are the expensive line.`, `Around £${midTotal(london)} a day mid-range. Museums are free; hotels are where London asks its price.`],
 ];
 
-export default function C1Compare() {
+export default function Compare() {
   return (
-    <div className="space-y-8 pt-7">
-      <nav aria-label="Breadcrumb" className="font-mono text-xs tracking-widest uppercase opacity-60"><Link href="/concepts/1" className="underline">Home</Link> / Compare</nav>
-      <h1 className="font-serif text-5xl font-bold">Rome vs London, judged.</h1>
-      <section className="rounded-[1.75rem] border-l-8 border-vaccent bg-white p-6 ring-1 ring-vink/10 sm:p-8">
-        <h2 className="font-serif text-3xl font-bold">The verdict depends on one question: is this your first trip abroad?</h2>
-        <p className="mt-2 max-w-prose leading-relaxed opacity-85"><strong>First trip:</strong> London — same language, tap-and-go transit, free museums. <strong>Second trip, or food is the point:</strong> Rome in October. Either way, the planning list is short — and it’s ours, not yours.</p>
-      </section>
-      <div className="overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-vink/10">
-        <table className="w-full text-left text-sm sm:text-base">
-          <caption className="sr-only">Rome compared with London</caption>
-          <thead><tr className="border-b-2 border-vink"><th scope="col" className="p-4">Decide on</th><th scope="col" className="p-4 font-serif text-xl">Rome</th><th scope="col" className="p-4 font-serif text-xl">London</th></tr></thead>
-          <tbody>{ROWS.map(([label, get]) => (
-            <tr key={label} className="border-b border-vink/10 last:border-0"><th scope="row" className="p-4 font-bold whitespace-nowrap">{label}</th><td className="p-4 leading-relaxed">{get(rome)}</td><td className="p-4 leading-relaxed">{get(london)}</td></tr>
-          ))}
-          <tr><th scope="row" className="p-4 font-bold">Getting there</th><td className="p-4">Train from Fiumicino to Termini in about 32 minutes; we’d pre-book it.</td><td className="p-4">Elizabeth line to central London in about 35 minutes; just tap a card.</td></tr>
-          </tbody>
-        </table>
+    <div>
+      <header className="pt-8">
+        <p className="text-xs font-bold tracking-[0.25em] uppercase text-sup-red">Head to head · Two capitals</p>
+        <h1 className="mt-3 max-w-4xl font-serif text-5xl leading-[1.02] font-black sm:text-6xl">Rome or London?</h1>
+        <p className="mt-4 max-w-2xl font-serif text-xl leading-relaxed text-sup-muted italic">A note before we start: we love them both, we send people to both, and there is no wrong answer — only the answer that fits your trip.</p>
+      </header>
+      <div className="mt-7 grid gap-6 sm:grid-cols-2">
+        <figure><PhotoImg photo={PHOTOS.romeHero} ratio="aspect-[16/10]" /><figcaption className="mt-1 font-serif text-lg font-bold">Rome — for food, light and antiquity</figcaption></figure>
+        <figure><PhotoImg photo={PHOTOS.london} ratio="aspect-[16/10]" /><figcaption className="mt-1 font-serif text-lg font-bold">London — for museums, theatre and ease of arrival</figcaption></figure>
       </div>
-      <section className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-[1.5rem] bg-vpine p-6 text-white"><h2 className="font-serif text-2xl font-bold">Pick Rome if…</h2><p className="mt-2 leading-relaxed text-white/85">Food and evenings outside matter, you can travel in spring or autumn, and ancient history beats theatre for you.</p><Link href="/concepts/1/rome" className="mt-4 inline-block font-semibold underline underline-offset-4">The Rome verdict →</Link></div>
-        <div className="rounded-[1.5rem] bg-white p-6 ring-1 ring-vink/10"><h2 className="font-serif text-2xl font-bold">Pick London if…</h2><p className="mt-2 leading-relaxed opacity-85">It is a first trip abroad, you are traveling with young kids, or you want the planning to disappear entirely. Live guide: <a href="/guides/europe/united-kingdom/london" className="font-semibold text-vaccent underline underline-offset-4">London on the current site</a>.</p></div>
+
+      <section aria-labelledby="chapters" className="mt-6">
+        <h2 id="chapters" className="sr-only">Rome and London, chapter by chapter</h2>
+        {CHAPTERS.map(([t, r, l], i) => (
+          <article key={t} className="grid gap-4 border-t border-sup-ink/20 py-7 md:grid-cols-[12rem_1fr_1fr]">
+            <h3 className="font-serif text-2xl font-bold"><span className="mr-2 text-sup-red">{String(i + 1).padStart(2, "0")}</span>{t}</h3>
+            <p className="leading-relaxed"><strong className="font-serif">Rome.</strong> {r}</p>
+            <p className="leading-relaxed"><strong className="font-serif">London.</strong> {l}</p>
+          </article>
+        ))}
       </section>
-      <section className="rounded-[1.5rem] bg-vink p-6 text-white"><h2 className="font-serif text-2xl font-bold">Still 50/50?</h2><p className="mt-1 text-white/80">Give the planner your dates and who is coming. It will pick — and say why.</p><Link href="/concepts/1/chat" className="mt-4 inline-block rounded-full bg-white px-5 py-2.5 font-bold text-vink">Ask the planner, free →</Link></section>
-      <SampleNote />
+
+      <section aria-labelledby="faqs" className="border-t border-sup-ink/20 py-8">
+        <h2 id="faqs" className="font-serif text-3xl font-black">Questions everyone asks</h2>
+        <div className="mt-5 grid gap-6 md:grid-cols-3">
+          <div><h3 className="font-bold">Which for a first trip abroad?</h3><p className="mt-1 leading-relaxed text-sup-muted">London, gently: same language, tap-and-go trains, free museums. Rome next — you will be ready for it, and it will be ready for you.</p></div>
+          <div><h3 className="font-bold">Which with young children?</h3><p className="mt-1 leading-relaxed text-sup-muted">London’s free museums and parks win the week; Rome wins the food. In Rome, come in spring or autumn and keep afternoons slow.</p></div>
+          <div><h3 className="font-bold">Can we do both?</h3><p className="mt-1 leading-relaxed text-sup-muted">Happily — fly into one and home from the other, with a short flight between. Give them at least three days each.</p></div>
+        </div>
+      </section>
+
+      <section className="border-y-2 border-sup-ink py-8 text-center">
+        <h2 className="font-serif text-3xl font-black">Our take, if you make us choose</h2>
+        <p className="mx-auto mt-3 max-w-2xl font-serif text-xl leading-relaxed italic">First big trip? London. Hungry, curious, and free in October? Rome — and we will happily book the tickets that make it sing.</p>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Link href="/concepts/1/rome" className="bg-sup-ink px-6 py-3 font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sup-red">Read the Rome guide</Link>
+          <a href="/guides/europe/united-kingdom/london" className="border border-sup-ink px-6 py-3 font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-sup-red">London on today’s site</a>
+        </div>
+      </section>
+      <div className="py-6"><ChatInvite concept={1} base="/concepts/1" /></div>
+      <SampleLine />
     </div>
   );
 }

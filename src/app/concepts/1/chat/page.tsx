@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ConceptChat } from "@/components/concepts/ConceptChat";
-import { SampleNote } from "@/components/concepts/shared";
-
-export const metadata: Metadata = { title: "Chat about Rome — concept 1", description: "Ask the planner about Rome. First conversation free, then a free account.", robots: { index: false } };
-
-export default function C1Chat() {
+import { ChatInvite } from "@/components/concepts/ChatInvite";
+import { SampleLine } from "@/components/concepts/shared";
+export const metadata: Metadata = { title: "Chat with us about Rome", description: "A friendly chat about your Rome trip. First conversation free.", robots: { index: false } };
+export default function ChatPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-6 pt-7">
-      <nav aria-label="Breadcrumb" className="font-mono text-xs tracking-widest uppercase opacity-60"><Link href="/concepts/1/rome" className="underline">Rome guide</Link> / Chat</nav>
-      <h1 className="font-serif text-4xl font-bold sm:text-5xl">Ask, and get a verdict back.</h1>
-      <p className="max-w-prose text-lg leading-relaxed opacity-80">The planner has read the whole Rome guide. It answers in verdicts, not lists — and it will tell you when Rome is the wrong pick.</p>
-      <ConceptChat concept={1} base="/concepts/1" starters={["Rome or London for a first trip?", "Plan my 3 days in Rome in October", "Is Rome doable with a stroller?"]} />
-      <SampleNote />
+    <div className="mx-auto max-w-2xl pt-10">
+      <p className="text-xs font-bold tracking-[0.25em] uppercase text-sup-red"><Link href="/concepts/1/rome" className="hover:underline">Rome guide</Link> · Say hello</p>
+      <h1 className="mt-3 font-serif text-5xl leading-tight font-black">Let’s talk about Rome.</h1>
+      <p className="mt-4 font-serif text-xl leading-relaxed text-sup-muted italic">You’ll find this invitation throughout the guide. It opens a friendly chat — ask us anything, and if you’d like, we can plan and book the trip with you.</p>
+      <div className="mt-8"><ChatInvite concept={1} base="/concepts/1" /></div>
+      <p className="mt-4 text-sm text-sup-muted">Tap the button and the chat opens right here — no new page, no form to fill in first.</p>
+      <div className="mt-8"><SampleLine /></div>
     </div>
   );
 }
