@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { city, isPlaceSlug } from "@/concepts/shared/facts";
-import { BoardGuide } from "@/concepts/board/guide";
+import { city, isPlaceSlug, presentationSummary } from "@/concepts/shared/facts";
+import { PostcardGuide } from "@/concepts/postcard/guide";
 
 type Params = { place: string };
 
@@ -13,11 +13,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { place } = await params;
   if (!isPlaceSlug(place)) return {};
   const d = city(place);
-  return { title: `${d.name} travel guide`, description: d.summary };
+  return { title: `${d.name} travel guide`, description: presentationSummary(d) };
 }
 
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { place } = await params;
   if (!isPlaceSlug(place)) notFound();
-  return <BoardGuide place={place} tab="" />;
+  return <PostcardGuide place={place} tab="" />;
 }

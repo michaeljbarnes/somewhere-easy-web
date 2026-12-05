@@ -1,27 +1,24 @@
 import type { Metadata } from "next";
-import { Outfit, Source_Serif_4 } from "next/font/google";
-import { DraftProvider } from "@/concepts/board/draft";
-import { BoardShell } from "@/concepts/board/shell";
+import { Cormorant_Garamond, Figtree } from "next/font/google";
+import { PostcardShell } from "@/concepts/postcard/shell";
 
-const sans = Outfit({ subsets: ["latin"], variable: "--font-board-sans", display: "swap" });
-const serif = Source_Serif_4({
+const display = Cormorant_Garamond({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-board-serif",
+  weight: ["500", "600"],
+  variable: "--font-post-display",
   display: "swap",
 });
+const sans = Figtree({ subsets: ["latin"], variable: "--font-post-sans", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "The Decision Board", template: "%s · The Decision Board" },
-  description: "Settle a trip one decision at a time.",
+  title: { default: "The Postcard", template: "%s · Postcard" },
+  description: "Photo-led destination guides, with a quiet invitation to plan.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${sans.variable} ${serif.variable}`}>
-      <DraftProvider>
-        <BoardShell>{children}</BoardShell>
-      </DraftProvider>
+    <div className={`${display.variable} ${sans.variable}`}>
+      <PostcardShell>{children}</PostcardShell>
     </div>
   );
 }

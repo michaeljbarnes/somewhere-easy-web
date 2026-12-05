@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { BoardSignup } from "@/concepts/board/signup";
+import { GuideSignup } from "@/concepts/shared/chat-ui";
 
 export const metadata: Metadata = { title: "Sign up free", robots: { index: false } };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ place?: string }> }) {
   const sp = await searchParams;
-  return <BoardSignup place={sp.place ?? "rome"} />;
+  return <GuideSignup concept={3} place={sp.place ?? "rome"} />;
 }

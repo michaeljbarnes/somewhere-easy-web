@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { DialItaly } from "@/concepts/dial/italy";
+import { SundayItaly } from "@/concepts/sunday/italy";
 
-export const metadata: Metadata = { title: "Italy", description: "Art, food and coastline in one long, easy-to-love country." };
+export const metadata: Metadata = { title: "Italy", description: "A country guide to Italy for US travelers." };
 
 export default function Page() {
-  return <DialItaly />;
+  return <SundayItaly />;
 }

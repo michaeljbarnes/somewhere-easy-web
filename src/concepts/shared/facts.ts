@@ -127,7 +127,7 @@ export function seasonBlurbs(d: Destination) {
     const rain = Math.round(ms.reduce((sum, m) => sum + m.rainDays, 0) / ms.length);
     const notes = ms.flatMap((m) => (m.note ? [m.note] : []));
     const bestLine =
-      bests.length > 1 ? `${bests.join(" and ")} rate highest.` : `${bests[0]} rates highest of the three.`;
+      bests.length > 1 ? `We would book ${bests.join(" or ")}.` : `We would book ${bests[0]}.`;
     const text = `${season.name} highs average about ${cToF(high)}°F, with around ${rain} rain days a month. ${bestLine}${
       notes.length ? ` ${notes.join(" ")}` : ""
     }`;
@@ -177,6 +177,19 @@ export function dayChoices(d: Destination) {
   const out: string[] = [];
   for (let n = min; n <= max; n++) out.push(n === 1 ? "1 day" : `${n} days`);
   return out;
+}
+
+/** Practical notes only. Scores stay out of the guide designs. */
+export function practicalNotes(d: Destination) {
+  return easeParts(d).map(({ key, label, note }) => ({ key, label, note }));
+}
+
+export function bookingNote(d: Destination) {
+  return practicalNotes(d).find((part) => part.key === "planning")?.note ?? "We'll tell you what to reserve before you fly.";
+}
+
+export function arrivalNote(d: Destination) {
+  return practicalNotes(d).find((part) => part.key === "arrival")?.note ?? "";
 }
 
 export function itineraryLine(d: Destination) {

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { AlmanacHome } from "@/concepts/almanac/home";
+import { FieldHome } from "@/concepts/field/home";
 
-export const metadata: Metadata = { title: "A travel almanac" };
+export const metadata: Metadata = { title: "Field guides" };
 
 export default function Page() {
-  return <AlmanacHome />;
+  return <FieldHome />;
 }

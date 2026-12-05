@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { DialHome } from "@/concepts/dial/home";
+import { SundayHome } from "@/concepts/sunday/home";
 
-export const metadata: Metadata = { title: "How much we take on" };
+export const metadata: Metadata = { title: "Sunday guides" };
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ setting?: string }> }) {
-  const sp = await searchParams;
-  return <DialHome forceSetting={sp.setting === "1"} />;
+export default function Page() {
+  return <SundayHome />;
 }

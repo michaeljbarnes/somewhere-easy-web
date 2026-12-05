@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { BoardHome } from "@/concepts/board/home";
+import { PostcardHome } from "@/concepts/postcard/home";
 
-export const metadata: Metadata = { title: "Five decisions, then a trip" };
+export const metadata: Metadata = { title: "Postcard guides" };
 
 export default function Page() {
-  return <BoardHome />;
+  return <PostcardHome />;
 }

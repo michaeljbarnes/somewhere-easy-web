@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { DialCompare } from "@/concepts/dial/compare";
+import { SundayCompare } from "@/concepts/sunday/compare";
 
 export const metadata: Metadata = {
   title: "Rome vs London",
-  description: "Compare Rome and London on ease, timing, cost and who each suits.",
+  description: "A friendly comparison of Rome and London: when to go, where to stay, and what we would book.",
 };
 
 export default function Page() {
-  return <DialCompare />;
+  return <SundayCompare />;
 }
