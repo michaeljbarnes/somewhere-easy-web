@@ -21,6 +21,7 @@ On Vercel, AI Gateway authenticates on its own (OIDC), so no key is needed there
 
 ## Map
 
+- `AGENTS.md`: rules for AI coding agents; `docs/HANDOFF.md`: full handoff context
 - `src/lib/types.ts`: the guide record schema
 - `src/content/`: destinations (world region, country, region, city) and places
 - `src/app/guides/[...slug]`: guide pages, e.g. `/guides/europe/italy/rome/when-to-go`

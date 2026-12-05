@@ -1,0 +1,49 @@
+# AGENTS.md
+
+Rules for every AI coding agent working in this repo (Claude, Grok, Cursor, others).
+Full context, history and backlog: [`docs/HANDOFF.md`](docs/HANDOFF.md). Read it before your first task.
+
+## The project
+
+Somewhere Easy guide website: destination guides (SEO + structured data for the Somewhere Easy app and
+Riva travel agency), rankings, reviews, comparisons and a planner chat. Next.js 15 App Router, React 19,
+TypeScript, Tailwind 4, Vercel AI SDK v5, all models via Vercel AI Gateway. Deployed on Vercel; merging
+to `main` deploys production. The mobile app is a separate repo.
+
+## Commands
+
+```bash
+npm install
+npm run dev        # localhost:3000
+npm run typecheck
+npm run build      # must pass before merging
+npm run engine -- "City" --market "the United States"
+```
+
+`npm run lint` has no config yet; don't rely on it.
+
+## Workflow (Mike does not manage PRs)
+
+1. Branch per task: `<agent>/<topic>` (e.g. `grok/lisbon-guide`). Never push to `main` directly.
+2. Claim the task as a GitHub Issue labeled `agent:claude`, `agent:grok` or `agent:cursor`. Skip work another agent claimed in the last 24 hours.
+3. Keep PRs small, one purpose each. Schema changes in `src/lib/types.ts` stay additive (new optional fields).
+4. Before merging: rebase on `main`, `typecheck` and `build` pass, Vercel preview check is green, and for UI changes no horizontal overflow at 320 px and 375 px on any sitemap URL.
+5. Squash-merge your own PR, delete the branch, and tell Mike what shipped in plain words.
+6. When you ship or Mike decides something, update `docs/HANDOFF.md` (current state, decision log, open items) in the same PR.
+
+## Ask Mike first
+
+Changing the writer model (Gemini 4 Neon), the voice, or any prompt (he reviews prompts); spending money
+(paid APIs or plans); removing Vercel protection; enabling search indexing; anything irreversible.
+
+## Rules
+
+- All content in `src/content` is SAMPLE. Keep it labeled. Never present invented prices, hours or reviews as real.
+- Structure lives in the schema (`src/lib/types.ts`, `engine/schema.ts`), not in prompts. Prompts stay short and general and trust the model.
+- Voice is "the calm planner": speak to "you", lead with the practical answer, clear and spare, no hype.
+- Estimated expert scores are always labeled as our estimate with a source link, never as the expert's own rating.
+- Levels are world-region / country / region / city. No city-area level; neighborhoods are a list in the city.
+- Every model call goes through AI Gateway as a `"provider/model"` string. Gateway ids use dots (`anthropic/claude-opus-5.5`).
+- Fully responsive is required. Use Tailwind tokens from `src/app/globals.css`, not raw hex.
+- Don't change URL shapes (guides, `/best`, `/compare`) without redirects.
+- Never commit secrets, `.env.local`, `.vercel/` or `engine/output/`. Refer to env vars by name only.

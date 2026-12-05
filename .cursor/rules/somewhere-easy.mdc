@@ -1,0 +1,8 @@
+---
+description: Somewhere Easy project rules for Cursor agents
+alwaysApply: true
+---
+
+Follow AGENTS.md at the repo root; it is the single source of rules for all agents here.
+Read docs/HANDOFF.md for full context, decisions and the backlog before your first task.
+Name branches `cursor/<topic>` and label claimed issues `agent:cursor`.
