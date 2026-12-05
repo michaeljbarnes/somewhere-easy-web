@@ -30,10 +30,10 @@ export default function C2Compare() {
     <div className="space-y-8 pt-7">
       <nav aria-label="Breadcrumb" className="font-mono text-xs tracking-widest uppercase opacity-60"><Link href="/concepts/2" className="underline">Home</Link> / Compare trips</nav>
       <h1 className="font-serif text-5xl font-bold">Don’t compare cities. Compare trips.</h1>
-      <p className="max-w-3xl text-lg leading-relaxed opacity-80">A feature list will not tell you how Tuesday feels. These will: the shape of the days, where the effort sits, and what the last evening looks like.</p>
+      <p className="max-w-3xl text-lg leading-relaxed opacity-80">A feature list will not tell you how Tuesday feels. These will: the shape of the days, what we sort out for you in each, and what the last evening looks like.</p>
       <div className="grid gap-4 lg:grid-cols-2"><Trip d={rome} accent /><Trip d={london} accent={false} /></div>
       <section className="grid gap-4 md:grid-cols-3">
-        {[["Where the effort sits", "Rome: booking + cobbles", "Rome asks its effort up front (two timed tickets) and underfoot. London asks it in your wallet — the days themselves glide."], ["The last evening", "Trastevere vs the South Bank", "Rome ends outside, at a trattoria table. London ends at a show, then a river walk. Pick the evening you want to remember."], ["If you have 4 days", "London, probably", "Rome fits 3 to 4 days neatly. London’s 4 to 5 rewards the extra day — and Paris is 2h 20m away when you want a sequel."]].map(([h, s, b]) => (
+        {[["What we sort first", "Tickets vs budget", "In Rome we lock the two timed tickets and choose routes around cobbles. In London we watch the hotel bill and book the show. Either way, that list is handled before you fly."], ["The last evening", "Trastevere vs the South Bank", "Rome ends outside, at a trattoria table. London ends at a show, then a river walk. Pick the evening you want to remember."], ["If you have 4 days", "London, probably", "Rome fits 3 to 4 days neatly. London’s 4 to 5 rewards the extra day — and Paris is 2h 20m away when you want a sequel."]].map(([h, s, b]) => (
           <article key={h} className="rounded-[1.5rem] bg-white p-5 ring-1 ring-dink/10"><h2 className="font-serif text-xl font-bold">{h}</h2><p className="mt-1 font-mono text-xs tracking-wide text-daccent uppercase">{s}</p><p className="mt-2 leading-relaxed opacity-85">{b}</p></article>
         ))}
       </section>

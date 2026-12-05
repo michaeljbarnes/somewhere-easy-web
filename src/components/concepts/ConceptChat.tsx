@@ -13,7 +13,7 @@ const THEMES: Record<1 | 2 | 3, Theme> = {
 };
 
 const FALLBACK =
-  "Here is a calm way to think about it: go in October if you can — warm days, thinner crowds, mid prices. Book the Colosseum and Vatican 2 to 4 weeks ahead, base yourself in Monti or Prati, and plan one big sight each morning. (Sample answer — the live planner connects on the deployed preview.)";
+  "Handled like this: we’d put you in Rome in October — warm days, calmer streets, mid prices. We’d book the Colosseum and Vatican 2 to 4 weeks ahead, base you in Monti or Prati, and plan one big sight each morning. You just pick rough dates. (Sample answer — the live planner connects on the deployed preview.)";
 
 /**
  * Real planner chat for the concepts: streams from the existing /api/chat,

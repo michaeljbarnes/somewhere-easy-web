@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { rome, london, romeRating, londonRating, midBudget, SampleNote, Dots } from "@/components/concepts/shared";
+import { rome, london, romeRating, londonRating, midBudget, SampleNote } from "@/components/concepts/shared";
 
 export const metadata: Metadata = { title: "Rome vs London — concept 1", description: "Rome or London? Rome for food, weather and a first classic trip in October; London for the easiest first trip abroad and families.", robots: { index: false } };
 
 const ROWS: [string, (d: typeof rome) => string][] = [
-  ["Overall", (d) => `${(d.slug === "rome" ? romeRating : londonRating).overall?.toFixed(1)}/5`],
-  ["Ease", (d) => `${d.ease?.overall}/5`],
+  ["Travelers rate it", (d) => `${(d.slug === "rome" ? romeRating : londonRating).overall?.toFixed(1)}/5`],
+  ["You book ahead", (d) => (d.slug === "rome" ? "Colosseum + Vatican tickets" : "Theatre tickets + UK ETA")],
+  ["We handle", (d) => (d.slug === "rome" ? "Dates, base, ticket timing" : "ETA reminder, show bookings, transit")],
   ["Days needed", (d) => d.daysNeeded ?? ""],
   ["Best months", (d) => (d.slug === "rome" ? "Apr–May, Oct" : "May–Jun, Sep")],
   ["Mid budget / day", (d) => `${d.currency === "EUR" ? "€" : "£"}${midBudget(d)?.total}`],
@@ -20,7 +21,7 @@ export default function C1Compare() {
       <h1 className="font-serif text-5xl font-bold">Rome vs London, judged.</h1>
       <section className="rounded-[1.75rem] border-l-8 border-vaccent bg-white p-6 ring-1 ring-vink/10 sm:p-8">
         <h2 className="font-serif text-3xl font-bold">The verdict depends on one question: is this your first trip abroad?</h2>
-        <p className="mt-2 max-w-prose leading-relaxed opacity-85"><strong>First trip:</strong> London — same language, tap-and-go transit, free museums. <strong>Second trip, or food is the point:</strong> Rome in October. Both are easy yeses; they are easy in different ways.</p>
+        <p className="mt-2 max-w-prose leading-relaxed opacity-85"><strong>First trip:</strong> London — same language, tap-and-go transit, free museums. <strong>Second trip, or food is the point:</strong> Rome in October. Either way, the planning list is short — and it’s ours, not yours.</p>
       </section>
       <div className="overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-vink/10">
         <table className="w-full text-left text-sm sm:text-base">
@@ -29,7 +30,7 @@ export default function C1Compare() {
           <tbody>{ROWS.map(([label, get]) => (
             <tr key={label} className="border-b border-vink/10 last:border-0"><th scope="row" className="p-4 font-bold whitespace-nowrap">{label}</th><td className="p-4 leading-relaxed">{get(rome)}</td><td className="p-4 leading-relaxed">{get(london)}</td></tr>
           ))}
-          <tr><th scope="row" className="p-4 font-bold">Arrival ease</th><td className="p-4"><span className="text-vaccent"><Dots value={rome.ease!.arrival[0]} label="Rome arrival" /></span> {rome.ease!.arrival[1]}</td><td className="p-4"><span className="text-vaccent"><Dots value={london.ease!.arrival[0]} label="London arrival" /></span> {london.ease!.arrival[1]}</td></tr>
+          <tr><th scope="row" className="p-4 font-bold">Getting there</th><td className="p-4">Train from Fiumicino to Termini in about 32 minutes; we’d pre-book it.</td><td className="p-4">Elizabeth line to central London in about 35 minutes; just tap a card.</td></tr>
           </tbody>
         </table>
       </div>

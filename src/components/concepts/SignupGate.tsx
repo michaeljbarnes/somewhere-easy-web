@@ -3,7 +3,7 @@ import Link from "next/link";
 const COPY = {
   1: { shell: "bg-white ring-1 ring-vink/10", btn: "bg-vaccent text-white", input: "border-vink/20 focus:outline-vaccent", title: "Keep your verdicts.", body: "A free account keeps your Rome chat, re-judges every guide for who is traveling, and saves the shortlist you built." },
   2: { shell: "bg-dnight text-white ring-1 ring-white/10", btn: "bg-white text-dnight", input: "border-white/20 bg-white/10 text-white placeholder:text-white/50 focus:outline-white", title: "Save these three days.", body: "A free account keeps your Rome itinerary and chat together, so Day 2 is still Day 2 when you come back on your phone." },
-  3: { shell: "bg-white ring-1 ring-eink/10", btn: "bg-eaccent text-white", input: "border-eink/20 focus:outline-eaccent", title: "Keep your dials where you set them.", body: "A free account remembers how you travel — heat, crowds, walking, budget — and tunes every guide to it, starting with this Rome chat." },
+  3: { shell: "bg-white ring-1 ring-eink/10", btn: "bg-eaccent text-white", input: "border-eink/20 focus:outline-eaccent", title: "Keep how you travel, saved.", body: "A free account remembers how you travel — weather, crowds, walking, spending — and every guide and chat plans to it, starting with this Rome trip. Set once, handled everywhere." },
 } as const;
 
 export function SignupGate({ concept, base }: { concept: 1 | 2 | 3; base: string }) {

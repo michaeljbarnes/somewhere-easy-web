@@ -25,8 +25,8 @@ export function C1RomeHead({ title, children }: { title: string; children?: Reac
           {children}
         </div>
         <dl className="flex flex-wrap gap-x-5 gap-y-3 rounded-2xl bg-white px-5 py-4 ring-1 ring-vink/10">
-          <div><dt className="text-[11px] tracking-widest uppercase opacity-60">Overall</dt><dd className="font-serif text-2xl font-bold">{romeRating.overall?.toFixed(1)}/5</dd></div>
-          <div><dt className="text-[11px] tracking-widest uppercase opacity-60">Ease</dt><dd className="font-serif text-2xl font-bold">{rome.ease?.overall}/5</dd></div>
+          <div><dt className="text-[11px] tracking-widest uppercase opacity-60">Travelers rate</dt><dd className="font-serif text-2xl font-bold">{romeRating.overall?.toFixed(1)}/5</dd></div>
+          <div><dt className="text-[11px] tracking-widest uppercase opacity-60">Days</dt><dd className="font-serif text-2xl font-bold">{rome.daysNeeded}</dd></div>
           <div><dt className="text-[11px] tracking-widest uppercase opacity-60">Best</dt><dd className="font-serif text-2xl font-bold">{MONTH_NAMES[bi]}</dd></div>
           <div><dt className="text-[11px] tracking-widest uppercase opacity-60">Mid/day</dt><dd className="font-serif text-2xl font-bold">€{mid?.total}</dd></div>
         </dl>

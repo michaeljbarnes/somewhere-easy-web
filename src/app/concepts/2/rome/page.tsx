@@ -13,7 +13,7 @@ export default function C2Rome() {
       </C2RomeHead>
       <DaysPlanner />
       <section className="grid gap-4 md:grid-cols-3">
-        {[["Sleep", "Monti for a first trip", "Village feel by the Colosseum, wine bars at night, walkable to almost everything. Prati if you want quieter and flatter."], ["Book before you fly", "Two tickets, that’s all", "Colosseum (1–3 weeks ahead) and the Vatican (2–4 weeks). Everything else can stay loose — Rome rewards wandering."], ["Pace", "One summit a day", "Rome’s ease problem is not distance, it is trying to summit twice. One big sight before lunch; the afternoon is for streets and food."]].map(([k, h, b]) => (
+        {[["Sleep", "Monti for a first trip", "Village feel by the Colosseum, wine bars at night, walkable to almost everything. Prati if you want quieter and flatter."], ["Book before you fly", "Two tickets, that’s all", "Colosseum (1–3 weeks ahead) and the Vatican (2–4 weeks). Everything else can stay loose — Rome rewards wandering."], ["Pace", "One summit a day", "The planning mistake in Rome is not distance, it is trying to summit twice in a day. We build in one big sight before lunch; the afternoon is for streets and food."]].map(([k, h, b]) => (
           <article key={k} className="rounded-[1.5rem] bg-white p-5 ring-1 ring-dink/10"><p className="font-mono text-[11px] tracking-widest text-daccent uppercase">{k}</p><h2 className="mt-2 font-serif text-xl font-bold">{h}</h2><p className="mt-1 leading-relaxed opacity-80">{b}</p></article>
         ))}
       </section>

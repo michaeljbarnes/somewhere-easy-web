@@ -78,8 +78,12 @@ Shipped and deployed (PRs 1 to 4, all merged to `main`):
   turn into stacked cards on phones.
 - **Design competition (2026-12-05, draft PR, not merged).** Three redesign directions built as
   real pages on the Rome/London sample content at `/concepts/1` (The Verdict: decision-first,
-  re-scored by traveler type), `/concepts/2` (Three Days: itinerary-first, the guide as walkable
-  days) and `/concepts/3` (The Ease Dial: tune heat/crowds/walking/budget, live ease score).
+  we decide by traveler type), `/concepts/2` (Three Days: itinerary-first, the guide as walkable
+  days) and `/concepts/3` (Set Once, Handled: say how you travel once — weather, crowds,
+  walking, spending — and we handle dates, base, pace and bookings). Per Mike's brand correction
+  (2026-12-05), "Somewhere Easy" means getting somewhere easily: the effortlessness is in the
+  planning and booking we do for the traveler, never a claim that a destination itself is easy.
+  No direction rates, scores or ranks places by ease.
   Each mirrors home, Italy hub, Rome Overview + When to go / Things to do / Costs tabs,
   Rome vs London, planner chat (streams from `/api/chat`) and the sign-up gate. Live pages are
   untouched; Mike picks a direction before any of it replaces the current design.

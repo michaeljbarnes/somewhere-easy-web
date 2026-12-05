@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EaseDial } from "@/components/concepts/Widgets";
+import { HandledPlan } from "@/components/concepts/Widgets";
 import { SampleNote } from "@/components/concepts/shared";
 
-export const metadata: Metadata = { title: "The Ease Dial — Somewhere Easy concept 3", description: "Tune heat, crowds, walking and budget until Rome feels easy. A planner you set, not a list you read.", robots: { index: false } };
+export const metadata: Metadata = { title: "Set Once, Handled — Somewhere Easy concept 3", description: "Tell us how you travel once — weather, crowds, walking, spending — and we handle dates, base, pace and bookings for Rome and beyond.", robots: { index: false } };
 
 export default function C3Home() {
   return (
     <div className="space-y-10 pt-6">
       <section className="max-w-3xl space-y-4">
-        <p className="font-mono text-xs tracking-[0.25em] uppercase text-eaccent">Every guide, tuned to your hands</p>
-        <h1 className="text-5xl leading-[1.02] font-black tracking-tight sm:text-6xl">How easy is this trip — <span className="text-eaccent">for you?</span></h1>
-        <p className="max-w-2xl text-lg leading-relaxed opacity-80">“Easy” means something different with a toddler, a bad knee, or a love of 30° afternoons. Set four dials once. Every city, month and budget on this site answers to them.</p>
+        <p className="font-mono text-xs tracking-[0.25em] uppercase text-eaccent">You say how you travel. We do the planning.</p>
+        <h1 className="text-5xl leading-[1.02] font-black tracking-tight sm:text-6xl">Set it once. <span className="text-eaccent">We handle the trip.</span></h1>
+        <p className="max-w-2xl text-lg leading-relaxed opacity-80">Planning a trip is a hundred small decisions: when, where to sleep, what to book, how much walking, what it should cost. Tell us four things about how you travel — below — and we make those decisions for Rome, and keep making them for every place after.</p>
       </section>
-      <section aria-labelledby="dial"><h2 id="dial" className="sr-only">Tune your Rome ease dial</h2><EaseDial /></section>
+      <section aria-labelledby="set-once"><h2 id="set-once" className="sr-only">Set how you travel and see your handled Rome plan</h2><HandledPlan /></section>
       <section className="grid gap-4 md:grid-cols-3">
-        {[["Tuned, not averaged", "Scores that move", "No more “4.3 stars” for a trip that isn’t yours. Your dials re-score months, neighborhoods and whole cities — live, above."], ["Italy, at your settings", "See the country tuned", "Rome, Florence, Venice and the Amalfi Coast, re-ranked by the dials you just set — steps and all.", "/concepts/3/italy", "Tune Italy →"], ["Rome vs London, dialled", "Two cities, your hands", "At high heat-tolerance Rome wins. At low walking, London pulls ahead. Watch the duel move.", "/concepts/3/compare", "Run the duel →"]].map((a) => (
+        {[["Four settings, not forty tabs", "Set once", "Weather, crowds, walking, spending. That is the whole form. No accounts, no questionnaires — and you can change them any time and watch the plan rewrite itself."], ["Italy, planned to your settings", "See it handled", "Rome, Florence, Venice and the Amalfi Coast — sequenced, based and booked-around for the way you travel.", "/concepts/3/italy", "Handle Italy for me →"], ["Rome or London? We’ll choose.", "One decision, made", "Tell us the trip and we pick the city, the month and the base — and show our working. No comparison tables to decode.", "/concepts/3/compare", "Decide for me →"]].map((a) => (
           <article key={a[0]} className="flex flex-col rounded-[2rem] bg-white p-6 shadow-sm">
             <h2 className="text-xl font-black">{a[0]}</h2><p className="mt-1 font-mono text-xs tracking-widest text-eaccent uppercase">{a[1]}</p>
             <p className="mt-2 flex-1 leading-relaxed opacity-80">{a[2]}</p>
@@ -24,9 +24,9 @@ export default function C3Home() {
         ))}
       </section>
       <section className="rounded-[2rem] bg-emint p-6 text-white sm:p-8">
-        <h2 className="text-3xl font-black">When the number feels right, talk to a human-grade planner.</h2>
-        <p className="mt-2 max-w-prose leading-relaxed text-white/90">The chat starts from your dials — no re-explaining yourself. First conversation free; a free account keeps your settings for every guide after.</p>
-        <Link href="/concepts/3/chat" className="mt-5 inline-block rounded-full bg-white px-6 py-3 font-black text-emint focus:outline-none focus-visible:ring-2">Chat with my dials set →</Link>
+        <h2 className="text-3xl font-black">Then talk to the planner that already knows you.</h2>
+        <p className="mt-2 max-w-prose leading-relaxed text-white/90">The chat starts from these settings — no re-explaining yourself, no blank page. First conversation free; a free account keeps your settings for every trip after.</p>
+        <Link href="/concepts/3/chat" className="mt-5 inline-block rounded-full bg-white px-6 py-3 font-black text-emint focus:outline-none focus-visible:ring-2">Chat — my settings are set →</Link>
       </section>
       <SampleNote />
     </div>

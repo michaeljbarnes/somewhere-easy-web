@@ -11,7 +11,7 @@ export default function C1Home() {
       <section className="max-w-3xl space-y-4">
         <p className="font-mono text-xs tracking-[0.25em] uppercase text-vaccent">Travel guides that decide with you</p>
         <h1 className="font-serif text-5xl leading-[1.02] font-bold sm:text-6xl">Where should you go? Here’s the answer.</h1>
-        <p className="max-w-2xl text-lg leading-relaxed opacity-80">No lists of 47 things. You tell us who is traveling, we give you a verdict — where, when, how long, what it costs — and the two things to handle so it stays easy.</p>
+        <p className="max-w-2xl text-lg leading-relaxed opacity-80">No lists of 47 things. You tell us who is traveling, we give you a verdict — where, when, how long, what it costs — and we handle the booking list that comes with it.</p>
       </section>
 
       <VerdictPicker />
@@ -26,11 +26,11 @@ export default function C1Home() {
             const r = d.slug === "rome" ? romeRating : londonRating; const mid = midBudget(d);
             return (
               <article key={d.slug} className="flex flex-col rounded-[1.75rem] bg-white p-6 ring-1 ring-vink/10">
-                <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-vaccent">{d.slug === "rome" ? "Verdict: go in October" : "Verdict: go in May"}</p>
+                <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-vaccent">{d.slug === "rome" ? "Our call: October" : "Our call: May"}</p>
                 <h3 className="mt-2 font-serif text-3xl font-bold">{d.name} <span className="text-lg font-normal opacity-60">{r.overall?.toFixed(1)} / 5 overall</span></h3>
                 <p className="mt-2 flex-1 leading-relaxed opacity-80">{d.summary}</p>
                 <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-vink/10 pt-4 text-center text-sm">
-                  <div><dt className="text-[11px] tracking-widest uppercase opacity-60">Ease</dt><dd className="font-serif text-xl font-bold">{d.ease?.overall}/5</dd></div>
+                  <div><dt className="text-[11px] tracking-widest uppercase opacity-60">We book</dt><dd className="font-serif text-xl font-bold">{d.slug === "rome" ? "2 tickets" : "Show + ETA"}</dd></div>
                   <div><dt className="text-[11px] tracking-widest uppercase opacity-60">Days</dt><dd className="font-serif text-xl font-bold">{d.daysNeeded}</dd></div>
                   <div><dt className="text-[11px] tracking-widest uppercase opacity-60">Mid / day</dt><dd className="font-serif text-xl font-bold">{d.currency === "EUR" ? "€" : "£"}{mid?.total}</dd></div>
                 </dl>

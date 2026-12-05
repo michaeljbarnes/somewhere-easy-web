@@ -1,44 +1,39 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { rome, london, romeRating, londonRating, midBudget, SampleNote } from "@/components/concepts/shared";
+import { rome, london, midBudget, SampleNote } from "@/components/concepts/shared";
 
-export const metadata: Metadata = { title: "Rome vs London on the ease dial — concept 3", description: "Rome vs London scored dial by dial: arrival, language, walking, weather and cost.", robots: { index: false } };
+export const metadata: Metadata = { title: "Rome vs London: we decide for you — concept 3", description: "Rome or London handled for you: what we book, where we base you, and which city we would send you to.", robots: { index: false } };
 
-const DIALS: [string, (d: typeof rome) => number, string][] = [
-  ["Arrival", (d) => d.ease!.arrival[0], "Getting in from the airport"],
-  ["Getting around", (d) => d.ease!.gettingAround[0], "Day-to-day movement"],
-  ["Language", (d) => d.ease!.language[0], "Being understood"],
-  ["Accessibility", (d) => d.ease!.accessibility[0], "Steps, lifts, cobbles"],
-  ["Planning", (d) => d.ease!.planning[0], "How much to book ahead"],
-  ["Safety feel", (d) => d.ease!.safety[0], "From the guide’s ease scores"],
+const ROWS: [string, string, string][] = [
+  ["Days we’d give it", rome.daysNeeded + " days", london.daysNeeded + " days"],
+  ["Month we’d book", "October (22°C, calmer streets)", "May (18°C, long evenings)"],
+  ["You’d sleep", "Monti — walk to most sights", "Bloomsbury or South Kensington — tap in, everywhere"],
+  ["We book ahead for you", "Colosseum + Vatican timed entries, airport train", "West End show, UK ETA filed before you fly"],
+  ["Getting around, sorted", "On foot + metro for Vatican/Termini; no car", "One contactless card for Tube and bus, fares capped daily"],
+  ["Guide price per day", `About €${midBudget(rome)?.total} at mid level`, `About £${midBudget(london)?.total} at mid level`],
+  ["Watch item we flag", "Cobbles and steps — routes chosen in advance", "Hotel prices in summer — dates chosen with you"],
 ];
 
 export default function C3Compare() {
   return (
     <div className="space-y-8 pt-6">
-      <nav aria-label="Breadcrumb" className="font-mono text-xs tracking-widest uppercase opacity-60"><Link href="/concepts/3" className="underline">Home</Link> / Dial duel</nav>
-      <h1 className="text-5xl font-black tracking-tight">Rome vs London, dial by dial.</h1>
-      <p className="max-w-3xl text-lg leading-relaxed opacity-80">No single winner — six dials. London glides. Rome glows. Which friction can you not stand? That is your answer.</p>
-      <section className="rounded-[2rem] bg-white p-6 shadow-sm sm:p-7" aria-labelledby="duel">
-        <h2 id="duel" className="sr-only">Dial by dial comparison</h2>
-        <div className="mb-4 flex justify-between font-black"><span className="text-eaccent">● Rome {romeRating.overall?.toFixed(1)}/5</span><span>London {londonRating.overall?.toFixed(1)}/5 ●</span></div>
-        <ul className="space-y-5">{DIALS.map(([label, get, hint]) => { const r = get(rome), l = get(london); return (
-          <li key={label}>
-            <div className="flex flex-wrap justify-between gap-2"><span className="font-bold">{label} <span className="font-normal opacity-60">— {hint}</span></span><span className="font-mono text-sm">{r}/5 vs {l}/5</span></div>
-            <div className="mt-2 space-y-1.5">
-              <div className="flex items-center gap-2"><span className="w-14 font-mono text-xs">ROME</span><div className="h-3 flex-1 overflow-hidden rounded-full bg-eink/10"><div className="h-full rounded-full bg-eaccent" style={{ width: `${r * 20}%` }} /></div></div>
-              <div className="flex items-center gap-2"><span className="w-14 font-mono text-xs">LONDON</span><div className="h-3 flex-1 overflow-hidden rounded-full bg-eink/10"><div className="h-full rounded-full bg-eink" style={{ width: `${l * 20}%` }} /></div></div>
-            </div>
-          </li> ); })}</ul>
-        <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-eink/10 pt-4 text-center sm:grid-cols-4">
-          {[["Rome mid/day", `€${midBudget(rome)?.total}`], ["London mid/day", `£${midBudget(london)?.total}`], ["Rome best", "Oct"], ["London best", "May"]].map(([k, v]) => <div key={k}><dt className="text-[11px] tracking-widest uppercase opacity-60">{k}</dt><dd className="text-xl font-black">{v}</dd></div>)}
-        </dl>
-      </section>
+      <nav aria-label="Breadcrumb" className="font-mono text-xs tracking-widest uppercase opacity-60"><Link href="/concepts/3" className="underline">Home</Link> / We decide</nav>
+      <h1 className="text-5xl font-black tracking-tight">Rome or London? We’ll decide — here’s our working.</h1>
+      <p className="max-w-3xl text-lg leading-relaxed opacity-80">You shouldn’t need a spreadsheet for this. Below is exactly what each trip asks of you, and what we take off your plate for each. At the end, we pick.</p>
+      <div className="overflow-hidden rounded-[2rem] bg-white shadow-sm">
+        <table className="w-full text-left text-sm sm:text-base">
+          <caption className="sr-only">How a Rome trip and a London trip would be handled for you</caption>
+          <thead><tr className="border-b-2 border-eink"><th scope="col" className="p-4">Handled item</th><th scope="col" className="p-4 font-black">Rome</th><th scope="col" className="p-4 font-black">London</th></tr></thead>
+          <tbody>{ROWS.map(([label, r, l]) => (
+            <tr key={label} className="border-b border-eink/10 last:border-0"><th scope="row" className="p-4 font-bold">{label}</th><td className="p-4 leading-relaxed">{r}</td><td className="p-4 leading-relaxed">{l}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
       <section className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-[2rem] bg-eaccent p-6 text-white"><h2 className="text-2xl font-black">Your dials say Rome if…</h2><p className="mt-2 leading-relaxed text-white/90">Heat and food dials are high, walking is fine, and you can pick your month. Rome’s low dial is accessibility — plan around it or pick Prati.</p><Link href="/concepts/3/rome" className="mt-4 inline-block font-bold underline underline-offset-4">Tune Rome →</Link></div>
-        <div className="rounded-[2rem] bg-eink p-6 text-white"><h2 className="text-2xl font-black">Your dials say London if…</h2><p className="mt-2 leading-relaxed text-white/85">Planning and language dials must be effortless, kids are along, or it is a first trip. London’s low dial is price — £{midBudget(london)?.total} a day at mid level. Live guide: <a href="/guides/europe/united-kingdom/london" className="underline underline-offset-4">London today</a>.</p></div>
+        <div className="rounded-[2rem] bg-eaccent p-6 text-white"><h2 className="text-2xl font-black">We’d send you to Rome if…</h2><p className="mt-2 leading-relaxed text-white/90">Food and evenings outdoors are the point, your dates can land in spring or autumn, and you’re happy walking between sights. We’ll handle the timed tickets and pick routes around the cobbles.</p><Link href="/concepts/3/rome" className="mt-4 inline-block font-bold underline underline-offset-4">See my Rome plan →</Link></div>
+        <div className="rounded-[2rem] bg-eink p-6 text-white"><h2 className="text-2xl font-black">We’d send you to London if…</h2><p className="mt-2 leading-relaxed text-white/85">It’s a first trip abroad, kids are coming, or you want the logistics to simply disappear: same language, tap-and-go transit, free museums. We’ll file the ETA reminder and book the show. Live guide: <a href="/guides/europe/united-kingdom/london" className="underline underline-offset-4">London today</a>.</p></div>
       </section>
-      <section className="rounded-[2rem] bg-white p-6 text-center shadow-sm"><h2 className="text-2xl font-black">Set the dials once. The chat remembers.</h2><Link href="/concepts/3/chat" className="mt-4 inline-block rounded-full bg-eaccent px-6 py-3 font-black text-white focus:outline-none focus-visible:ring-2">Chat with my dials →</Link></section>
+      <section className="rounded-[2rem] bg-white p-6 text-center shadow-sm"><h2 className="text-2xl font-black">Your settings are saved. The chat will use them to pick.</h2><Link href="/concepts/3/chat" className="mt-4 inline-block rounded-full bg-eaccent px-6 py-3 font-black text-white focus:outline-none focus-visible:ring-2">Ask the planner to decide →</Link></section>
       <SampleNote />
     </div>
   );

@@ -32,7 +32,7 @@ export default function C1Italy() {
       </section>
       <section className="grid gap-4 md:grid-cols-2">
         <div className="rounded-[1.5rem] bg-white p-6 ring-1 ring-vink/10"><h2 className="font-serif text-2xl font-bold">Why this order</h2><ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed opacity-85">{italy.whyGo.map((w) => <li key={w}>{w}</li>)}</ul></div>
-        <div className="rounded-[1.5rem] bg-vink p-6 text-white"><h2 className="font-serif text-2xl font-bold">Not for everyone</h2><p className="mt-3 leading-relaxed text-white/85">Steps, cobbles and hill towns make Italy hard work with limited mobility. Rome’s Prati and Florence’s flat center are the gentler bases — the planner can build around that.</p><Link href="/concepts/1/chat" className="mt-4 inline-block rounded-full bg-white px-5 py-2.5 font-bold text-vink">Ask the planner →</Link></div>
+        <div className="rounded-[1.5rem] bg-vink p-6 text-white"><h2 className="font-serif text-2xl font-bold">Not for everyone</h2><p className="mt-3 leading-relaxed text-white/85">Steps, cobbles and hill towns mean Italy needs planning around limited mobility. Rome’s Prati and Florence’s flat center are the bases we’d choose, with routes picked in advance — the planner builds around that.</p><Link href="/concepts/1/chat" className="mt-4 inline-block rounded-full bg-white px-5 py-2.5 font-bold text-vink">Ask the planner →</Link></div>
       </section>
       <p className="text-sm opacity-70">US advisory for Italy: Level {italy.advisory?.level}. {italy.advisory?.summary} <a href={italy.advisory?.url} className="underline" target="_blank" rel="noreferrer">Official details</a> (as of {italy.advisory?.asOf}).</p>
       <SampleNote />
