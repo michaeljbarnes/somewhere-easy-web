@@ -157,7 +157,6 @@ export function Stepper({ slug, name, hrefs, active }: { slug: string; name: str
               <Link
                 href={hrefs[x.key]}
                 aria-current={on ? "page" : undefined}
-                aria-label={`${x.n} ${x.asks}${done ? " Decided." : ""}`}
                 className={`flex h-full flex-col gap-0.5 px-2 py-1.5 sm:px-3 sm:py-2 ${on ? "bg-b-ink text-b-paper" : "hover:bg-b-pen-soft"}`}
               >
                 <span className="flex items-center justify-between font-b-mono text-[10px]">
@@ -166,7 +165,8 @@ export function Stepper({ slug, name, hrefs, active }: { slug: string; name: str
                 </span>
                 <span className="text-[13px] leading-tight font-medium sm:text-sm">
                   <span className="sm:hidden">{x.short}</span>
-                  <span className="hidden sm:inline">{x.asks}</span>
+                  <span className="sr-only sm:not-sr-only">{x.asks}</span>
+                  {done && <span className="sr-only"> Decided.</span>}
                 </span>
               </Link>
             </li>
@@ -311,15 +311,19 @@ export function MonthChooser({ slug, name, months, picks }: { slug: string; name
               <button
                 type="button"
                 aria-pressed={on}
-                aria-label={`${MONTHS_LONG[i]}, rated ${m.rating} of 5${picks.includes(i) ? ", our pick" : ""}`}
                 onClick={() => set({ month: on ? undefined : i })}
                 className={`${chip(on)} flex w-full flex-col gap-1.5 px-2`}
               >
                 <span className="flex items-center justify-between gap-1">
                   {MONTHS_SHORT[i]}
-                  {picks.includes(i) && <span aria-hidden className="size-1.5 rounded-full bg-b-pen" />}
+                  {picks.includes(i) && (
+                    <>
+                      <span className="sr-only">, our pick</span>
+                      <span aria-hidden className="size-1.5 rounded-full bg-b-pen" />
+                    </>
+                  )}
                 </span>
-                <Ticks value={m.rating} />
+                <Ticks value={m.rating} label={`rated ${m.rating} of 5`} />
               </button>
             </li>
           );

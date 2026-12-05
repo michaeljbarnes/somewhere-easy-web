@@ -171,12 +171,13 @@ export function MonthRibbons({ rows }: { rows: { name: string; months: number[] 
             key={m}
             type="button"
             aria-pressed={lens.month === i}
-            aria-label={MONTHS_LONG[i]}
             onClick={() => setMonth(lens.month === i ? null : i)}
             className={`min-h-9 rounded-md text-[11px] font-bold sm:text-[13px] ${lens.month === i ? "bg-l-ink text-white" : "text-l-muted hover:bg-l-bg hover:text-l-ink"}`}
           >
-            <span className="sm:hidden">{m[0]}</span>
-            <span className="hidden sm:inline">{m}</span>
+            <span aria-hidden className="sm:hidden">
+              {m[0]}
+            </span>
+            <span className="sr-only sm:not-sr-only">{m}</span>
           </button>
         ))}
       </div>
