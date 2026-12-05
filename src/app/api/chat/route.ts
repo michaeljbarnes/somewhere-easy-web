@@ -3,7 +3,7 @@ import { getDestination, placesFor } from "@/lib/content";
 
 // Chat runs through Vercel AI Gateway, so the model is just a string.
 // Change CHAT_MODEL to try another provider without touching code.
-const CHAT_MODEL = process.env.CHAT_MODEL ?? "anthropic/claude-sonnet-5.5";
+const CHAT_MODEL = process.env.CHAT_MODEL ?? "google/gemini-4-neon";
 
 const SYSTEM = `You are the Somewhere Easy trip planner. Write as a calm planner: speak to the traveler as "you", lead with the practical answer, keep it short and reassuring, and never oversell. Use the guide data below as your main source. If something depends on dates, prices or rules that change, say so and suggest checking. Don't invent specific prices or opening hours that aren't in the guide.`;
 

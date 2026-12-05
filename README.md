@@ -14,6 +14,8 @@ npm run dev         # http://localhost:3000
 npm run build
 ```
 
+The planner chat uses `google/gemini-4-neon` by default; set `CHAT_MODEL` to try another gateway model.
+
 Copy `.env.example` to `.env.local` and set `AI_GATEWAY_API_KEY` to turn on the chat and the engine.
 On Vercel, AI Gateway authenticates on its own (OIDC), so no key is needed there.
 
