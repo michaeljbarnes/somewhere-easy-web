@@ -1,0 +1,39 @@
+import type { ConceptId } from "./paths";
+
+export const CONCEPTS: Record<ConceptId, { name: string; thesis: string; idea: string }> = {
+  1: {
+    name: "The Brief",
+    thesis: "A trip is five decisions. Each page settles one, and what you settle becomes a brief the planner can act on.",
+    idea: "Travelers plan by deciding.",
+  },
+  2: {
+    name: "The Lens",
+    thesis: "Easy is personal. Say who's going once, and every page re-reads itself for your trip.",
+    idea: "Travelers plan by asking \u201cis it right for us?\u201d",
+  },
+  3: {
+    name: "The Line",
+    thesis: "A trip runs one way: book, fly, land, settle in, wander, come home. The guide is laid along that line.",
+    idea: "Travelers plan by walking through the trip.",
+  },
+};
+
+const ROME = "/guides/europe/italy/rome";
+
+/** The screens the brief asked for, in the order a traveler meets them. */
+export function screens(n: ConceptId): { label: string; href: string }[] {
+  const p = (path: string) => `/concepts/${n}${path}`;
+  return [
+    { label: "Home", href: p("") },
+    { label: "Italy hub", href: p("/guides/europe/italy") },
+    { label: "Rome overview", href: p(ROME) },
+    { label: "When to go", href: p(`${ROME}/when-to-go`) },
+    { label: "Things to do", href: p(`${ROME}/things-to-do`) },
+    { label: "Where to stay", href: p(`${ROME}/where-to-stay`) },
+    { label: "Costs", href: p(`${ROME}/costs`) },
+    { label: "Rome vs London", href: p("/compare/rome-vs-london") },
+    { label: "Planner chat", href: p("/chat/rome") },
+    { label: "Sign-up gate", href: p("/chat/rome?gate=1") },
+    { label: "Sign up", href: p("/signup") },
+  ];
+}

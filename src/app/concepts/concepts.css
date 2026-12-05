@@ -1,0 +1,125 @@
+/*
+ * Design directions under /concepts. Each direction has its own token set so
+ * the three can sit side by side without touching the live theme.
+ *   b-*  Direction 1, The Brief
+ *   l-*  Direction 2, The Lens
+ *   t-*  Direction 3, The Line
+ *   k-*  The review strip and the /concepts index
+ */
+
+@theme {
+  /* Review chrome */
+  --color-k-ink: #101010;
+  --color-k-paper: #ffffff;
+  --color-k-dim: #c9cdd2;
+
+  /* 1. The Brief: paper, ink, a pen and a highlighter. */
+  --color-b-paper: #f4f1e8;
+  --color-b-card: #fbf9f3;
+  --color-b-ink: #16181d;
+  --color-b-muted: #585d66;
+  --color-b-line: #d8d2c2;
+  --color-b-edge: #8c8672;
+  --color-b-pen: #1b3db8;
+  --color-b-pen-soft: #e4e9f7;
+  --color-b-mark: #ffe25c;
+  --color-b-warn: #8f3a1c;
+  --color-b-warn-soft: #f5e3d8;
+
+  /* 2. The Lens: the interface is monochrome; color only ever means fit. */
+  --color-l-bg: #eef1ef;
+  --color-l-card: #ffffff;
+  --color-l-ink: #0f1f1d;
+  --color-l-muted: #4d5e5b;
+  --color-l-line: #d7dedb;
+  --color-l-edge: #7d8b88;
+  --color-l-r1: #a23b25;
+  --color-l-r2: #96490f;
+  --color-l-r3: #5f5a3a;
+  --color-l-r4: #1c6a64;
+  --color-l-r5: #0c4f4a;
+  --color-l-r1s: #f6ddd6;
+  --color-l-r2s: #f8e5d0;
+  --color-l-r3s: #ece9d8;
+  --color-l-r4s: #d9eeeb;
+  --color-l-r5s: #bfe3de;
+
+  /* 3. The Line: white, black and one color per line. */
+  --color-t-bg: #ffffff;
+  --color-t-soft: #f3f3ef;
+  --color-t-ink: #101010;
+  --color-t-muted: #54585e;
+  --color-t-rule: #d4d4cf;
+  --color-t-edge: #85888c;
+  --color-t-red: #c8321a;
+  --color-t-blue: #0a3d9e;
+  --color-t-green: #00693a;
+  --color-t-sun: #f2c200;
+}
+
+@theme inline {
+  --font-b-display: var(--font-newsreader), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-b-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-b-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-l-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-l-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-t-sans: var(--font-overpass), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-t-mono: var(--font-overpass-mono), ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Unlayered so they win over the live html background. */
+html:has([data-concept="1"]) {
+  background: var(--color-b-paper);
+}
+html:has([data-concept="2"]) {
+  background: var(--color-l-bg);
+}
+html:has([data-concept="3"]) {
+  background: var(--color-t-bg);
+}
+
+/* In the base layer so utilities on an element can still override them. */
+@layer base {
+  [data-concept] {
+    min-height: 100dvh;
+    overflow-wrap: break-word;
+  }
+
+  [data-concept] :focus-visible {
+    outline: 2px solid var(--focus, currentColor);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  [data-concept="1"] {
+    --focus: var(--color-b-pen);
+  }
+  [data-concept="2"] {
+    --focus: var(--color-l-ink);
+  }
+  [data-concept="3"] {
+    --focus: var(--color-t-ink);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -4rem;
+    z-index: 50;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-k-ink);
+    color: var(--color-k-paper);
+  }
+  .skip-link:focus {
+    top: 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-concept] *,
+    [data-concept] *::before,
+    [data-concept] *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
