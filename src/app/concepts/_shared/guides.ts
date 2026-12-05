@@ -76,3 +76,31 @@ export function pairMetadata(a: Destination, b: Destination): Metadata {
 export function bookAhead(slug: string): Place[] {
   return placesFor(slug).filter((p) => p.bookAhead);
 }
+
+/** BreadcrumbList structured data, pointing at the live URLs. */
+export function crumbsJsonLd(d: Destination, siteUrl: string): string {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: ancestry(d).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: `${siteUrl}${guidePath(x)}` })),
+  });
+}
+
+/** The question each tab hands to the planner. */
+export const TAB_QUESTION: Record<TabKey, (name: string) => string> = {
+  "": (n) => `Is ${n} right for us?`,
+  "when-to-go": (n) => `When should we go to ${n}?`,
+  "things-to-do": (n) => `What should we do in ${n}?`,
+  events: (n) => `What's on in ${n} when we visit?`,
+  "where-to-stay": (n) => `Where should we stay in ${n}?`,
+  food: (n) => `What should we eat in ${n}?`,
+  "getting-around": (n) => `What's the easiest way to get around ${n}?`,
+  costs: (n) => `What will ${n} cost us?`,
+  safety: (n) => `Is ${n} safe for us?`,
+  reviews: (n) => `What do travelers like us say about ${n}?`,
+};
+
+/** Cities and regions under a hub, best rated first when a ranking exists. */
+export function hubPlaces(d: Destination, ranked: Destination[] | undefined): Destination[] {
+  return ranked ?? destinations.filter((x) => (x.level === "city" || x.level === "region") && ancestry(x).some((a) => a.slug === d.slug));
+}

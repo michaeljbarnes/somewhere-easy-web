@@ -32,8 +32,9 @@ export function screens(n: ConceptId): { label: string; href: string }[] {
     { label: "Where to stay", href: p(`${ROME}/where-to-stay`) },
     { label: "Costs", href: p(`${ROME}/costs`) },
     { label: "Rome vs London", href: p("/compare/rome-vs-london") },
-    { label: "Planner chat", href: p("/chat/rome") },
-    { label: "Sign-up gate", href: p("/chat/rome?gate=1") },
+    // In The Lens the planner is a panel over the guide, so its links open the guide with the panel up.
+    { label: "Planner chat", href: n === 2 ? p(`${ROME}?chat=open`) : p("/chat/rome") },
+    { label: "Sign-up gate", href: n === 2 ? p(`${ROME}?chat=open&gate=1`) : p("/chat/rome?gate=1") },
     { label: "Sign up", href: p("/signup") },
   ];
 }
