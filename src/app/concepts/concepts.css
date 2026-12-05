@@ -1,10 +1,10 @@
 /*
  * Design directions under /concepts. Each direction has its own token set so
  * the three can sit side by side without touching the live theme.
- *   b-*  Direction 1, The Brief
- *   l-*  Direction 2, The Lens
- *   t-*  Direction 3, The Line
- *   k-*  The review strip and the /concepts index
+ *   s-*  Direction 1, The Sunday Supplement
+ *   f-*  Direction 2, The Field Guide
+ *   p-*  Direction 3, The Postcard
+ *   k-*  The review strip, the /concepts index and the photo credits page
  */
 
 @theme {
@@ -12,70 +12,64 @@
   --color-k-ink: #101010;
   --color-k-paper: #ffffff;
   --color-k-dim: #c9cdd2;
+  --color-k-muted: #54585e;
+  --color-k-rule: #d4d4cf;
+  --color-k-soft: #f3f3ef;
 
-  /* 1. The Brief: paper, ink, a pen and a highlighter. */
-  --color-b-paper: #f4f1e8;
-  --color-b-card: #fbf9f3;
-  --color-b-ink: #16181d;
-  --color-b-muted: #585d66;
-  --color-b-line: #d8d2c2;
-  --color-b-edge: #8c8672;
-  --color-b-pen: #1b3db8;
-  --color-b-pen-soft: #e4e9f7;
-  --color-b-mark: #ffe25c;
-  --color-b-warn: #8f3a1c;
-  --color-b-warn-soft: #f5e3d8;
+  /* 1. The Sunday Supplement: white paper, black ink, and one ink color per guide. */
+  --color-s-paper: #ffffff;
+  --color-s-ink: #151210;
+  --color-s-soft: #5a544d;
+  --color-s-rule: #d8d2c9;
+  --color-s-wash: #f5f2ed;
+  --color-s-red: #a82a1c;
+  --color-s-blue: #23408e;
+  --color-s-green: #245c3f;
 
-  /* 2. The Lens: the interface is monochrome; color only ever means fit. */
-  --color-l-bg: #eef1ef;
-  --color-l-card: #ffffff;
-  --color-l-ink: #0f1f1d;
-  --color-l-muted: #4d5e5b;
-  --color-l-line: #d7dedb;
-  --color-l-edge: #7d8b88;
-  --color-l-r1: #a23b25;
-  --color-l-r2: #96490f;
-  --color-l-r3: #7a5c12;
-  --color-l-r4: #1c6a64;
-  --color-l-r5: #0c4f4a;
-  --color-l-r1s: #f6ddd6;
-  --color-l-r2s: #f8e5d0;
-  --color-l-r3s: #f1ead0;
-  --color-l-r4s: #d9eeeb;
-  --color-l-r5s: #bfe3de;
+  /* 2. The Field Guide: a sea chart. Pale water, paper land, navy ink, a highlighter and a rubber stamp. */
+  --color-f-sea: #d5e6e7;
+  --color-f-shoal: #bfd8db;
+  --color-f-land: #fdfbf3;
+  --color-f-ink: #13223d;
+  --color-f-soft: #43506b;
+  --color-f-pencil: #8a9bab;
+  --color-f-sun: #ffd447;
+  --color-f-stamp: #b22d25;
+  --color-f-moss: #2c6a4c;
+  --color-f-tape: #e6dcae;
 
-  /* 3. The Line: white, black and one color per line. */
-  --color-t-bg: #ffffff;
-  --color-t-soft: #f3f3ef;
-  --color-t-ink: #101010;
-  --color-t-muted: #54585e;
-  --color-t-rule: #d4d4cf;
-  --color-t-edge: #85888c;
-  --color-t-red: #c8321a;
-  --color-t-blue: #0a3d9e;
-  --color-t-green: #00693a;
-  --color-t-sun: #f2c200;
+  /* 3. The Postcard: a dark room for the photographs, and the pale back of a card for the words. */
+  --color-p-night: #101214;
+  --color-p-coal: #1a1d20;
+  --color-p-seam: #3a3f45;
+  --color-p-bone: #f4f0e8;
+  --color-p-mist: #b8b3aa;
+  --color-p-brass: #e0b25c;
+  --color-p-card: #f7f4ee;
+  --color-p-ink: #16181a;
+  --color-p-pen: #4d5258;
+  --color-p-post: #a3271f;
 }
 
 @theme inline {
-  --font-b-display: var(--font-newsreader), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-b-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-b-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  --font-l-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-l-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-t-sans: var(--font-overpass), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-t-mono: var(--font-overpass-mono), ui-monospace, Menlo, Consolas, monospace;
+  --font-s-display: var(--font-playfair), Didot, "Bodoni 72", "Times New Roman", serif;
+  --font-s-text: var(--font-source-serif), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-s-label: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-f-display: var(--font-bricolage), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-f-type: var(--font-courier-prime), "Courier New", Courier, monospace;
+  --font-f-hand: var(--font-shantell), "Bradley Hand", "Segoe Print", cursive;
+  --font-p-sans: var(--font-jost), Futura, "Century Gothic", "Trebuchet MS", sans-serif;
 }
 
 /* Unlayered so they win over the live html background. */
 html:has([data-concept="1"]) {
-  background: var(--color-b-paper);
+  background: var(--color-s-paper);
 }
 html:has([data-concept="2"]) {
-  background: var(--color-l-bg);
+  background: var(--color-f-sea);
 }
 html:has([data-concept="3"]) {
-  background: var(--color-t-bg);
+  background: var(--color-p-night);
 }
 
 /* In the base layer so utilities on an element can still override them. */
@@ -91,14 +85,23 @@ html:has([data-concept="3"]) {
     border-radius: 2px;
   }
   [data-concept="1"] {
-    --focus: var(--color-b-pen);
+    --accent: var(--color-s-red);
+    --focus: var(--color-s-ink);
+  }
+  [data-concept="1"] [data-ink="blue"] {
+    --accent: var(--color-s-blue);
+  }
+  [data-concept="1"] [data-ink="green"] {
+    --accent: var(--color-s-green);
   }
   [data-concept="2"] {
-    --focus: var(--color-l-ink);
+    --focus: var(--color-f-ink);
   }
   [data-concept="3"] {
-    --line: var(--color-t-ink);
-    --focus: var(--color-t-ink);
+    --focus: var(--color-p-brass);
+  }
+  [data-concept="3"] [data-card] {
+    --focus: var(--color-p-ink);
   }
 
   .skip-link {
@@ -125,9 +128,43 @@ html:has([data-concept="3"]) {
   }
 }
 
-/* The Line: a track that is still being built. */
 @layer components {
-  .t-dash {
-    background: repeating-linear-gradient(to bottom, var(--line, currentColor) 0 5px, transparent 5px 10px);
+  /* The Sunday Supplement: a raised first letter on the opening paragraph. */
+  .s-dropcap::first-letter {
+    float: left;
+    margin: 0.06em 0.09em 0 0;
+    font-family: var(--font-s-display);
+    font-size: 4.9em;
+    font-weight: 500;
+    line-height: 0.74;
+    color: var(--accent);
+  }
+
+  /* The Field Guide: a highlighter stroke under the words that matter. */
+  .f-mark {
+    background: linear-gradient(to top, var(--color-f-sun) 0.5em, transparent 0.5em);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* The Field Guide: ruled notebook lines behind a block of notes. */
+  .f-ruled {
+    background-image: linear-gradient(to bottom, transparent calc(100% - 1px), color-mix(in srgb, var(--color-f-pencil) 45%, transparent) 0);
+    background-size: 100% 2rem;
+    line-height: 2rem;
+  }
+
+  /* The Postcard: a row of pictures that scrolls sideways inside itself, never the page. */
+  .p-rail {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-p-seam) transparent;
+  }
+  .p-rail > * {
+    flex: none;
+    scroll-snap-align: start;
   }
 }

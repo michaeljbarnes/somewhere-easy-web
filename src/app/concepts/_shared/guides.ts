@@ -4,8 +4,9 @@
 import type { Metadata } from "next";
 import type { Destination, Place, TabKey } from "@/lib/types";
 import { TABS } from "@/lib/types";
-import { ancestry, destinations, guidePath, isFullGuide, placesFor } from "@/app/concepts/_shared/content";
+import { ancestry, children, destinations, guidePath, isFullGuide, placesFor } from "@/app/concepts/_shared/content";
 import { placePairPath } from "@/lib/compare";
+import { SITE_URL } from "@/lib/site";
 
 const TAB_KEYS = TABS.map((t) => t.key).filter(Boolean) as string[];
 
@@ -66,7 +67,7 @@ export function resolveFullPair(pair: string): [Destination, Destination] | null
 export function pairMetadata(a: Destination, b: Destination): Metadata {
   return {
     title: `${a.name} vs ${b.name}: which is better for your trip?`,
-    description: `Compare ${a.name} and ${b.name} side by side: best months, costs, flight time, what to book and who each suits.`,
+    description: `${a.name} or ${b.name}? A friendly comparison: when to go, what you'll do, what it costs and who each suits.`,
     alternates: { canonical: placePairPath(a.slug, b.slug) },
     robots: { index: false, follow: false },
   };
@@ -78,7 +79,7 @@ export function bookAhead(slug: string): Place[] {
 }
 
 /** BreadcrumbList structured data, pointing at the live URLs. */
-export function crumbsJsonLd(d: Destination, siteUrl: string): string {
+export function crumbsJsonLd(d: Destination, siteUrl: string = SITE_URL): string {
   return JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -86,7 +87,7 @@ export function crumbsJsonLd(d: Destination, siteUrl: string): string {
   });
 }
 
-/** The question each tab hands to the planner. */
+/** A starter question for the chat, per tab. */
 export const TAB_QUESTION: Record<TabKey, (name: string) => string> = {
   "": (n) => `Is ${n} right for us?`,
   "when-to-go": (n) => `When should we go to ${n}?`,
@@ -100,7 +101,18 @@ export const TAB_QUESTION: Record<TabKey, (name: string) => string> = {
   reviews: (n) => `What do travelers like us say about ${n}?`,
 };
 
-/** Cities and regions under a hub, best rated first when a ranking exists. */
-export function hubPlaces(d: Destination, ranked: Destination[] | undefined): Destination[] {
-  return ranked ?? destinations.filter((x) => (x.level === "city" || x.level === "region") && ancestry(x).some((a) => a.slug === d.slug));
+/** The places under a hub, in the order the hub itself lists them. Editorial order, not a ranking. */
+export function hubChildren(d: Destination): Destination[] {
+  const listed = (d.topDestinations ?? []).flatMap((slug) => destinations.filter((x) => x.slug === slug));
+  return listed.length ? listed : children(d);
+}
+
+/** Other guides under the same parent, full guides first. */
+export function siblings(d: Destination): Destination[] {
+  return destinations.filter((x) => x.parent === d.parent && x.slug !== d.slug).sort((a, b) => Number(isFullGuide(b)) - Number(isFullGuide(a)));
+}
+
+/** Countries with the places we cover in each, for an index of every guide. */
+export function atlas(): { country: Destination; places: Destination[] }[] {
+  return destinations.filter((d) => d.level === "country").map((country) => ({ country, places: hubChildren(country) }));
 }
