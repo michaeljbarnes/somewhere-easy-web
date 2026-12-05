@@ -76,6 +76,13 @@ Shipped and deployed (PRs 1 to 4, all merged to `main`):
   real content.
 - **Responsive.** Checked at 320 and 375 px with no sideways scrolling on any page. Wide tables
   turn into stacked cards on phones.
+- **Design competition (2026-12-05, draft PR, not merged).** Three redesign directions built as
+  real pages on the Rome/London sample content at `/concepts/1` (The Verdict: decision-first,
+  re-scored by traveler type), `/concepts/2` (Three Days: itinerary-first, the guide as walkable
+  days) and `/concepts/3` (The Ease Dial: tune heat/crowds/walking/budget, live ease score).
+  Each mirrors home, Italy hub, Rome Overview + When to go / Things to do / Costs tabs,
+  Rome vs London, planner chat (streams from `/api/chat`) and the sign-up gate. Live pages are
+  untouched; Mike picks a direction before any of it replaces the current design.
 - **SEO basics.** Metadata, breadcrumbs, `sitemap.xml`. **Indexing is blocked on purpose** (robots
   disallow and `robots: { index: false }` in the layout) because all content is sample data.
 

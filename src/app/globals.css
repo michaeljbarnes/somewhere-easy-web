@@ -14,6 +14,27 @@
   --color-alert-soft: #f6e3e0;
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Concept 1 — The Verdict (editorial briefing) */
+  --color-vpaper: #f6f1e7;
+  --color-vink: #1b2420;
+  --color-vaccent: #9a3412;
+  --color-vsoft: #f0e2cf;
+  --color-vpine: #1e4d3b;
+  --color-vpine-soft: #dde8df;
+  /* Concept 2 — Three Days (itinerary in time) */
+  --color-dpaper: #edf2f5;
+  --color-dink: #10233b;
+  --color-daccent: #1e40af;
+  --color-dsoft: #dbeafe;
+  --color-dsun: #92400e;
+  --color-dnight: #0c1a2e;
+  /* Concept 3 — The Ease Dial (tune your trip) */
+  --color-epaper: #fdf6ec;
+  --color-eink: #31135e;
+  --color-eaccent: #6d28d9;
+  --color-esoft: #ede9fe;
+  --color-emint: #065f46;
+  --color-emint-soft: #d1fae5;
 }
 
 html {
