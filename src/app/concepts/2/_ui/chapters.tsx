@@ -667,12 +667,14 @@ function Safety({ d }: { d: Destination }) {
                 ["Money", currencyName(d)],
               ] as const
             ).map(([k, v]) => (
-              <div key={k} className="flex gap-3">
-                <Tick />
-                <div>
-                  <dt className={dt}>{k}</dt>
-                  <dd className="mt-0.5">{v}</dd>
-                </div>
+              <div key={k} className="relative pl-8">
+                <dt className={dt}>
+                  <span className="absolute top-0 left-0">
+                    <Tick />
+                  </span>
+                  {k}
+                </dt>
+                <dd className="mt-0.5">{v}</dd>
               </div>
             ))}
           </dl>

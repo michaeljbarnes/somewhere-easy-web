@@ -37,7 +37,7 @@ export default function Credits() {
                     {p.caption}
                   </a>
                 </p>
-                <p className="mt-1 text-k-muted">
+                <p className="mt-2 text-k-muted">
                   {p.by} ·{" "}
                   <a href={licenseUrl(p.license)} rel="noreferrer license" className="underline underline-offset-2">
                     {p.license}
