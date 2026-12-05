@@ -20,7 +20,7 @@ npm run build      # must pass before merging
 npm run engine -- "City" --market "the United States"
 ```
 
-`npm run lint` has no config yet; don't rely on it.
+`npm run lint` uses the ESLint flat config in `eslint.config.mjs`.
 
 ## Workflow (Mike does not manage PRs)
 
