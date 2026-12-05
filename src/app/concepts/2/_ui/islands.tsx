@@ -562,26 +562,28 @@ export function EventList({ events }: { events: AnnualEvent[] }) {
   const { lens } = useLens();
   const mine = lens.month !== null ? events.filter((e) => e.month === lens.month! + 1) : [];
   const rest = events.filter((e) => !mine.includes(e)).sort((a, b) => a.month - b.month);
-  const row = (e: AnnualEvent, yours: boolean) => (
-    <li key={e.name} className={`flex gap-4 rounded-3xl bg-l-card p-5 ${yours ? "shadow-[inset_0_0_0_2px_var(--color-l-r5)]" : ""}`}>
-      <span className="w-11 shrink-0 font-l-display text-[1.05rem] font-bold">{MONTHS_SHORT[e.month - 1]}</span>
-      <div className="min-w-0">
-        <h3 className="flex flex-wrap items-center gap-2 font-l-display text-[1.1rem] leading-tight font-bold">
-          {e.name}
-          {yours && <Tag tone="match">Your month</Tag>}
-        </h3>
-        <p className="mt-1 text-[15px] text-l-muted">{e.description}</p>
-      </div>
-    </li>
-  );
+  const row = (e: AnnualEvent) => {
+    const yours = mine.includes(e);
+    return (
+      <li key={e.name} className={`flex gap-4 rounded-3xl bg-l-card p-5 ${yours ? "shadow-[inset_0_0_0_2px_var(--color-l-r5)]" : ""}`}>
+        <span className="w-11 shrink-0 font-l-display text-[1.05rem] font-bold">{MONTHS_SHORT[e.month - 1]}</span>
+        <div className="min-w-0">
+          <h3 className="flex flex-wrap items-center gap-2 font-l-display text-[1.1rem] leading-tight font-bold">
+            {e.name}
+            {yours && <Tag tone="match">Your month</Tag>}
+          </h3>
+          <p className="mt-1 text-[15px] text-l-muted">{e.description}</p>
+        </div>
+      </li>
+    );
+  };
   return (
     <div className="space-y-2.5">
       {lens.month !== null && mine.length === 0 && (
         <p className="rounded-3xl bg-l-card p-5 text-[15px]">Nothing on our list falls in {MONTHS_LONG[lens.month]}. The rest of the year, in order:</p>
       )}
       <ul className="space-y-2.5">
-        {mine.map((e) => row(e, true))} // pragma: allowlist secret
-        {rest.map((e) => row(e, false))}
+        {[...mine, ...rest].map(row)}
       </ul>
     </div>
   );
