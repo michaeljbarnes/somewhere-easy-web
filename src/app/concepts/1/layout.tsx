@@ -13,8 +13,8 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: { default: "The Ease Dial", template: "%s · The Ease Dial" },
-  description: "Guides ordered by how easy the trip is for you.",
+  title: { default: "The Handle", template: "%s · The Handle" },
+  description: "One setting for how much of the planning we take on.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

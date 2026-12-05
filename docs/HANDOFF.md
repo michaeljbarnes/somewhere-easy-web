@@ -21,8 +21,9 @@ document is the long version with the history and the reasons.
 3. **A funnel.** A "Chat about this place" button opens the Somewhere Easy planner chatbot. The first
    conversation is free; continuing needs a free account. Riva can later sell the trips.
 
-**The brand angle is ease:** how easy is this trip, and for whom. Pages lead with what the traveler
-needs to decide or book.
+**The brand is getting somewhere, easily:** we take the hassle out of planning and booking. It does
+not mean the destination is an easy place to be. Pages lead with what the traveler needs to decide
+or book, and with what we handle for them.
 
 **Audience:** structure everything for world travelers and multiple languages, but write content in
 English for US travelers for now. Only a few fields depend on where the traveler lives (entry rules,
@@ -79,7 +80,7 @@ Shipped and deployed (PRs 1 to 4, all merged to `main`):
 - **SEO basics.** Metadata, breadcrumbs, `sitemap.xml`. **Indexing is blocked on purpose** (robots
   disallow and `robots: { index: false }` in the layout) because all content is sample data.
 - **Redesign concepts (draft, not the live site).** Three alternate experiences live at `/concepts/1`
-  (The Ease Dial), `/concepts/2` (The Almanac) and `/concepts/3` (The Decision Board). An index is at
+  (The Handle), `/concepts/2` (The Almanac) and `/concepts/3` (The Decision Board). An index is at
   `/concepts`. Live routes are unchanged. This is a design exploration, not a chosen direction.
 
 **All content in `src/content` is SAMPLE.** Prices, reviews, expert names and scores are
@@ -339,6 +340,7 @@ Mike does **not** want to manage PRs or merging. Agents own their work end to en
 | 2026-12-05 | Comparisons: city vs city and neighborhood vs neighborhood. |
 | 2026-12-05 | Hand off to Grok and Cursor alongside Claude; this doc and AGENTS.md added. |
 | 2026-12-05 | Three redesign concepts drafted at `/concepts/1`, `/concepts/2` and `/concepts/3` for review. Live pages unchanged. Not a product decision. |
+| 2026-12-05 | Brand: "Somewhere Easy" means we take the hassle out of planning and booking. It does not mean the destination is an easy place. Do not rate, rank or dial places by ease. |
 
 ---
 

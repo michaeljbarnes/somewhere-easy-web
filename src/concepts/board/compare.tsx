@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Destination } from "@/lib/types";
-import { bestMonths, city, easeParts, midBudget } from "@/concepts/shared/facts";
+import { bestMonths, city, easeParts, midBudget, presentationSummary } from "@/concepts/shared/facts";
 import { conceptPaths } from "@/concepts/shared/paths";
 import { useDraft } from "@/concepts/board/draft";
 
@@ -26,14 +26,13 @@ export function BoardCompare() {
         <Column d={london} settled={draft.place === "london"} onPick={() => update({ place: "london" })} />
       </div>
       <ul className="divide-y divide-line rounded-3xl border border-line bg-card">
-        <Row label="Ease" a={`${rome.ease?.overall ?? "—"} of 5`} b={`${london.ease?.overall ?? "—"} of 5`} />
         <Row label="Best months" a={bestMonths(rome)} b={bestMonths(london)} />
         <Row label="Days" a={rome.daysNeeded ?? ""} b={london.daysNeeded ?? ""} />
         <Row label="Sample mid budget" a={midBudget(rome)?.label ?? ""} b={midBudget(london)?.label ?? ""} />
         <Row label="Language" a={part(rome, "Language")} b={part(london, "Language")} />
-        <Row label="The hard part" a={hardest(rome)} b={hardest(london)} />
+        <Row label="What we book" a={toBook(rome)} b={toBook(london)} />
       </ul>
-      <p className="text-sm text-muted">Ease is our reading. Budgets are sample figures, not quotes.</p>
+      <p className="text-sm text-muted">Budgets are sample figures, not quotes. We are not scoring either city.</p>
     </article>
   );
 }
@@ -42,18 +41,16 @@ function part(d: Destination, label: string) {
   return easeParts(d).find((item) => item.label === label)?.note ?? "";
 }
 
-function hardest(d: Destination) {
-  const parts = easeParts(d);
-  if (!parts.length) return d.summary;
-  const low = [...parts].sort((a, b) => a.score - b.score)[0];
-  return `${low.label}: ${low.note}`;
+function toBook(d: Destination) {
+  const planning = easeParts(d).find((item) => item.label === "Planning");
+  return planning?.note ?? "The bookings are not written up yet.";
 }
 
 function Column({ d, settled, onPick }: { d: Destination; settled: boolean; onPick: () => void }) {
   return (
     <section className={`rounded-3xl border p-4 ${settled ? "border-sea bg-sea-soft" : "border-line bg-card"}`}>
       <h2 className="font-serif text-3xl">{d.name}</h2>
-      <p className="mt-2 text-sm">{d.summary}</p>
+      <p className="mt-2 text-sm">{presentationSummary(d)}</p>
       <button type="button" onClick={onPick} className="mt-4 rounded-full bg-sea px-4 py-2 text-sm font-medium text-white" aria-pressed={settled}>
         {settled ? `${d.name} is the base` : `Base the trip in ${d.name}`}
       </button>

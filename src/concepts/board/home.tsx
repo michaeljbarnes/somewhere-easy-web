@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { city, fullGuides, italy, midBudget } from "@/concepts/shared/facts";
+import { city, fullGuides, italy, midBudget, presentationSummary } from "@/concepts/shared/facts";
 import { conceptPaths } from "@/concepts/shared/paths";
 import { draftLines, useDraft, type TripDraft } from "@/concepts/board/draft";
 
@@ -48,7 +48,7 @@ export function BoardHome() {
               <li key={d.slug}>
                 <article className="flex h-full flex-col rounded-3xl border border-line bg-card p-4">
                   <h3 className="font-serif text-3xl">{d.name}</h3>
-                  <p className="mt-2 flex-1 text-sm">{d.summary}</p>
+                  <p className="mt-2 flex-1 text-sm">{presentationSummary(d)}</p>
                   <p className="mt-3 text-sm text-muted">
                     {d.daysNeeded} days
                     {budget ? ` · sample mid ${budget.label}` : ""}

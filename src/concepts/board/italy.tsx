@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { isPlaceSlug, italy, italyPlaces } from "@/concepts/shared/facts";
+import { isPlaceSlug, italy, italyPlaces, presentationSummary } from "@/concepts/shared/facts";
 import { conceptPaths } from "@/concepts/shared/paths";
 import { useDraft } from "@/concepts/board/draft";
 
@@ -20,7 +20,7 @@ export function BoardItaly() {
       </p>
       <header className="space-y-2">
         <h1 className="text-4xl">{hub.name}</h1>
-        <p className="text-lg text-muted">{hub.summary}</p>
+        <p className="text-lg text-muted">{presentationSummary(hub)}</p>
       </header>
       {hub.advisory && (
         <p className="rounded-2xl bg-sun-soft px-4 py-3 text-sm">
@@ -44,7 +44,7 @@ export function BoardItaly() {
           {italyPlaces().map((d) => (
             <li key={d.slug} className="rounded-3xl border border-line bg-card p-4">
               <h3 className="font-serif text-2xl">{d.name}</h3>
-              <p className="mt-1 text-sm">{d.summary}</p>
+              <p className="mt-1 text-sm">{presentationSummary(d)}</p>
               {isPlaceSlug(d.slug) ? (
                 <button
                   type="button"

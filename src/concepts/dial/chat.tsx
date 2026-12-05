@@ -6,7 +6,7 @@ import { city, isPlaceSlug, type PlaceSlug } from "@/concepts/shared/facts";
 import { conceptPaths } from "@/concepts/shared/paths";
 import { usePlannerChat } from "@/concepts/shared/usePlannerChat";
 import { useDial } from "@/concepts/dial/profile";
-import { hassleMeta, partyMeta, profileContext } from "@/concepts/dial/score";
+import { handleMeta, partyMeta, profileContext } from "@/concepts/dial/score";
 
 const paths = conceptPaths(1);
 
@@ -20,8 +20,8 @@ export function DialChat({ place }: { place: string }) {
   const shown = draft || chat.input;
 
   const starters = [
-    `What will take the most effort in ${d.name}?`,
-    `Plan the smoothest ${d.daysNeeded ?? "few"} days you can.`,
+    `What should we book before I fly to ${d.name}?`,
+    `Line up ${d.daysNeeded ?? "a few"} days, and tell me what you will handle.`,
     "Where should we stay if walking is the main way around?",
   ];
 
@@ -36,16 +36,16 @@ export function DialChat({ place }: { place: string }) {
       </div>
 
       <div className="rounded-2xl border border-line bg-sea-soft px-4 py-3 text-sm">
-        <p className="font-medium">Already in the dial</p>
+        <p className="font-medium">Already with the planner</p>
         {profile ? (
           <p>
-            {partyMeta(profile.party).label}. {hassleMeta(profile.hassle).label}: {hassleMeta(profile.hassle).detail}.
+            {partyMeta(profile.party).label}. {handleMeta(profile.handle).label}: {handleMeta(profile.handle).detail}.
           </p>
         ) : (
           <p>
             No setting yet.{" "}
             <Link href={paths.setting} className="text-sea underline">
-              Set the dial
+              Set the handle
             </Link>{" "}
             and this chat will use it.
           </p>
@@ -141,7 +141,7 @@ function Gate({ slug, onReset }: { slug: string; onReset: () => void }) {
     <div className="space-y-3 rounded-3xl border border-line bg-card p-5">
       <h2 className="font-serif text-2xl">Keep planning with a free account</h2>
       <p className="text-sm text-muted">
-        The free conversation on this device has been used. An account saves the ease setting and lets the chat continue.
+        The free conversation on this device has been used. An account saves the setting and lets the chat continue.
       </p>
       <Link href={paths.signup(slug)} className="inline-block rounded-full bg-sea px-4 py-2.5 text-sm font-medium text-white">
         Sign up free

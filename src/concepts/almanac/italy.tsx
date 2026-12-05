@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { isPlaceSlug, italy, italyPlaces, travelerList } from "@/concepts/shared/facts";
+import { isPlaceSlug, italy, italyPlaces, presentationSummary, travelerList } from "@/concepts/shared/facts";
 import { conceptPaths } from "@/concepts/shared/paths";
 import { Ask, MarginFacts, Spread } from "@/concepts/almanac/shell";
 
@@ -24,8 +24,8 @@ export function AlmanacItaly() {
         }
       >
         <h1 className="text-5xl">{hub.name}</h1>
-        <Ask place="rome" passage={hub.summary}>
-          <p className="drop mt-4 text-lg leading-relaxed">{hub.summary}</p>
+        <Ask place="rome" passage={presentationSummary(hub)}>
+          <p className="drop mt-4 text-lg leading-relaxed">{presentationSummary(hub)}</p>
         </Ask>
       </Spread>
 
@@ -63,14 +63,14 @@ export function AlmanacItaly() {
                   ) : (
                     <h3 className="text-3xl">{d.name}</h3>
                   )}
-                  <Ask place={isPlaceSlug(d.slug) ? d.slug : "rome"} passage={`${d.name}. ${d.summary}`}>
-                    <p className="mt-2 leading-relaxed">{d.summary}</p>
+                  <Ask place={isPlaceSlug(d.slug) ? d.slug : "rome"} passage={`${d.name}. ${presentationSummary(d)}`}>
+                    <p className="mt-2 leading-relaxed">{presentationSummary(d)}</p>
                   </Ask>
                   {!isPlaceSlug(d.slug) && <p className="mt-2 font-sans text-sm text-muted">Full chapter coming soon.</p>}
                 </div>
                 <p className="font-sans text-sm text-muted md:pt-6">
                   {d.goodFor.length ? `Often suits ${travelerList(d.goodFor).join(", ").toLowerCase()}. ` : ""}
-                  {d.notForNote ?? "The full chapter will carry the ease reading."}
+                  {d.notForNote ?? "The full chapter will carry the practical notes."}
                 </p>
               </div>
             </li>

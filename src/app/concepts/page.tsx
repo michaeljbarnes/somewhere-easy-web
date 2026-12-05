@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 const directions = [
   {
     href: "/concepts/1",
-    name: "The Ease Dial",
-    thesis: "The site is about how easy a trip is for you, so ease is the axis everything sorts on.",
+    name: "The Handle",
+    thesis: "One setting for how much of the planning we take on. The dial is yours, not a score of the city.",
   },
   {
     href: "/concepts/2",

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { YES, city, isPlaceSlug } from "@/concepts/shared/facts";
 import { conceptPaths } from "@/concepts/shared/paths";
 import { useDial } from "@/concepts/dial/profile";
-import { hassleMeta, partyMeta } from "@/concepts/dial/score";
+import { handleMeta, partyMeta } from "@/concepts/dial/score";
 
 const paths = conceptPaths(1);
 
@@ -19,7 +19,7 @@ export function DialSignup({ place }: { place: string }) {
     <div className="mx-auto max-w-md space-y-6">
       <div className="space-y-2">
         <p className="text-xs tracking-[0.16em] text-muted uppercase">Free account</p>
-        <h1 className="font-serif text-4xl leading-tight">Save the dial for {d.name}</h1>
+        <h1 className="font-serif text-4xl leading-tight">Save the plan for {d.name}</h1>
         <p className="text-muted">
           The first chat is free. An account is how the setting, and the next conversation, stay with you.
         </p>
@@ -28,10 +28,10 @@ export function DialSignup({ place }: { place: string }) {
       <div className="rounded-2xl border border-line bg-card px-4 py-3 text-sm">
         {profile ? (
           <p>
-            Setting to save: {partyMeta(profile.party).label}. {hassleMeta(profile.hassle).label}.
+            Setting to save: {partyMeta(profile.party).label}. {handleMeta(profile.handle).label}.
           </p>
         ) : (
-          <p>No ease setting yet. You can still leave an email for the preview.</p>
+          <p>No setting yet. You can still leave an email for the preview.</p>
         )}
       </div>
 

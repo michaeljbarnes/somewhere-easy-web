@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Destination } from "@/lib/types";
-import { bestMonths, city, easeParts, flightSpan, midBudget } from "@/concepts/shared/facts";
+import { bestMonths, city, easeParts, flightSpan, midBudget, presentationSummary } from "@/concepts/shared/facts";
 import { conceptPaths } from "@/concepts/shared/paths";
 import { Ask, Spread } from "@/concepts/almanac/shell";
 
@@ -9,7 +9,7 @@ const paths = conceptPaths(2);
 export function AlmanacCompare() {
   const rome = city("rome");
   const london = city("london");
-  const line = `Rome's overall ease is ${rome.ease?.overall ?? "unrated"} of 5. London's is ${london.ease?.overall ?? "unrated"} of 5. ${rome.summary} ${london.summary}`;
+  const line = `Compare what we handle. Rome: ${presentationSummary(rome)} London: ${presentationSummary(london)}`;
 
   return (
     <article className="space-y-10">
@@ -20,10 +20,7 @@ export function AlmanacCompare() {
       <Spread note={<p>Read both chapters before you decide. Neither page is a verdict by itself.</p>}>
         <Ask place="rome" passage={line}>
           <p className="drop max-w-xl text-lg leading-relaxed">
-            London is the easier arrival for most Americans: the language matches, and the sample ease is{" "}
-            {london.ease?.overall} of 5. Rome is {rome.ease?.overall} of 5, and the effort sits in tickets, cobbles and
-            heat. Choose Rome when the city itself is the reason. Choose London when you want the first trip abroad to
-            stay simple.
+            In London we keep the moving parts small: English, a card you tap for transit, and museums that do not need a ticket. In Rome we book the Colosseum, the Vatican and the Borghese before you fly, and the train in from the airport. Either way, the planning is ours to take on.
           </p>
         </Ask>
       </Spread>
@@ -67,8 +64,8 @@ function CityColumn({ d }: { d: Destination }) {
           {d.name}
         </Link>
       </h2>
-      <p className="mt-3 leading-relaxed">{d.summary}</p>
-      <p className="mt-3 font-sans text-sm text-muted">Ease {d.ease?.overall ?? "—"} of 5. {d.daysNeeded} days.</p>
+      <p className="mt-3 leading-relaxed">{presentationSummary(d)}</p>
+      <p className="mt-3 font-sans text-sm text-muted">{d.daysNeeded} days. We line up the bookings either way.</p>
     </section>
   );
 }

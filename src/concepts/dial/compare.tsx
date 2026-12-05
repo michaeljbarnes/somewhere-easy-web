@@ -6,7 +6,7 @@ import { bestMonths, city, easeParts, flightSpan, midBudget } from "@/concepts/s
 import { conceptPaths } from "@/concepts/shared/paths";
 import { Gauge } from "@/concepts/dial/gauge";
 import { useDial } from "@/concepts/dial/profile";
-import { easeForYou, forYouNote, hassleMeta, partyMeta } from "@/concepts/dial/score";
+import { handledNote, handleMeta, handleValue, partyMeta } from "@/concepts/dial/score";
 
 const paths = conceptPaths(1);
 
@@ -14,37 +14,26 @@ export function DialCompare() {
   const { profile } = useDial();
   const rome = city("rome");
   const london = city("london");
-  const romeEase = easeForYou(rome, profile);
-  const londonEase = easeForYou(london, profile);
-  const winner =
-    romeEase !== null && londonEase !== null && Math.abs(romeEase - londonEase) >= 0.15
-      ? romeEase > londonEase
-        ? rome
-        : london
-      : null;
 
   return (
     <article className="space-y-8">
       <header className="space-y-3">
         <p className="text-xs tracking-[0.16em] text-muted uppercase">Comparison</p>
-        <h1 className="font-serif text-4xl leading-tight">Rome and London, on ease</h1>
+        <h1 className="font-serif text-4xl leading-tight">Rome and London, what we handle</h1>
         <p className="text-muted">
           {profile
-            ? `Read for ${partyMeta(profile.party).article}, with this rule: ${hassleMeta(profile.hassle).label.toLowerCase()}.`
-            : "Overall ease, until you set the dial."}
+            ? `For ${partyMeta(profile.party).article}. ${handleMeta(profile.handle).detail}.`
+            : "Set the handle when you want this comparison shaped around how much we take on."}
         </p>
-        {winner && romeEase !== null && londonEase !== null && (
-          <p>
-            {winner.name} reads easier for this setting (
-            {(winner === rome ? romeEase : londonEase)?.toFixed(1)} against {(winner === rome ? londonEase : romeEase)?.toFixed(1)}
-            ). Overall, Rome is {rome.ease?.overall} of 5 and London is {london.ease?.overall} of 5.
-          </p>
-        )}
+        <div className="flex flex-wrap items-end gap-4">
+          <Gauge value={handleValue(profile)} label="How much of the planning we take on" />
+          <p className="max-w-sm text-sm text-muted">The needle is the same for both cities. We are not scoring either place.</p>
+        </div>
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <PlaceColumn d={rome} ease={romeEase} note={forYouNote(rome, profile)} />
-        <PlaceColumn d={london} ease={londonEase} note={forYouNote(london, profile)} />
+        <PlaceColumn d={rome} note={handledNote(rome, profile)} />
+        <PlaceColumn d={london} note={handledNote(london, profile)} />
       </div>
 
       <section className="space-y-3">
@@ -66,8 +55,8 @@ export function DialCompare() {
       </section>
 
       <p>
-        <Link href={paths.chat(winner?.slug === "london" ? "london" : "rome")} className="text-sea underline">
-          Ask the planner which one fits
+        <Link href={paths.chat("rome")} className="text-sea underline">
+          Ask the planner to choose with you
         </Link>
       </p>
     </article>
@@ -78,7 +67,7 @@ function partNote(d: Destination, label: string) {
   return easeParts(d).find((part) => part.label === label)?.note ?? "";
 }
 
-function PlaceColumn({ d, ease, note }: { d: Destination; ease: number | null; note: string }) {
+function PlaceColumn({ d, note }: { d: Destination; note: string }) {
   return (
     <section className="rounded-3xl border border-line bg-card p-4">
       <h2 className="font-serif text-3xl">
@@ -86,8 +75,7 @@ function PlaceColumn({ d, ease, note }: { d: Destination; ease: number | null; n
           {d.name}
         </Link>
       </h2>
-      {ease !== null && <Gauge value={ease} label={`${d.name} ease for you ${ease} of 5`} />}
-      <p className="text-sm">{note}</p>
+      <p className="mt-2 text-sm">{note}</p>
     </section>
   );
 }

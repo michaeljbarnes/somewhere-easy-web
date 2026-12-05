@@ -14,6 +14,7 @@ import {
   monthRows,
   placePrice,
   placesIn,
+  presentationSummary,
   seasonBlurbs,
   type GuideTab,
   type PlaceSlug,
@@ -72,8 +73,9 @@ function Overview({ d, place }: { d: Destination; place: PlaceSlug }) {
   const budget = midBudget(d);
   const parts = easeParts(d);
   const plan = itineraryLine(d);
+  const planning = parts.find((part) => part.key === "planning");
   const facts = [
-    { k: "Ease", v: d.ease ? `${d.ease.overall} of 5` : "Coming soon" },
+    { k: "We line up", v: planning?.note ?? "The bookings are in the chapter" },
     { k: "Days", v: d.daysNeeded ?? "See the chapter" },
     { k: "Best months", v: bestMonths(d) },
     { k: "Sample mid budget", v: budget?.label ?? "Not listed" },
@@ -84,8 +86,8 @@ function Overview({ d, place }: { d: Destination; place: PlaceSlug }) {
     <div className="space-y-10">
       <Spread note={<MarginFacts items={facts} />}>
         <h1 className="text-5xl sm:text-6xl">{d.name}</h1>
-        <Ask place={place} passage={d.summary}>
-          <p className="drop mt-4 text-lg leading-relaxed">{d.summary}</p>
+        <Ask place={place} passage={presentationSummary(d)}>
+          <p className="drop mt-4 text-lg leading-relaxed">{presentationSummary(d)}</p>
         </Ask>
       </Spread>
 
@@ -102,28 +104,27 @@ function Overview({ d, place }: { d: Destination; place: PlaceSlug }) {
 
       {parts.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-3xl">How easy it is</h2>
+          <h2 className="text-3xl">What we line up</h2>
           <Spread
             note={
               <p>
-                Ease is our reading, from 1 to 5. It is not a star rating of the city. {flightSpan(d)}
+                Practical notes for the plan. {flightSpan(d)}
               </p>
             }
           >
             <Ask
               place={place}
-              passage={`Overall ease in ${d.name} is ${d.ease?.overall} of 5. ${parts.map((p) => `${p.label}: ${p.note}`).join(" ")}`}
+              passage={`What we line up for ${d.name}. ${parts.map((p) => `${p.label}: ${p.note}`).join(" ")}`}
             >
               <p className="max-w-xl leading-relaxed">
-                Overall ease is {d.ease?.overall} of 5. The notes beside each part are the practical version of that
-                number.
+                These are the pieces we can take off your list: the arrival, the tickets, the way around. They are not a score of {d.name}.
               </p>
             </Ask>
           </Spread>
           <ul>
             {parts.map((part) => (
               <li key={part.key} className="border-t border-line py-3">
-                <Spread note={<p>{part.score} of 5</p>}>
+                <Spread note={<p>{part.label}</p>}>
                   <Ask place={place} passage={`${part.label} in ${d.name}: ${part.note}`}>
                     <h3 className="text-xl">{part.label}</h3>
                     <p className="mt-1 max-w-xl leading-relaxed">{part.note}</p>
@@ -177,8 +178,7 @@ function When({ d, place }: { d: Destination; place: PlaceSlug }) {
           passage={`When to go to ${d.name}. The best months in the sample are ${bestMonths(d)}.`}
         >
           <p className="drop mt-4 max-w-xl text-lg leading-relaxed">
-            Months are rated on weather, crowds and prices together. A high rating is the easier month, not the most
-            famous one.
+            Months are rated on weather, crowds and prices together. A high rating is the month we would book, not a claim that the city is simple.
           </p>
         </Ask>
       </Spread>

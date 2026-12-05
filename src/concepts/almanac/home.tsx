@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { bestMonths, city, italy, midBudget } from "@/concepts/shared/facts";
+import { bestMonths, city, italy, midBudget, presentationSummary } from "@/concepts/shared/facts";
 import { conceptPaths } from "@/concepts/shared/paths";
 import { Ask, Spread } from "@/concepts/almanac/shell";
 
@@ -10,9 +10,9 @@ const hub = italy();
 
 export function AlmanacHome() {
   const contents = [
-    { n: "I", title: "Italy", href: paths.italy, note: hub.summary },
-    { n: "II", title: "Rome", href: paths.place("rome"), note: rome.summary },
-    { n: "III", title: "London", href: paths.place("london"), note: london.summary },
+    { n: "I", title: "Italy", href: paths.italy, note: presentationSummary(hub) },
+    { n: "II", title: "Rome", href: paths.place("rome"), note: presentationSummary(rome) },
+    { n: "III", title: "London", href: paths.place("london"), note: presentationSummary(london) },
     { n: "IV", title: "Rome and London", href: paths.compare, note: "A short comparison, then a letter to the planner." },
   ];
 

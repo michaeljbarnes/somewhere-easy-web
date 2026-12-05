@@ -9,6 +9,7 @@ import {
   bestMonthNames,
   budgetTiers,
   city,
+  presentationSummary,
   dayChoices,
   hoodPrice,
   monthRows,
@@ -53,7 +54,7 @@ export function BoardGuide({ place, tab }: { place: PlaceSlug; tab: GuideTab }) 
         <h1 className="text-4xl leading-tight">
           <span className="font-serif">{d.name}.</span> {tab === "" ? "Settle the trip." : heading(tab)}
         </h1>
-        <p className="max-w-xl text-muted">{d.summary}</p>
+        <p className="max-w-xl text-muted">{presentationSummary(d)}</p>
       </header>
 
       <nav aria-label={`${d.name} decisions`} className="flex flex-wrap gap-2">

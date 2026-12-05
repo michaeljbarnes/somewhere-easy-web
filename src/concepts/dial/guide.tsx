@@ -15,22 +15,22 @@ import {
   monthRows,
   placePrice,
   placesIn,
+  presentationSummary,
+  city,
   type GuideTab,
   type PlaceSlug,
 } from "@/concepts/shared/facts";
 import { conceptPaths } from "@/concepts/shared/paths";
 import { Gauge, Meter } from "@/concepts/dial/gauge";
 import { useDial } from "@/concepts/dial/profile";
-import { easeForYou, forYouNote } from "@/concepts/dial/score";
-import { city } from "@/concepts/shared/facts";
+import { handledNote, handleValue } from "@/concepts/dial/score";
 
 const paths = conceptPaths(1);
 
 export function DialGuide({ place, tab }: { place: PlaceSlug; tab: GuideTab }) {
   const { profile } = useDial();
   const d = city(place);
-  const ease = easeForYou(d, profile);
-  const note = forYouNote(d, profile);
+  const note = handledNote(d, profile);
 
   return (
     <article className="space-y-8">
@@ -49,18 +49,13 @@ export function DialGuide({ place, tab }: { place: PlaceSlug; tab: GuideTab }) {
       <header className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
         <div className="min-w-0 space-y-3">
           <h1 className="font-serif text-4xl leading-tight sm:text-5xl">{d.name}</h1>
-          <p className="text-lg">{d.summary}</p>
+          <p className="text-lg">{presentationSummary(d)}</p>
           <p className="text-sm text-muted">{note}</p>
         </div>
-        {ease !== null && d.ease && (
-          <div className="sm:text-right">
-            <Gauge
-              value={ease}
-              label={`${d.name} ease for you ${ease} of 5. Overall ease ${d.ease.overall} of 5.`}
-            />
-            <p className="text-sm text-muted">Overall {d.ease.overall} of 5</p>
-          </div>
-        )}
+        <div className="sm:text-right">
+          <Gauge value={handleValue(profile)} label="How much of the planning we take on" />
+          <p className="text-sm text-muted">Your setting, not a score of {d.name}</p>
+        </div>
       </header>
 
       <nav aria-label={`${d.name} guide`} className="flex flex-wrap gap-2">
@@ -87,7 +82,7 @@ export function DialGuide({ place, tab }: { place: PlaceSlug; tab: GuideTab }) {
       <aside className="rounded-3xl border border-line bg-card p-5">
         <h2 className="font-serif text-2xl">Chat about {d.name}</h2>
         <p className="mt-2 text-sm text-muted">
-          The planner already has your ease setting. The first conversation on this device is free.
+          The planner already has your setting. The first conversation on this device is free.
         </p>
         <Link href={paths.chat(place)} className="mt-4 inline-block rounded-full bg-sea px-4 py-2.5 text-sm font-medium text-white">
           Open the planner
@@ -136,15 +131,11 @@ function Overview({ d }: { d: Destination }) {
 
       {parts.length > 0 && (
         <section className="space-y-2">
-          <h2 className="font-serif text-2xl">Where the effort is</h2>
+          <h2 className="font-serif text-2xl">What we line up</h2>
           <ul className="divide-y divide-line border-y border-line">
             {parts.map((part) => (
-              <li key={part.key} className="grid gap-2 py-3 sm:grid-cols-[9rem_minmax(0,1fr)]">
-                <div>
-                  <h3 className="text-base font-medium">{part.label}</h3>
-                  <p className="text-sm tabular-nums text-muted">{part.score} / 5</p>
-                  <Meter value={part.score} label={`${part.label} ${part.score} of 5`} />
-                </div>
+              <li key={part.key} className="py-3">
+                <h3 className="text-base font-medium">{part.label}</h3>
                 <p className="text-sm">{part.note}</p>
               </li>
             ))}
@@ -154,7 +145,7 @@ function Overview({ d }: { d: Destination }) {
 
       {d.notForNote && (
         <p className="rounded-2xl bg-sun-soft px-4 py-3 text-sm">
-          <span className="font-medium">Harder for some trips.</span> {d.notForNote}
+          <span className="font-medium">Before you book.</span> {d.notForNote}
         </p>
       )}
 
@@ -262,7 +253,7 @@ function Do({ d, place }: { d: Destination; place: PlaceSlug }) {
     <section className="space-y-6">
       <h2 className="font-serif text-3xl">Things to do</h2>
       <p className="text-muted">
-        Book-ahead notes are the effort. Prices below are sample levels, not live tickets.
+        Book-ahead notes are what we line up. Prices below are sample levels, not live tickets.
       </p>
       {groups.map((group) => {
         const items = all.filter((p) => p.tier === group.tier);

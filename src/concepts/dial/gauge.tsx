@@ -17,7 +17,6 @@ export function Gauge({
   const endX = cx + r * Math.cos(angle);
   const endY = cy - r * Math.sin(angle);
   const large = t > 0.5 ? 1 : 0;
-  const tone = value >= 4 ? "text-sea" : value >= 3 ? "text-sun" : "text-alert";
   const width = size === "sm" ? 76 : 196;
 
   return (
@@ -26,7 +25,7 @@ export function Gauge({
       width={width}
       role="img"
       aria-label={label}
-      className={`max-w-full ${tone}`}
+      className="max-w-full text-sea"
     >
       <path d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`} fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="6" strokeLinecap="round" />
       {t > 0.02 && (
@@ -40,11 +39,6 @@ export function Gauge({
       )}
       <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       <circle cx={cx} cy={cy} r="3" fill="currentColor" />
-      {size === "lg" && (
-        <text x={cx} y="28" textAnchor="middle" fill="currentColor" fontSize="16" fontFamily="inherit">
-          {value.toFixed(1)}
-        </text>
-      )}
     </svg>
   );
 }

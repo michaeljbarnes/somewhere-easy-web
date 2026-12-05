@@ -27,6 +27,17 @@ export function isGuideTab(s: string): s is GuideTab {
   return GUIDE_TABS.some((t) => t.key === s);
 }
 
+/** Concept pages only. Keeps sample records that call a city easy off these designs. */
+export function presentationSummary(d: Destination): string {
+  if (d.slug === "london") {
+    return "English-speaking, with direct flights from most US hubs, major museums that are free, and transit you use with a tap of your card.";
+  }
+  if (d.slug === "italy") {
+    return "Art, food and coastline in one country. Most first trips pair Rome with Florence or Venice.";
+  }
+  return d.summary;
+}
+
 export function city(slug: PlaceSlug): Destination {
   const d = getDestination(slug);
   if (!d) throw new Error(`Missing destination ${slug}`);

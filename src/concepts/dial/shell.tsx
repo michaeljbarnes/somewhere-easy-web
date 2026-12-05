@@ -31,11 +31,11 @@ export function DialShell({ children }: { children: ReactNode }) {
               <Link href={paths.home} className="font-serif text-2xl leading-none">
                 Somewhere Easy
               </Link>
-              <p className="mt-1 text-xs tracking-[0.16em] text-muted uppercase">The Ease Dial</p>
+              <p className="mt-1 text-xs tracking-[0.16em] text-muted uppercase">The Handle</p>
             </div>
             <ProfileChip href={paths.setting} />
           </div>
-          <nav aria-label="Ease Dial" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <nav aria-label="The Handle" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             {LINKS.map(([label, href]) => (
               <Link key={label} href={href} className="underline-offset-4 hover:underline">
                 {label}

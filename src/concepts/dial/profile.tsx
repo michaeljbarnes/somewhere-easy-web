@@ -4,12 +4,13 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { YES } from "@/concepts/shared/facts";
 import { Gauge } from "@/concepts/dial/gauge";
 import {
-  HASSLES,
+  HANDLES,
   PARTIES,
   type DialProfile,
-  type HassleId,
+  type HandleId,
   type PartyId,
-  hassleMeta,
+  handleMeta,
+  handleValue,
   partyMeta,
 } from "@/concepts/dial/score";
 
@@ -33,7 +34,7 @@ function readStored(): Stored {
     const raw = localStorage.getItem(KEY);
     if (!raw || raw === "skip") return raw === "skip" ? "skip" : null;
     const parsed = JSON.parse(raw) as DialProfile;
-    if (PARTIES.some((p) => p.id === parsed.party) && HASSLES.some((h) => h.id === parsed.hassle)) return parsed;
+    if (PARTIES.some((p) => p.id === parsed.party) && HANDLES.some((h) => h.id === parsed.handle)) return parsed;
   } catch {
     /* ignore broken storage */
   }
@@ -80,12 +81,12 @@ export function useDial() {
 export function SettingForm({ onDone }: { onDone?: () => void }) {
   const { profile, save, skip } = useDial();
   const [party, setParty] = useState<PartyId | null>(profile?.party ?? null);
-  const [hassle, setHassle] = useState<HassleId | null>(profile?.hassle ?? null);
+  const [handle, setHandle] = useState<HandleId | null>(profile?.handle ?? null);
 
   useEffect(() => {
     if (profile) {
       setParty(profile.party);
-      setHassle(profile.hassle);
+      setHandle(profile.handle);
     }
   }, [profile]);
 
@@ -94,16 +95,16 @@ export function SettingForm({ onDone }: { onDone?: () => void }) {
       className="mx-auto max-w-lg space-y-8"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!party || !hassle) return;
-        save({ party, hassle });
+        if (!party || !handle) return;
+        save({ party, handle });
         onDone?.();
       }}
     >
       <div className="space-y-3">
-        <Gauge value={3} label="Ease dial, waiting for a setting" />
-        <h1 className="font-serif text-4xl leading-tight">Who is going, and how much hassle is acceptable?</h1>
+        <Gauge value={handle ? handleValue({ party: party ?? "couple", handle }) : 3} label="How much of the planning we take on" />
+        <h1 className="font-serif text-4xl leading-tight">Who is going, and how much should we take on?</h1>
         <p className="text-muted">
-          One setting. Guides, Italy and the Rome–London comparison then line up by ease for you. You can skip this.
+          One setting. We use it to keep the answers short and the bookings lined up. The dial is yours. It does not score the city. You can skip this.
         </p>
       </div>
 
@@ -129,16 +130,16 @@ export function SettingForm({ onDone }: { onDone?: () => void }) {
       </fieldset>
 
       <fieldset className="space-y-2">
-        <legend className="mb-2 text-sm font-medium">Hassle you will tolerate</legend>
+        <legend className="mb-2 text-sm font-medium">How much we take on</legend>
         <div className="grid gap-2">
-          {HASSLES.map((item) => (
+          {HANDLES.map((item) => (
             <label key={item.id} className="block">
               <input
                 type="radio"
-                name="hassle"
+                name="handle"
                 value={item.id}
-                checked={hassle === item.id}
-                onChange={() => setHassle(item.id)}
+                checked={handle === item.id}
+                onChange={() => setHandle(item.id)}
                 className="peer sr-only"
               />
               <span className="block rounded-2xl border border-line bg-card px-4 py-3 peer-checked:border-sea peer-checked:bg-sea-soft peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
@@ -153,10 +154,10 @@ export function SettingForm({ onDone }: { onDone?: () => void }) {
       <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          disabled={!party || !hassle}
+          disabled={!party || !handle}
           className="rounded-full bg-sea px-5 py-3 font-medium text-white disabled:opacity-40"
         >
-          Set the dial
+          Set the handle
         </button>
         <button type="button" onClick={() => { skip(); onDone?.(); }} className="text-sm text-sea underline">
           Skip for now
@@ -168,18 +169,18 @@ export function SettingForm({ onDone }: { onDone?: () => void }) {
 
 export function ProfileChip({ href }: { href: string }) {
   const { ready, profile } = useDial();
-  if (!ready) return <span className="text-sm text-muted">Ease setting</span>;
+  if (!ready) return <span className="text-sm text-muted">Your setting</span>;
   if (!profile) {
     return (
       <a href={href} className="text-sm text-sea underline">
-        Set the dial
+        Set the handle
       </a>
     );
   }
   return (
     <a href={href} className="rounded-full border border-line bg-card px-3 py-1.5 text-sm">
       {partyMeta(profile.party).label}
-      <span className="text-muted"> · {hassleMeta(profile.hassle).label}</span>
+      <span className="text-muted"> · {handleMeta(profile.handle).label}</span>
     </a>
   );
 }

@@ -23,7 +23,7 @@ export function AlmanacChat({ place, passage, chapter }: { place: string; passag
   const [text, setText] = useState(quoted ? "Can you say more about this?" : "");
 
   const starters = [
-    `When is ${d.name} easiest?`,
+    `When should we book ${d.name}?`,
     `Where should I stay for ${d.daysNeeded ?? "a few"} days?`,
     "What should I book before I fly?",
   ];
