@@ -47,3 +47,20 @@ Changing the writer model (Gemini 4 Neon), the voice, or any prompt (he reviews 
 - Fully responsive is required. Use Tailwind tokens from `src/app/globals.css`, not raw hex.
 - Don't change URL shapes (guides, `/best`, `/compare`) without redirects.
 - Never commit secrets, `.env.local`, `.vercel/` or `engine/output/`. Refer to env vars by name only.
+
+## Design work
+
+When you design or redesign a screen, flow, or component, look at real references before you draw.
+Use the tools below when they are connected. If a tool is not connected in this environment, say so
+briefly and continue with the best references you have. Never block on a missing tool.
+
+- **Refero** (MCP): search real product screens, flows, and styles.
+- **Mobbin** (MCP): search real app screens and flows.
+- **21st.dev** (MCP, Magic): use it for polished, production-ready React and Tailwind components and
+  themes instead of hand-rolling generic ones.
+- **Superdesign**: use it for canvas drafts or variations before building, when it is available.
+- **Figma** (MCP): read the design when a Figma link is given.
+
+Match this app's design system and tokens in `src/app/globals.css`. Keep spacing, type scale, and
+states (empty, loading, error) consistent. Avoid generic, AI-looking layouts: no default purple
+gradients, no centered hero cards, no emoji icons.
