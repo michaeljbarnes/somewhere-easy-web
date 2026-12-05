@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Destination, TabKey } from "@/lib/types";
-import { ancestry, bestMonths, children, descendants, guidePath, isFullGuide } from "@/lib/content";
+import { ancestry, bestMonths, children, descendants, guidePath, isFullGuide, reworded } from "@/app/concepts/_shared/content";
 import { summarize } from "@/lib/ratings";
 import { allRankings } from "@/lib/rankings";
 import { SITE_URL } from "@/lib/site";
@@ -69,7 +69,7 @@ const ASK: Record<TabKey, (name: string) => string> = {
   events: (n) => `What's on in ${n} when we visit?`,
   "where-to-stay": (n) => `Where should we stay in ${n}?`,
   food: (n) => `What should we eat in ${n}?`,
-  "getting-around": (n) => `What's the easiest way to get around ${n}?`,
+  "getting-around": (n) => `How should we get around ${n}?`,
   costs: (n) => `What will ${n} cost us?`,
   safety: (n) => `Is ${n} safe for us?`,
   reviews: (n) => `What do travelers like us say about ${n}?`,
@@ -195,7 +195,7 @@ function OptionRow({ d, rank }: { d: Destination; rank?: number }) {
 
 function HubPage({ d }: { d: Destination }) {
   const ranking = allRankings().find((r) => r.slug === `places-to-visit-in-${d.slug}`);
-  const places = ranking ? ranking.items.map((x) => x.destination) : descendants(d).filter((x) => x.level === "city" || x.level === "region");
+  const places = ranking ? ranking.items.map((x) => reworded(x.destination)) : descendants(d).filter((x) => x.level === "city" || x.level === "region");
   const top = places.find(isFullGuide) ?? places[0];
   const countries = d.level === "world-region" ? children(d) : [];
   const chatHref = cChat(1, d.slug);

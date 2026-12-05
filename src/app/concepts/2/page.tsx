@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ancestry } from "@/lib/content";
+import { ancestry } from "@/app/concepts/_shared/content";
 import { fullGuides, visitable } from "../_shared/guides";
 import { cCompare, cGuide } from "../_shared/paths";
 import { AskButton } from "./_ui/AskDock";
@@ -29,12 +29,12 @@ export default function Home() {
         <div className="space-y-4">
           <Eyebrow>Calm, clear travel guides</Eyebrow>
           <h1 className="font-l-display text-[clamp(3.25rem,17vw,8.5rem)] leading-[0.86] font-extrabold tracking-[-0.055em]">
-            Easy for
+            Who&apos;s
             <br />
-            whom?
+            going?
           </h1>
           <p className="max-w-[36rem] text-[1.125rem] leading-snug text-l-muted sm:text-[1.3rem]">
-            Every trip is easy for someone. Say who&apos;s going and when, once. Every guide, score and answer then re-reads itself for your trip.
+            Say who&apos;s going and when, once. Every guide, answer and plan then starts from your trip, so you only read what applies to you.
           </p>
         </div>
         <div className={`${card} sm:p-8`}>
@@ -44,7 +44,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Section id="places" title="Ranked for your trip" note="Places with a full guide are scored for your lens. Change the lens and watch the order move.">
+      <Section id="places" title="Sorted for your trip" note="Set your lens and the places with a full guide sort themselves by how well they fit. Change it and watch the order move.">
         <RankedPlaces items={items} />
       </Section>
 
@@ -54,7 +54,7 @@ export default function Home() {
             <FitMatrix cols={full.map((d) => ({ name: d.name, href: cGuide(2, d), who: d.travelerFit ?? {} }))} caption="How well each place suits each kind of traveler, out of 5" />
           </div>
         </Section>
-        <Section title="The year in each place" note="Clay is hard work, teal is easy. The number says the same thing.">
+        <Section title="The year in each place" note="Each month out of 5. Clay is a month to skip, teal is a good one. The number says the same thing.">
           <div className={card}>
             <MonthRibbons rows={full.map((d) => ({ name: d.name, months: (d.months ?? []).map((m) => m.rating) }))} />
           </div>

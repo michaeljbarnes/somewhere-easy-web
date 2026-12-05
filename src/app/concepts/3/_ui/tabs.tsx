@@ -2,14 +2,14 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Destination, Place, TabKey } from "@/lib/types";
 import { RATING_LABELS, TRAVELER_TYPE_LABELS } from "@/lib/types";
-import { getDestination, placeById, placesFor } from "@/lib/content";
+import { getDestination, placeById, placesFor } from "@/app/concepts/_shared/content";
 import type { RatingSummary } from "@/lib/ratings";
 import { Money } from "@/components/Money";
-import { bestMonthIdx, cToF, easeFacets, easeWord, joinList, lowerFirst, MONTHS_LONG, reviewMonth, tierOf, tierTotal, TRAVELER_SHORT, worstMonthIdx } from "../../_shared/data";
+import { bestMonthIdx, cToF, joinList, lowerFirst, MONTHS_LONG, reviewMonth, shownCategories, tierOf, tierTotal, TRAVELER_SHORT, tripNotes, worstMonthIdx } from "../../_shared/data";
 import { bookAhead } from "../../_shared/guides";
 import { cChat, cCompare, cGuide } from "../../_shared/paths";
 import { CurrencySelect, FlightTime, HomeCity } from "../../_shared/prefs";
-import { DayMap, EffortProfile, walkMinutes, YearBars } from "./charts";
+import { DayMap, walkMinutes, YearBars } from "./charts";
 import { Arrow, blackButton, Blocks, boxButton, h2, Leg, Line, link, mono, Row, Stop, stopTitle } from "./line";
 import { STOPS, type Phase } from "./stops";
 
@@ -50,7 +50,7 @@ function stopFact(d: Destination, tab: TabKey, ratings: RatingSummary): ReactNod
   const places = placesFor(d.slug);
   switch (tab) {
     case "when-to-go":
-      return `Best in ${joinList(bestMonthIdx(months).map((i) => MONTHS_LONG[i]), "and")}. Hardest in ${joinList(worstMonthIdx(months).map((i) => MONTHS_LONG[i]), "and")}.`;
+      return `Best in ${joinList(bestMonthIdx(months).map((i) => MONTHS_LONG[i]), "and")}. Skip ${joinList(worstMonthIdx(months).map((i) => MONTHS_LONG[i]), "and")} if you can.`;
     case "costs":
       return mid && d.currency ? (
         <>
@@ -82,7 +82,8 @@ function stopFact(d: Destination, tab: TabKey, ratings: RatingSummary): ReactNod
 }
 
 function Overview({ d, ratings, other }: TabProps) {
-  const facets = easeFacets(d);
+  const notes = tripNotes(d);
+  const book = bookAhead(d.slug);
   const mid = tierOf(d, "Mid");
   const rest = STOPS.slice(1);
   let phase: Phase | null = null;
@@ -100,32 +101,46 @@ function Overview({ d, ratings, other }: TabProps) {
               <Money amount={tierTotal(mid)} currency={d.currency} />
             </Row>
           )}
-          {d.ease && (
-            <Row k="Ease">
-              <Blocks value={d.ease.overall} label="Ease" />
-            </Row>
-          )}
+          <Row k="To book ahead">{book.length} things</Row>
           <Row k={`Rated, ${ratings.count} reviews`}>{ratings.overall?.toFixed(1) ?? "n/a"}/5</Row>
         </dl>
       </Board>
 
-      {d.ease && (
+      {notes.length > 0 && (
         <section>
-          <Head title="Where the effort is" note={`${easeWord(d.ease.overall)} overall. The profile runs in trip order: flat is easy, a climb is hard work.`} />
-          <EffortProfile series={[{ slug: d.slug, name: d.name, facets }]} />
-          <ol className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-            {facets.map((f, i) => (
-              <li key={f.key} className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-2">
+          <Head title="Already worked out for you" note="What you'd otherwise have to look up, in the order the trip meets it." />
+          <ol className="grid gap-x-8 border-t-2 border-t-ink sm:grid-cols-2">
+            {notes.map((f, i) => (
+              <li key={f.key} className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-2 border-b border-t-rule py-3">
                 <span className={`pt-1 ${mono}`}>{i + 1}</span>
                 <div>
-                  <p className="flex flex-wrap items-center justify-between gap-x-3 font-bold">
-                    {f.label} <Blocks value={f.score} label={f.label} />
-                  </p>
+                  <h3 className="font-bold">{f.label}</h3>
                   <p className="text-[15px] text-t-muted">{f.note}</p>
                 </div>
               </li>
             ))}
           </ol>
+        </section>
+      )}
+
+      {book.length > 0 && (
+        <section>
+          <Head title="What to book before you fly" note="The sights and tables worth booking before you go. The time beside each is how far ahead to do it." />
+          <Board title={`Book ahead · ${book.length}`}>
+            <dl>
+              {book.map((p) => (
+                <div key={p.id} className="border-b border-t-rule py-2 last:border-b-0 sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+                  <dt className="font-bold">{p.name}</dt>
+                  <dd className="text-[15px] text-t-muted sm:text-right">{p.bookAhead}</dd>
+                </div>
+              ))}
+            </dl>
+          </Board>
+          <p className="mt-3">
+            <Link href={`${cChat(3, d.slug)}?q=${encodeURIComponent("What should we book first?")}`} className={boxButton}>
+              Have the planner put these in order <Arrow />
+            </Link>
+          </p>
         </section>
       )}
 
@@ -166,10 +181,10 @@ function Overview({ d, ratings, other }: TabProps) {
       </section>
 
       <section>
-        <Head title={`Who ${d.name} is easy for`} />
+        <Head title={`Who ${d.name} suits`} />
         <dl className="max-w-[40rem]">
-          <Row k="Easy for">{d.goodFor.map((t) => TRAVELER_SHORT[t]).join(", ")}</Row>
-          {d.notFor.length > 0 && <Row k="Harder for">{d.notFor.map((t) => TRAVELER_SHORT[t]).join(", ")}</Row>}
+          <Row k="Suits">{d.goodFor.map((t) => TRAVELER_SHORT[t]).join(", ")}</Row>
+          {d.notFor.length > 0 && <Row k="Less suited to">{d.notFor.map((t) => TRAVELER_SHORT[t]).join(", ")}</Row>}
         </dl>
         {d.notForNote && <p className="mt-2 max-w-[40rem] text-[15px] text-t-muted">{d.notForNote}</p>}
       </section>
@@ -201,7 +216,7 @@ function When({ d }: TabProps) {
           <YearBars months={months} slug={d.slug} label={`${d.name}, month by month, out of 5`} />
         </div>
         <p className="border-t-2 border-t-ink pt-2 pb-1 text-[16px]">
-          <strong>Best in {joinList(best.map((i) => MONTHS_LONG[i]), "and")}.</strong> Hardest in {joinList(worst.map((i) => MONTHS_LONG[i]), "and")}. Each month is scored out of 5
+          <strong>Best in {joinList(best.map((i) => MONTHS_LONG[i]), "and")}.</strong> Skip {joinList(worst.map((i) => MONTHS_LONG[i]), "and")} if you can. Each month is scored out of 5
           for weather, crowds and prices together.
         </p>
       </Board>
@@ -430,10 +445,6 @@ function GettingAround({ d }: TabProps) {
         <Stop mark="major">
           <p className={`${mono} text-t-muted`}>You&apos;re there</p>
           <h2 className={stopTitle}>Getting around {d.name}</h2>
-          <p className="mt-1">
-            <span className="mr-2 text-[15px] text-t-muted">Walkability</span>
-            <Blocks value={ga.walkability} label="Walkability" />
-          </p>
           <p className="mt-1 max-w-[38rem] text-[17px]">{ga.summary}</p>
         </Stop>
       )}
@@ -511,7 +522,7 @@ function Things({ d }: TabProps) {
     <>
       {plan && (
         <section>
-          <Head title={`${plan.days} days, stop by stop`} note="A starting plan. Walking times are estimates from straight-line distance at an easy pace, so treat them as a guide." />
+          <Head title={`${plan.days} days, stop by stop`} note="A starting plan. Walking times are estimates from straight-line distance at an unhurried pace, so treat them as a guide." />
           <DayMap days={days} slug={d.slug} />
           <div className="mt-8 grid gap-x-8 gap-y-8 lg:grid-cols-3">
             {plan.plan.map((day, di) => (
@@ -660,7 +671,7 @@ function Reviews({ d, ratings }: TabProps) {
           <Row k={`Overall, ${ratings.count} reviews`}>{ratings.overall?.toFixed(1) ?? "n/a"}/5</Row>
           <Row k="Experts">{ratings.expertOverall?.toFixed(1) ?? "n/a"}/5</Row>
           <Row k="Travelers">{ratings.travelerOverall?.toFixed(1) ?? "n/a"}/5</Row>
-          {ratings.categories.map((c) => (
+          {shownCategories(ratings.categories).map((c) => (
             <Row key={c.key} k={RATING_LABELS[c.key]}>
               <Blocks value={c.value} label={RATING_LABELS[c.key]} />
             </Row>

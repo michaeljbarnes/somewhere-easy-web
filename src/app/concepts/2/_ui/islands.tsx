@@ -7,13 +7,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { TRAVELER_TYPES, type AnnualEvent, type BudgetTier, type MonthInfo, type Neighborhood, type TravelerReview, type TravelerType } from "@/lib/types";
 import { Money } from "@/components/Money";
-import { cToF, easeWord, MONTHS_LONG, MONTHS_SHORT, reviewMonth, tierTotal, TRAVELER_SHORT, type EaseFacet } from "../../_shared/data";
+import { cToF, MONTHS_LONG, MONTHS_SHORT, reviewMonth, tierTotal, TRAVELER_SHORT, type TripNote } from "../../_shared/data";
 import { FlightTime, HomeCity, type FlightTarget } from "../../_shared/prefs";
-import { computeFit, fmt, INK, MATTERS, SOFT, stepOf, STRONG, WHO_PHRASE, WHO_PLURAL, type FitSource } from "./fit";
-import { Arrow, h3, Score, Tag } from "./kit";
-import { FitChip, useLens } from "./lens";
+import { canFit, computeFit, fitWord, fmt, INK, lensPhrase, MATTERS, SOFT, stepOf, STRONG, WHO_PHRASE, WHO_PLURAL, type FitSource } from "./fit";
+import { Arrow, h3, Tag } from "./kit";
+import { FitChip, LensSentence, useLens } from "./lens";
 
-/* ---------- Places ranked by fit ---------- */
+/* ---------- Places, sorted by fit once there is a lens ---------- */
 
 export interface RankItem {
   slug: string;
@@ -31,9 +31,10 @@ export interface RankItem {
 export function RankedPlaces({ items }: { items: RankItem[] }) {
   const { lens } = useLens();
   const scored = items.map((it) => ({ it, fit: computeFit(it.src, lens) }));
-  const ranked = scored.filter((x) => x.fit).sort((a, b) => b.fit!.score - a.fit!.score);
-  const rest = scored.filter((x) => !x.fit);
-  const phrase = (personal: boolean) => (personal && (lens.who || lens.month !== null) ? ` for ${[lens.who ? WHO_PHRASE[lens.who] : "anyone", lens.month !== null ? `in ${MONTHS_LONG[lens.month]}` : ""].filter(Boolean).join(" ")}` : " overall");
+  // Array sort is stable, so places keep the guide's own order until a lens gives them a fit.
+  const ranked = scored.filter((x) => canFit(x.it.src)).sort((a, b) => (b.fit?.score ?? 0) - (a.fit?.score ?? 0));
+  const rest = scored.filter((x) => !canFit(x.it.src));
+  const phrase = lensPhrase(lens);
 
   return (
     <div className="space-y-3">
@@ -44,13 +45,15 @@ export function RankedPlaces({ items }: { items: RankItem[] }) {
               <FitChip src={it.src} size="lg" />
               <div className="min-w-0 flex-1">
                 <p className="text-[13px] font-semibold text-l-muted">
-                  {i + 1}. {it.where}
+                  {fit ? `${i + 1}. ` : ""}
+                  {it.where}
                 </p>
                 <h3 className="font-l-display text-[1.75rem] leading-none font-bold tracking-[-0.025em]">{it.name}</h3>
-                <p className={`mt-1.5 text-[15px] font-bold ${INK[stepOf(fit!.score)]}`}>
-                  {easeWord(fit!.score)}
-                  {phrase(fit!.personal)}
-                </p>
+                {fit && (
+                  <p className={`mt-1.5 text-[15px] font-bold ${INK[stepOf(fit.score)]}`}>
+                    {fitWord(fit.score)} for {phrase}
+                  </p>
+                )}
                 <p className="mt-2 text-[15px] text-l-muted">{it.summary}</p>
                 <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                   <span>
@@ -81,7 +84,7 @@ export function RankedPlaces({ items }: { items: RankItem[] }) {
                       <FlightTime to={it.target} how={false} /> from <HomeCity />
                     </p>
                   </div>
-                  {good ? <Tag tone="match">Suits {WHO_PLURAL[lens.who!]}</Tag> : bad ? <Tag tone="warn">Harder for {WHO_PLURAL[lens.who!]}</Tag> : <Tag>Guide on the way</Tag>}
+                  {good ? <Tag tone="match">Suits {WHO_PLURAL[lens.who!]}</Tag> : bad ? <Tag tone="warn">Less suited to {WHO_PLURAL[lens.who!]}</Tag> : <Tag>Guide on the way</Tag>}
                 </Link>
               </li>
             );
@@ -198,26 +201,25 @@ export function MonthRibbons({ rows }: { rows: { name: string; months: number[] 
   );
 }
 
-/* ---------- What takes effort ---------- */
+/* ---------- Good to know, with what matters to this traveler first ---------- */
 
-export function EaseList({ facets }: { facets: EaseFacet[] }) {
+export function NoteList({ notes }: { notes: TripNote[] }) {
   const { lens } = useLens();
   const matters = (lens.who && MATTERS[lens.who]) || [];
-  const sorted = [...facets].sort((a, b) => Number(matters.includes(b.key)) - Number(matters.includes(a.key)));
+  const sorted = [...notes].sort((a, b) => Number(matters.includes(b.key)) - Number(matters.includes(a.key)));
   return (
-    <ul className="space-y-5">
+    <ul className="divide-y divide-l-line">
       {sorted.map((f) => (
-        <li key={f.key}>
-          <Score
-            value={f.score}
-            label={
-              <span className="inline-flex flex-wrap items-center gap-2">
-                {f.label}
-                {matters.includes(f.key) && <Tag tone="match">Matters most for {WHO_PHRASE[lens.who!]}</Tag>}
-              </span>
-            }
-            note={f.note}
-          />
+        <li key={f.key} className="grid gap-x-6 gap-y-1 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-[9.5rem_minmax(0,1fr)]">
+          <h3 className="text-[15px] font-semibold">{f.label}</h3>
+          <div>
+            <p className="text-[17px] leading-snug">{f.note}.</p>
+            {matters.includes(f.key) && (
+              <p className="mt-1.5">
+                <Tag tone="match">Matters most for {WHO_PHRASE[lens.who!]}</Tag>
+              </p>
+            )}
+          </div>
         </li>
       ))}
     </ul>
@@ -226,14 +228,14 @@ export function EaseList({ facets }: { facets: EaseFacet[] }) {
 
 /* ---------- When to go ---------- */
 
-const MONTH_WORD = ["", "The hardest stretch of the year", "A harder month", "A fair month", "A good month", "One of the best months"];
+const MONTH_WORD = ["", "A month to skip if you can", "Not the best month", "A fair month", "A good month", "One of the best months"];
 
 export function MonthGrid({ name, months }: { name: string; months: MonthInfo[] }) {
   const { lens, setMonth } = useLens();
   const top = Math.max(...months.map((m) => m.rating));
   const shown = lens.month ?? months.findIndex((m) => m.rating === top);
   const m = months[shown];
-  const easier = months
+  const nearby = months
     .map((x, i) => ({ i, rating: x.rating, gap: Math.min(Math.abs(i - shown), 12 - Math.abs(i - shown)) }))
     .filter((x) => x.rating > m.rating)
     .sort((a, b) => a.gap - b.gap || b.rating - a.rating)
@@ -293,10 +295,10 @@ export function MonthGrid({ name, months }: { name: string; months: MonthInfo[] 
             <dd className="font-l-display font-bold">{m.prices} of 5</dd>
           </div>
         </dl>
-        {easier.length > 0 && (
+        {nearby.length > 0 && (
           <p className="mt-4 flex flex-wrap items-center gap-2 border-t border-l-line pt-4 text-[15px]">
-            <span>Easier nearby:</span>
-            {easier.map((e) => (
+            <span>Better nearby:</span>
+            {nearby.map((e) => (
               <button key={e.i} type="button" onClick={() => setMonth(e.i)} className={`rounded-full px-3 py-1.5 text-sm font-bold ${SOFT[stepOf(e.rating)]} hover:shadow-[inset_0_0_0_2px_var(--color-l-ink)]`}>
                 {MONTHS_LONG[e.i]} · {e.rating}
               </button>
@@ -602,11 +604,20 @@ export function FitDuel({ a, b }: { a: DuelSide; b: DuelSide }) {
   const { lens } = useLens();
   const fa = computeFit(a.src, lens);
   const fb = computeFit(b.src, lens);
-  if (!fa || !fb) return null;
+  if (!fa || !fb) {
+    return (
+      <section aria-label="Compare for your trip" className="rounded-3xl bg-l-card p-5 sm:p-8">
+        <p className="text-[13px] font-bold tracking-[0.08em] text-l-muted uppercase">Say it once</p>
+        <LensSentence className="mt-2 text-[clamp(1.45rem,6.4vw,2.25rem)]" />
+        <p className="mt-3 text-[15px] leading-snug text-l-muted">
+          Tell us who&apos;s going and when, and we&apos;ll say which of {a.name} and {b.name} fits your trip better, with the working shown.
+        </p>
+      </section>
+    );
+  }
   const gap = Math.round((fa.score - fb.score) * 10) / 10;
   const lead = gap > 0 ? a : gap < 0 ? b : null;
-  const who = lens.who ? WHO_PHRASE[lens.who] : null;
-  const forWhom = fa.personal ? ` for ${[who ?? "anyone", lens.month !== null ? `in ${MONTHS_LONG[lens.month]}` : ""].filter(Boolean).join(" ")}` : "";
+  const forWhom = ` for ${lensPhrase(lens)}`;
   const side = (s: DuelSide, f: NonNullable<typeof fa>, leads: boolean) => (
     <div className={`min-w-0 rounded-3xl p-4 sm:p-6 ${SOFT[stepOf(f.score)]} ${leads ? "shadow-[inset_0_0_0_2px_var(--color-l-ink)]" : ""}`}>
       <h2 className="font-l-display text-[1.5rem] leading-none font-bold tracking-[-0.025em] sm:text-[2.25rem]">
@@ -618,7 +629,7 @@ export function FitDuel({ a, b }: { a: DuelSide; b: DuelSide }) {
         {fmt(f.score)}
         <span className="sr-only"> of 5</span>
       </p>
-      <p className="mt-2 text-[15px] leading-snug font-bold">{easeWord(f.score)}</p>
+      <p className="mt-2 text-[15px] leading-snug font-bold">{fitWord(f.score)}</p>
       <ul className="mt-3 space-y-1 text-[13px] leading-snug">
         {f.parts.map((p) => (
           <li key={p.label} className="flex justify-between gap-2">
@@ -627,21 +638,20 @@ export function FitDuel({ a, b }: { a: DuelSide; b: DuelSide }) {
           </li>
         ))}
       </ul>
-      {lens.who && s.notFor.includes(lens.who) && <p className="mt-3 text-[13px] font-semibold">Not an easy pick for {WHO_PLURAL[lens.who]}.</p>}
+      {lens.who && s.notFor.includes(lens.who) && <p className="mt-3 text-[13px] font-semibold">Not the best match for {WHO_PLURAL[lens.who]}.</p>}
     </div>
   );
   return (
     <section aria-label="How each fits your trip" className="space-y-3">
       <p className="font-l-display text-[1.6rem] leading-[1.1] font-bold tracking-[-0.02em] text-balance sm:text-[2.25rem]" aria-live="polite">
-        {lead ? `${lead.name} is the easier trip${forWhom}, by ${fmt(Math.abs(gap))}.` : `It's a tie${forWhom}. Both score ${fmt(fa.score)}.`}
+        {lead ? `${lead.name} is the better fit${forWhom}, by ${fmt(Math.abs(gap))}.` : `It's a tie${forWhom}. Both score ${fmt(fa.score)}.`}
       </p>
       <div className="grid grid-cols-2 gap-2 sm:gap-3">
         {side(a, fa, lead === a)}
         {side(b, fb, lead === b)}
       </div>
       <p className="text-[13px] text-l-muted">
-        {fa.personal ? "Each fit is the plain average of the scores listed under it." : "These are general ease scores. Set your lens above and the answer may change."} Sample
-        scores, not yet fact checked.
+        Each fit is the plain average of the scores listed under it. Sample scores, not yet fact checked.
       </p>
     </section>
   );

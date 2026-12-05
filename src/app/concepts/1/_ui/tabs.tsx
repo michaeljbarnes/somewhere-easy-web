@@ -2,14 +2,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Destination, Place, TabKey } from "@/lib/types";
 import { RATING_LABELS, TRAVELER_TYPE_LABELS, TRAVELER_TYPES } from "@/lib/types";
-import { getDestination, placeById, placesFor } from "@/lib/content";
-import type { RatingSummary } from "@/lib/ratings";
+import { getDestination, placeById, placesFor } from "@/app/concepts/_shared/content";
+import { summarize, type RatingSummary } from "@/lib/ratings";
 import { Money } from "@/components/Money";
 import {
   bestMonthIdx,
   cToF,
   dayRange,
-  easeFacets,
   firstSentence,
   joinList,
   lowerFirst,
@@ -17,10 +16,12 @@ import {
   MONTHS_SHORT,
   noEndDot,
   reviewMonth,
+  shownCategories,
   symbolFor,
   tierOf,
   tierTotal,
   TRAVELER_SHORT,
+  tripNotes,
   worstMonthIdx,
 } from "../../_shared/data";
 import { bookAhead } from "../../_shared/guides";
@@ -60,13 +61,13 @@ export function answers(d: Destination): Record<"go" | "month" | "days" | "base"
   };
 }
 
+/** The answer to "Go?" rests on what reviewers say, never on how easy the place is. */
 function goWords(d: Destination): { plain: string; rich: ReactNode } {
-  const e = d.ease?.overall ?? 3;
-  if (e >= 5) return { plain: "Yes. About as easy as travel gets", rich: <>Yes. About <Mark>as easy as travel gets</Mark>.</> };
-  if (e >= 4) return { plain: "Yes. An easy trip", rich: <>Yes. This is <Mark>an easy trip</Mark>.</> };
-  if (e >= 3) return { plain: "Yes, with some planning", rich: <>Yes, <Mark>with some planning</Mark>.</> };
-  if (e >= 2) return { plain: "Maybe. It takes real effort", rich: <>Maybe. It takes <Mark>real effort</Mark>.</> };
-  return { plain: "Only if you're ready for hard work", rich: <>Only if you&apos;re ready for <Mark>hard work</Mark>.</> };
+  const r = summarize(d).overall;
+  if (r === null) return { plain: "Read what we know, then decide", rich: <>Read what we know, <Mark>then decide</Mark>.</> };
+  const s = r.toFixed(1);
+  const lead = r >= 4 ? "Yes." : r >= 3 ? "Maybe." : "Read the reviews first.";
+  return { plain: `${lead} Rated ${s} of 5`, rich: <>{lead} It&apos;s rated <Mark>{s} of 5</Mark>.</> };
 }
 
 function firstVisitHood(d: Destination) {
@@ -106,7 +107,7 @@ function PlaceRow({ p, s }: { p: Place; s: string }) {
 
 function Go({ d, ratings, other }: TabProps) {
   const a = answers(d);
-  const facets = [...easeFacets(d)].sort((x, y) => x.score - y.score);
+  const notes = tripNotes(d);
   const top = placesFor(d.slug).filter((p) => p.tier === "must-see").slice(0, 5);
   return (
     <>
@@ -114,7 +115,7 @@ function Go({ d, ratings, other }: TabProps) {
         <Verdict>{goWords(d).rich}</Verdict>
         <Reason>{d.summary}</Reason>
         <p className="text-sm text-b-muted">
-          Ease {d.ease?.overall} of 5{ratings.overall !== null && <> · Rated {ratings.overall.toFixed(1)} of 5 from {ratings.count} reviews</>}
+          From {ratings.count} reviews, experts and travelers · Five decisions to make, each one answered below
         </p>
       </div>
 
@@ -137,15 +138,12 @@ function Go({ d, ratings, other }: TabProps) {
         </ol>
       </Evidence>
 
-      <Evidence title="What takes effort, and what doesn't" note="Hardest first">
+      <Evidence title="Already worked out for you" note="In the order you'll need it">
         <List>
-          {facets.map((f) => (
-            <li key={f.key} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-0.5 py-3 sm:grid-cols-[11rem_auto_minmax(0,1fr)] sm:items-baseline">
+          {notes.map((f) => (
+            <li key={f.key} className="grid gap-x-4 gap-y-0.5 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-baseline">
               <span className="font-medium">{f.label}</span>
-              <span className="flex items-center gap-2 font-b-mono text-xs">
-                <Ticks value={f.score} /> {f.score}/5
-              </span>
-              <span className="col-span-2 text-[15px] text-b-muted sm:col-span-1">{f.note}</span>
+              <span className="text-[15px] text-b-muted">{f.note}</span>
             </li>
           ))}
         </List>
@@ -154,12 +152,12 @@ function Go({ d, ratings, other }: TabProps) {
       <Evidence title="Who it suits">
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
-            <h3 className="text-sm font-semibold">Easy for</h3>
+            <h3 className="text-sm font-semibold">Suits</h3>
             <p className="mt-1 font-b-display text-xl leading-snug">{joinList(d.goodFor.map((t) => lowerFirst(TRAVELER_TYPE_LABELS[t])), "and")}.</p>
           </div>
           {d.notFor.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-b-warn">Harder for</h3>
+              <h3 className="text-sm font-semibold text-b-warn">Less suited to</h3>
               <p className="mt-1 font-b-display text-xl leading-snug">{joinList(d.notFor.map((t) => lowerFirst(TRAVELER_TYPE_LABELS[t])), "and")}.</p>
               {d.notForNote && <p className="mt-1.5 text-[15px] text-b-muted">{d.notForNote}</p>}
             </div>
@@ -511,9 +509,6 @@ function GettingAround({ d }: TabProps) {
             <Mark>{noEndDot(firstSentence(ga.summary))}</Mark>.
           </Verdict>
           <Reason>{ga.summary.slice(firstSentence(ga.summary).length).trim() || ga.car}</Reason>
-          <p className="flex items-center gap-2 text-sm text-b-muted">
-            Walkability <Ticks value={ga.walkability} /> {ga.walkability}/5
-          </p>
         </div>
       )}
 
@@ -718,7 +713,7 @@ function Safety({ d }: TabProps) {
 
 const scoreLine = (scores: Record<string, number | undefined>) =>
   Object.entries(scores)
-    .filter(([k]) => k !== "overall")
+    .filter(([k]) => k !== "overall" && k !== "ease")
     .map(([k, v]) => `${RATING_LABELS[k as keyof typeof RATING_LABELS]} ${v}`)
     .join(" · ");
 
@@ -737,7 +732,7 @@ function Reviews({ d, ratings }: TabProps) {
 
       <Evidence title="Score by category">
         <div className="grid gap-x-10 gap-y-2 text-[15px] sm:grid-cols-2">
-          {ratings.categories.map((c) => (
+          {shownCategories(ratings.categories).map((c) => (
             <Leader key={c.key} label={RATING_LABELS[c.key]}>
               <span className="inline-flex items-center gap-2">
                 <Ticks value={c.value} /> {c.value.toFixed(1)}

@@ -4,7 +4,7 @@
 import type { Metadata } from "next";
 import type { Destination, Place, TabKey } from "@/lib/types";
 import { TABS } from "@/lib/types";
-import { ancestry, destinations, guidePath, isFullGuide, placesFor } from "@/lib/content";
+import { ancestry, destinations, guidePath, isFullGuide, placesFor } from "@/app/concepts/_shared/content";
 import { placePairPath } from "@/lib/compare";
 
 const TAB_KEYS = TABS.map((t) => t.key).filter(Boolean) as string[];
@@ -66,7 +66,7 @@ export function resolveFullPair(pair: string): [Destination, Destination] | null
 export function pairMetadata(a: Destination, b: Destination): Metadata {
   return {
     title: `${a.name} vs ${b.name}: which is better for your trip?`,
-    description: `Compare ${a.name} and ${b.name} side by side: ease, best months, costs, flight time and who each suits.`,
+    description: `Compare ${a.name} and ${b.name} side by side: best months, costs, flight time, what to book and who each suits.`,
     alternates: { canonical: placePairPath(a.slug, b.slug) },
     robots: { index: false, follow: false },
   };
@@ -94,7 +94,7 @@ export const TAB_QUESTION: Record<TabKey, (name: string) => string> = {
   events: (n) => `What's on in ${n} when we visit?`,
   "where-to-stay": (n) => `Where should we stay in ${n}?`,
   food: (n) => `What should we eat in ${n}?`,
-  "getting-around": (n) => `What's the easiest way to get around ${n}?`,
+  "getting-around": (n) => `How should we get around ${n}?`,
   costs: (n) => `What will ${n} cost us?`,
   safety: (n) => `Is ${n} safe for us?`,
   reviews: (n) => `What do travelers like us say about ${n}?`,

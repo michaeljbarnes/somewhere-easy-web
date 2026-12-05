@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Destination } from "@/lib/types";
-import { guidePath } from "@/lib/content";
+import { guidePath } from "@/app/concepts/_shared/content";
 import { summarize } from "@/lib/ratings";
 import { SITE_URL } from "@/lib/site";
 import { Money } from "@/components/Money";
-import { bestMonthIdx, easeFacets, joinList, MONTHS_SHORT, tierOf, tierTotal } from "../../../_shared/data";
+import { bestMonthIdx, joinList, MONTHS_SHORT, tierOf, tierTotal, tripNotes } from "../../../_shared/data";
 import { bookAhead, fullPairs, pairMetadata, resolveFullPair } from "../../../_shared/guides";
 import { cGuide } from "../../../_shared/paths";
 import { CurrencySelect, FlightTime } from "../../../_shared/prefs";
@@ -80,8 +80,8 @@ export default async function Compare({ params }: { params: Promise<Params> }) {
   const [a, b] = r;
   const ra = summarize(a);
   const rb = summarize(b);
-  const fa = easeFacets(a);
-  const fb = easeFacets(b);
+  const na = tripNotes(a);
+  const nb = tripNotes(b);
   const money = (d: Destination, tier: "Budget" | "Mid") => {
     const t = tierOf(d, tier);
     return t && d.currency ? <Money amount={tierTotal(t)} currency={d.currency} /> : "n/a";
@@ -135,14 +135,25 @@ export default async function Compare({ params }: { params: Promise<Params> }) {
                 <MonthRibbons rows={[a, b].map((d) => ({ name: d.name, months: (d.months ?? []).map((m) => m.rating) }))} />
               </div>
             </Section>
-            <Section title="What takes effort" note="Ease out of 5, in the order a trip meets it.">
-              <div className={card}>
-                <Table a={a} b={b} caption={`Ease scores for ${a.name} and ${b.name}`}>
-                  {fa.map((f, i) => (
-                    <Row key={f.key} label={f.label} a={<ScoreCell v={f.score} />} b={<ScoreCell v={fb[i]?.score} />} />
-                  ))}
-                </Table>
-              </div>
+            <Section title="Already worked out for both" note="In the order a trip meets it.">
+              <ul className={`${card} divide-y divide-l-line`}>
+                {na.map((f, i) => (
+                  <li key={f.key} className="py-3.5 first:pt-0 last:pb-0">
+                    <h3 className="text-[15px] font-semibold">{f.label}</h3>
+                    <div className="mt-1.5 grid grid-cols-2 gap-x-4">
+                      {[
+                        [a.name, f.note],
+                        [b.name, nb[i]?.note ?? "n/a"],
+                      ].map(([place, note]) => (
+                        <p key={place} className="text-sm leading-snug">
+                          <span className="block text-[13px] font-semibold text-l-muted">{place}</span>
+                          {note}
+                        </p>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </Section>
           </div>
         </div>

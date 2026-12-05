@@ -3,18 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import type { Destination } from "@/lib/types";
-import { guidePath } from "@/lib/content";
+import { guidePath, placesFor } from "@/app/concepts/_shared/content";
 import { summarize } from "@/lib/ratings";
 import { SITE_URL } from "@/lib/site";
 import { better } from "@/components/CompareTable";
 import { Money } from "@/components/Money";
 import { convert } from "@/lib/currency";
-import { bestMonthIdx, easeFacets, joinList, MONTHS_SHORT, tierOf, tierTotal } from "../../../_shared/data";
+import { bestMonthIdx, joinList, MONTHS_SHORT, tierOf, tierTotal, tripNotes } from "../../../_shared/data";
 import { bookAhead, fullPairs, pairMetadata, resolveFullPair } from "../../../_shared/guides";
 import { cChat, cGuide } from "../../../_shared/paths";
 import { AirportSelect, CurrencySelect, FlightTime } from "../../../_shared/prefs";
-import { EffortProfile, YearBars } from "../../_ui/charts";
-import { Arrow, blackButton, Blocks, boxButton, h2, LineBadge, lineStyle, link, mono } from "../../_ui/line";
+import { YearBars } from "../../_ui/charts";
+import { Arrow, blackButton, boxButton, h2, LineBadge, lineStyle, link, mono } from "../../_ui/line";
 
 type Params = { pair: string };
 type Win = "a" | "b" | null;
@@ -85,6 +85,7 @@ function Phase({ a, b, children }: { a: Destination; b: Destination; children: R
 }
 
 const best = (d: Destination) => joinList(bestMonthIdx(d.months ?? []).map((i) => MONTHS_SHORT[i]), "and");
+const mustSees = (d: Destination) => placesFor(d.slug).filter((p) => p.tier === "must-see").length;
 const quickest = (d: Destination) => (d.gettingThere ? Math.min(...d.gettingThere.transfers.map((t) => t.minutes)) : null);
 const midUsd = (d: Destination) => {
   const t = tierOf(d, "Mid");
@@ -97,14 +98,14 @@ export default async function Compare({ params }: { params: Promise<Params> }) {
   const [a, b] = r;
   const ra = summarize(a);
   const rb = summarize(b);
-  const fa = easeFacets(a);
-  const fb = easeFacets(b);
+  const na = tripNotes(a);
+  const nb = tripNotes(b);
   const money = (d: Destination, tier: "Budget" | "Mid") => {
     const t = tierOf(d, tier);
     return t && d.currency ? <Money amount={tierTotal(t)} currency={d.currency} /> : "n/a";
   };
-  const easier = better(a.ease?.overall, b.ease?.overall);
   const cheaper = better(midUsd(a), midUsd(b), LOWER);
+  const rated = better(ra.overall, rb.overall);
   const pick = (w: Win) => (w === "a" ? a : w === "b" ? b : null);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -132,8 +133,9 @@ export default async function Compare({ params }: { params: Promise<Params> }) {
             {a.name} vs {b.name}
           </h1>
           <p className="max-w-[40rem] text-[1.125rem] leading-snug sm:text-[1.3rem]">
-            {pick(easier) ? `${pick(easier)!.name} is the easier trip.` : "They are equally easy."} {pick(cheaper) ? `${pick(cheaper)!.name} costs less a day.` : ""} The same stops, in trip
-            order, on both lines.
+            {pick(cheaper) ? `${pick(cheaper)!.name} costs less a day. ` : ""}
+            {pick(rated) ? `${pick(rated)!.name} rates higher. ` : ""}
+            The same stops, in trip order, on both lines, so you can decide in one read.
           </p>
         </header>
 
@@ -157,7 +159,6 @@ export default async function Compare({ params }: { params: Promise<Params> }) {
           </div>
           <ol aria-label={`${a.name} and ${b.name}, stop by stop`}>
             <Phase {...props}>Before you book</Phase>
-            <Rung {...props} label="Ease overall" va={<Blocks value={a.ease?.overall ?? 0} />} vb={<Blocks value={b.ease?.overall ?? 0} />} win={easier} />
             <Rung {...props} label="Best months" va={best(a)} vb={best(b)} win={null} />
             <Rung {...props} label="Mid-range day" va={money(a, "Mid")} vb={money(b, "Mid")} win={cheaper} />
             <Rung
@@ -178,7 +179,7 @@ export default async function Compare({ params }: { params: Promise<Params> }) {
               vb={b.advisory ? `Level ${b.advisory.level} of 4` : "n/a"}
               win={better(a.advisory?.level, b.advisory?.level, LOWER)}
             />
-            <Rung {...props} label="Sights to book ahead" va={bookAhead(a.slug).length} vb={bookAhead(b.slug).length} win={better(bookAhead(a.slug).length, bookAhead(b.slug).length, LOWER)} />
+            <Rung {...props} label="To book ahead" va={`${bookAhead(a.slug).length} things`} vb={`${bookAhead(b.slug).length} things`} win={null} />
             <Phase {...props}>Getting there</Phase>
             <Rung {...props} label="Flight from home" va={<FlightTime to={a} />} vb={<FlightTime to={b} />} win={null} />
             <Rung
@@ -188,20 +189,9 @@ export default async function Compare({ params }: { params: Promise<Params> }) {
               vb={quickest(b) !== null ? `${quickest(b)} min` : "n/a"}
               win={better(quickest(a), quickest(b), LOWER)}
             />
-            {fa
-              .filter((f) => f.key === "arrival" || f.key === "language")
-              .map((f) => {
-                const g = fb.find((x) => x.key === f.key);
-                return <Rung key={f.key} {...props} label={f.label} va={<Blocks value={f.score} />} vb={<Blocks value={g?.score ?? 0} />} win={better(f.score, g?.score)} />;
-              })}
             <Phase {...props}>On the ground</Phase>
             <Rung {...props} label="Days to give it" va={a.daysNeeded} vb={b.daysNeeded} win={null} />
-            {fa
-              .filter((f) => f.key === "gettingAround" || f.key === "safety" || f.key === "accessibility")
-              .map((f) => {
-                const g = fb.find((x) => x.key === f.key);
-                return <Rung key={f.key} {...props} label={f.label} va={<Blocks value={f.score} />} vb={<Blocks value={g?.score ?? 0} />} win={better(f.score, g?.score)} />;
-              })}
+            <Rung {...props} label="Must-see sights" va={mustSees(a)} vb={mustSees(b)} win={null} />
             <Phase {...props}>Afterwards</Phase>
             <Rung
               {...props}
@@ -227,21 +217,24 @@ export default async function Compare({ params }: { params: Promise<Params> }) {
         </section>
 
         <section>
-          <h2 className={h2}>Where the effort is</h2>
-          <p className="mt-1.5 mb-5 max-w-[40rem] text-[15px] text-t-muted">Both trips on one profile, in trip order. Flat is easy, a climb is hard work.</p>
-          <p className="mb-3 flex flex-wrap gap-2">
-            {[a, b].map((d) => (
-              <span key={d.slug} style={lineStyle(d.slug)}>
-                <LineBadge>{d.name}</LineBadge>
-              </span>
-            ))}
-          </p>
-          <EffortProfile series={[a, b].map((d) => ({ slug: d.slug, name: d.name, facets: easeFacets(d) }))} />
-          <ol className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-[15px] sm:grid-cols-3">
-            {fa.map((f, i) => (
-              <li key={f.key}>
-                <span className={`${mono} mr-2`}>{i + 1}</span>
-                {f.label}
+          <h2 className={h2}>Already worked out, on both lines</h2>
+          <p className="mt-1.5 mb-5 max-w-[40rem] text-[15px] text-t-muted">What you&apos;d otherwise have to look up, in the order the trip meets it.</p>
+          <ol className="border-t-2 border-t-ink">
+            {na.map((f, i) => (
+              <li key={f.key} className="grid gap-x-6 gap-y-2 border-b border-t-rule py-3 sm:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)]">
+                <h3 className="font-bold">
+                  <span className={`${mono} mr-2 font-normal`}>{i + 1}</span>
+                  {f.label}
+                </h3>
+                {[a, b].map((d, j) => (
+                  <p key={d.slug} className="text-[15px]" style={lineStyle(d.slug)}>
+                    <span className={`${mono} flex items-center gap-1.5 text-t-muted`}>
+                      <span aria-hidden className="h-1.5 w-4 bg-(--line)" />
+                      {d.name}
+                    </span>
+                    {(j === 0 ? f.note : nb[i]?.note) ?? "n/a"}
+                  </p>
+                ))}
               </li>
             ))}
           </ol>

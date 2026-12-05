@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Destination, TabKey } from "@/lib/types";
 import { TABS } from "@/lib/types";
-import { ancestry, children, isFullGuide } from "@/lib/content";
+import { ancestry, children, isFullGuide, reworded } from "@/app/concepts/_shared/content";
 import { summarize } from "@/lib/ratings";
 import { allRankings } from "@/lib/rankings";
 import { SITE_URL } from "@/lib/site";
@@ -174,7 +174,7 @@ const rankItem = (d: Destination): RankItem => ({
 
 function HubPage({ d }: { d: Destination }) {
   const ranking = allRankings().find((r) => r.slug === `places-to-visit-in-${d.slug}`);
-  const places = hubPlaces(d, ranking?.items.map((x) => x.destination));
+  const places = hubPlaces(d, ranking?.items.map((x) => reworded(x.destination)));
   const countries = d.level === "world-region" ? children(d) : [];
   const full = places.filter(isFullGuide);
   const pair = fullGuides();
@@ -283,7 +283,7 @@ function ComingSoon({ d }: { d: Destination }) {
             ))}
             {d.notFor.map((t) => (
               <Tag key={t} tone="warn">
-                Harder for: {TRAVELER_SHORT[t]}
+                Less suited to: {TRAVELER_SHORT[t]}
               </Tag>
             ))}
           </p>

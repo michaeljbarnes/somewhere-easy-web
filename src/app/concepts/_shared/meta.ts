@@ -3,18 +3,18 @@ import type { ConceptId } from "./paths";
 export const CONCEPTS: Record<ConceptId, { name: string; thesis: string; idea: string }> = {
   1: {
     name: "The Brief",
-    thesis: "A trip is five decisions. Each page settles one, and what you settle becomes a brief the planner can act on.",
-    idea: "Travelers plan by deciding.",
+    thesis: "A trip is five decisions. We answer each one, you keep or change it, and the planner works from your brief.",
+    idea: "Planning gets easy when there are fewer decisions.",
   },
   2: {
     name: "The Lens",
-    thesis: "Easy is personal. Say who's going once, and every page re-reads itself for your trip.",
-    idea: "Travelers plan by asking \u201cis it right for us?\u201d",
+    thesis: "Say who's going once. Every page then answers for your trip, so you only read what applies to you.",
+    idea: "Planning gets easy when you never repeat yourself.",
   },
   3: {
     name: "The Line",
     thesis: "A trip runs one way: book, fly, land, settle in, wander, come home. The guide is laid along that line.",
-    idea: "Travelers plan by walking through the trip.",
+    idea: "Planning gets easy when you can see what comes next.",
   },
 };
 

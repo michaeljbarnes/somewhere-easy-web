@@ -1,8 +1,10 @@
-// The Lens: who is going and when. Fit is plain arithmetic over scores the
-// guide already holds, shown with its working, never a rating of its own.
+// The Lens: who is going and when. Fit says how well a place matches that
+// trip. It is plain arithmetic over two scores the guide already holds (how it
+// suits this traveler, how good this month is), shown with its working. It is
+// never a rating of how easy the place is, and there is no fit without a lens.
 
 import type { Destination, TravelerType } from "@/lib/types";
-import { MONTHS_LONG, type EaseKey } from "../../_shared/data";
+import { MONTHS_LONG, type NoteKey } from "../../_shared/data";
 
 export interface Lens {
   who: TravelerType | null;
@@ -11,7 +13,7 @@ export interface Lens {
 }
 export const EMPTY_LENS: Lens = { who: null, month: null };
 
-/** Reads after "planning for …" and "easy for …". */
+/** Reads after "planning for …" and "a good fit for …". */
 export const WHO_PHRASE: Record<TravelerType, string> = {
   solo: "a solo traveler",
   couple: "a couple",
@@ -37,8 +39,8 @@ export const WHO_PLURAL: Record<TravelerType, string> = {
   budget: "a tight budget",
 };
 
-/** The ease scores that weigh most for a traveler type. An editorial call, not data. */
-export const MATTERS: Partial<Record<TravelerType, EaseKey[]>> = {
+/** The practical notes that matter most to a traveler type, so they are read first. An editorial call, not data. */
+export const MATTERS: Partial<Record<TravelerType, NoteKey[]>> = {
   "limited-mobility": ["accessibility", "gettingAround"],
   "young-kids": ["accessibility", "gettingAround"],
   "first-trip-abroad": ["language", "arrival", "planning"],
@@ -46,14 +48,12 @@ export const MATTERS: Partial<Record<TravelerType, EaseKey[]>> = {
 };
 
 export interface FitSource {
-  ease?: number;
   who?: Partial<Record<TravelerType, number>>;
   /** Twelve month ratings, January first. */
   months?: number[];
 }
 
 export const fitSource = (d: Destination): FitSource => ({
-  ease: d.ease?.overall,
   who: d.travelerFit,
   months: d.months?.map((m) => m.rating),
 });
@@ -65,34 +65,36 @@ export interface FitPart {
 export interface Fit {
   score: number;
   parts: FitPart[];
-  /** False when no part of the lens applied and this is the guide's general ease. */
-  personal: boolean;
 }
 
-/** The average of overall ease, the fit for this traveler and the rating for this month. */
+/** Whether a place has the scores a fit is worked out from. */
+export const canFit = (src: FitSource) => src.who !== undefined || src.months !== undefined;
+
+/** The average of how the place suits this traveler and how good this month is. Null until the traveler says either. */
 export function computeFit(src: FitSource, lens: Lens): Fit | null {
   const parts: FitPart[] = [];
-  if (src.ease !== undefined) parts.push({ label: "Ease overall", value: src.ease });
-  let personal = false;
   const who = lens.who ? src.who?.[lens.who] : undefined;
-  if (lens.who && who !== undefined) {
-    parts.push({ label: `Fit for ${WHO_PLURAL[lens.who]}`, value: who });
-    personal = true; // pragma: allowlist secret
-  }
+  if (lens.who && who !== undefined) parts.push({ label: `Suits ${WHO_PLURAL[lens.who]}`, value: who });
   const month = lens.month !== null ? src.months?.[lens.month] : undefined;
-  if (lens.month !== null && month !== undefined) {
-    parts.push({ label: `${MONTHS_LONG[lens.month]}: weather, crowds, prices`, value: month });
-    personal = true; // pragma: allowlist secret
-  }
+  if (lens.month !== null && month !== undefined) parts.push({ label: `${MONTHS_LONG[lens.month]}: weather, crowds, prices`, value: month });
   if (!parts.length) return null;
   const score = parts.reduce((a, p) => a + p.value, 0) / parts.length;
-  return { score: Math.round(score * 10) / 10, parts, personal };
+  return { score: Math.round(score * 10) / 10, parts };
+}
+
+/** Plain words for a 1 to 5 fit. */
+export function fitWord(score: number): string {
+  if (score >= 4.5) return "An excellent fit";
+  if (score >= 3.5) return "A good fit";
+  if (score >= 2.5) return "A fair fit";
+  if (score >= 1.5) return "A weak fit";
+  return "A poor fit";
 }
 
 export type Step = 1 | 2 | 3 | 4 | 5;
 export const stepOf = (score: number) => Math.min(5, Math.max(1, Math.round(score))) as Step;
 
-// Color only ever means fit: clay is hard work, teal is easy. Always paired with a number or a word.
+// Color only ever means fit: clay is a poor match, teal is a strong one. Always paired with a number or a word.
 export const STRONG: Record<Step, string> = {
   1: "bg-l-r1 text-white",
   2: "bg-l-r2 text-white",

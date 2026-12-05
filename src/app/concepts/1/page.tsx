@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ancestry, bestMonths, isFullGuide } from "@/lib/content";
-import { summarize } from "@/lib/ratings";
-import { fullGuides, visitable } from "../_shared/guides";
+import { ancestry, bestMonths, isFullGuide } from "@/app/concepts/_shared/content";
+import { bookAhead, fullGuides, visitable } from "../_shared/guides";
 import { cChat, cCompare, cGuide } from "../_shared/paths";
 import { FlightTime, HomeCity } from "../_shared/prefs";
 import { DECISIONS } from "./_ui/decisions";
-import { Arrow, Evidence, Label, Leader, lineButton, Mark, penButton, Reason, textLink, Ticks } from "./_ui/kit";
+import { Arrow, Evidence, Label, Leader, lineButton, Mark, penButton, Reason, textLink } from "./_ui/kit";
 import { answers } from "./_ui/tabs";
 
 export const metadata: Metadata = {
@@ -30,8 +29,8 @@ export default function Home() {
             A trip is <Mark>five decisions</Mark>.
           </h1>
           <Reason>
-            Whether to go, when, for how long, where to stay and what to spend. Each guide settles them one at a time. Then a
-            planner you can talk to turns your answers into a trip.
+            Whether to go, when, for how long, where to stay and what to spend. We&apos;ve answered each one for you. Keep our
+            answer or change it, and the planner turns your brief into a trip.
           </Reason>
           <div className="flex flex-wrap gap-3">
             <Link href={cGuide(1, sample)} className={penButton}>
@@ -70,7 +69,6 @@ export default function Home() {
       <Evidence id="guides" title="Start a brief" note="Full guides">
         <ul className="grid gap-x-12 gap-y-10 md:grid-cols-2">
           {full.map((d) => {
-            const r = summarize(d);
             const ans = answers(d);
             return (
               <li key={d.slug} className="flex flex-col">
@@ -85,11 +83,6 @@ export default function Home() {
                 <p className="mt-3 font-b-display text-[1.45rem] leading-snug">{ans.go}.</p>
                 <p className="mt-1.5 text-[15px] text-b-muted">{d.summary}</p>
                 <div className="mt-4 space-y-1.5 text-[15px]">
-                  <Leader label="Ease">
-                    <span className="inline-flex items-center gap-2">
-                      <Ticks value={d.ease?.overall ?? 0} /> {d.ease?.overall}/5
-                    </span>
-                  </Leader>
                   <Leader label="Best months">{bestMonths(d)}</Leader>
                   <Leader label="Give it">{ans.days}</Leader>
                   <Leader label="Mid-range">{ans.tier}</Leader>
@@ -102,7 +95,7 @@ export default function Home() {
                   >
                     <FlightTime to={d} />
                   </Leader>
-                  {r.overall !== null && <Leader label={`Rated, ${r.count} reviews`}>{r.overall.toFixed(1)} of 5</Leader>}
+                  <Leader label="To book ahead">{bookAhead(d.slug).length} things</Leader>
                 </div>
                 <Link href={cGuide(1, d)} className={`${penButton} mt-5 self-start`}>
                   Start the {d.name} brief <Arrow />

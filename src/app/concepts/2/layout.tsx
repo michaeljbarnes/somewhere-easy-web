@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
-import { destinations, isFullGuide } from "@/lib/content";
+import { destinations, isFullGuide } from "@/app/concepts/_shared/content";
 import { ConceptStrip } from "../_shared/ConceptStrip";
 import { cCompare, cpath, cSignup } from "../_shared/paths";
 import { AskProvider, type AskPlace } from "./_ui/AskDock";

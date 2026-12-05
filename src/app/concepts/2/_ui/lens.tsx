@@ -4,9 +4,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { TRAVELER_TYPES, type TravelerType } from "@/lib/types";
 import { HOME_AIRPORTS } from "@/lib/geo";
 import { usePrefs } from "@/components/Prefs";
-import { easeWord, MONTHS_LONG, MONTHS_SHORT } from "../../_shared/data";
+import { MONTHS_LONG, MONTHS_SHORT } from "../../_shared/data";
 import { useHome } from "../../_shared/prefs";
-import { computeFit, EMPTY_LENS, FILL, fmt, INK, lensPhrase, SOFT, stepOf, STRONG, WHO_PHRASE, type Fit, type FitSource, type Lens } from "./fit";
+import { canFit, computeFit, EMPTY_LENS, FILL, fitWord, fmt, INK, lensPhrase, SOFT, stepOf, STRONG, WHO_PHRASE, type Fit, type FitSource, type Lens } from "./fit";
 
 const KEY = "se_c2_lens";
 
@@ -119,33 +119,12 @@ export function LensSentence({ className = "" }: { className?: string }) {
 export function FitChip({ src, size = "md" }: { src: FitSource; size?: "sm" | "md" | "lg" }) {
   const fit = useFit(src);
   const box = size === "lg" ? "h-16 w-16 rounded-2xl text-[1.75rem]" : size === "sm" ? "h-8 w-10 rounded-lg text-sm" : "h-12 w-12 rounded-xl text-xl";
-  if (!fit) {
-    return (
-      <span className={`inline-flex shrink-0 items-center justify-center border border-dashed border-l-edge font-l-display font-bold text-l-muted ${box}`}>
-        <span className="sr-only">No fit score yet</span>
-        <span aria-hidden>·</span>
-      </span>
-    );
-  }
+  if (!fit) return null;
   return (
     <span className={`inline-flex shrink-0 items-center justify-center font-l-display font-bold tabular-nums ${STRONG[stepOf(fit.score)]} ${box}`}>
       <span className="sr-only">Fit </span>
       {fmt(fit.score)}
       <span className="sr-only"> of 5</span>
-    </span>
-  );
-}
-
-/** "Easy for a couple in October" */
-export function FitWords({ src, className = "" }: { src: FitSource; className?: string }) {
-  const { lens } = useLens();
-  const fit = computeFit(src, lens);
-  if (!fit) return <span className={className}>No fit score yet</span>;
-  const phrase = fit.personal ? lensPhrase(lens) : "";
-  return (
-    <span className={className}>
-      {easeWord(fit.score)}
-      {phrase ? ` for ${phrase}` : " overall"}
     </span>
   );
 }
@@ -167,26 +146,36 @@ function PartBar({ label, value }: { label: string; value: number }) {
 export function FitHero({ src, name, notFor, notForNote }: { src: FitSource; name: string; notFor: TravelerType[]; notForNote?: string }) {
   const { lens } = useLens();
   const fit = computeFit(src, lens);
-  if (!fit) return null;
+  if (!canFit(src)) return null;
+  if (!fit) {
+    return (
+      <section aria-label={`Read ${name} for your trip`} className="rounded-3xl bg-l-card p-5 sm:p-6">
+        <p className="text-[13px] font-bold tracking-[0.08em] text-l-muted uppercase">Say it once</p>
+        <LensSentence className="mt-2 text-[1.45rem] sm:text-[1.6rem]" />
+        <p className="mt-3 text-[15px] leading-snug text-l-muted">
+          Tell us who&apos;s going and when. This guide then leads with what applies to your trip, and the planner already knows.
+        </p>
+      </section>
+    );
+  }
   const s = stepOf(fit.score);
-  const phrase = fit.personal ? lensPhrase(lens) : "";
+  const phrase = lensPhrase(lens);
   const warn = lens.who && notFor.includes(lens.who);
   return (
-    <section aria-label={`How easy ${name} is for your trip`} className="overflow-hidden rounded-3xl bg-l-card">
+    <section aria-label={`How ${name} fits your trip`} className="overflow-hidden rounded-3xl bg-l-card">
       <div className={`flex items-center gap-4 p-5 sm:p-6 ${SOFT[s]}`}>
         <span className={`inline-flex h-[4.5rem] w-[4.5rem] shrink-0 flex-col items-center justify-center rounded-2xl font-l-display leading-none font-bold tabular-nums sm:h-24 sm:w-24 ${STRONG[s]}`}>
           <span className="text-[2rem] sm:text-[2.75rem]">{fmt(fit.score)}</span>
           <span className="mt-0.5 text-[11px] font-semibold tracking-wide opacity-90">of 5</span>
         </span>
         <p className="font-l-display text-[1.45rem] leading-[1.12] font-bold tracking-[-0.02em] text-balance sm:text-[2rem]" aria-live="polite">
-          {easeWord(fit.score)}
-          {phrase ? ` for ${phrase}.` : " overall."}
+          {fitWord(fit.score)} for {phrase}.
         </p>
       </div>
       <div className="space-y-4 p-5 sm:p-6">
         {warn && (
           <p className="rounded-xl bg-l-r1s px-4 py-3 text-[15px]">
-            <strong className="font-bold">Worth knowing first.</strong> {notForNote ?? `${name} is not an easy pick for ${WHO_PHRASE[lens.who!]}.`}
+            <strong className="font-bold">Worth knowing first.</strong> {notForNote ?? `${name} is not the best match for ${WHO_PHRASE[lens.who!]}.`}
           </p>
         )}
         <ul className="space-y-3">
@@ -195,9 +184,7 @@ export function FitHero({ src, name, notFor, notForNote }: { src: FitSource; nam
           ))}
         </ul>
         <p className="text-[13px] leading-snug text-l-muted">
-          {fit.personal
-            ? "Your fit is the plain average of the scores above. They are sample scores, set by us and not yet fact checked."
-            : "This is the guide's general ease score. Say who's going and when, and it re-reads for your trip. Sample scores, not yet fact checked."}
+          Your fit is the plain average of the scores above. They are sample scores, set by us and not yet fact checked.
         </p>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ancestry, isFullGuide } from "@/lib/content";
+import { ancestry, bestMonths, isFullGuide } from "@/app/concepts/_shared/content";
 import { fullGuides, visitable } from "../_shared/guides";
 import { cChat, cCompare, cGuide } from "../_shared/paths";
 import { HomeLine, type HomeStop } from "./_ui/HomeLine";
@@ -15,8 +15,8 @@ export default function Home() {
     where: ancestry(d).at(-2)?.name ?? "",
     href: cGuide(3, d),
     full: isFullGuide(d),
-    ease: d.ease?.overall,
     days: d.daysNeeded,
+    best: isFullGuide(d) ? bestMonths(d) : undefined,
     summary: d.summary,
     target: { coordinates: d.coordinates, gettingThere: d.gettingThere ? { directFrom: d.gettingThere.directFrom } : undefined },
   }));
@@ -33,7 +33,7 @@ export default function Home() {
           one way.
         </h1>
         <p className="max-w-[36rem] text-[1.125rem] leading-snug sm:text-[1.3rem]">
-          Book, fly, land, settle in, wander, come home. Every guide here is laid along that line, so you always know where you are and what comes next.
+          Book, fly, land, settle in, wander, come home. Every guide is laid along that line, so you always know where you are and what comes next. At the end of it, the planner puts your trip together.
         </p>
         <p className="flex flex-wrap gap-2">
           <Link href="#lines" className={blackButton}>
@@ -46,7 +46,7 @@ export default function Home() {
       </section>
 
       <section id="lines" className="scroll-mt-6">
-        <h2 className={h2}>From your airport, how far is easy?</h2>
+        <h2 className={h2}>Every line, from your airport</h2>
         <p className="mt-1.5 mb-6 max-w-[40rem] text-[15px] text-t-muted">Solid track is a full guide. Dashed track is still being built. Flight times marked as estimates are our own rough figures.</p>
         <HomeLine stops={stops} />
       </section>
@@ -102,7 +102,7 @@ export default function Home() {
             ))}
           </p>
           <h2 className="mt-3 max-w-[30rem] text-[clamp(1.9rem,8vw,3rem)] leading-none font-black tracking-[-0.03em]">Two lines, side by side.</h2>
-          <p className="mt-3 max-w-[34rem] text-[17px]">Stop for stop, {full[0].name} against {full[1].name}: where each is easier, cheaper, closer.</p>
+          <p className="mt-3 max-w-[34rem] text-[17px]">Stop for stop, {full[0].name} against {full[1].name}: what each costs, how far it is and what to book.</p>
           <p className="mt-5">
             <Link href={cCompare(3, full[0].slug, full[1].slug)} className={blackButton}>
               Compare {full[0].name} and {full[1].name} <Arrow />

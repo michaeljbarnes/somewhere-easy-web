@@ -47,14 +47,14 @@ function fromPath(path: string, places: Record<string, AskPlace>): { slug: strin
 }
 
 function startersFor(name: string, full: boolean, lens: Lens, versus?: string): string[] {
-  if (versus) return [`Help me choose between ${name} and ${versus}`, `Which is easier, ${name} or ${versus}?`, `Which costs less for a week?`];
-  if (!full) return [`Where in ${name} should we go first?`, `When is ${name} at its best?`, `Plan an easy first trip to ${name}`];
+  if (versus) return [`Help me choose between ${name} and ${versus}`, `Which fits us better, ${name} or ${versus}?`, `Which costs less for a week?`];
+  if (!full) return [`Where in ${name} should we go first?`, `When is ${name} at its best?`, `Plan a first trip to ${name} for us`];
   const who = lens.who ? WHO_PHRASE[lens.who] : null;
   const month = lens.month !== null ? MONTHS_LONG[lens.month] : null;
   const first = who && month ? `Is ${name} a good idea for ${who} in ${month}?` : who ? `Is ${name} a good idea for ${who}?` : month ? `What is ${name} like in ${month}?` : `Is ${name} right for our trip?`;
   const second =
     lens.who === "young-kids"
-      ? `What's easy to do in ${name} with young kids?`
+      ? `What works in ${name} with young kids?`
       : lens.who === "limited-mobility"
         ? `How do we get around ${name} step-free?`
         : lens.who === "budget"

@@ -4,13 +4,13 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import type { Destination } from "@/lib/types";
 import { TRAVELER_TYPE_LABELS, TRAVELER_TYPES } from "@/lib/types";
-import { bestMonths, guidePath, placesFor } from "@/lib/content";
+import { bestMonths, guidePath, placesFor } from "@/app/concepts/_shared/content";
 import { convert } from "@/lib/currency";
 import { summarize } from "@/lib/ratings";
 import { SITE_URL } from "@/lib/site";
 import { better } from "@/components/CompareTable";
 import { Money } from "@/components/Money";
-import { easeFacets, joinList, MONTHS_LONG, MONTHS_SHORT, tierOf, tierTotal } from "../../../_shared/data";
+import { joinList, MONTHS_LONG, MONTHS_SHORT, tierOf, tierTotal, tripNotes } from "../../../_shared/data";
 import { bookAhead, fullPairs, pairMetadata, resolveFullPair } from "../../../_shared/guides";
 import { cChat, cGuide } from "../../../_shared/paths";
 import { AirportSelect, CurrencySelect, FlightTime } from "../../../_shared/prefs";
@@ -109,12 +109,10 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
   const [a, b] = r;
   const ra = summarize(a);
   const rb = summarize(b);
-  const fa = easeFacets(a);
-  const fb = easeFacets(b);
+  const nb = tripNotes(b);
+  const known: Row[] = tripNotes(a).map((f, i) => ({ label: f.label, a: f.note, b: nb[i]?.note ?? "–" }));
 
   const go: Row[] = [
-    { label: "Ease overall", a: score(a.ease?.overall), b: score(b.ease?.overall), win: better(a.ease?.overall, b.ease?.overall) },
-    ...fa.map((f, i) => ({ label: f.label, a: score(f.score, f.note), b: score(fb[i].score, fb[i].note), win: better(f.score, fb[i].score) })),
     {
       label: "Overall rating",
       note: "experts and travelers",
@@ -137,10 +135,9 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
     { label: "Must-sees", a: count(a), b: count(b) },
     {
       label: "To book before you fly",
-      note: "fewer is easier",
+      note: "the planner lists them in order",
       a: bookAhead(a.slug).length,
       b: bookAhead(b.slug).length,
-      win: better(bookAhead(a.slug).length, bookAhead(b.slug).length, true), // pragma: allowlist secret
     },
   ];
 
@@ -180,15 +177,12 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
 
   const name = (w: Win) => (w === "a" ? a.name : b.name);
   const verdict: ReactNode[] = [];
-  const easier = better(a.ease?.overall, b.ease?.overall);
   const cheaper = better(midUsd(a), midUsd(b), true); // pragma: allowlist secret
   const rated = better(ra.overall, rb.overall);
-  if (easier) verdict.push(<><Mark>{name(easier)}</Mark> is easier.</>);
   if (cheaper) verdict.push(<><Mark>{name(cheaper)}</Mark> costs less.</>);
-  if (rated && verdict.length < 2) verdict.push(<><Mark>{name(rated)}</Mark> rates higher.</>);
+  if (rated) verdict.push(<><Mark>{name(rated)}</Mark> rates higher.</>);
 
   const say: Record<string, string> = {
-    "Ease overall": "overall ease",
     "Overall rating": "higher ratings",
     "US advisory": "a lower advisory level",
     "Mid-range, per day": "lower daily costs",
@@ -260,8 +254,12 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
           </div>
         </div>
 
-        <Evidence title="Go? How easy each one is" note="Out of 5">
+        <Evidence title="Go? How each one rates" note="Experts and travelers">
           <Rows rows={go} />
+        </Evidence>
+
+        <Evidence title="Already worked out for each" note="In the order you'll need it">
+          <Rows rows={known} />
         </Evidence>
 
         <Evidence title="When? Month by month" note="Weather, crowds and prices together, out of 5">
@@ -274,7 +272,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
           </div>
         </Evidence>
 
-        <Evidence title="How long? What each one asks of you">
+        <Evidence title="How long? What there is to fit in">
           <Rows rows={days} />
         </Evidence>
 

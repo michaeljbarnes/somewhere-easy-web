@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import { destinations, getDestination } from "@/lib/content";
+import { destinations, getDestination } from "@/app/concepts/_shared/content";
 import { cGuide } from "../../../_shared/paths";
 
 // In this direction the planner is a panel on every page, not a page of its

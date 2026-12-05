@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Destination, TabKey } from "@/lib/types";
-import { ancestry, children, isFullGuide } from "@/lib/content";
+import { ancestry, bestMonths, children, isFullGuide } from "@/app/concepts/_shared/content";
 import { distanceKm } from "@/lib/geo";
 import { summarize } from "@/lib/ratings";
 import { SITE_URL } from "@/lib/site";
-import { easeWord } from "../../../_shared/data";
 import { crumbsJsonLd, fullGuides, guideMetadata, guideParams, hubPlaces, resolveGuide, TAB_QUESTION, type GuideParams } from "../../../_shared/guides";
 import { cChat, cCompare, cGuide } from "../../../_shared/paths";
 import { miles } from "../../_ui/charts";
@@ -228,7 +227,7 @@ function HubPage({ d }: { d: Destination }) {
                     </h3>
                     <p className="font-t-mono text-xs text-t-muted">
                       {d.level === "world-region" ? `${ancestry(x).at(-2)?.name} · ` : ""}
-                      {full && x.ease ? `Ease ${x.ease.overall}/5, ${easeWord(x.ease.overall).toLowerCase()} · ${x.daysNeeded} days` : "Guide on the way"}
+                      {full ? `${x.daysNeeded} days · best in ${bestMonths(x)}` : "Guide on the way"}
                       {r.overall !== null ? ` · rated ${r.overall.toFixed(1)}/5` : ""}
                     </p>
                     <p className="mt-1 max-w-[38rem] text-[16px]">{x.summary}</p>

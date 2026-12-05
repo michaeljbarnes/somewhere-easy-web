@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { easeWord } from "../../_shared/data";
 import { AirportSelect, flightInfo, useHome, type FlightTarget } from "../../_shared/prefs";
 import { Line, LineBadge, lineStyle, link, mono, Stop } from "./line";
 
@@ -11,8 +10,9 @@ export interface HomeStop {
   where: string;
   href: string;
   full: boolean;
-  ease?: number;
   days?: string;
+  /** Best months, already worded. */
+  best?: string;
   summary: string;
   target: FlightTarget;
 }
@@ -46,7 +46,7 @@ export function HomeLine({ stops }: { stops: HomeStop[] }) {
           </h3>
           <p className="font-t-mono text-xs text-t-muted">
             {s.where}
-            {s.full && s.ease !== undefined ? ` · Ease ${s.ease}/5, ${easeWord(s.ease).toLowerCase()} · ${s.days} days` : " · Guide on the way"}
+            {s.full ? ` · ${s.days} days · best in ${s.best}` : " · Guide on the way"}
           </p>
           {s.full && <p className="mt-1 max-w-[38rem] text-[16px]">{s.summary}</p>}
         </Stop>

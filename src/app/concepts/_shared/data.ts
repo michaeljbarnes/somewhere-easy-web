@@ -2,7 +2,7 @@
 // from the guide record; nothing adds facts of its own. Safe to import from
 // client components (no content registry in here).
 
-import type { BudgetTier, Destination, MonthInfo, TravelerType } from "@/lib/types";
+import type { BudgetTier, Destination, MonthInfo, RatingCategory, TravelerType } from "@/lib/types";
 
 export const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const MONTHS_LONG = [
@@ -18,37 +18,34 @@ export const symbolFor = (d: Destination) => SYMBOLS[d.currency ?? "USD"] ?? "$"
 export const tierTotal = (b: BudgetTier) => b.stay + b.food + b.transport + b.activities;
 export const tierOf = (d: Destination, tier: BudgetTier["tier"]) => d.budget?.find((b) => b.tier === tier);
 
-export const EASE_FACETS = [
-  ["planning", "Planning"],
+export const TRIP_NOTES = [
+  ["planning", "Booking"],
   ["arrival", "Arrival"],
   ["gettingAround", "Getting around"],
   ["language", "Language"],
   ["safety", "Safety"],
-  ["accessibility", "Accessibility"],
+  ["accessibility", "Access"],
 ] as const;
-export type EaseKey = (typeof EASE_FACETS)[number][0];
+export type NoteKey = (typeof TRIP_NOTES)[number][0];
 
-export interface EaseFacet {
-  key: EaseKey;
+export interface TripNote {
+  key: NoteKey;
   label: string;
-  score: number;
   note: string;
 }
 
-/** The six ease scores in the order a trip meets them. */
-export function easeFacets(d: Destination): EaseFacet[] {
+/**
+ * The guide's practical notes in the order a trip meets them. Notes only: the
+ * brand promise is that planning is easy for the traveler, so no direction
+ * scores, ranks or labels a place by how easy it is.
+ */
+export function tripNotes(d: Destination): TripNote[] {
   if (!d.ease) return [];
-  return EASE_FACETS.map(([key, label]) => ({ key, label, score: d.ease![key][0], note: d.ease![key][1] }));
+  return TRIP_NOTES.map(([key, label]) => ({ key, label, note: d.ease![key][1] }));
 }
 
-/** Plain words for a 1 to 5 ease or fit score. */
-export function easeWord(score: number): string {
-  if (score >= 4.5) return "Very easy";
-  if (score >= 3.5) return "Easy";
-  if (score >= 2.5) return "Takes some planning";
-  if (score >= 1.5) return "Hard work";
-  return "Very hard work";
-}
+/** Review categories as the directions show them: a reviewer's "ease" score is left out for the same reason. */
+export const shownCategories = <T extends { key: RatingCategory }>(list: T[]): T[] => list.filter((c) => c.key !== "ease");
 
 /** Indexes (0 = January) of the months sharing the top rating. */
 export function bestMonthIdx(months: MonthInfo[]): number[] {

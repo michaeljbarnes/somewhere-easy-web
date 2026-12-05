@@ -1,15 +1,15 @@
 import Link from "next/link";
 import type { Destination, TabKey } from "@/lib/types";
 import { RATING_LABELS } from "@/lib/types";
-import { getDestination, placeById, placesFor } from "@/lib/content";
+import { getDestination, placeById, placesFor } from "@/app/concepts/_shared/content";
 import type { RatingSummary } from "@/lib/ratings";
 import { Money } from "@/components/Money";
-import { bestMonthIdx, cToF, easeFacets, joinList, MONTHS_LONG, MONTHS_SHORT, symbolFor } from "../../_shared/data";
+import { bestMonthIdx, cToF, joinList, MONTHS_LONG, MONTHS_SHORT, shownCategories, symbolFor, tripNotes } from "../../_shared/data";
 import { bookAhead } from "../../_shared/guides";
 import { cCompare, cGuide } from "../../_shared/paths";
 import { CurrencySelect, FlightTime, HomeCity } from "../../_shared/prefs";
 import { fitSource, fmt, SOFT, stepOf, STRONG } from "./fit";
-import { BudgetPicker, EaseList, EventList, FitMatrix, Hoods, MonthGrid, PlaceList, TravelerReviews, type PlaceLite } from "./islands";
+import { BudgetPicker, EventList, FitMatrix, Hoods, MonthGrid, NoteList, PlaceList, TravelerReviews, type PlaceLite } from "./islands";
 import { Arrow, card, Fact, h3, link, Score, Section, Tag } from "./kit";
 import { FitHero } from "./lens";
 
@@ -41,19 +41,19 @@ function Overview({ d, ratings, other }: TabProps) {
         </dl>
       </section>
 
-      <Section title="What takes effort, and what doesn't" note="Six scores out of 5. The ones that weigh most for your trip come first.">
+      <Section title="Already worked out for you" note="In the order a trip meets it. What matters most for your trip comes first.">
         <div className={card}>
-          <EaseList facets={easeFacets(d)} />
+          <NoteList notes={tripNotes(d)} />
         </div>
       </Section>
 
       {d.travelerFit && (
-        <Section title={`Who ${d.name} is easy for`} note="Tap a row to read the whole guide for that trip.">
+        <Section title={`Who ${d.name} suits`} note="Tap a row to read the whole guide for that trip.">
           <div className={card}>
             <FitMatrix cols={[{ name: "Fit", who: d.travelerFit }]} caption={`How well ${d.name} suits each kind of traveler, out of 5`} />
             {d.notForNote && (
               <p className="mt-4 rounded-xl bg-l-r1s px-4 py-3 text-[15px]">
-                <strong className="font-bold">Not the easy pick for everyone.</strong> {d.notForNote}
+                <strong className="font-bold">Not the best match for everyone.</strong> {d.notForNote}
               </p>
             )}
           </div>
@@ -71,7 +71,7 @@ function Overview({ d, ratings, other }: TabProps) {
       </Section>
 
       {book.length > 0 && (
-        <Section title="Book these before you go" note="The only parts of this trip that punish leaving it late.">
+        <Section title="Book these before you go" note="The bookings worth making before you go. Ask the planner and it puts them in order for you.">
           <ul className="grid gap-2.5 lg:grid-cols-3">
             {book.map((p) => (
               <li key={p.id} className="rounded-3xl bg-l-card p-5">
@@ -146,7 +146,7 @@ function Things({ d }: TabProps) {
     <>
       <PlaceList places={places} />
       {plan && (
-        <Section title={`${plan.days} easy days in ${d.name}`} note="A starting plan. The planner can reshape it for your trip.">
+        <Section title={`${plan.days} days in ${d.name}, planned for you`} note="A starting plan. The planner can reshape it for your trip.">
           <ol className="grid gap-2.5 lg:grid-cols-3">
             {plan.plan.map((day, i) => (
               <li key={day.title} className="rounded-3xl bg-l-card p-5">
@@ -278,7 +278,6 @@ function GettingAround({ d }: TabProps) {
       {ga && (
         <Section title={`Getting around ${d.name}`}>
           <div className={`${card} space-y-4`}>
-            <Score value={ga.walkability} label="Walkability" />
             <p className="text-[17px] leading-relaxed">{ga.summary}</p>
             <p className="text-[15px] text-l-muted">{ga.car}</p>
             {ga.passes && <p className="text-[15px] text-l-muted">{ga.passes}</p>}
@@ -359,9 +358,7 @@ function Safety({ d }: TabProps) {
       )}
       {d.ease && (
         <Section title="How safe it feels on the ground">
-          <div className={card}>
-            <Score value={d.ease.safety[0]} label="Safety" note={d.ease.safety[1]} />
-          </div>
+          <p className={`${card} text-[17px] leading-snug`}>{d.ease.safety[1]}.</p>
         </Section>
       )}
       {p && (
@@ -446,7 +443,7 @@ function Reviews({ d, ratings }: TabProps) {
 
       <Section title="Score by category">
         <ul className={`${card} grid gap-x-8 gap-y-4 sm:grid-cols-2`}>
-          {ratings.categories.map((c) => (
+          {shownCategories(ratings.categories).map((c) => (
             <li key={c.key}>
               <Score value={c.value} label={RATING_LABELS[c.key]} />
             </li>
