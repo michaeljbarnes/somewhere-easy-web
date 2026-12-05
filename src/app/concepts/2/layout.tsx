@@ -23,15 +23,15 @@ export default function LensLayout({ children }: { children: React.ReactNode }) 
       <LensProvider>
         <AskProvider places={places}>
           <header>
-            <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-              <Link href={cpath(2)} className="font-l-display text-[1.2rem] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap">
+            <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 min-[360px]:gap-3 sm:px-6">
+              <Link href={cpath(2)} className="font-l-display text-[1.05rem] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap min-[360px]:text-[1.2rem]">
                 somewhere easy
               </Link>
-              <nav aria-label="Main" className="flex items-center gap-1 text-sm font-semibold">
-                <Link href={`${cpath(2)}#places`} className="rounded-full px-3 py-1.5 hover:bg-l-card">
+              <nav aria-label="Main" className="flex items-center text-sm font-semibold min-[360px]:gap-1">
+                <Link href={`${cpath(2)}#places`} className="rounded-full px-2 py-1.5 hover:bg-l-card min-[360px]:px-3">
                   Places
                 </Link>
-                <Link href={cCompare(2, "rome", "london")} className="rounded-full px-3 py-1.5 hover:bg-l-card">
+                <Link href={cCompare(2, "rome", "london")} className="rounded-full px-2 py-1.5 hover:bg-l-card min-[360px]:px-3">
                   Compare
                 </Link>
                 <Link href={cSignup(2)} className="hidden rounded-full px-3 py-1.5 hover:bg-l-card sm:inline">

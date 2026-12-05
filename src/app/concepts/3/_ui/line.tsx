@@ -90,7 +90,7 @@ export function LineBadge({ children, className = "" }: { children: ReactNode; c
 export function Row({ k, children }: { k: ReactNode; children: ReactNode }) {
   return (
     <div className="flex items-baseline gap-2 py-1.5">
-      <dt className="shrink-0 text-[15px] text-t-muted">{k}</dt>
+      <dt className="min-w-0 text-[15px] text-t-muted">{k}</dt>
       <span aria-hidden className="min-w-4 flex-1 -translate-y-1 border-b-2 border-dotted border-t-rule" />
       <dd className="max-w-[65%] text-right text-[15px] font-bold tabular-nums">{children}</dd>
     </div>

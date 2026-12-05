@@ -26,7 +26,7 @@ export default function LineLayout({ children }: { children: React.ReactNode }) 
             Somewhere Easy
           </Link>
           <nav aria-label="Main" className="flex items-center gap-4 text-sm font-bold">
-            <Link href={`${cpath(3)}#lines`} className="hover:underline">
+            <Link href={`${cpath(3)}#lines`} className="hidden hover:underline min-[360px]:inline">
               Lines
             </Link>
             <Link href={cCompare(3, "rome", "london")} className="hidden hover:underline sm:inline">
