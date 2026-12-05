@@ -51,7 +51,7 @@ export function Credit({ photo: p, className = "", label = "Photo" }: { photo: P
         {p.by}
       </a>
       ,{" "}
-      <a href={licenseUrl(p.license)} rel="noreferrer license" className="underline decoration-1 underline-offset-2 hover:no-underline">
+      <a href={licenseUrl(p.license)} rel="noreferrer license" className="whitespace-nowrap underline decoration-1 underline-offset-2 hover:no-underline">
         {p.license}
       </a>
     </span>
@@ -68,7 +68,7 @@ export function CreditList({ photos, className = "", summary = "Photo credits" }
       <summary className="cursor-pointer py-1">
         {summary} ({list.length})
       </summary>
-      <ul className="mt-2 space-y-1">
+      <ul className="mt-2 leading-6">
         {list.map((p) => (
           <li key={p.key}>
             {p.caption}: <Credit photo={p} label="photo" />
