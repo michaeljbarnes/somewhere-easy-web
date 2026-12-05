@@ -3,22 +3,23 @@ import type { Destination, TabKey } from "@/lib/types";
 import { TABS } from "@/lib/types";
 import { ancestry, guidePath } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
+import { TabScroller } from "./TabScroller";
 
 export function Header() {
   return (
     <header className="border-b border-line bg-paper/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="font-serif text-lg font-semibold whitespace-nowrap text-ink no-underline sm:text-xl">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4">
+        <Link href="/" className="font-serif text-base font-semibold whitespace-nowrap min-[360px]:text-lg text-ink no-underline sm:text-xl">
           Somewhere Easy
         </Link>
-        <nav className="flex items-center gap-3 text-sm whitespace-nowrap sm:gap-5">
+        <nav className="flex items-center gap-2.5 text-sm whitespace-nowrap sm:gap-5">
           <Link href="/guides" className="text-ink hover:text-sea">
             Guides
           </Link>
-          <Link href="/best" className="text-ink hover:text-sea">
+          <Link href="/best" className="hidden text-ink hover:text-sea min-[360px]:inline">
             Best of
           </Link>
-          <Link href="/signup" className="rounded-full bg-sea px-3 py-1.5 font-medium text-white hover:opacity-90">
+          <Link href="/signup" className="rounded-full bg-sea px-2.5 py-1.5 font-medium sm:px-3 text-white hover:opacity-90">
             Sign up<span className="hidden sm:inline"> free</span>
           </Link>
         </nav>
@@ -103,7 +104,12 @@ export function Breadcrumbs({ d, tabLabel }: { d: Destination; tabLabel?: string
 
 export function TabNav({ d, active }: { d: Destination; active: TabKey }) {
   return (
-    <nav aria-label={`${d.name} guide sections`} className="sticky top-0 z-10 -mx-4 border-b border-line bg-paper/95 px-4 backdrop-blur">
+    <nav
+      data-tabnav
+      aria-label={`${d.name} guide sections`}
+      className="sticky top-0 z-10 -mx-4 border-b border-line bg-paper/95 px-4 backdrop-blur [mask-image:linear-gradient(to_right,black_90%,transparent)] sm:[mask-image:none]"
+    >
+      <TabScroller />
       <ul className="no-scrollbar flex gap-1 overflow-x-auto">
         {TABS.map((t) => {
           const on = t.key === active;

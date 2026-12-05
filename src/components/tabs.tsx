@@ -6,7 +6,6 @@ import type { RatingSummary } from "@/lib/ratings";
 import { Card, Pill, Section } from "./Chrome";
 import { Dots, Stars } from "./Stars";
 import { Money } from "./Money";
-import { CurrencySelect } from "./PrefControls";
 
 const cToF = (c: number) => Math.round((c * 9) / 5 + 32);
 
@@ -177,7 +176,26 @@ function WhenToGo({ d }: { d: Destination }) {
       <p className="text-muted">
         Ratings weigh weather, crowds and prices together. Temperatures are average daily highs and lows.
       </p>
-      <div className="overflow-x-auto rounded-xl border border-line bg-card">
+      <ul className="space-y-2 sm:hidden">
+        {d.months.map((m, i) => (
+          <li key={i} className={`rounded-xl border border-line p-3 ${i === now ? "bg-sea-soft/50" : "bg-card"}`}>
+            <div className="flex items-center justify-between gap-3">
+              <span className="font-medium">{MONTH_LONG[i]}</span>
+              <Dots value={m.rating} label={`Rated ${m.rating} of 5`} />
+            </div>
+            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+              <span>
+                {cToF(m.highC)}° / {cToF(m.lowC)}°F
+              </span>
+              <span>{m.rainDays} rain days</span>
+              <span>Crowds {m.crowds}/5</span>
+              <span>Prices {m.prices}/5</span>
+            </div>
+            {m.note && <p className="mt-1 text-sm">{m.note}</p>}
+          </li>
+        ))}
+      </ul>
+      <div className="hidden overflow-x-auto rounded-xl border border-line bg-card sm:block">
         <table className="w-full min-w-[640px] text-sm">
           <thead className="bg-paper text-left text-muted">
             <tr>
@@ -369,7 +387,18 @@ function GettingAround({ d }: { d: Destination }) {
             </p>
           </Card>
           <p className="text-sm text-muted">Airports: {g.airports.map((a) => `${a.name} (${a.code})`).join(", ")}</p>
-          <div className="overflow-x-auto rounded-xl border border-line bg-card">
+          <ul className="space-y-2 sm:hidden">
+            {g.transfers.map((t) => (
+              <li key={t.option} className="rounded-xl border border-line bg-card p-3 text-sm">
+                <div className="font-medium">{t.option}</div>
+                <div className="text-muted">
+                  {t.minutes} min · {t.cost}
+                </div>
+                {t.notes && <div className="text-muted">{t.notes}</div>}
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto rounded-xl border border-line bg-card sm:block">
             <table className="w-full min-w-[520px] text-sm">
               <thead className="bg-paper text-left text-muted">
                 <tr>
@@ -419,11 +448,27 @@ function Costs({ d }: { d: Destination }) {
   const cur = d.currency ?? "USD";
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-muted">Per person, per day, sharing a double room.</p>
-        <CurrencySelect local={cur} />
-      </div>
-      <div className="overflow-x-auto rounded-xl border border-line bg-card">
+      <p className="text-muted">Per person, per day, sharing a double room. Change the currency at the top of the page.</p>
+      <ul className="space-y-2 sm:hidden">
+        {d.budget?.map((b) => (
+          <li key={b.tier} className={`rounded-xl border border-line p-3 text-sm ${b.tier === "Mid" ? "bg-sea-soft/40" : "bg-card"}`}>
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="font-medium">{b.tier}</span>
+              <span className="text-base font-semibold">
+                <Money amount={b.stay + b.food + b.transport + b.activities} currency={cur} />
+                <span className="text-xs font-normal text-muted"> a day</span>
+              </span>
+            </div>
+            <div className="mt-1 grid grid-cols-2 gap-x-4 gap-y-0.5 text-muted">
+              <span>Stay <Money amount={b.stay} currency={cur} /></span>
+              <span>Food <Money amount={b.food} currency={cur} /></span>
+              <span>Transport <Money amount={b.transport} currency={cur} /></span>
+              <span>Activities <Money amount={b.activities} currency={cur} /></span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden overflow-x-auto rounded-xl border border-line bg-card sm:block">
         <table className="w-full min-w-[560px] text-sm">
           <thead className="bg-paper text-left text-muted">
             <tr>

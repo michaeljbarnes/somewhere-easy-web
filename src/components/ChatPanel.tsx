@@ -92,7 +92,7 @@ export function ChatPanel({ slug, name }: { slug: string; name: string }) {
     <div
       role="dialog"
       aria-label={`Chat about ${name}`}
-      className="fixed inset-x-0 bottom-0 z-30 flex h-[75vh] flex-col rounded-t-2xl border border-line bg-card shadow-2xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[560px] sm:w-[400px] sm:rounded-2xl"
+      className="fixed inset-x-0 bottom-0 z-30 flex h-[80dvh] flex-col rounded-t-2xl border border-line bg-card shadow-2xl sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[560px] sm:w-[400px] sm:rounded-2xl"
     >
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <div>
@@ -159,7 +159,7 @@ export function ChatPanel({ slug, name }: { slug: string; name: string }) {
               onChange={(e) => setInput(e.target.value)}
               placeholder={`Ask about ${name}`}
               maxLength={1000}
-              className="flex-1 rounded-full border border-line px-4 py-2 text-sm focus:outline-2 focus:outline-sea"
+              className="min-w-0 flex-1 rounded-full border border-line px-4 py-2 text-base focus:outline-2 sm:text-sm focus:outline-sea"
             />
             <button type="submit" disabled={busy} className="rounded-full bg-sea px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
               Send

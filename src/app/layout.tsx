@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PrefsProvider>
           <SampleBanner />
           <Header />
-          <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
+          <main className="mx-auto max-w-6xl px-4 pt-6 pb-24">{children}</main>
           <Footer />
         </PrefsProvider>
       </body>
