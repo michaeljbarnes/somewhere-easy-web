@@ -24,6 +24,11 @@ document is the long version with the history and the reasons.
 **The brand angle is ease:** how easy is this trip, and for whom. Pages lead with what the traveler
 needs to decide or book.
 
+> **Corrected by Mike, 2026-12-05.** "Somewhere Easy" means "get somewhere, easily": we take the
+> hassle out of planning and booking travel. It does **not** mean places are easy. Don't score,
+> rate, rank or dial destinations by "ease" in new work. The live pages and the schema still carry
+> the older `ease` fields (see section 10).
+
 **Audience:** structure everything for world travelers and multiple languages, but write content in
 English for US travelers for now. Only a few fields depend on where the traveler lives (entry rules,
 flights, currency); everything else is shared.
@@ -31,6 +36,11 @@ flights, currency); everything else is shared.
 **Voice:** "the calm planner." Speak to the traveler as "you". Clear, reassuring, spare. Lead with
 the practical answer, then the color. Say plainly when somewhere is hard work or not worth it. No
 hype, no clichés. (Mike picked this over "well-traveled friend" and "Riva advisor byline".)
+
+> **Guides redesign brief, 2026-12-05.** Mike described the voice for the guide pages as "a
+> friendly, knowledgeable friend who has been there": warm, clear and helpful, with no hype. The
+> design directions under `/concepts` are written that way. `AGENTS.md` still says "the calm
+> planner"; Mike to confirm whether the friendlier wording replaces it everywhere.
 
 ### Where things live
 
@@ -82,6 +92,25 @@ Shipped and deployed (PRs 1 to 4, all merged to `main`):
   on pull requests (`.github/workflows/pr-checks.yml`).
 - **ESLint.** `npm run lint` uses a flat config (`eslint.config.mjs`) and does not prompt.
 
+**Design directions for the guide pages (for Mike to choose from; not linked from the live site).**
+
+- `/concepts` lists three directions, each a working copy of the guides on the same sample content
+  and URL shapes: `/concepts/1` **The Sunday Supplement** (type-led magazine), `/concepts/2`
+  **The Field Guide** (illustration-led notebook with sketch maps), `/concepts/3` **The Postcard**
+  (photo-led, dark page). Each has the home page, hubs, full guides with one URL per chapter,
+  short "in brief" guides, Rome vs London as a written comparison, a small "Chat with us about
+  Rome" invitation, and the chat and sign-up screens restyled.
+- These are the **content guides**, not the trip-planning app. No scores or rankings by "ease":
+  the concepts never show the `ease` fields or the reviewers' ease category.
+- Code: `src/app/concepts/_shared/` (sentences built from the sample records, the photo library
+  with credits, sketch-map data, the chat hook) plus one folder per direction. Their tokens are in
+  `src/app/concepts/concepts.css`. `src/components/SiteShell.tsx` leaves the live header and
+  footer off `/concepts/*`. Concept pages are `noindex` with a canonical to the live URL.
+- The live pages are untouched: all 138 sitemap URLs render pixel-for-pixel the same as `main` at
+  375 and 1280 px.
+- Photographs are freely licensed stand-ins (74 from Wikimedia Commons, 2 from Unsplash), loaded
+  from where they are published and credited on the page and at `/concepts/credits`.
+
 **All content in `src/content` is SAMPLE.** Prices, reviews, expert names and scores are
 placeholders until the fact check and Riva advisor review.
 
@@ -112,6 +141,7 @@ src/
     guides/page.tsx         All guides
     guides/[...slug]/       Guide pages. /guides/<world-region>/<country>/[<region>/]<city>/[<tab>]
     best/                   Ranking pages
+    concepts/               Design directions for the guide pages (1, 2, 3 and _shared). Not linked from the live site.
     compare/                Place vs place, and neighborhoods/ for neighborhood vs neighborhood
     api/chat/route.ts       Planner chat (streams text from the gateway)
     signup/page.tsx         Placeholder sign-up screen
@@ -338,6 +368,10 @@ Mike does **not** want to manage PRs or merging. Agents own their work end to en
 | 2026-12-05 | Chatbot: test both Gemini 4 Neon and GPT 6.2 Sol side by side before picking. |
 | 2026-12-05 | Comparisons: city vs city and neighborhood vs neighborhood. |
 | 2026-12-05 | Hand off to Grok and Cursor alongside Claude; this doc and AGENTS.md added. |
+| 2026-12-05 | This website is the content guides people find on Google and read. The trip-planning app is separate: no planners, boards, trip drafts or itinerary builders here. The planner chat is only a light invitation on guide pages. |
+| 2026-12-05 | "Somewhere Easy" means "get somewhere, easily" (we take the hassle out of planning and booking). Never score, rate, rank or dial destinations by "ease". |
+| 2026-12-05 | Voice for the guide pages: a friendly, knowledgeable friend who has been there. Warm, clear and helpful, no hype. |
+| 2026-12-05 | Design work starts from real references. Three directions for the guide pages built at `/concepts/1` to `/concepts/3` for Mike to choose from. |
 
 ---
 
@@ -373,6 +407,17 @@ Rough priority. Turn one into a GitHub Issue when you pick it up.
 - [ ] Riva call to action on guide pages (Mike hasn't decided placement).
 - [ ] Multi-language URLs later (structure is ready; content is English only).
 
+**Guide design (after Mike picks a direction)**
+- [ ] Mike picks one of the three directions under `/concepts` (or a mix). Then move it onto the
+      live guide, hub and compare routes and delete `/concepts`.
+- [ ] Licensed or commissioned photography, hosted by us. The concept photos are stand-ins loaded
+      straight from Wikimedia Commons and Unsplash, which can be slow or rate limited.
+- [ ] Take "ease" out of the live pages, rankings and the guide data the chat receives. The schema
+      still has `ease` (and `isFullGuide` depends on it), so plan the change with Mike.
+- [ ] Real editorial copy. The "note from us" and the Rome vs London prose in the concepts only
+      restate the sample records in sentences; they are labeled as samples.
+- [ ] Confirm the voice wording in `AGENTS.md` and the chat prompt with Mike (he reviews prompts).
+
 **Before launch**
 - [ ] Replace all sample content and the sample banner.
 - [ ] Live exchange rates in `src/lib/currency.ts`; licensed climate source.
@@ -382,6 +427,7 @@ Rough priority. Turn one into a GitHub Issue when you pick it up.
       (ask Mike).
 
 **Open questions for Mike** (record answers in section 9)
+- Which design direction for the guide pages: 1, 2, 3 or a mix?
 - Which chat model wins (Neon or Sol)?
 - Where should the Riva call to action go, and how much agent review time per guide?
 - Which CMS or database for content long term?
