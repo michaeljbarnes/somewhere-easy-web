@@ -91,17 +91,18 @@ export function Crumbs({ d, here, className = "" }: { d: Destination; here?: str
 const HOLDS: Record<string, string> = {
   rome: "50% 18%",
   "rome-rooftops": "50% 25%",
-  florence: "50% 60%",
+  florence: "50% 34%",
+  lisbon: "50% 20%",
 };
 
 /** The photograph that opens a page: edge to edge, nothing written on it, its caption underneath. */
 export function Opener({
   photo,
-  shape = "aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]",
+  shape = "aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9] xl:aspect-[3/1]",
   hold,
 }: {
   photo: Photo;
-  /** Guide openers are 4:5 on phones and 21:9 on desktop. Chapter openers are shorter. */
+  /** Guide openers are 4:5 on phones, 16:9 on tablets, 21:9 on laptops and 3:1 on wide screens, so the name stays in view under the picture. Chapter openers are shorter. */
   shape?: string;
   hold?: string;
 }) {
