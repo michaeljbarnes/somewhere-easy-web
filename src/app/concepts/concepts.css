@@ -97,6 +97,7 @@ html:has([data-concept="3"]) {
     --focus: var(--color-l-ink);
   }
   [data-concept="3"] {
+    --line: var(--color-t-ink);
     --focus: var(--color-t-ink);
   }
 
@@ -121,5 +122,12 @@ html:has([data-concept="3"]) {
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* The Line: a track that is still being built. */
+@layer components {
+  .t-dash {
+    background: repeating-linear-gradient(to bottom, var(--line, currentColor) 0 5px, transparent 5px 10px);
   }
 }
