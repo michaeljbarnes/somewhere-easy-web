@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { CHAT_MODELS, DEFAULT_CHAT_MODEL, type ChatModelKey } from "@/lib/chatModels";
 
-type Msg = { role: "user" | "assistant"; content: string };
+type Msg = { role: "user" | "assistant"; content: string; model?: ChatModelKey };
 
 const FREE_KEY = "se_free_chat_used";
 const MAX_FREE_TURNS = 10;
+// Preview builds can turn the sign-up gate off so the team can test freely.
+const GATE_ON = process.env.NEXT_PUBLIC_CHAT_GATE !== "off";
 
 function freeUsed(): boolean {
   try {
@@ -27,11 +30,12 @@ export function ChatPanel({ slug, name }: { slug: string; name: string }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [model, setModel] = useState<ChatModelKey>(DEFAULT_CHAT_MODEL);
   const endRef = useRef<HTMLDivElement>(null);
 
   // The first conversation is free. Any later one asks for a free account.
   useEffect(() => {
-    if (open && msgs.length === 0 && freeUsed()) setGated(true);
+    if (GATE_ON && open && msgs.length === 0 && freeUsed()) setGated(true);
   }, [open, msgs.length]);
 
   useEffect(() => {
@@ -42,20 +46,20 @@ export function ChatPanel({ slug, name }: { slug: string; name: string }) {
 
   async function send(text: string) {
     if (!text.trim() || busy) return;
-    if (userTurns >= MAX_FREE_TURNS) {
+    if (GATE_ON && userTurns >= MAX_FREE_TURNS) {
       setGated(true);
       return;
     }
     markUsed();
     const next: Msg[] = [...msgs, { role: "user", content: text.trim() }];
-    setMsgs([...next, { role: "assistant", content: "" }]);
+    setMsgs([...next, { role: "assistant", content: "", model }]);
     setInput("");
     setBusy(true);
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ destination: slug, messages: next }),
+        body: JSON.stringify({ destination: slug, messages: next.map(({ role, content }) => ({ role, content })), model }),
       });
       if (!res.body) throw new Error("No response");
       const reader = res.body.getReader();
@@ -65,7 +69,7 @@ export function ChatPanel({ slug, name }: { slug: string; name: string }) {
         const { done, value } = await reader.read();
         if (done) break;
         acc += decoder.decode(value, { stream: true });
-        setMsgs([...next, { role: "assistant", content: acc }]);
+        setMsgs([...next, { role: "assistant", content: acc, model }]);
       }
     } catch {
       setMsgs([...next, { role: "assistant", content: "Sorry, I couldn't reach the planner just now. Please try again." }]);
@@ -97,7 +101,21 @@ export function ChatPanel({ slug, name }: { slug: string; name: string }) {
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <div>
           <div className="font-serif text-lg font-semibold">Chat about {name}</div>
-          <div className="text-xs text-muted">Somewhere Easy planner</div>
+          {/* Model switch is here while we compare models; remove once one is chosen. */}
+          <div className="mt-1 flex gap-1" role="radiogroup" aria-label="Chat model">
+            {(Object.keys(CHAT_MODELS) as ChatModelKey[]).map((k) => (
+              <button
+                key={k}
+                type="button"
+                role="radio"
+                aria-checked={model === k}
+                onClick={() => setModel(k)}
+                className={`rounded-full px-2 py-0.5 text-xs ${model === k ? "bg-sea text-white" : "border border-line text-muted"}`}
+              >
+                {CHAT_MODELS[k].label}
+              </button>
+            ))}
+          </div>
         </div>
         <button type="button" onClick={() => setOpen(false)} className="rounded-md px-2 py-1 text-muted hover:bg-paper" aria-label="Close chat">
           ✕
@@ -142,6 +160,11 @@ export function ChatPanel({ slug, name }: { slug: string; name: string }) {
                   m.role === "user" ? "ml-auto bg-sea text-white" : "bg-paper text-ink"
                 }`}
               >
+                {m.role === "assistant" && m.model && (
+                  <span className="mb-0.5 block text-[10px] font-medium uppercase tracking-wide text-muted">
+                    {CHAT_MODELS[m.model].label}
+                  </span>
+                )}
                 {m.content || (busy ? "…" : "")}
               </div>
             ))}
