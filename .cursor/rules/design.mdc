@@ -1,0 +1,22 @@
+---
+description: Use real references and Mike's design tools when designing or redesigning a screen, flow, or component
+globs: "**/*.tsx,**/*.jsx,**/*.css,**/*.html,src/components/**,src/app/**,**/pages/**"
+alwaysApply: false
+---
+
+When you design or redesign a screen, flow, or component, look at real references before you draw.
+This is the same guidance as the Design work section in AGENTS.md.
+
+Use the tools below when they are connected. If a tool is not connected in this environment, say so
+briefly and continue with the best references you have. Never block on a missing tool.
+
+- Refero (MCP): search real product screens, flows, and styles.
+- Mobbin (MCP): search real app screens and flows.
+- 21st.dev (MCP, Magic): use it for polished, production-ready React and Tailwind components and
+  themes instead of hand-rolling generic ones.
+- Superdesign: use it for canvas drafts or variations before building, when it is available.
+- Figma (MCP): read the design when a Figma link is given.
+
+Match this app's design system and tokens in `src/app/globals.css`. Keep spacing, type scale, and
+states (empty, loading, error) consistent. Avoid generic, AI-looking layouts: no default purple
+gradients, no centered hero cards, no emoji icons.
