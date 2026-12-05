@@ -16,7 +16,10 @@ export function Header() {
           <Link href="/guides" className="text-ink hover:text-sea">
             Guides
           </Link>
-          <Link href="/best" className="hidden text-ink hover:text-sea min-[360px]:inline">
+          <Link href="/compare" className="hidden text-ink hover:text-sea min-[360px]:inline">
+            Compare
+          </Link>
+          <Link href="/best" className="hidden text-ink hover:text-sea sm:inline">
             Best of
           </Link>
           <Link href="/signup" className="rounded-full bg-sea px-2.5 py-1.5 font-medium sm:px-3 text-white hover:opacity-90">
