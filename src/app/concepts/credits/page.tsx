@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const SOURCES = { commons: "Wikimedia Commons", unsplash: "Unsplash" } as const;
+const SOURCES = { commons: "Wikimedia Commons" } as const;
 
 export default function Credits() {
   const photos: Photo[] = Object.values(PHOTOS);

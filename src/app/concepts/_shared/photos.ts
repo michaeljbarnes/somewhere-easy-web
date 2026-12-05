@@ -1,13 +1,12 @@
 // Photographs used by the design directions. Every one is freely licensed and
-// credited: most come from Wikimedia Commons (CC0, CC BY or CC BY-SA), a few
-// from Unsplash. They are loaded from the source's own image server, so nothing
-// is copied into the repo. Alt text and captions are ours and say only what the
+// credited, and comes from Wikimedia Commons (CC0, CC BY or CC BY-SA). They are
+// loaded from Wikimedia's own image server, so nothing is copied into the repo. Alt text and captions are ours and say only what the
 // picture shows. Before launch, replace these with licensed or commissioned
 // photography; the credits page lists every file.
 
 export interface Photo {
   key: string;
-  src: "commons" | "unsplash";
+  src: "commons";
   /** Path on the source's image server. */
   path: string;
   w: number;
@@ -83,9 +82,9 @@ export const PHOTOS = {
   "florence-arno": { key: "florence-arno", src: "commons", path: "a/a2/Ponte_Vecchio_at_sunset_from_Piazzale_Michelangelo_Florence_2023_dllu.jpg", w: 11514, h: 8567, alt: "The Arno and the Ponte Vecchio in soft evening light, seen from above.", caption: "The Ponte Vecchio at sunset", by: "Daniel Lu", license: "CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Ponte_Vecchio_at_sunset_from_Piazzale_Michelangelo_Florence_2023_dllu.jpg" },
   "venice": { key: "venice", src: "commons", path: "a/a3/Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg", w: 7307, h: 4912, alt: "A gondola on the Grand Canal in front of the domed church of Santa Maria della Salute.", caption: "The Grand Canal and the Salute", by: "Wolfgang Moroder", license: "CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg" },
   "venice-rialto": { key: "venice-rialto", src: "commons", path: "2/2a/Ponte_di_Rialto_Venice_1.jpg", w: 5100, h: 3385, alt: "Boats passing under the Rialto Bridge at dusk.", caption: "The Rialto Bridge", by: "kallerna", license: "CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_1.jpg" },
-  "amalfi-coast": { key: "amalfi-coast", src: "unsplash", path: "photo-1583844056282-baef15d37fa8", w: 6242, h: 4161, alt: "The houses of Positano stacked up the hillside above the sea at dusk.", caption: "Positano at dusk", by: "Sebastian Leonhardt", license: "Unsplash License", href: "https://unsplash.com/photos/c6K0dII6qrA" },
+  "amalfi-coast": { key: "amalfi-coast", src: "commons", path: "2/22/Amalfi_Coast_%28Italy%2C_October_2020%29_-_13_%2850558507322%29.jpg", w: 5452, h: 3638, alt: "A small town under a cliff on the Amalfi Coast, its arches and church lit against a deep blue evening sky.", caption: "Blue hour on the Amalfi Coast", by: "Bruno Rijsman", license: "CC BY-SA 2.0", href: "https://commons.wikimedia.org/wiki/File:Amalfi_Coast_(Italy,_October_2020)_-_13_(50558507322).jpg" },
   "positano": { key: "positano", src: "commons", path: "0/08/Positano_%28Italy%29_04.jpg", w: 5175, h: 3432, alt: "Pastel houses climbing the cliff at Positano on a clear day.", caption: "Positano", by: "Bernard Gagnon", license: "CC BY 4.0", href: "https://commons.wikimedia.org/wiki/File:Positano_(Italy)_04.jpg" },
-  "italy": { key: "italy", src: "unsplash", path: "7/tuscany.jpg", w: 2000, h: 1333, alt: "Morning sun through cypress trees over the hazy hills of the Val d'Orcia.", caption: "The Val d'Orcia, Tuscany", by: "Daniel Genser", license: "Unsplash License", href: "https://unsplash.com/photos/PzPbh-faPgU" },
+  "italy": { key: "italy", src: "commons", path: "a/a2/Tramonto_sulla_Val_d%27Orcia_da_Pienza_-_Patrimonio_Unesco.jpg", w: 4391, h: 2508, alt: "The sun setting over the hills of the Val d'Orcia, with cypress trees in the foreground.", caption: "Sunset over the Val d'Orcia, Tuscany", by: "Anna.Massini", license: "CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Tramonto_sulla_Val_d%27Orcia_da_Pienza_-_Patrimonio_Unesco.jpg" },
   "tuscany": { key: "tuscany", src: "commons", path: "2/2f/Val_d%27orcia_-pienza.JPG", w: 2576, h: 1716, alt: "Two cypress trees on a green hillside in the Val d'Orcia.", caption: "Cypresses in the Val d'Orcia", by: "Stefanoacetelli", license: "CC BY-SA 3.0", href: "https://commons.wikimedia.org/wiki/File:Val_d%27orcia_-pienza.JPG" },
   "paris": { key: "paris", src: "commons", path: "d/de/Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg", w: 4288, h: 2748, alt: "The Seine, Pont Alexandre III and the Eiffel Tower lit up at night.", caption: "The Seine at night", by: "Getfunky Paris", license: "CC BY 2.0", href: "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg" },
   "lisbon": { key: "lisbon", src: "commons", path: "f/f6/View_from_Miradouro_de_Santa_Luzia%2C_Lisbon%2C_20250603_2016_9045.jpg", w: 4900, h: 3270, alt: "The terracotta rooftops of Alfama, with the white dome of Santa Engrácia and the Tagus beyond.", caption: "Alfama from the Miradouro de Santa Luzia", by: "Jakub Hałun", license: "CC BY 4.0", href: "https://commons.wikimedia.org/wiki/File:View_from_Miradouro_de_Santa_Luzia,_Lisbon,_20250603_2016_9045.jpg" },
@@ -104,23 +103,19 @@ export const photo = (key: PhotoKey): Photo => PHOTOS[key];
 
 // Wikimedia serves thumbnails at these fixed widths only.
 const COMMONS_WIDTHS = [330, 500, 960, 1280, 1920];
-const UNSPLASH_WIDTHS = [330, 500, 960, 1280, 1920];
 
 function commonsUrl(p: Photo, width: number): string {
   const file = p.path.slice(p.path.lastIndexOf("/") + 1);
   return `https://upload.wikimedia.org/wikipedia/commons/thumb/${p.path}/${width}px-${file}`;
 }
 
-const unsplashUrl = (p: Photo, width: number) => `https://images.unsplash.com/${p.path}?auto=format&fit=max&w=${width}&q=70`;
-
 /** The widths this photo can be served at, never wider than the original. */
 export function widthsFor(p: Photo, max = 1920): number[] {
-  const all = p.src === "commons" ? COMMONS_WIDTHS : UNSPLASH_WIDTHS;
-  const ok = all.filter((w) => w < p.w && w <= max);
-  return ok.length ? ok : [all[0]];
+  const ok = COMMONS_WIDTHS.filter((w) => w < p.w && w <= max);
+  return ok.length ? ok : [COMMONS_WIDTHS[0]];
 }
 
-export const photoUrl = (p: Photo, width: number) => (p.src === "commons" ? commonsUrl(p, width) : unsplashUrl(p, width));
+export const photoUrl = (p: Photo, width: number) => commonsUrl(p, width);
 
 export const photoSrcSet = (p: Photo, max?: number) =>
   widthsFor(p, max)
@@ -129,7 +124,6 @@ export const photoSrcSet = (p: Photo, max?: number) =>
 
 const LICENSE_URLS: Record<string, string> = {
   CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
-  "Unsplash License": "https://unsplash.com/license",
 };
 
 export function licenseUrl(license: string): string {

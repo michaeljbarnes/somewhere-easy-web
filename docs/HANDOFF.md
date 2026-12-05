@@ -108,8 +108,8 @@ Shipped and deployed (PRs 1 to 4, all merged to `main`):
   footer off `/concepts/*`. Concept pages are `noindex` with a canonical to the live URL.
 - The live pages are untouched: all 138 sitemap URLs render pixel-for-pixel the same as `main` at
   375 and 1280 px.
-- Photographs are freely licensed stand-ins (74 from Wikimedia Commons, 2 from Unsplash), loaded
-  from where they are published and credited on the page and at `/concepts/credits`.
+- Photographs are freely licensed stand-ins (76, all from Wikimedia Commons), loaded from
+  Wikimedia's image server and credited on the page and at `/concepts/credits`.
 
 **All content in `src/content` is SAMPLE.** Prices, reviews, expert names and scores are
 placeholders until the fact check and Riva advisor review.
@@ -411,7 +411,7 @@ Rough priority. Turn one into a GitHub Issue when you pick it up.
 - [ ] Mike picks one of the three directions under `/concepts` (or a mix). Then move it onto the
       live guide, hub and compare routes and delete `/concepts`.
 - [ ] Licensed or commissioned photography, hosted by us. The concept photos are stand-ins loaded
-      straight from Wikimedia Commons and Unsplash, which can be slow or rate limited.
+      straight from Wikimedia Commons, which can be slow or rate limited.
 - [ ] Take "ease" out of the live pages, rankings and the guide data the chat receives. The schema
       still has `ease` (and `isFullGuide` depends on it), so plan the change with Mike.
 - [ ] Real editorial copy. The "note from us" and the Rome vs London prose in the concepts only

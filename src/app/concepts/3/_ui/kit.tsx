@@ -87,12 +87,13 @@ export function Crumbs({ d, here, className = "" }: { d: Destination; here?: str
   );
 }
 
-/** Where to hold the crop when a photograph is cut wide, for the ones whose subject sits high or low in the frame. */
+/** Where to hold the crop when a photograph is cut wide or tall, for the ones whose subject sits off centre. */
 const HOLDS: Record<string, string> = {
   rome: "50% 18%",
   "rome-rooftops": "50% 25%",
   florence: "50% 34%",
   lisbon: "50% 20%",
+  "amalfi-coast": "70% 50%",
 };
 
 /** The photograph that opens a page: edge to edge, nothing written on it, its caption underneath. */
