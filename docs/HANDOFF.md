@@ -78,6 +78,8 @@ Shipped and deployed (PRs 1 to 4, all merged to `main`):
   turn into stacked cards on phones.
 - **SEO basics.** Metadata, breadcrumbs, `sitemap.xml`. **Indexing is blocked on purpose** (robots
   disallow and `robots: { index: false }` in the layout) because all content is sample data.
+- **Pull request checks.** GitHub Actions runs `npm ci`, `npm run typecheck`, and `npm run build`
+  on pull requests (`.github/workflows/pr-checks.yml`).
 
 **All content in `src/content` is SAMPLE.** Prices, reviews, expert names and scores are
 placeholders until the fact check and Riva advisor review.
@@ -345,8 +347,8 @@ Rough priority. Turn one into a GitHub Issue when you pick it up.
 **Verify and stabilize**
 - [ ] Verify the live chat end to end for both models (needs a logged-in browser or Vercel MCP);
       check runtime logs if it errors; confirm AI Gateway is enabled for the team.
-- [ ] Add a GitHub Actions check that runs `npm ci`, `typecheck` and `build` on PRs (the repo has no
-      CI besides Vercel).
+- [x] GitHub Actions runs `npm ci`, `typecheck` and `build` on pull requests
+      (`.github/workflows/pr-checks.yml`).
 - [ ] Add an ESLint config (flat config) so `npm run lint` works.
 
 **Content**
