@@ -80,6 +80,7 @@ Shipped and deployed (PRs 1 to 4, all merged to `main`):
   disallow and `robots: { index: false }` in the layout) because all content is sample data.
 - **Pull request checks.** GitHub Actions runs `npm ci`, `npm run typecheck`, and `npm run build`
   on pull requests (`.github/workflows/pr-checks.yml`).
+- **ESLint.** `npm run lint` uses a flat config (`eslint.config.mjs`) and does not prompt.
 
 **All content in `src/content` is SAMPLE.** Prices, reviews, expert names and scores are
 placeholders until the fact check and Riva advisor review.
@@ -239,7 +240,7 @@ npm run build        # must pass before you merge
 npm run engine -- "City" --market "the United States"
 ```
 
-There is no ESLint config, so `npm run lint` will prompt to set one up. Don't rely on it.
+`npm run lint` uses the ESLint flat config in `eslint.config.mjs` (Next.js core web vitals and TypeScript). It does not prompt.
 
 ### Environment variables (names only; never commit values)
 
@@ -349,7 +350,7 @@ Rough priority. Turn one into a GitHub Issue when you pick it up.
       check runtime logs if it errors; confirm AI Gateway is enabled for the team.
 - [x] GitHub Actions runs `npm ci`, `typecheck` and `build` on pull requests
       (`.github/workflows/pr-checks.yml`).
-- [ ] Add an ESLint config (flat config) so `npm run lint` works.
+- [x] Add an ESLint config (flat config) so `npm run lint` works.
 
 **Content**
 - [ ] Run the engine for real on London and Rome; build an importer that turns
