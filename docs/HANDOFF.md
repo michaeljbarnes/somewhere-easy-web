@@ -75,6 +75,42 @@ map, a highlighter stroke). Section 7 has the rules.
 - **Hubs** for Europe, Italy, the UK, France and Portugal: a sketch map with numbered pins and the
   places as a plain list. **Short "in brief" pages** for Florence, Venice, Paris and the others
   that don't have a full guide yet.
+- **Listings: a guide page for every place.** Rome and London each have a full list of things to
+  do, places to eat and drink, places to stay and yearly events (370 listings: Rome 73, 57, 28
+  and 23; London 76, 56, 34 and 23). Three kinds of page, all hanging off the city guide:
+  - **Full list** (`/guides/europe/italy/rome/things-to-do/all`, and the same under `food`,
+    `where-to-stay` and `events`). Filters for kind, neighborhood, price, "good for", open now,
+    free and (for events) month; sort by our picks, name or price; 20 to a page; a list or map
+    view. Every choice is in the address (`?type=museum&area=monti&sort=name&view=map&page=2`),
+    so a filtered list can be shared. On a phone the filters open in a sheet from the bottom with
+    one "Show N results" button. All of it works without JavaScript.
+  - **One listing** (`/guides/europe/italy/rome/things-to-do/pantheon`): the photo, our take,
+    good to know, hours and price, where it is with a small map, what is close by, and the
+    "Want us to plan this?" chat invitation. JSON-LD is `TouristAttraction` (or `Museum`, `Park`
+    and so on), `Restaurant` and its relatives, `LodgingBusiness`, or `Event` with a yearly
+    schedule and no made-up date.
+  - **City search** (`/guides/europe/italy/rome/search?q=carbonara`): one box that looks across
+    all four lists. It is on the city Overview and on every full list.
+  - The guide tabs keep their short curated lists. Each pick now links to its listing page, each
+    tab ends with "See all N ... in Rome", and Things to do has "Walks we'd take".
+  - **Sample and unverified.** The places are real. The words are ours and not fact checked.
+    Positions, addresses, opening hours and stations are from OpenStreetMap; some positions,
+    websites and photo choices are from Wikidata; photos are from Wikimedia Commons. We never
+    wrote an opening time or an event date ourselves. A listing with no confirmed position in
+    open data is left out (Rome: 9 places to eat and 17 stays; London: 1 thing to do, 4 places
+    to eat, 7 stays). Many listings have no photo yet and show "Photo to come" (most places to
+    eat, and every Rome stay).
+- **Our own map.** One map system for the whole site, in `src/components/map`. Each map starts as
+  the drawn sketch (which is all there is without JavaScript) and becomes a live map when you tap
+  "Explore the map" (full lists in map view load it straight away; listing pages load it when it
+  scrolls into view). The live map is MapLibre with our own style in the Field Guide colors, our
+  own numbered and category pins, and clustering on the full lists. Street tiles are OpenStreetMap
+  data served by OpenFreeMap (no key, no sign-up) and can be swapped with two env vars. It is on
+  the city Overview ("Rome at a glance": the neighborhoods and the sights not to miss), on the
+  Things to do, Events, Stay and Food tabs with pins numbered to match the lists, on full lists,
+  and on every listing page. All of it reads one set of geodata kept beside the listings:
+  positions, rough neighborhood outlines drawn by us, airports and stations, the guides' day
+  plans and our walks. The same data is served as GeoJSON at `/api/geo/<city>/<layer>`.
 - **Comparisons.** `/compare/london-vs-rome` (place vs place) and
   `/compare/neighborhoods/rome-monti-vs-london-shoreditch` (neighborhood vs neighborhood). A pair
   is written as questions ("Which is kinder to your budget?") with each place's answer and a short
@@ -92,18 +128,24 @@ map, a highlighter stroke). Section 7 has the rules.
   the dialog shows the sign-up gate, which links to `/signup`. The gate is turned off on Vercel
   for testing. **Live chat has not been verified end to end** (the cloud agent could not POST to
   the protected site). The guide data sent to the model no longer carries ease scores.
-- **Photos.** 65 freely licensed photographs from Wikimedia Commons, loaded from Wikimedia's image
-  server, credited beside each one and listed at `/credits`. Where we have no licensed picture the
-  page shows a dashed "Photo to come" square and says so (today: the Curry dish on London Food).
+- **Photos.** 199 freely licensed photographs from Wikimedia Commons (65 chosen for the guides,
+  134 more on listing pages, each the picture Wikidata holds for that place and looked at by us
+  before it went in), loaded from Wikimedia's image server, credited beside each one and listed
+  at `/credits` with the data and map credits. Where we have no licensed picture the page shows
+  a dashed "Photo to come" square (the Curry dish on London Food, and about 210 listings).
 - **Not shown any more:** the key-facts strip with the overall rating and rank badge, the currency
   and home-airport switchers (prices show the local amount with an approximate dollar figure;
   flight times are listed for US airports), star and dot score tables, and every ease score.
 - **Content engine** (`engine/`), a CLI that drafts a guide with several models. Not yet run for
   real content.
 - **Responsive and accessible.** Checked at 320 and 375 px with no sideways scrolling on any
-  sitemap URL. Body text is 16px or larger, anything tappable is at least 44px, and the axe scan
-  (WCAG 2.2 A and AA) is clean on every URL.
-- **SEO basics.** Metadata, breadcrumbs, JSON-LD and `sitemap.xml` are unchanged by the redesign.
+  sitemap URL (all 515) or on filtered lists and search. Body text is 16px or larger, anything
+  tappable is at least 44px, and the axe scan (WCAG 2.2 A and AA) is clean on the guides, the
+  full lists and a sample of listing pages. Map pins and the pin card work from the keyboard.
+- **SEO basics.** Metadata, breadcrumbs, JSON-LD and the existing `sitemap.xml` entries are
+  unchanged by the redesign and by the listings. The sitemap also lists the eight full lists and
+  every listing. A full list's canonical is its own tidy address; only the plain list and
+  single-filter lists are indexable, and search results are not.
   **Indexing is blocked on purpose** (robots disallow and `robots: { index: false }` in the
   layout) because all content is sample data.
 - **Pull request checks.** GitHub Actions runs `npm ci`, `npm run typecheck`, and `npm run build`
@@ -122,7 +164,23 @@ untouched, so page titles and descriptions are exactly as before.
 - **Next.js 15** (App Router), **React 19**, **TypeScript 5.8**, **Tailwind CSS 4** (CSS-first config
   in `src/app/globals.css` via `@theme`), **Vercel AI SDK v5** (`ai`), **zod** for engine schemas.
 - No database yet. Content is typed TypeScript records compiled into the build. Nearly every page
-  is statically generated (`generateStaticParams`). The only dynamic route is `/api/chat`.
+  is statically generated (`generateStaticParams`), including every listing page. The dynamic
+  routes are `/api/chat`, the full lists and city search (their filters are in the address), and
+  `/api/listings/count` (the number on the phone's "Show N results" button).
+- **Listings and map data sit behind a repository** (`repo()` in `src/lib/listings/repository.ts`):
+  `listings.list` (filters, sort, pages and facet counts), `get`, `near`, `counts`, `keys`, and
+  `map.areas`, `points`, `routes`, `nearestPoint`. Every call is async. Pages never import the
+  data files. Today the repository reads the build's own data (`memory.ts`); to move to Postgres,
+  write a second implementation of the two interfaces and return it from `repo()`. The schema
+  for it is in `supabase/migrations/` (PostGIS columns, read-only row level security) and
+  `supabase/seed.sql` loads today's data. **No database is provisioned or connected.**
+- **Full lists and search are served by `src/app/listings/[...slug]`** but live under `/guides`
+  for people: `next.config.ts` rewrites `/guides/.../all` and `/guides/.../search` to it, and
+  redirects anyone who lands on `/listings/...` back. They are apart from the guide route because
+  a statically generated route cannot read the query string.
+- **Maps** are MapLibre GL JS (`maplibre-gl`) with `supercluster`, loaded only when a live map is
+  asked for. The style is ours (`src/components/map/style.ts`, built from the CSS tokens). The
+  tile source is set in `src/lib/mapConfig.ts`.
 - All model calls go through **Vercel AI Gateway**. A model is just a `"provider/model"` string; no
   provider SDKs. Gateway ids use **dots**: `anthropic/claude-opus-5.5`, not dashes.
 - Pages read guide records through `src/lib/shown.ts` (the display copy). Metadata, JSON-LD, the
@@ -149,7 +207,10 @@ src/
     best/                   Ranking pages
     compare/                Place vs place, and neighborhoods/ for neighborhood vs neighborhood
     credits/page.tsx        Photo and map credits (noindex, not in the sitemap)
+    listings/[...slug]/     Full lists and city search (reached as /guides/.../all and /guides/.../search)
     api/chat/route.ts       Planner chat (streams text from the gateway)
+    api/listings/count/     How many listings match a set of filters
+    api/geo/[city]/[layer]/ The map layer as GeoJSON: listings, areas, points, routes (static)
     signup/page.tsx         Placeholder sign-up screen
     sitemap.ts, robots.ts   SEO (robots blocks everything for now)
     layout.tsx, globals.css Shell, fonts, theme tokens
@@ -158,6 +219,9 @@ src/
     Chrome.tsx              Sample banner, header, footer, breadcrumbs, the tab row
     chapters.tsx            The body of each guide tab
     SketchMap.tsx, Pic.tsx  Sketch maps; photographs with their credit
+    map/                    The one map: CityMap (server), MapFrame (sketch first), LiveMap (MapLibre), style
+    listings/               Full list, listing page, search page, filters, result rows
+    styles.ts               Shared class strings (usable from client components)
     Chat.tsx, AskUs.tsx     The chat invitation, the chat dialog and the sign-up gate
     usePlannerChat.ts       Chat state (messages, free-conversation limit, streaming)
     SignupForm.tsx, ComparePicker.tsx, TabScroller.tsx, RichText.tsx
@@ -166,12 +230,17 @@ src/
     destinations/rome.ts    Full sample guide
     destinations/london.ts  Full sample guide
     places.ts               Place records (sights, food, tours ...) linked by destination slug
+    listings/<city>/*.ts    Listings as we wrote them: name, kind, area, our words, price level, good for (SAMPLE)
+    listings/open-data.json Facts found in open data for each listing (generated; do not edit by hand)
+    geo/                    City settings, neighborhood areas and outlines, walks, stations.json (generated)
   lib/
     types.ts                THE SCHEMA: Destination, Place, reviews, tabs, traveler types
     content.ts              Registry: getDestination, ancestry, guidePath, placesFor, isFullGuide
     shown.ts                The records as pages show them (rewords sample lines that call a place easy)
     editorial.ts            Sentences and lists built from a record, for the guide pages
     compareStory.ts         A comparison written as questions and answers
+    listings/               Listing types, taxonomy, the repository, filters in the address, opening hours, JSON-LD
+    mapConfig.ts            Where map tiles come from, and who to credit
     photos.ts               The photo library: Wikimedia Commons files, captions, authors, licenses
     maps.ts, pins.ts        Sketch-map outlines (Natural Earth, OpenStreetMap rivers) and pins
     rankings.ts             Ranking pages and rank badges
@@ -181,6 +250,9 @@ src/
     currency.ts             SAMPLE exchange rates and money formatting
     chatModels.ts           Chat model options and default
     site.ts                 SITE_URL, SITE_NAME
+scripts/listings/           check-seed (validates a seed file), enrich (looks each listing up in open data),
+                            overrides (hand corrections to matches), seed-sql (writes supabase/seed.sql)
+supabase/                   Postgres and PostGIS migration and seed for listings and the map. Not provisioned.
 ```
 
 ### How a destination becomes pages
@@ -191,6 +263,24 @@ src/
 4. `isFullGuide(d)` is true when it has `ease`, `months` and `budget`; full guides get all tabs,
    others render as short pages.
 5. Rankings, comparisons and the sitemap pick it up automatically.
+
+### How a place becomes a listing
+
+1. Write it in `src/content/listings/<city>/<category>.ts`: slug, name, kind, area, a short and a
+   long description, good-to-know notes, price level, "good for" tags, and how to find it in open
+   data (a Wikipedia title, a name, or an anchor for events). No address, hours or position.
+   `npm run listings:check -- <file>` validates the file.
+2. `npm run listings:enrich` looks every listing up in Wikidata and OpenStreetMap (one request at a
+   time, with an honest User-Agent, cached under `/tmp/listings-cache`) and writes
+   `src/content/listings/open-data.json` and `src/content/geo/stations.json`. Read its report:
+   wrong matches are corrected in `scripts/listings/overrides.ts`, never by editing the JSON. A
+   listing it cannot place is left out of the site.
+3. Look at every new photo before you commit it (a place's Wikidata picture is sometimes a
+   plaque, a map or the wrong building). Drop bad ones with `noPhoto` in the overrides.
+4. `npm run listings:sql` rewrites `supabase/seed.sql`.
+5. To add a city: add it to `src/content/geo/cities.ts`, give it areas and outlines in
+   `src/content/geo/`, a sketch in `src/lib/maps.ts`, and seed files. The pages, the sitemap and
+   the map pick it up.
 
 ---
 
@@ -290,6 +380,9 @@ npm run dev          # http://localhost:3000
 npm run typecheck    # tsc --noEmit
 npm run build        # must pass before you merge
 npm run engine -- "City" --market "the United States"
+npm run listings:check -- src/content/listings/rome/food.ts   # validate a seed file
+npm run listings:enrich                                       # look listings up in open data (slow; add --offline to reuse the cache)
+npm run listings:sql                                          # rewrite supabase/seed.sql
 ```
 
 `npm run lint` uses the ESLint flat config in `eslint.config.mjs` (Next.js core web vitals and TypeScript). It does not prompt.
@@ -304,6 +397,7 @@ npm run engine -- "City" --market "the United States"
 | `ENGINE_MODEL_RESEARCH`, `ENGINE_MODEL_WRITE`, `ENGINE_MODEL_CHECK`, `ENGINE_MODEL_LIGHT` | optional | Override engine models |
 | `NEXT_PUBLIC_CHAT_GATE` | Vercel (currently `off`) | `off` disables the sign-up gate for testing. **Remove before launch.** |
 | `NEXT_PUBLIC_SITE_URL` | optional | Canonical URL; defaults to `https://somewhereeasy.com` |
+| `NEXT_PUBLIC_MAP_TILES`, `NEXT_PUBLIC_MAP_GLYPHS` | optional | The map's vector tile source (a TileJSON address in the OpenMapTiles layout) and its fonts. Default: OpenFreeMap's public server. Update `MAP_CREDITS` in `src/lib/mapConfig.ts` when you switch. |
 
 Copy `.env.example` to `.env.local`. `.env*` files are gitignored.
 
@@ -346,8 +440,23 @@ Mike requires the site to be fully responsive. Before merging UI work, load ever
     picture and listed at `/credits`. No scraping, no disguised or evasive requests to any site,
     no datasets outside their terms. No good legitimate picture: use the "Photo to come"
     placeholder and say so.
+- **Listings.**
+  - Facts come from open data with attribution: OpenStreetMap (ODbL), Wikidata (CC0), Wikimedia
+    Commons. Never scrape Tripadvisor, Expedia, Google or any site against its terms, and never
+    send disguised requests. If a source says no, stop.
+  - We don't write an address, an opening time, a price in money or an event date ourselves.
+    Price is a level (free, low cost, mid-priced, pricey, a splurge) and is our sample judgment.
+    Events are listed by the time of year they usually happen.
+  - "Good to know" notes are plain and practical. No ease score, no rating.
+  - One place, one listing, one category. A market that is both a sight and a place to eat goes
+    where people would look for it first.
+  - Pages get listings and map data from `repo()` only.
+- **Maps.** Use `CityMap`. The list or the words come first and the map second; the sketch is
+  the no-JavaScript version; the live map is never loaded before someone asks, except on a full
+  list in map view. No Google Maps. A map counts as one of a page's two notebook devices.
 - **URLs are content.** Guide tabs, rankings and compare pairs are static, readable URLs for SEO.
-  Don't change a URL shape without a redirect.
+  Full lists are `<city>/<tab>/all`, listings are `<city>/<tab>/<slug>` and search is
+  `<city>/search`. Don't change a URL shape without a redirect.
 - **Sample content stays labeled.** Keep `SAMPLE` comments and the sample banner until content is
   fact checked. Don't present invented prices, hours or reviews as real.
 - **Never invent numbers in prompts or chat.** Chat system prompt tells the model not to invent
@@ -413,6 +522,12 @@ Mike does **not** want to manage PRs or merging. Agents own their work end to en
 | 2026-12-05 | Keep the design simple, not cluttered, and easy to use: notebook devices at most one or two per screen, one clear job per section, plenty of whitespace, body text 16px or larger, tap targets 44px or larger, no dense grids on phones, and dead-simple navigation from Home to a country, a city and its tabs. |
 | 2026-12-05 | The chat no longer receives ease scores. The voice in `AGENTS.md` is the friendly, knowledgeable friend, not "the calm planner". Places are never scored by ease. |
 | 2026-12-05 | Photos: only Wikimedia Commons or other properly licensed sources, credited. Never disguised or automated-evasion requests to any site, and never datasets outside their terms. If there is no good legitimate image, use a tasteful placeholder and note it. |
+| 2026-12-06 | Mike approved the Field Guide site. |
+| 2026-12-06 | Browse: in Mike's words, "For things to do, each thing should have a guide of its own. There also should be a way to click view all things to do, to see a comprehensive database. Same with events, stays, food, etc. Probably similar to how you would with TripAdvisor or Expedia or food lookup." Every listing has its own page, and each category has a full list with filters. |
+| 2026-12-06 | Listing data sits behind a repository interface so it can move to Postgres later without page changes. A migration and seed are in the repo; nothing is provisioned, and no paid API is used. |
+| 2026-12-06 | Listing facts come only from openly licensed sources (OpenStreetMap, Wikidata, Wikimedia Commons) with attribution. Never scrape Tripadvisor, Expedia, Google or others against their terms. Everything is labeled sample and unverified. Events are plausible yearly events with no invented dates. "Good to know" notes, never an ease score. |
+| 2026-12-06 | The map: in Mike's words, "we should have our own behind-the-scenes map as well that the guides show and use." One geodata layer beside the listings and one reusable map in the Field Guide style, on MapLibre with OpenStreetMap-based tiles. No Google Maps. No sign-ups or keys. |
+| 2026-12-06 | Nightlife and cafes are kinds inside Things to do and Food and drink, not lists of their own: with this much data they would be thin, and the guide has no tab for them. |
 
 ---
 
@@ -437,7 +552,8 @@ Rough priority. Turn one into a GitHub Issue when you pick it up.
       licensing and ask Mike before paying.
 - [ ] Riva advisor review step before publish.
 - [ ] Move content out of TS files into a database or CMS once volume grows (Supabase is the likely
-      pick when accounts arrive; confirm with Mike).
+      pick when accounts arrive; confirm with Mike). Listings are ready for it: see "Listings and
+      the map" below.
 
 **Product**
 - [ ] Topic guides (seven sections in section 4), starting with When to go and Who's traveling.
@@ -447,6 +563,36 @@ Rough priority. Turn one into a GitHub Issue when you pick it up.
 - [ ] Chat tool use (e.g. Maps grounding) once a chat model is picked.
 - [ ] Riva call to action on guide pages (Mike hasn't decided placement).
 - [ ] Multi-language URLs later (structure is ready; content is English only).
+
+**Listings and the map**
+- [ ] **Mike decides: where listing data comes from at scale.** Open data gave us positions,
+      addresses and opening hours for a little over half the places, but few restaurant and hotel photos, no prices
+      and no reviews. The options, with licensing and cost, are in the pull request for the
+      browse work. Nothing paid is in use.
+- [ ] **Mike decides: who serves the map tiles at scale.** Today it is OpenFreeMap's free public
+      server, which has no uptime promise. The options are in the same pull request. Switching
+      is two env vars.
+- [ ] An editor checks every listing: the words, the price level, the "good for" tags and the
+      picks are sample judgments, and hours are as volunteers mapped them.
+- [ ] Photos for the listings that have none (most places to eat, every Rome stay). Needs a
+      licensed source or our own.
+- [ ] The listings left out because open data had no confirmed position (the list is in section
+      2). Each needs a position from a source we are allowed to use.
+- [ ] Provision Postgres (Supabase is the likely pick) and write the second repository. The
+      migration and seed parse with Postgres's own parser and the seed matches the migration's
+      tables and columns, but neither has been run against a database (Mike: don't provision
+      one yet). Run them on a branch database first.
+- [ ] Neighborhood outlines are rough polygons drawn by hand. A few listings near a border sit
+      in the next outline on the map (they keep the area we gave them). Replace with surveyed
+      boundaries or redraw with an editor.
+- [ ] Walks and day plans are straight lines between stops. Trace real paths when a routing
+      source is chosen.
+- [ ] Search matches words in names, kinds, areas and our descriptions. It has no typo
+      tolerance or ranking beyond "our picks first". Postgres full-text search is the next step.
+- [ ] `maplibre-gl` is held at 6.18.0. From 6.19 it depends on a package whose `package-lock.json`
+      entries the cloud agent's commit scanner rejects (the scanner treats the value of the
+      `LANGSMITH_TRACING` secret, an ordinary English word, as a secret). Update it once that
+      secret is no longer scanned, or from a machine without the scanner.
 
 **Guide design (the Field Guide is live on every route)**
 - [ ] Mike reviews the chat prompt and the engine prompts: both still say "calm planner"

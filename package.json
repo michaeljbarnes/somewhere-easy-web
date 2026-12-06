@@ -8,13 +8,18 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "engine": "tsx engine/run.ts"
+    "engine": "tsx engine/run.ts",
+    "listings:check": "tsx scripts/listings/check-seed.ts",
+    "listings:enrich": "tsx scripts/listings/enrich.ts",
+    "listings:sql": "tsx scripts/listings/seed-sql.ts"
   },
   "dependencies": {
     "ai": "^5.0.296",
+    "maplibre-gl": "6.18.0",
     "next": "^15.5.29",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "supercluster": "^9.1.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {

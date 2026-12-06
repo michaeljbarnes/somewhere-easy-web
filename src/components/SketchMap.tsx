@@ -83,35 +83,40 @@ const halo = "[text-shadow:0_0_2px_var(--color-land),0_0_2px_var(--color-land),0
 export type MapId = keyof typeof MAPS;
 export const hasMap = (slug: string): slug is MapId => slug in MAPS;
 
-export function SketchMap({
-  id,
-  pins,
-  alt,
-  caption,
-  className = "",
-  water,
-  bar: barAt = "l",
-}: {
+export interface SketchProps {
   id: MapId;
   pins: Pin[];
   /** What the map shows, for people who can't see it. The list beside it carries the detail. */
   alt: string;
-  caption?: ReactNode;
-  className?: string;
   /** A name lettered on the water: where it goes on the map, and how far it is turned. */
   water?: { name: string; x: number; y: number; turn?: number };
   /** Which bottom corner the scale bar sits in. */
   bar?: "l" | "r";
-}) {
+  /** Neighborhood outlines, as [longitude, latitude] corners. They come from the shared map layer. */
+  areas?: [number, number][][];
+  /** Walks and day routes, as [longitude, latitude] points in order. */
+  routes?: [number, number][][];
+}
+
+/** What every sketch says about itself: it is a sketch, and how long the bar in the corner is. */
+export function sketchNote(id: MapId): string {
+  const bar = scaleBar(MAPS[id]);
+  return `A sketch, not for finding your way. The bar in the corner is ${bar.km} km (about ${bar.miles} mi).`;
+}
+
+/** The drawing itself, without a caption. */
+export function SketchDrawing({ id, pins, alt, water, bar: barAt = "l", areas = [], routes = [] }: SketchProps) {
   const m = MAPS[id];
   const city = Boolean(m.river);
+  // On a phone there is no room for area names and numbered pins at once; the pins win, and the live map has the names.
+  const numbered = pins.some((p) => p.n !== undefined);
   const spots = pins.map((p) => project(m, p.lat, p.lng));
   const shown = pins.some((p) => p.n !== undefined) ? spread(spots, m) : spots;
   const bar = scaleBar(m);
   const quarters = [1, 2, 3];
   const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
+  const trace = (points: [number, number][]) => points.map(([lng, lat], i) => `${i ? "L" : "M"}${project(m, lat, lng).map((v) => v.toFixed(1)).join(" ")}`).join("");
   return (
-    <figure data-device="map" className={className}>
       <div className={`relative overflow-hidden border-[1.5px] border-ink ${city ? "bg-land" : "bg-sea"}`}>
         <svg viewBox={`0 0 ${m.w} ${m.h}`} role="img" aria-label={alt} className="block h-auto w-full">
           <g className="stroke-pencil/45" strokeWidth={m.w / 530} strokeDasharray={`${m.w / 200} ${m.w / 80}`}>
@@ -125,6 +130,10 @@ export function SketchMap({
           <g filter="url(#ink)">
             {m.around && <path d={m.around} className="fill-land/50 stroke-pencil" strokeWidth="1" strokeLinejoin="round" />}
             {m.land && <path d={m.land} className="fill-land stroke-ink" strokeWidth={id === "europe" ? 1.1 : 1.6} strokeLinejoin="round" />}
+            {/* Areas are tinted under the river, so the water stays the clearest line on the map. */}
+            {areas.map((ring, i) => (
+              <path key={`f${i}`} d={`${trace(ring)}Z`} className="fill-sun/15" />
+            ))}
             {m.river && (
               <>
                 <path d={m.river} className="fill-none stroke-ink" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
@@ -132,6 +141,12 @@ export function SketchMap({
               </>
             )}
           </g>
+          {areas.map((ring, i) => (
+            <path key={`a${i}`} d={`${trace(ring)}Z`} className="fill-none stroke-ink/55" strokeWidth={m.w / 330} strokeDasharray={`${m.w / 130} ${m.w / 130}`} strokeLinejoin="round" />
+          ))}
+          {routes.map((path, i) => (
+            <path key={`r${i}`} d={trace(path)} className="fill-none stroke-stamp" strokeWidth={m.w / 160} strokeDasharray={`${m.w / 100} ${m.w / 66}`} strokeLinecap="round" strokeLinejoin="round" />
+          ))}
           {pins.map((p, i) => {
             const [tx, ty] = spots[i];
             const [x, y] = shown[i];
@@ -162,6 +177,12 @@ export function SketchMap({
             const [x, y] = shown[i];
             const side = sideFor(p, x, m);
             const gap = p.n !== undefined ? 18 : 11;
+            if (p.mark === "none")
+              return (
+                <span key={i} className={`${halo} absolute -translate-x-1/2 -translate-y-1/2 text-center font-hand text-[0.9375rem] leading-[1.05] font-semibold ${numbered ? "max-sm:hidden" : ""}`} style={{ left: pct(x, m.w), top: pct(y, m.h) }}>
+                  {p.label}
+                </span>
+              );
             return (
               <span key={i}>
                 <span
@@ -191,8 +212,15 @@ export function SketchMap({
           </span>
         </div>
       </div>
+  );
+}
+
+export function SketchMap({ caption, className = "", ...sketch }: SketchProps & { caption?: ReactNode; className?: string }) {
+  return (
+    <figure data-device="map" className={className}>
+      <SketchDrawing {...sketch} />
       <figcaption className="mt-2 font-type text-[0.875rem] leading-normal text-soft">
-        {caption} A sketch, not for finding your way. The bar in the corner is {bar.km} km (about {bar.miles} mi).
+        {caption} {sketchNote(sketch.id)}
       </figcaption>
     </figure>
   );

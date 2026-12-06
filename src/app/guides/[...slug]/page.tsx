@@ -6,48 +6,76 @@ import type { Destination, TabKey } from "@/lib/types";
 import { TABS } from "@/lib/types";
 import { ancestry, destinations, getDestination, guidePath, isFullGuide } from "@/lib/content";
 import { pairLink } from "@/lib/compare";
-import { bookAheadPlaces, chapterFor, chapters, checkedOn, currencyName, fit, glance, neighbors, opening, ourNote, type Fact } from "@/lib/editorial";
+import { bookAheadPlaces, chapterFor, chapters, checkedOn, currencyName, fit, glance, joinList, neighbors, opening, ourNote, type Fact } from "@/lib/editorial";
 import { guidePhoto, tabPhoto } from "@/lib/photos";
-import { guidePins } from "@/lib/pins";
+import { guidePins, numberedPlaces } from "@/lib/pins";
 import { fullGuides, hubChildren, shown, siblings } from "@/lib/shown";
 import { AskUs } from "@/components/AskUs";
 import { ChapterBody, chapterHasMap } from "@/components/chapters";
 import { Breadcrumbs, TabNav } from "@/components/Chrome";
-import { BigName, Bullets, button, buttonQuiet, Facts, label, Lead, Note, Part, Print, prose, RowLink, Rows, SampleNote, Sheet, tapLink, title } from "@/components/kit";
+import { BigName, Bullets, button, buttonQuiet, Facts, label, Lead, Note, Part, Print, prose, RowLink, Rows, SampleNote, Sheet, small, tapLink, title } from "@/components/kit";
 import { hasMap, SketchMap } from "@/components/SketchMap";
+import { ListingPage, listingMetadata } from "@/components/listings/ListingPage";
+import { CategoryLinks, SearchBox } from "@/components/listings/parts";
+import { CityMap } from "@/components/map/CityMap";
+import { guideListings, guidePin, type GuideListings } from "@/lib/listings/guide";
+import { listingPath } from "@/lib/listings/paths";
+import { repo } from "@/lib/listings/repository";
+import { LISTING_CATEGORIES, type Listing } from "@/lib/listings/types";
+import { shapesOf } from "@/lib/listings/view";
 
 type Params = { slug: string[] };
+type Props = { params: Promise<Params> };
 
 const TAB_KEYS = TABS.map((t) => t.key).filter(Boolean) as string[];
 
-function resolve(segments: string[]): { d: Destination; tab: TabKey } | null {
-  let tab: TabKey = "";
-  let path = segments;
-  if (TAB_KEYS.includes(segments[segments.length - 1])) {
-    tab = segments[segments.length - 1] as TabKey;
-    path = segments.slice(0, -1);
-  }
+/**
+ * What a URL under /guides is: a guide page (or one of its tabs), or one
+ * listing's own page. The full lists and the city search are also under
+ * /guides, but src/app/listings serves them (see next.config.ts).
+ */
+type Route = { kind: "guide"; d: Destination; tab: TabKey } | { kind: "listing"; d: Destination; l: Listing };
+
+/** The destination at a path, if the path is its real one. */
+function at(path: string[]): Destination | null {
   const d = getDestination(path[path.length - 1] ?? "");
   if (!d) return null;
-  // The URL must match the destination's real path.
-  if (ancestry(d).map((x) => x.slug).join("/") !== path.join("/")) return null;
-  if (tab && !isFullGuide(d)) return null;
-  return { d, tab };
+  return ancestry(d).map((x) => x.slug).join("/") === path.join("/") ? d : null;
 }
 
-export function generateStaticParams(): Params[] {
+async function resolve(segments: string[]): Promise<Route | null> {
+  const last = segments[segments.length - 1];
+  const category = LISTING_CATEGORIES.find((c) => c === segments[segments.length - 2]);
+  if (category) {
+    const d = at(segments.slice(0, -2));
+    const l = d ? await repo().listings.get(d.slug, category, last) : undefined;
+    return d && l ? { kind: "listing", d, l } : null;
+  }
+  const tab = (TAB_KEYS.includes(last) ? last : "") as TabKey;
+  const d = at(tab ? segments.slice(0, -1) : segments);
+  if (!d || (tab && !isFullGuide(d))) return null;
+  return { kind: "guide", d, tab };
+}
+
+/** Guides, their tabs and every listing are built ahead of time. */
+export async function generateStaticParams(): Promise<Params[]> {
   const out: Params[] = [];
   for (const d of destinations) {
     const base = ancestry(d).map((x) => x.slug);
     out.push({ slug: base });
     if (isFullGuide(d)) for (const k of TAB_KEYS) out.push({ slug: [...base, k] });
   }
+  for (const key of await repo().listings.keys()) {
+    const d = getDestination(key.city);
+    if (d) out.push({ slug: [...ancestry(d).map((x) => x.slug), key.category, key.slug] });
+  }
   return out;
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const r = resolve((await params).slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const r = await resolve((await params).slug);
   if (!r) return {};
+  if (r.kind === "listing") return listingMetadata(r.l, shown(r.d));
   const { d, tab } = r;
   const tabLabel = TABS.find((t) => t.key === tab)?.label;
   const title = tab ? `${d.name}: ${tabLabel}` : `${d.name} travel guide`;
@@ -93,12 +121,59 @@ function Checked({ d }: { d: Destination }) {
   return <SampleNote className="mt-8">Sample guide. Last checked {checkedOn(d.lastVerified)}.</SampleNote>;
 }
 
-function Overview({ d }: { d: Destination }) {
+/** The city on one map: the neighborhoods the guide describes, and the sights not to miss, numbered as in Things to do. */
+function AtAGlance({ d, g }: { d: Destination; g: GuideListings }) {
+  const sights = numberedPlaces(d.slug).flatMap(({ p, n, must }) => {
+    const l = must ? g.forPlace(p.id) : undefined;
+    return l ? [{ l, n }] : [];
+  });
+  const areas = g.areas.filter((a) => a.inGuide);
+  return (
+    <Part id="map" title={`${d.name} at a glance`} intro="The neighborhoods we describe, and the sights not to miss.">
+      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,38rem)_minmax(0,1fr)] lg:items-start">
+        <CityMap
+          city={d.slug}
+          areas={shapesOf(areas)}
+          pins={sights.map(({ l, n }) => guidePin(l, g.names, n, "stamp"))}
+          alt={`Map of ${d.name} with ${areas.length} neighborhoods outlined (${joinList(areas.map((a) => a.name), "and")}) and ${sights.length} numbered pins for the sights not to miss.`}
+          caption="The outlines are rough, drawn by us to show where each neighborhood sits."
+        />
+        <div>
+          <h3 className={`${label} text-soft`}>Not to miss</h3>
+          <Rows ordered className="mt-3">
+            {sights.map(({ l, n }) => (
+              <RowLink key={l.id} href={listingPath(l)} n={n} tone="stamp" title={l.name} />
+            ))}
+          </Rows>
+          <Link href={guidePath(d, "where-to-stay")} className={`${tapLink} mt-2 text-[1.0625rem] font-semibold`}>
+            Which neighborhood to stay in
+          </Link>
+        </div>
+      </div>
+    </Part>
+  );
+}
+
+/** One search box across everything we list in the city, and a way into each full list. */
+function Find({ d, g }: { d: Destination; g: GuideListings }) {
+  const total = LISTING_CATEGORIES.reduce((sum, c) => sum + g.counts[c], 0);
+  return (
+    <Part id="find" title="Looking for something?" intro={`We list ${total} places and events in ${d.name}. Search them all, or open a full list.`}>
+      <SearchBox id="find-q" d={d} className="max-w-[42rem]" />
+      <CategoryLinks d={d} counts={g.counts} className="mt-4" />
+    </Part>
+  );
+}
+
+async function Overview({ d }: { d: Destination }) {
   const list = chapters(d).slice(1);
   const note = ourNote(d.slug);
   const book = bookAheadPlaces(d.slug);
   const others = fullGuides().filter((x) => x.slug !== d.slug);
   const photo = guidePhoto(d.slug);
+  const g = await guideListings(d);
+  // A page carries two notebook devices at most. Where the map is one, the signature is set in plain type.
+  const mapped = g.has && hasMap(d.slug);
   return (
     <>
       <Breadcrumbs d={d} />
@@ -115,10 +190,11 @@ function Overview({ d }: { d: Destination }) {
                 <p key={i}>{p}</p>
               ))}
             </div>
-            <Note className="mt-4">From us at Somewhere Easy</Note>
+            {mapped ? <p className={`${small} mt-4`}>From us at Somewhere Easy</p> : <Note className="mt-4">From us at Somewhere Easy</Note>}
           </Part>
         )}
-        <Part id="glance" title="At a glance">
+        {mapped && <AtAGlance d={d} g={g} />}
+        <Part id="glance" title={mapped ? "Good to know" : "At a glance"}>
           <Facts facts={glance(d)} className="max-w-[42rem]" />
         </Part>
         <Part id="why" title="Why go">
@@ -131,6 +207,7 @@ function Overview({ d }: { d: Destination }) {
             ))}
           </Rows>
         </Part>
+        {g.has && <Find d={d} g={g} />}
         {book.length > 0 && (
           <Part id="book" title="Book before you fly" intro="These sell out or need a timed ticket. Everything else can wait until you're there.">
             <ul className={`${prose} max-w-[42rem] space-y-3`}>
@@ -313,10 +390,11 @@ function InBrief({ d }: { d: Destination }) {
   );
 }
 
-export default async function GuidePage({ params }: { params: Promise<Params> }) {
-  const r = resolve((await params).slug);
+export default async function GuidePage({ params }: Props) {
+  const r = await resolve((await params).slug);
   if (!r) notFound();
   const d = shown(r.d);
+  if (r.kind === "listing") return <ListingPage l={r.l} d={d} />;
   const { tab } = r;
   if (d.level === "world-region" || d.level === "country") return <Hub d={d} />;
   if (!isFullGuide(d)) return <InBrief d={d} />;

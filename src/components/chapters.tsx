@@ -26,7 +26,16 @@ import {
 import { dishPhoto, hoodPhoto, placePhoto } from "@/lib/photos";
 import { CITY_MAP, hoodPins, numberedPlaces, placePins } from "@/lib/pins";
 import { guidePath, placesFor } from "@/lib/shown";
-import { buttonQuiet, Facts, h3, label, NoPhoto, Part, Photo, prose, RowLink, Rows, small, tapLink } from "./kit";
+import { CITIES } from "@/content/geo/cities";
+import { guideListings, guidePin, staysPath, topPicks, type GuideListings } from "@/lib/listings/guide";
+import { browsePath, listingPath } from "@/lib/listings/paths";
+import { CATEGORIES } from "@/lib/listings/taxonomy";
+import { count } from "@/lib/listings/text";
+import type { Listing, ListingCategory, MapRoute } from "@/lib/listings/types";
+import { kindLine, shapesOf } from "@/lib/listings/view";
+import { button, buttonQuiet, Facts, h3, label, NoPhoto, Part, Photo, prose, RowLink, Rows, small, tapLink } from "./kit";
+import { CityMap } from "./map/CityMap";
+import type { MapPin } from "./map/types";
 import { CreditList, Pic } from "./Pic";
 import { hasMap, SketchMap } from "./SketchMap";
 
@@ -55,6 +64,35 @@ function Meta({ items, className = "" }: { items: ReactNode[]; className?: strin
     </ul>
   );
 }
+
+/** A pick's name. It links to the pick's own page when it has one. */
+function PickName({ name, to, className = "" }: { name: string; to?: Listing; className?: string }) {
+  if (!to) return <h3 className={`${h3} ${className}`}>{name}</h3>;
+  return (
+    <h3 className={`${h3} -my-1.5 ${className}`}>
+      <Link href={listingPath(to)} className={tapLink}>
+        {name}
+      </Link>
+    </h3>
+  );
+}
+
+/** The one way from a tab's short list to the full one. */
+function SeeAll({ d, g, category, intro }: { d: Destination; g: GuideListings; category: ListingCategory; intro: string }) {
+  const n = g.counts[category];
+  if (!n) return null;
+  const { many } = CATEGORIES[category];
+  return (
+    <Part id="all" title="The full list" intro={`${intro} The full list has ${n} ${many} in ${d.name}, and you can narrow it down by kind, neighborhood and price.`}>
+      <Link href={browsePath(d.slug, category)} className={button}>
+        See all {n} {many} in {d.name}
+      </Link>
+    </Part>
+  );
+}
+
+/** How far apart a route's stops are, in words. */
+const stretch = (r: MapRoute): string => `${count(r.stops.length, "stop", "stops")}, about ${r.km < 1 ? "1" : Math.round(r.km)} km from first to last`;
 
 const hatch = "bg-[repeating-linear-gradient(135deg,var(--color-pencil)_0_1.5px,transparent_1.5px_6px)]";
 
@@ -133,30 +171,45 @@ function WhenToGo({ d }: { d: Destination }) {
   );
 }
 
-function ThingsToDo({ d }: { d: Destination }) {
+function ThingsToDo({ d, g }: { d: Destination; g: GuideListings }) {
   const all = numberedPlaces(d.slug);
   const numberOf = new Map(all.map((x) => [x.p.id, x]));
   const groups = sightGroups(d.slug);
   const plan = firstPlan(d);
   const trips = dayTrips(d);
+  const pins = all.map(({ p, n, must }): MapPin => {
+    const l = g.forPlace(p.id);
+    if (l) return guidePin(l, g.names, n, must ? "stamp" : "ink");
+    return { id: p.id, lng: p.coordinates.lng, lat: p.coordinates.lat, n, tone: must ? "stamp" : "ink", title: p.name, kind: `${placeKind(p)} · ${p.neighborhood}`, href: `#${p.id}` };
+  });
   return (
     <>
       {hasMap(d.slug) && (
         <Part id="map" title="On the map">
-          <SketchMap
-            id={d.slug}
-            pins={placePins(all)}
-            {...CITY_MAP[d.slug]}
-            alt={`Sketch map of ${d.name} with ${all.length} numbered pins. The lists that follow name each one.`}
-            caption="Red pins are the ones not to miss. The numbers match the lists below."
-            className="max-w-[34rem]"
-          />
+          {g.has ? (
+            <CityMap
+              city={d.slug}
+              pins={pins}
+              alt={`Map of ${d.name} with ${all.length} numbered pins. The lists that follow name each one.`}
+              caption="Red pins are the ones not to miss. The numbers match the lists below."
+              className="max-w-[38rem]"
+            />
+          ) : (
+            <SketchMap
+              id={d.slug}
+              pins={placePins(all)}
+              {...CITY_MAP[d.slug]}
+              alt={`Sketch map of ${d.name} with ${all.length} numbered pins. The lists that follow name each one.`}
+              caption="Red pins are the ones not to miss. The numbers match the lists below."
+              className="max-w-[34rem]"
+            />
+          )}
         </Part>
       )}
-      {groups.map((g) => (
-        <Part key={g.tier} id={g.tier} title={g.title} intro={g.note}>
+      {groups.map((group) => (
+        <Part key={group.tier} id={group.tier} title={group.title} intro={group.note}>
           <ol>
-            {g.places.map((p) => {
+            {group.places.map((p) => {
               const { n, must } = numberOf.get(p.id)!;
               const photo = must ? placePhoto(p.id) : undefined;
               return (
@@ -168,7 +221,7 @@ function ThingsToDo({ d }: { d: Destination }) {
                         {placeKind(p)} · {p.neighborhood}
                       </span>
                     </p>
-                    <h3 className={`${h3} mt-2.5`}>{p.name}</h3>
+                    <PickName name={p.name} to={g.forPlace(p.id)} className="mt-2.5" />
                     <p className={`${prose} mt-1.5`}>
                       {p.description} {p.why}
                     </p>
@@ -186,6 +239,7 @@ function ThingsToDo({ d }: { d: Destination }) {
           </ol>
         </Part>
       ))}
+      <SeeAll d={d} g={g} category="things-to-do" intro="Those are the ones we'd build a trip around." />
       {plan && (
         <Part id="plan" title={`A first visit, in ${plan.days} days`} intro="One way to put the big sights in order, so you're not crossing the city twice.">
           <ol className="max-w-[42rem]">
@@ -194,6 +248,7 @@ function ThingsToDo({ d }: { d: Destination }) {
                 <p className={`${label} font-bold sm:pt-1`}>Day {i + 1}</p>
                 <div>
                   <h3 className={h3}>{day.title}</h3>
+                  {g.days[i] && <p className={`${label} mt-1 text-soft`}>{stretch(g.days[i])}</p>}
                   {day.notes && <p className={`${prose} mt-1`}>{day.notes}.</p>}
                   <ol className="mt-1">
                     {day.places.map((p) => (
@@ -208,6 +263,29 @@ function ThingsToDo({ d }: { d: Destination }) {
               </li>
             ))}
           </ol>
+        </Part>
+      )}
+      {g.walks.length > 0 && (
+        <Part id="walks" title="Walks we'd take" intro="Each one strings together places from the full list. Distances are measured straight from stop to stop, so the walk itself is a little longer.">
+          <ul className="max-w-[42rem]">
+            {g.walks.map(({ route, stops }) => (
+              <li key={route.id} className={`${item} py-5`}>
+                <h3 className={h3}>{route.name}</h3>
+                <p className={`${label} mt-1 text-soft`}>{stretch(route)}</p>
+                <p className={`${prose} mt-2`}>{route.summary}</p>
+                <ol className="mt-1 flex flex-wrap gap-x-6">
+                  {stops.map((l, i) => (
+                    <li key={l.id} className="flex items-baseline gap-2">
+                      <span className={`${label} text-soft`}>{i + 1}</span>
+                      <Link href={listingPath(l)} className={`${tapLink} min-w-11 text-[1.0625rem]`}>
+                        {l.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </li>
+            ))}
+          </ul>
         </Part>
       )}
       {trips.length > 0 && (
@@ -233,50 +311,101 @@ function ThingsToDo({ d }: { d: Destination }) {
   );
 }
 
-function Events({ d }: { d: Destination }) {
-  const list = eventsByMonth(d);
-  return (
-    <Part id="calendar" title="Through the year" intro="Dates move from year to year. Check the organizer's page before you plan around one.">
-      <ol className="max-w-[42rem]">
-        {list.map((e) => (
-          <li key={e.name} className={`${item} gap-x-6 py-5 sm:grid sm:grid-cols-[8rem_1fr]`}>
-            <p className={`${label} font-bold sm:pt-1`}>{e.monthName}</p>
-            <div>
-              <h3 className={h3}>{e.name}</h3>
-              <p className={`${prose} mt-1`}>{e.description}.</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </Part>
-  );
-}
-
-function WhereToStay({ d }: { d: Destination }) {
-  const hoods = d.neighborhoods ?? [];
-  const pins = hoodPins(d);
+function Events({ d, g }: { d: Destination; g: GuideListings }) {
+  let n = 0;
+  const list = eventsByMonth(d).map((e) => {
+    const l = g.forEvent(e.name);
+    return { e, l, n: l ? ++n : undefined };
+  });
+  const pins = list.flatMap(({ l, n }) => (l && n ? [guidePin(l, g.names, n, l.pick === "must" ? "stamp" : "ink")] : []));
   return (
     <>
-      {hasMap(d.slug) && chapterHasMap(d, "where-to-stay") && (
-        <Part id="map" title="On the map">
-          <SketchMap
-            id={d.slug}
+      <Part id="calendar" title="Through the year" intro="Dates move from year to year. Check the organizer's page before you plan around one.">
+        <ol className="max-w-[42rem]">
+          {list.map(({ e, l, n }) => (
+            <li key={e.name} className={`${item} gap-x-6 py-5 sm:grid sm:grid-cols-[8rem_1fr]`}>
+              <p className={`${label} flex items-center gap-2.5 font-bold max-sm:mb-2 sm:pt-0.5`}>
+                {n && <Dot n={n} must={l?.pick === "must"} />}
+                {e.monthName}
+              </p>
+              <div>
+                <PickName name={e.name} to={l} />
+                <p className={`${prose} mt-1`}>{e.description}.</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Part>
+      {pins.length >= 3 && chapterHasMap(d, "events") && (
+        <Part id="map" title="Where they happen">
+          <CityMap
+            city={d.slug}
             pins={pins}
-            {...CITY_MAP[d.slug]}
-            alt={`Sketch map of ${d.name} with ${pins.length} neighborhoods lettered on it: ${pins.map((p) => p.label).join(", ")}.`}
-            caption="Each neighborhood is lettered where the sights we list in it are."
-            className="max-w-[34rem]"
+            alt={`Map of ${d.name} with ${pins.length} numbered pins, one for each event in the list above.`}
+            caption="Where each one happens, or where it starts. The numbers match the list above."
+            className="max-w-[38rem]"
           />
         </Part>
       )}
+      <SeeAll d={d} g={g} category="events" intro="Those are the ones worth planning a trip around." />
+    </>
+  );
+}
+
+function WhereToStay({ d, g }: { d: Destination; g: GuideListings }) {
+  const hoods = d.neighborhoods ?? [];
+  const pins = hoodPins(d);
+  let n = 0;
+  const numbered = hoods.map((h) => {
+    const area = g.forHood(h.name);
+    return { h, area, n: area?.shape ? ++n : undefined };
+  });
+  const drawn = numbered.flatMap(({ h, area, n }) => (area && n ? [{ h, area, n }] : []));
+  return (
+    <>
+      {g.has && drawn.length >= 3 ? (
+        <Part id="map" title="On the map">
+          <CityMap
+            city={d.slug}
+            areas={shapesOf(drawn.map((x) => x.area))}
+            areaNames="hide"
+            pins={drawn.map(({ h, area, n }): MapPin => {
+              const [lng, lat] = area.center.coordinates;
+              const stays = g.staysIn(area.slug);
+              return { id: area.id, lng, lat, n, title: h.name, kind: "Neighborhood", text: h.vibe, href: stays ? staysPath(d.slug, area.slug) : undefined };
+            })}
+            alt={`Map of ${d.name} with ${drawn.length} neighborhoods outlined and numbered: ${drawn.map((x) => x.h.name).join(", ")}.`}
+            caption="The outlines are rough, drawn by us to show where each neighborhood sits. The numbers match the list below."
+            className="max-w-[38rem]"
+          />
+        </Part>
+      ) : (
+        hasMap(d.slug) &&
+        chapterHasMap(d, "where-to-stay") && (
+          <Part id="map" title="On the map">
+            <SketchMap
+              id={d.slug}
+              pins={pins}
+              {...CITY_MAP[d.slug]}
+              alt={`Sketch map of ${d.name} with ${pins.length} neighborhoods lettered on it: ${pins.map((p) => p.label).join(", ")}.`}
+              caption="Each neighborhood is lettered where the sights we list in it are."
+              className="max-w-[34rem]"
+            />
+          </Part>
+        )
+      )}
       <Part id="neighborhoods" title="The neighborhoods" intro="Where you sleep decides what your evenings look like. Here's each one, with the good and the catch.">
         <ul>
-          {hoods.map((h) => {
+          {numbered.map(({ h, area, n }) => {
             const photo = hoodPhoto(h.name);
+            const stays = area ? g.staysIn(area.slug) : 0;
             return (
               <li key={h.name} className={`${item} gap-x-10 py-8 md:grid md:grid-cols-[minmax(0,1fr)_17rem]`}>
                 <div>
-                  <h3 className="text-[1.5rem] leading-tight font-bold">{h.name}</h3>
+                  <h3 className="flex items-center gap-3 text-[1.5rem] leading-tight font-bold">
+                    {n && g.has && drawn.length >= 3 && <Dot n={n} />}
+                    {h.name}
+                  </h3>
                   <p className={`${prose} mt-1 text-soft`}>{h.vibe}</p>
                   <Facts
                     className="mt-4"
@@ -287,6 +416,11 @@ function WhereToStay({ d }: { d: Destination }) {
                       { label: "Prices", value: hoodCost(h) },
                     ]}
                   />
+                  {area && stays > 0 && (
+                    <Link href={staysPath(d.slug, area.slug)} className={`${tapLink} mt-2 text-[1.0625rem] font-semibold`}>
+                      See {count(stays, "place", "places")} to stay in {h.name}
+                    </Link>
+                  )}
                 </div>
                 {photo && <Photo photo={photo} sizes="(min-width: 768px) 17rem, 100vw" shape="aspect-[3/2]" max={960} className="mt-5 md:mt-0" />}
               </li>
@@ -301,13 +435,15 @@ function WhereToStay({ d }: { d: Destination }) {
           </p>
         )}
       </Part>
+      <SeeAll d={d} g={g} category="where-to-stay" intro="Picked a neighborhood? Then pick a bed." />
     </>
   );
 }
 
-function Food({ d }: { d: Destination }) {
+async function Food({ d, g }: { d: Destination; g: GuideListings }) {
   const dishes = d.food?.dishes ?? [];
   const spots = placesFor(d.slug).filter((p) => p.tags.includes("food"));
+  const picks = g.has ? await topPicks(d.slug, "food") : [];
   return (
     <>
       <Part id="order" title="What to order">
@@ -344,12 +480,32 @@ function Food({ d }: { d: Destination }) {
       {spots.length > 0 && (
         <Part id="start" title="Where to start">
           <Rows className="max-w-[42rem]">
-            {spots.map((p) => (
-              <RowLink key={p.id} href={`${guidePath(d, "things-to-do")}#${p.id}`} title={p.name} text={`${placeKind(p)} in ${p.neighborhood}. ${p.why}`} />
-            ))}
+            {spots.map((p) => {
+              const l = g.forPlace(p.id);
+              return <RowLink key={p.id} href={l ? listingPath(l) : `${guidePath(d, "things-to-do")}#${p.id}`} title={p.name} text={`${placeKind(p)} in ${p.neighborhood}. ${p.why}`} />;
+            })}
           </Rows>
         </Part>
       )}
+      {picks.length > 0 && (
+        <Part id="picks" title="Where we'd eat" intro={`${picks.length === 1 ? "One place" : `${picks.length} places`} we'd send a friend to first. Sample picks, not yet checked by an editor.`}>
+          <Rows ordered className="max-w-[42rem]">
+            {picks.map((l, i) => (
+              <RowLink key={l.id} href={listingPath(l)} n={i + 1} title={l.name} tag={kindLine(l, g.names)} text={l.short} />
+            ))}
+          </Rows>
+          {chapterHasMap(d, "food") && (
+            <CityMap
+              city={d.slug}
+              pins={picks.map((l, i) => guidePin(l, g.names, i + 1))}
+              alt={`Map of ${d.name} with ${picks.length} numbered pins, one for each place to eat in the list above.`}
+              caption="The numbers match the list above."
+              className="mt-8 max-w-[38rem]"
+            />
+          )}
+        </Part>
+      )}
+      <SeeAll d={d} g={g} category="food" intro="That's the short list." />
     </>
   );
 }
@@ -560,24 +716,27 @@ function Reviews({ d }: { d: Destination }) {
   );
 }
 
-/** Whether a tab opens with a sketch map. Those tabs leave the photo out, so a page never carries both. */
+/** Whether a tab carries a map. Those tabs leave the photo out, so a page never carries both. */
 export function chapterHasMap(d: Destination, tab: TabKey): boolean {
   if (!hasMap(d.slug)) return false;
-  return tab === "things-to-do" || (tab === "where-to-stay" && hoodPins(d).length >= 3);
+  // Cities with listings have a map layer, so their food and events picks go on the map too.
+  const listed = d.slug in CITIES;
+  return tab === "things-to-do" || (tab === "where-to-stay" && (listed || hoodPins(d).length >= 3)) || (listed && (tab === "food" || tab === "events"));
 }
 
-export function ChapterBody({ d, tab }: { d: Destination; tab: TabKey }) {
+export async function ChapterBody({ d, tab }: { d: Destination; tab: TabKey }) {
+  const g = await guideListings(d);
   switch (tab) {
     case "when-to-go":
       return <WhenToGo d={d} />;
     case "things-to-do":
-      return <ThingsToDo d={d} />;
+      return <ThingsToDo d={d} g={g} />;
     case "events":
-      return <Events d={d} />;
+      return <Events d={d} g={g} />;
     case "where-to-stay":
-      return <WhereToStay d={d} />;
+      return <WhereToStay d={d} g={g} />;
     case "food":
-      return <Food d={d} />;
+      return <Food d={d} g={g} />;
     case "getting-around":
       return <GettingAround d={d} />;
     case "costs":
