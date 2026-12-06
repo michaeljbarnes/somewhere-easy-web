@@ -452,11 +452,17 @@ Rough priority. Turn one into a GitHub Issue when you pick it up.
 - [ ] Mike reviews the chat prompt and the engine prompts: both still say "calm planner"
       (`src/app/api/chat/route.ts`, `engine/prompts.ts`). Suggested wording is the voice line in
       `AGENTS.md`. Don't change a prompt without him.
+- [ ] Old wording left in SEO metadata, because Mike asked for the metadata to stay exactly as it
+      was. Decide and fix together:
+      - The site's default title ("calm, clear travel guides") and description ("how to make it
+        easy") in `src/app/layout.tsx`.
+      - The `/compare` index and all 28 place-pair descriptions promise "ratings ... ease", which
+        the pages no longer show (`src/app/compare/page.tsx`, `src/app/compare/[pair]/page.tsx`).
+      - Page descriptions that come from sample summaries: London (all ten pages), the Italy and
+        Portugal hubs and the Amalfi Coast.
 - [ ] Rewrite the sample lines that call a place easy or hard in `src/content` (nine lines, listed
-      in `src/lib/shown.ts`), then delete the rewording table. They still feed five page
-      descriptions and the chat's guide data. Two compare descriptions and the site's default title
-      ("calm, clear travel guides") also carry the old wording; SEO metadata was left exactly as it
-      was on Mike's instruction.
+      in `src/lib/shown.ts`), then delete the rewording table. Pages already show reworded copies;
+      the descriptions above and the chat's guide data still read the lines as written.
 - [ ] Remove `ease` from the schema (`src/lib/types.ts`, `engine/schema.ts`) and from
       `isFullGuide`. Not additive, so plan it with Mike.
 - [ ] Licensed or commissioned photography, hosted by us. Today's photos load straight from
