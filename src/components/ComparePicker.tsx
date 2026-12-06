@@ -2,15 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { button, field, label as labelType } from "./kit";
 
 export interface PickOption {
   value: string;
   label: string;
   group?: string;
 }
-
-const selectCls =
-  "w-full min-w-0 rounded-lg border border-line bg-card px-3 py-2.5 text-base text-ink focus:outline-2 focus:outline-sea sm:text-sm";
 
 function Select({
   label,
@@ -25,9 +23,9 @@ function Select({
 }) {
   const groups = [...new Set(options.map((o) => o.group ?? ""))];
   return (
-    <label className="block min-w-0 flex-1 space-y-1 text-sm">
-      <span className="text-muted">{label}</span>
-      <select className={selectCls} value={value} onChange={(e) => onChange(e.target.value)}>
+    <label className="block min-w-0 flex-1">
+      <span className={`${labelType} mb-1.5 block text-soft`}>{label}</span>
+      <select className={field} value={value} onChange={(e) => onChange(e.target.value)}>
         {groups.map((g) =>
           g ? (
             <optgroup key={g} label={g}>
@@ -74,20 +72,15 @@ export function ComparePicker({
   const same = a === b;
   return (
     <form
-      className="flex flex-col gap-3 rounded-xl border border-line bg-card p-4 sm:flex-row sm:items-end"
+      className="flex max-w-[46rem] flex-col gap-4 sm:flex-row sm:items-end"
       onSubmit={(e) => {
         e.preventDefault();
         if (!same) router.push(`${base}/${a}-vs-${b}`);
       }}
     >
       <Select label={`First ${noun}`} value={a} onChange={setA} options={options} />
-      <span className="hidden pb-2.5 text-center font-serif text-muted sm:block">vs</span>
       <Select label={`Second ${noun}`} value={b} onChange={setB} options={options} />
-      <button
-        type="submit"
-        disabled={same}
-        className="rounded-full bg-sea px-5 py-2.5 font-medium text-white disabled:opacity-50"
-      >
+      <button type="submit" disabled={same} className={`${button} disabled:opacity-60`}>
         Compare
       </button>
     </form>

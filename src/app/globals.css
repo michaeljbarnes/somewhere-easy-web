@@ -1,42 +1,84 @@
 @import "tailwindcss";
-@import "./concepts/concepts.css";
 
+/*
+ * The Field Guide: a sea chart. Pale water, paper land, navy ink, one
+ * highlighter and one rubber stamp.
+ */
 @theme {
-  --color-paper: #faf8f4;
-  --color-card: #ffffff;
-  --color-ink: #1f2a2e;
-  --color-muted: #5d6a6e;
-  --color-line: #e4e0d8;
-  --color-sea: #1d6b6f;
-  --color-sea-soft: #e3efee;
-  --color-sun: #c8862b;
-  --color-sun-soft: #f7ecdc;
-  --color-alert: #a63d32;
-  --color-alert-soft: #f6e3e0;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-sea: #d5e6e7;
+  --color-shoal: #bfd8db;
+  --color-land: #fdfbf3;
+  --color-ink: #13223d;
+  --color-soft: #43506b;
+  --color-pencil: #8a9bab;
+  --color-sun: #ffd447;
+  --color-stamp: #b22d25;
+  --color-moss: #2c6a4c;
+  --color-tape: #e6dcae;
+}
+
+/* One grotesque does the reading and the big names, a typewriter labels things, and a felt-tip hand writes the odd note. */
+@theme inline {
+  --font-display: var(--font-bricolage), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-type: var(--font-courier-prime), "Courier New", Courier, monospace;
+  --font-hand: var(--font-shantell), "Bradley Hand", "Segoe Print", cursive;
 }
 
 html {
-  background: var(--color-paper);
+  background: var(--color-sea);
   color: var(--color-ink);
-  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* The design directions under /concepts set their own heading type. */
-:is(h1, h2, h3):not([data-concept] *) {
-  font-family: var(--font-serif);
-  letter-spacing: -0.01em;
+@layer base {
+  body {
+    overflow-wrap: break-word;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -5rem;
+    z-index: 50;
+    padding: 0.75rem 1rem;
+    background: var(--color-ink);
+    color: var(--color-land);
+  }
+  .skip-link:focus {
+    top: 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
-a {
-  text-underline-offset: 3px;
-}
+@layer components {
+  /* A highlighter stroke under the words that matter. */
+  .mark {
+    background: linear-gradient(to top, var(--color-sun) 0.5em, transparent 0.5em);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  scrollbar-width: none;
+  /* A row that scrolls sideways inside itself, never the page. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }

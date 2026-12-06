@@ -35,6 +35,21 @@ export function placePairs(): [string, string][] {
   return out;
 }
 
+/** A pair in the one order its page is published under, whichever way round it was asked for. */
+export function canonicalPair(a: string, b: string): [string, string] {
+  return placePairs().find(([x, y]) => (x === a && y === b) || (x === b && y === a)) ?? [a, b];
+}
+
+export function canonicalPlacePath(a: string, b: string): string {
+  return placePairPath(...canonicalPair(a, b));
+}
+
+/** A link to a pair's page, named in the same order as the page's own title. */
+export function pairLink(a: string, b: string): { href: string; title: string } {
+  const [x, y] = canonicalPair(a, b);
+  return { href: placePairPath(x, y), title: `${getDestination(x)?.name ?? x} or ${getDestination(y)?.name ?? y}?` };
+}
+
 export function resolvePlacePair(pair: string): [Destination, Destination] | null {
   const p = parsePair(pair);
   if (!p) return null;

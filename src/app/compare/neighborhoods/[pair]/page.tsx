@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { TRAVELER_TYPE_LABELS } from "@/lib/types";
 import { guidePath } from "@/lib/content";
-import { summarize } from "@/lib/ratings";
-import { allNeighborhoods, hoodPairPath, hoodPairs, placePairPath, resolveHoodPair, type HoodRef } from "@/lib/compare";
-import { better, CompareTable, type Row } from "@/components/CompareTable";
+import { allNeighborhoods, hoodPairPath, pairLink, hoodPairs, resolveHoodPair, type HoodRef } from "@/lib/compare";
+import { hoodCost, joinList, travelerLabel } from "@/lib/editorial";
+import { hoodPhoto } from "@/lib/photos";
+import { Trail } from "@/components/Chrome";
 import { ComparePicker } from "@/components/ComparePicker";
-import { Dots, Stars } from "@/components/Stars";
-import { Pill } from "@/components/Chrome";
+import { Facts, label, Part, Photo, RowLink, Rows, Sheet, title } from "@/components/kit";
 
 type Params = { pair: string };
 
@@ -31,113 +29,84 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-const priceSymbol = (h: HoodRef) => ({ EUR: "€", GBP: "£", USD: "$", JPY: "¥" })[h.city.currency ?? "USD"] ?? "$";
-
 export default async function CompareHoods({ params }: { params: Promise<Params> }) {
   const r = resolveHoodPair((await params).pair);
   if (!r) notFound();
   const [a, b] = r;
   const sameCity = a.city.slug === b.city.slug;
-  const na = name(a, b);
-  const nb = name(b, a);
 
-  const pills = (h: HoodRef) => (
-    <span className="flex flex-wrap gap-1">
-      {h.hood.bestFor.map((t) => (
-        <Pill key={t}>{TRAVELER_TYPE_LABELS[t]}</Pill>
-      ))}
-    </span>
-  );
-
-  const rows: Row[] = [
-    ...(sameCity ? [] : [{ label: "City", a: <Link href={guidePath(a.city)} className="text-sea underline">{a.city.name}</Link>, b: <Link href={guidePath(b.city)} className="text-sea underline">{b.city.name}</Link> }]),
-    { label: "Vibe", a: a.hood.vibe, b: b.hood.vibe },
-    {
-      label: "Hotel prices",
-      note: "fewer symbols is cheaper",
-      a: priceSymbol(a).repeat(a.hood.priceLevel),
-      b: priceSymbol(b).repeat(b.hood.priceLevel),
-      // Only call a winner on price inside one city; across cities the scales differ.
-      better: sameCity ? better(a.hood.priceLevel, b.hood.priceLevel, true) : null,
-    },
-    { label: "Best for", a: pills(a), b: pills(b) },
-    { label: "Good", a: a.hood.pros, b: b.hood.pros },
-    { label: "Watch for", a: a.hood.cons, b: b.hood.cons },
-  ];
-
-  const cityRows: Row[] = sameCity
-    ? []
-    : (() => {
-        const ra = summarize(a.city);
-        const rb = summarize(b.city);
-        return [
-          {
-            label: "City rating",
-            a: ra.overall !== null ? <span className="inline-flex items-center gap-1">{ra.overall.toFixed(1)} <Stars value={ra.overall} size="text-sm" /></span> : null,
-            b: rb.overall !== null ? <span className="inline-flex items-center gap-1">{rb.overall.toFixed(1)} <Stars value={rb.overall} size="text-sm" /></span> : null,
-            better: better(ra.overall, rb.overall),
-          },
-          {
-            label: "City walkability",
-            a: a.city.gettingAround ? <Dots value={a.city.gettingAround.walkability} /> : null,
-            b: b.city.gettingAround ? <Dots value={b.city.gettingAround.walkability} /> : null,
-            better: better(a.city.gettingAround?.walkability, b.city.gettingAround?.walkability),
-          },
-        ];
-      })();
-
-  // Who should pick which: traveler types only one side lists.
+  // Who should pick which: the travelers only one side lists.
   const onlyA = a.hood.bestFor.filter((t) => !b.hood.bestFor.includes(t));
   const onlyB = b.hood.bestFor.filter((t) => !a.hood.bestFor.includes(t));
-  const list = (ts: typeof onlyA) => ts.map((t) => TRAVELER_TYPE_LABELS[t].toLowerCase()).join(", ");
-
+  const list = (ts: typeof onlyA) => joinList(ts.map((t) => travelerLabel(t).toLowerCase()), "and");
   const options = allNeighborhoods().map((h) => ({ value: h.key, label: h.hood.name, group: h.city.name }));
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-3">
-        <nav aria-label="Breadcrumb" className="text-sm text-muted">
-          <Link href="/compare" className="hover:text-sea">
-            Compare
-          </Link>{" "}
-          /{" "}
-          <Link href="/compare/neighborhoods" className="hover:text-sea">
-            Neighborhoods
-          </Link>
-        </nav>
-        <h1 className="text-3xl leading-tight sm:text-4xl md:text-5xl">
-          {na} <span className="text-muted">vs</span> {nb}
+    <>
+      <Trail
+        links={[
+          { name: "Compare", href: "/compare" },
+          { name: "Neighborhoods", href: "/compare/neighborhoods" },
+        ]}
+        here={`${a.hood.name} or ${b.hood.name}`}
+      />
+      <header className="pt-6 pb-10 sm:pt-9 sm:pb-14">
+        <h1 className={title}>
+          {name(a, b)} or {name(b, a)}?
         </h1>
-        <div className="space-y-1 text-lg text-muted">
-          {onlyA.length > 0 && <p>{a.hood.name} suits {list(onlyA)} better.</p>}
-          {onlyB.length > 0 && <p>{b.hood.name} suits {list(onlyB)} better.</p>}
-          {!onlyA.length && !onlyB.length && <p>Both suit the same travelers; the vibe and price are the difference.</p>}
+        <div className="mt-4 max-w-[38rem] space-y-1 text-[1.25rem] leading-[1.45] text-pretty sm:text-[1.375rem]">
+          {onlyA.length > 0 && (
+            <p>
+              {a.hood.name} is the better fit for {list(onlyA)}.
+            </p>
+          )}
+          {onlyB.length > 0 && (
+            <p>
+              {b.hood.name} is the better fit for {list(onlyB)}.
+            </p>
+          )}
+          {!onlyA.length && !onlyB.length && <p>Both suit the same travelers. The feel and the price are the difference.</p>}
         </div>
-      </div>
+      </header>
 
-      <CompareTable title="Side by side" nameA={a.hood.name} nameB={b.hood.name} rows={rows} />
-      {cityRows.length > 0 && <CompareTable title="The cities" nameA={a.city.name} nameB={b.city.name} rows={cityRows} />}
+      <Sheet>
+        <Part id="side-by-side" title="Side by side">
+          <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
+            {[a, b].map((h) => {
+              const photo = hoodPhoto(h.hood.name);
+              return (
+                <div key={h.key}>
+                  <h3 className="text-[1.5rem] leading-tight font-bold">{h.hood.name}</h3>
+                  {!sameCity && <p className={`${label} mt-1 text-soft`}>{h.city.name}</p>}
+                  <p className="mt-2 text-[1.0625rem] leading-relaxed text-soft">{h.hood.vibe}</p>
+                  <Facts
+                    className="mt-4"
+                    facts={[
+                      { label: "The good", value: h.hood.pros },
+                      { label: "The catch", value: h.hood.cons },
+                      { label: "Suits", value: h.hood.bestFor.map(travelerLabel).join(", ") },
+                      { label: "Prices", value: sameCity ? hoodCost(h.hood) : `${hoodCost(h.hood)}, for ${h.city.name}` },
+                    ]}
+                  />
+                  {photo && <Photo photo={photo} sizes="(min-width: 768px) 28rem, 100vw" shape="aspect-[3/2]" className="mt-6" />}
+                </div>
+              );
+            })}
+          </div>
+        </Part>
 
-      <div className="flex flex-wrap gap-3 text-sm">
-        <Link href={guidePath(a.city, "where-to-stay")} className="text-sea underline">
-          Where to stay in {a.city.name}
-        </Link>
-        {!sameCity && (
-          <>
-            <Link href={guidePath(b.city, "where-to-stay")} className="text-sea underline">
-              Where to stay in {b.city.name}
-            </Link>
-            <Link href={placePairPath(a.city.slug, b.city.slug)} className="text-sea underline">
-              Compare {a.city.name} and {b.city.name}
-            </Link>
-          </>
-        )}
-      </div>
+        <Part id="more" title="Read more">
+          <Rows className="max-w-[46rem]">
+            <RowLink href={guidePath(a.city, "where-to-stay")} title={`Where to stay in ${a.city.name}`} />
+            {!sameCity && <RowLink href={guidePath(b.city, "where-to-stay")} title={`Where to stay in ${b.city.name}`} />}
+            {!sameCity && <RowLink {...pairLink(a.city.slug, b.city.slug)} />}
+          </Rows>
+        </Part>
 
-      <section className="space-y-3">
-        <h2 className="text-2xl">Compare other neighborhoods</h2>
-        <ComparePicker options={options} base="/compare/neighborhoods" initialA={a.key} initialB={b.key} noun="neighborhood" />
-      </section>
-    </div>
+        <Part id="other" title="Compare two others">
+          <ComparePicker options={options} base="/compare/neighborhoods" initialA={a.key} initialB={b.key} noun="neighborhood" />
+        </Part>
+      </Sheet>
+    </>
   );
 }
