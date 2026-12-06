@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "engine": "tsx engine/run.ts"
+    "engine": "tsx engine/run.ts",
+    "listings:check": "tsx scripts/listings/check-seed.ts",
+    "listings:enrich": "tsx scripts/listings/enrich.ts",
+    "listings:sql": "tsx scripts/listings/seed-sql.ts"
   },
   "dependencies": {
     "ai": "^5.0.296",

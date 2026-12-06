@@ -1,0 +1,4967 @@
+{
+ "retrieved": "2026-12-06",
+ "listings": {
+  "london/events/bbc-proms": {
+   "lng": -0.177406,
+   "lat": 51.501007,
+   "from": "osm",
+   "osm": "way/372860405",
+   "near": "Royal Albert Hall"
+  },
+  "london/events/boat-race": {
+   "lng": -0.208795,
+   "lat": 51.4683,
+   "from": "osm",
+   "osm": "node/5182424569",
+   "near": "Putney Bridge",
+   "website": "http://www.theboatrace.org/",
+   "wikidata": "Q887604",
+   "wikipedia": "The Boat Race"
+  },
+  "london/events/bonfire-night": {
+   "lng": -0.157058,
+   "lat": 51.479213,
+   "from": "osm",
+   "osm": "way/840130236",
+   "near": "Battersea Park"
+  },
+  "london/events/bst-hyde-park": {
+   "lng": -0.158905,
+   "lat": 51.513184,
+   "from": "osm",
+   "osm": "way/41772567",
+   "near": "Marble Arch"
+  },
+  "london/events/chelsea-flower-show": {
+   "lng": -0.157778,
+   "lat": 51.486389,
+   "from": "wikidata",
+   "osm": "way/901555513",
+   "near": "Royal Hospital Chelsea",
+   "website": "https://www.rhs.org.uk/shows-events/rhs-chelsea-flower-show",
+   "wikidata": "Q1069124",
+   "wikipedia": "Chelsea Flower Show",
+   "image": {
+    "file": "Part of the Dibleys Streptocarpus display at the Chelsea Flower Show in May 2011.JPG",
+    "path": "8/8a/Part_of_the_Dibleys_Streptocarpus_display_at_the_Chelsea_Flower_Show_in_May_2011.JPG",
+    "w": 3648,
+    "h": 2736,
+    "by": "Nzfauna",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Part_of_the_Dibleys_Streptocarpus_display_at_the_Chelsea_Flower_Show_in_May_2011.JPG",
+    "label": "Chelsea Flower Show"
+   }
+  },
+  "london/events/chinese-new-year": {
+   "lng": -0.131095,
+   "lat": 51.511787,
+   "from": "osm",
+   "osm": "way/4082553",
+   "near": "Gerrard Street"
+  },
+  "london/events/christmas-lights-winter-wonderland": {
+   "lng": -0.137981,
+   "lat": 51.51014,
+   "from": "osm",
+   "osm": "way/1018951430",
+   "near": "Regent Street"
+  },
+  "london/events/diwali-on-the-square": {
+   "lng": -0.128056,
+   "lat": 51.508056,
+   "from": "wikidata",
+   "osm": "relation/3962877",
+   "near": "Trafalgar Square"
+  },
+  "london/events/frieze-london": {
+   "lng": -0.156667,
+   "lat": 51.532222,
+   "from": "wikidata",
+   "osm": "relation/1384127",
+   "near": "Regent's Park",
+   "website": "http://www.friezeartfair.com/",
+   "wikidata": "Q1464827",
+   "wikipedia": "Frieze Art Fair"
+  },
+  "london/events/london-film-festival": {
+   "lng": -0.1152,
+   "lat": 51.506727,
+   "from": "osm",
+   "osm": "way/150702283",
+   "near": "BFI Southbank",
+   "website": "https://www.bfi.org.uk/",
+   "wikidata": "Q1323689",
+   "wikipedia": "BFI London Film Festival"
+  },
+  "london/events/london-marathon": {
+   "lng": -0.128049,
+   "lat": 51.507176,
+   "from": "osm",
+   "osm": "way/23715308",
+   "near": "The Mall",
+   "website": "https://www.tcslondonmarathon.com/",
+   "wikidata": "Q578794",
+   "wikipedia": "London Marathon",
+   "image": {
+    "file": "2025 London Marathon - 17.jpg",
+    "path": "e/ea/2025_London_Marathon_-_17.jpg",
+    "w": 1920,
+    "h": 1080,
+    "by": "p_a_h",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:2025_London_Marathon_-_17.jpg",
+    "label": "London Marathon"
+   }
+  },
+  "london/events/lord-mayors-show": {
+   "lng": -0.095223,
+   "lat": 51.511892,
+   "from": "osm",
+   "osm": "node/18395696",
+   "near": "Mansion House",
+   "website": "https://lordmayorsshow.london/",
+   "wikidata": "Q38489",
+   "wikipedia": "Lord Mayor's Show",
+   "image": {
+    "file": "Lord Mayor's Show 2016 (30638803490).jpg",
+    "path": "0/0d/Lord_Mayor%27s_Show_2016_%2830638803490%29.jpg",
+    "w": 3888,
+    "h": 2592,
+    "by": "Jason Peper",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Lord_Mayor's_Show_2016_(30638803490).jpg",
+    "label": "Lord Mayor's Show"
+   }
+  },
+  "london/events/new-years-day-parade": {
+   "lng": -0.133936,
+   "lat": 51.510138,
+   "from": "osm",
+   "osm": "relation/8250949",
+   "near": "Piccadilly Circus"
+  },
+  "london/events/new-years-eve-fireworks": {
+   "lng": -0.119722,
+   "lat": 51.503333,
+   "from": "wikidata",
+   "osm": "way/204068874",
+   "near": "London Eye"
+  },
+  "london/events/notting-hill-carnival": {
+   "lng": -0.211102,
+   "lat": 51.517264,
+   "from": "osm",
+   "osm": "node/6460794385",
+   "near": "Ladbroke Grove",
+   "website": "https://nhcarnival.org/",
+   "wikidata": "Q586220",
+   "wikipedia": "Notting Hill Carnival"
+  },
+  "london/events/open-house-festival": {
+   "lng": -0.123689,
+   "lat": 51.507498,
+   "from": "osm",
+   "osm": "node/7140186755",
+   "near": "Charing Cross"
+  },
+  "london/events/pride-in-london": {
+   "lng": -0.128056,
+   "lat": 51.508056,
+   "from": "wikidata",
+   "osm": "relation/3962877",
+   "near": "Trafalgar Square",
+   "website": "http://www.pridelondon.org",
+   "wikidata": "Q7242790",
+   "wikipedia": "Pride in London"
+  },
+  "london/events/remembrance-sunday": {
+   "lng": -0.126091,
+   "lat": 51.502679,
+   "from": "osm",
+   "osm": "way/1222922473",
+   "near": "The Cenotaph"
+  },
+  "london/events/st-patricks-day": {
+   "lng": -0.128056,
+   "lat": 51.508056,
+   "from": "wikidata",
+   "osm": "relation/3962877",
+   "near": "Trafalgar Square"
+  },
+  "london/events/summer-exhibition": {
+   "lng": -0.139444,
+   "lat": 51.509167,
+   "from": "wikidata",
+   "osm": "way/31510288",
+   "near": "Royal Academy of Arts"
+  },
+  "london/events/taste-of-london": {
+   "lng": -0.156667,
+   "lat": 51.532222,
+   "from": "wikidata",
+   "osm": "relation/1384127",
+   "near": "Regent's Park"
+  },
+  "london/events/trooping-the-colour": {
+   "lng": -0.128262,
+   "lat": 51.504662,
+   "from": "osm",
+   "osm": "way/4256958",
+   "near": "Horse Guards Parade",
+   "website": "https://www.householddivision.org.uk/trooping-the-colour",
+   "wikidata": "Q2142196",
+   "wikipedia": "Trooping the Colour"
+  },
+  "london/events/wimbledon": {
+   "lng": -0.214028,
+   "lat": 51.43375,
+   "from": "wikidata",
+   "website": "https://www.wimbledon.com",
+   "wikidata": "Q41520",
+   "wikipedia": "Wimbledon Championships"
+  },
+  "london/food/american-bar-savoy": {
+   "lng": -0.123803,
+   "lat": 51.509581,
+   "from": "osm",
+   "osm": "node/11212301648",
+   "address": "428 Strand, London WC2R 0QE"
+  },
+  "london/food/bar-italia": {
+   "lng": -0.131348,
+   "lat": 51.513387,
+   "from": "wikidata",
+   "address": "Frith Street, London W1D 3JD",
+   "website": "http://baritaliasoho.co.uk/",
+   "wikidata": "Q4857936",
+   "wikipedia": "Bar Italia",
+   "image": {
+    "file": "Bar Italia - Soho (4764432107).jpg",
+    "path": "7/7f/Bar_Italia_-_Soho_%284764432107%29.jpg",
+    "w": 3789,
+    "h": 2891,
+    "by": "SomeDriftwood from Liverpool, England",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Bar_Italia_-_Soho_(4764432107).jpg",
+    "label": "Bar Italia"
+   }
+  },
+  "london/food/beigel-bake": {
+   "lng": -0.071806,
+   "lat": 51.524472,
+   "from": "wikidata",
+   "osm": "way/271641402",
+   "address": "159 Brick Lane, London E1 6SB",
+   "hours": "24/7",
+   "wheelchair": "limited",
+   "website": "https://bricklanebeigel.co.uk/",
+   "wikidata": "Q4881063",
+   "wikipedia": "Beigel Bake"
+  },
+  "london/food/blacklock-soho": {
+   "lng": -0.134641,
+   "lat": 51.511773,
+   "from": "osm",
+   "osm": "node/4302224814",
+   "address": "24 Great Windmill Street, London W1D 7LG",
+   "hours": "Mo-Fr 12:00-15:00,17:00-23:30; Sa 12:00-23:30; Su 12:00-20:00",
+   "website": "https://theblacklock.com/"
+  },
+  "london/food/brasserie-zedel": {
+   "lng": -0.135589,
+   "lat": 51.510631,
+   "from": "osm",
+   "osm": "node/2905800601",
+   "address": "20 Sherwood Street, London W1F 7ED",
+   "hours": "Mo-Sa 11:30-24:00; Su 11:30-23:00",
+   "wheelchair": "yes",
+   "website": "https://www.brasseriezedel.com/brasserie-zedel"
+  },
+  "london/food/brat": {
+   "lng": -0.076691,
+   "lat": 51.524266,
+   "from": "osm",
+   "osm": "node/11959061648",
+   "address": "4 Redchurch Street, London E2 7DD",
+   "website": "https://bratrestaurant.com/"
+  },
+  "london/food/cittie-of-yorke": {
+   "lng": -0.112812,
+   "lat": 51.5184,
+   "from": "wikidata",
+   "osm": "way/75422589",
+   "address": "22-23 High Holborn, London WC1V 6BS",
+   "hours": "Mo-Sa 12:00-23:00; Su 12:00-18:00",
+   "wheelchair": "limited",
+   "website": "https://cittieofyorkeholborn.co.uk/",
+   "wikidata": "Q5122929",
+   "wikipedia": "Cittie of Yorke",
+   "image": {
+    "file": "Cittie of Yorke pub, London - 2023-01-27.jpg",
+    "path": "6/60/Cittie_of_Yorke_pub%2C_London_-_2023-01-27.jpg",
+    "w": 2405,
+    "h": 3206,
+    "by": "The wub",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Cittie_of_Yorke_pub%2C_London_-_2023-01-27.jpg",
+    "label": "Cittie of Yorke"
+   }
+  },
+  "london/food/dinner-by-heston-blumenthal": {
+   "lng": -0.16,
+   "lat": 51.502222,
+   "from": "wikidata",
+   "osm": "way/299500276",
+   "address": "66 Knightsbridge, London SW1X 7LA",
+   "hours": "Mo-Fr 12:00-14:00,18:00-22:15; Sa,Su 12:00-14:30,18:30-22:30",
+   "wheelchair": "yes",
+   "website": "http://www.mandarinoriental.com/london/fine-dining/dinner-by-heston-blumenthal/",
+   "wikidata": "Q5278421",
+   "wikipedia": "Dinner by Heston Blumenthal",
+   "image": {
+    "file": "Dinner by Heston Blumenthal, Knightsbridge.jpg",
+    "path": "a/ae/Dinner_by_Heston_Blumenthal%2C_Knightsbridge.jpg",
+    "w": 2970,
+    "h": 1980,
+    "by": "Ewan Munro",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Dinner_by_Heston_Blumenthal%2C_Knightsbridge.jpg",
+    "label": "Dinner by Heston Blumenthal"
+   }
+  },
+  "london/food/dishoom-kings-cross": {
+   "lng": -0.125516,
+   "lat": 51.536116,
+   "from": "osm",
+   "osm": "node/3501612811",
+   "address": "5 Stable Street, London N1C 4AB",
+   "wheelchair": "yes",
+   "website": "https://www.dishoom.com/kings-cross/"
+  },
+  "london/food/duck-and-waffle": {
+   "lng": -0.081045,
+   "lat": 51.516209,
+   "from": "osm",
+   "osm": "node/2928885431",
+   "address": "110 Bishopsgate, London EC2N 4AY",
+   "hours": "24/7",
+   "wheelchair": "yes",
+   "website": "https://www.duckandwaffle.com/"
+  },
+  "london/food/dukes-bar": {
+   "lng": -0.139607,
+   "lat": 51.50557,
+   "from": "osm",
+   "osm": "node/12405088335",
+   "address": "35-36 St. James's Place, London SW1A 1NY"
+  },
+  "london/food/fortnum-and-mason-tea-salon": {
+   "lng": -0.1384,
+   "lat": 51.5083,
+   "from": "wikidata",
+   "osm": "way/211484721",
+   "address": "181-184 Piccadilly, London W1A 1ER",
+   "hours": "Mo-Sa 10:00-21:00; Su 12:00-18:00",
+   "wheelchair": "yes",
+   "website": "http://www.fortnumandmason.com/",
+   "wikidata": "Q498563",
+   "wikipedia": "Fortnum & Mason",
+   "image": {
+    "file": "Fortnum and Mason.jpg",
+    "path": "d/dd/Fortnum_and_Mason.jpg",
+    "w": 4171,
+    "h": 4315,
+    "by": "Tony Hisgett from Birmingham, UK",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Fortnum_and_Mason.jpg",
+    "label": "Fortnum & Mason"
+   }
+  },
+  "london/food/four-seasons": {
+   "lng": -0.130949,
+   "lat": 51.511926,
+   "from": "osm",
+   "osm": "node/13550924177",
+   "address": "12 Gerrard Street, London W1D 5PR",
+   "hours": "Su 11:00-23:00, Mo-Th 12:00-23:30, Fr-Sa 12:00-00:00",
+   "website": "https://www.fs-restaurants.co.uk/"
+  },
+  "london/food/gelupo": {
+   "lng": -0.1337,
+   "lat": 51.511586,
+   "from": "osm",
+   "osm": "node/4365097290",
+   "address": "7 Archer Street, London",
+   "hours": "Mo-Th 11:00-23:00; Fr-Sa 11:00-24:00; Su 12:00-23:00"
+  },
+  "london/food/gordons-wine-bar": {
+   "lng": -0.123352,
+   "lat": 51.50785,
+   "from": "wikidata",
+   "address": "47 Villiers Street, London WC2N 6NE",
+   "website": "https://www.gordonswinebar.com/",
+   "wikidata": "Q125740613",
+   "wikipedia": "Gordon's Wine Bar",
+   "image": {
+    "file": "Gordon's Wine Bar, 20130414 181.jpg",
+    "path": "d/da/Gordon%27s_Wine_Bar%2C_20130414_181.jpg",
+    "w": 3872,
+    "h": 2592,
+    "by": "Elisa.rolle",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Gordon's_Wine_Bar%2C_20130414_181.jpg",
+    "label": "Gordon's Wine Bar"
+   }
+  },
+  "london/food/gymkhana": {
+   "lng": -0.141486,
+   "lat": 51.508481,
+   "from": "osm",
+   "osm": "node/4546702589",
+   "address": "42 Albemarle Street, London W1S 4JH",
+   "website": "http://www.gymkhanalondon.com",
+   "wikidata": "Q125847292",
+   "wikipedia": "Gymkhana (restaurant)"
+  },
+  "london/food/harrods-food-halls": {
+   "lng": -0.163517,
+   "lat": 51.499586,
+   "from": "wikidata",
+   "osm": "way/25739565",
+   "address": "87-135 Brompton Road, London SW1X 7XL",
+   "hours": "Mo-Sa 10:00-21:00; Su 11:30-18:00",
+   "wheelchair": "yes",
+   "website": "http://www.harrods.com/",
+   "wikidata": "Q332474",
+   "wikipedia": "Harrods",
+   "image": {
+    "file": "HarrodsDay.jpg",
+    "path": "6/67/HarrodsDay.jpg",
+    "w": 1600,
+    "h": 1200,
+    "by": "User:Mikegr",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:HarrodsDay.jpg",
+    "label": "Harrods"
+   }
+  },
+  "london/food/hawksmoor-spitalfields": {
+   "lng": -0.07588,
+   "lat": 51.521415,
+   "from": "osm",
+   "osm": "node/2809384384",
+   "address": "157a Commercial Street, London E1 6BJ",
+   "hours": "Mo 17:00-23:00; Tu-Th 12:00-23:00; Fr-Sa 12:00-00:00; Su 11:30-22:00",
+   "wheelchair": "limited",
+   "website": "https://thehawksmoor.com/locations/spitalfields"
+  },
+  "london/food/holborn-dining-room": {
+   "lng": -0.117789,
+   "lat": 51.517643,
+   "from": "osm",
+   "osm": "node/703362628",
+   "address": "252 High Holborn, London WC1V 7EN",
+   "hours": "Mo-Su 07:00-22:00",
+   "wheelchair": "yes",
+   "website": "https://www.rosewoodhotels.com/en/london/dining/holborn-dining-room"
+  },
+  "london/food/homeslice-neals-yard": {
+   "lng": -0.126413,
+   "lat": 51.514598,
+   "from": "osm",
+   "osm": "way/175155039",
+   "address": "13 Neal's Yard, London WC2H 9DP",
+   "hours": "Mo-Su 12:00-23:00",
+   "wheelchair": "no",
+   "website": "https://www.homeslicepizza.co.uk/"
+  },
+  "london/food/lisboa-patisserie": {
+   "lng": -0.20751,
+   "lat": 51.522363,
+   "from": "osm",
+   "osm": "node/1081749585",
+   "address": "57 Golborne Road, London",
+   "wikidata": "Q18160553",
+   "wikipedia": "Lisboa Patisserie"
+  },
+  "london/food/m-manze": {
+   "lng": -0.082749,
+   "lat": 51.496338,
+   "from": "osm",
+   "osm": "node/677316017",
+   "address": "87 Tower Bridge Road, London SE1 4TW",
+   "hours": "Mo-Th 10:30-17:45; Fr 10:00-18:45; Sa 10:00-19:45; Su 11:00-14:45",
+   "website": "https://www.manze.co.uk/"
+  },
+  "london/food/maltby-street-market": {
+   "lng": -0.075624,
+   "lat": 51.499258,
+   "from": "osm",
+   "osm": "node/2825011782",
+   "address": "Ropewalk, London SE1 3FH",
+   "hours": "Sa 10:00-17:00; Su 11:00-16:00",
+   "website": "http://www.maltby.st/"
+  },
+  "london/food/master-wei": {
+   "lng": -0.122603,
+   "lat": 51.521193,
+   "from": "osm",
+   "osm": "node/12406028801",
+   "address": "13 Cosmo Place, London WC1N 3AP",
+   "website": "https://master-wei.com"
+  },
+  "london/food/nightjar": {
+   "lng": -0.087753,
+   "lat": 51.526485,
+   "from": "osm",
+   "osm": "node/5213657021",
+   "address": "129 City Road, London EC1V 1JB",
+   "hours": "Mo-Su 18:00-03:00",
+   "website": "https://barnightjar.com/"
+  },
+  "london/food/noble-rot": {
+   "lng": -0.118661,
+   "lat": 51.521886,
+   "from": "osm",
+   "osm": "node/7549940581",
+   "address": "51 Lamb's Conduit Street, London WC1N 3NB",
+   "hours": "Mo-Fr 12:00-23:00",
+   "website": "https://noblerot.co.uk/",
+   "wikidata": "Q27086672"
+  },
+  "london/food/north-sea-fish": {
+   "lng": -0.125263,
+   "lat": 51.5264,
+   "from": "osm",
+   "osm": "node/874743737",
+   "address": "7-8 Leigh Street, London WC1H 9EW",
+   "hours": "Mo 05:00-09:30;\nTu-Su 12:00-21:00",
+   "wheelchair": "no",
+   "website": "https://www.northseafishrestaurant.co.uk/",
+   "wikidata": "Q106213027"
+  },
+  "london/food/ognisko": {
+   "lng": -0.174046,
+   "lat": 51.499087,
+   "from": "osm",
+   "osm": "node/6036818763",
+   "address": "55 Exhibition Road, London SW7 2PG",
+   "wheelchair": "no",
+   "website": "https://www.ogniskorestaurant.co.uk/"
+  },
+  "london/food/padella": {
+   "lng": -0.089909,
+   "lat": 51.505134,
+   "from": "osm",
+   "osm": "node/14181043755",
+   "address": "6 Southwark Street, London SE1 1TQ",
+   "hours": "Mo-Sa 12:00-22:00; Su 12:00-17:00",
+   "website": "https://padella.co/"
+  },
+  "london/food/peggy-porschen": {
+   "lng": -0.150544,
+   "lat": 51.493293,
+   "from": "osm",
+   "osm": "way/159402316",
+   "address": "116 Ebury Street, London SW1W 9QQ",
+   "hours": "Mo-Su 08:00-20:00",
+   "wheelchair": "no",
+   "website": "https://www.peggyporschen.com/"
+  },
+  "london/food/poppies-spitalfields": {
+   "lng": -0.074024,
+   "lat": 51.520191,
+   "from": "osm",
+   "osm": "way/157323015",
+   "address": "6-8 Hanbury Street, London E1 6QR",
+   "hours": "Mo-Th 11:00-23:00; Fr-Sa 11:00-23:30; Su 11:00-22:30",
+   "wheelchair": "no",
+   "website": "https://poppiesfishandchips.co.uk/"
+  },
+  "london/food/regency-cafe": {
+   "lng": -0.132195,
+   "lat": 51.494001,
+   "from": "wikidata",
+   "osm": "way/100822479",
+   "address": "17-19 Regency Street, London SW1P 4BY",
+   "hours": "Mo-Fr 07:00-14:30, 16:00-19:15; Sa 07:00-12:00",
+   "website": "https://regencycafe.has.restaurant/",
+   "wikidata": "Q15272240",
+   "wikipedia": "Regency Cafe",
+   "image": {
+    "file": "Regency Cafe, Westminster (1).jpg",
+    "path": "5/54/Regency_Cafe%2C_Westminster_%281%29.jpg",
+    "w": 6292,
+    "h": 3539,
+    "by": "The wub",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Regency_Cafe%2C_Westminster_(1).jpg",
+    "label": "Regency Café"
+   }
+  },
+  "london/food/roti-king": {
+   "lng": -0.132048,
+   "lat": 51.529004,
+   "from": "osm",
+   "osm": "node/3378994793",
+   "address": "40 Doric Way, London NW1 1LH",
+   "hours": "Mo-Th 12:00-15:00,17:00-22:00; Fr-Su 12:00-22:00",
+   "wheelchair": "no",
+   "website": "https://rotiking.com/location/euston/"
+  },
+  "london/food/rules": {
+   "lng": -0.1232,
+   "lat": 51.5108,
+   "from": "wikidata",
+   "osm": "way/558928361",
+   "address": "34-35 Maiden Lane, London WC2E 7LB",
+   "hours": "Mo-Sa 12:00-23:30; Su 12:00-22:30",
+   "wheelchair": "yes",
+   "website": "http://www.rules.co.uk/",
+   "wikidata": "Q7379013",
+   "wikipedia": "Rules (restaurant)"
+  },
+  "london/food/seven-dials-market": {
+   "lng": -0.126047,
+   "lat": 51.514027,
+   "from": "osm",
+   "osm": "node/438170659",
+   "address": "Earlham Street, London WC2H 9AU",
+   "hours": "Mo-Tu 12:00-22:00; We-Sa 11:00-23:00; Su 11:00-21:00",
+   "website": "https://www.sevendialsmarket.com"
+  },
+  "london/food/sketch": {
+   "lng": -0.141486,
+   "lat": 51.512734,
+   "from": "osm",
+   "osm": "node/259774384",
+   "address": "9 Conduit Street, London W1S 2XG",
+   "wheelchair": "no",
+   "website": "https://sketch.london/",
+   "wikidata": "Q14955160",
+   "wikipedia": "Sketch (restaurant)",
+   "image": {
+    "file": "9, Conduit Street W1.jpg",
+    "path": "0/07/9%2C_Conduit_Street_W1.jpg",
+    "w": 3024,
+    "h": 4032,
+    "by": "Gbear605",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:9%2C_Conduit_Street_W1.jpg",
+    "label": "Sketch"
+   }
+  },
+  "london/food/st-john": {
+   "lng": -0.101389,
+   "lat": 51.5203,
+   "from": "wikidata",
+   "osm": "way/97175538",
+   "address": "26 St. John Street, London EC1M 4AY",
+   "wheelchair": "no",
+   "website": "https://stjohnrestaurant.com/",
+   "wikidata": "Q7588869",
+   "wikipedia": "St. John (restaurant)",
+   "image": {
+    "file": "2014-08-07 st john 0203.jpg",
+    "path": "2/25/2014-08-07_st_john_0203.jpg",
+    "w": 5472,
+    "h": 3648,
+    "by": "ireas",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:2014-08-07_st_john_0203.jpg",
+    "label": "St. John"
+   }
+  },
+  "london/food/tayyabs": {
+   "lng": -0.063461,
+   "lat": 51.517265,
+   "from": "osm",
+   "osm": "node/1784593689",
+   "address": "83-89 Fieldgate Street, London E1 1JU",
+   "hours": "Mo-Su 12:00-23:30",
+   "website": "https://tayyabs.co.uk/"
+  },
+  "london/food/the-anchor-and-hope": {
+   "lng": -0.10662,
+   "lat": 51.503463,
+   "from": "osm",
+   "osm": "node/9762808911",
+   "address": "36 The Cut, London SE1 8LP",
+   "hours": "Mo-Tu 16:00-22:30; We-Sa 11:00-22:30; Su 12:00-18:00",
+   "website": "https://www.anchorandhopepub.co.uk"
+  },
+  "london/food/the-anglesea-arms": {
+   "lng": -0.176937,
+   "lat": 51.49013,
+   "from": "osm",
+   "osm": "way/121083434",
+   "address": "15 Selwood Terrace, London",
+   "hours": "Mo-Su 12:00-22:00",
+   "wheelchair": "no",
+   "website": "http://www.angleseaarms.com/",
+   "wikidata": "Q27083223",
+   "wikipedia": "Anglesea Arms, South Kensington",
+   "image": {
+    "file": "Anglesea Arms, South Kensington, SW7 (7413935708).jpg",
+    "path": "c/c1/Anglesea_Arms%2C_South_Kensington%2C_SW7_%287413935708%29.jpg",
+    "w": 3025,
+    "h": 2048,
+    "by": "Ewan Munro from London, UK",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Anglesea_Arms%2C_South_Kensington%2C_SW7_(7413935708).jpg",
+    "label": "Anglesea Arms"
+   }
+  },
+  "london/food/the-blackfriar": {
+   "lng": -0.103656,
+   "lat": 51.512152,
+   "from": "osm",
+   "osm": "way/166320158",
+   "address": "174 Queen Victoria Street, London EC4V 4EG",
+   "hours": "Mo-Tu, Sa 11:00-23:00; We-Fr 11:00-23:30; Su 12:00-22:30",
+   "website": "http://www.nicholsonspubs.co.uk/theblackfriarblackfriarslondon/",
+   "wikidata": "Q15979550",
+   "wikipedia": "The Black Friar, Blackfriars",
+   "image": {
+    "file": "The Black Friar (16634557733).jpg",
+    "path": "8/83/The_Black_Friar_%2816634557733%29.jpg",
+    "w": 3456,
+    "h": 4608,
+    "by": "It's No Game",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:The_Black_Friar_(16634557733).jpg",
+    "label": "The Black Friar, Blackfriars"
+   }
+  },
+  "london/food/the-churchill-arms": {
+   "lng": -0.194871,
+   "lat": 51.506874,
+   "from": "osm",
+   "osm": "way/192794336",
+   "address": "119 Kensington Church Street, London",
+   "hours": "Mo-Sa 11:00-23:00; Su 12:00-22:30",
+   "wheelchair": "limited",
+   "website": "https://www.churchillarmskensington.co.uk/",
+   "wikidata": "Q39047441",
+   "wikipedia": "The Churchill Arms",
+   "image": {
+    "file": "Churchill Arms, Kensington, W8 (7459617058).jpg",
+    "path": "e/e8/Churchill_Arms%2C_Kensington%2C_W8_%287459617058%29.jpg",
+    "w": 3526,
+    "h": 2352,
+    "by": "Ewan Munro from London, UK",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Churchill_Arms%2C_Kensington%2C_W8_(7459617058).jpg",
+    "label": "The Churchill Arms"
+   }
+  },
+  "london/food/the-drapers-arms": {
+   "lng": -0.108453,
+   "lat": 51.540528,
+   "from": "osm",
+   "osm": "way/31052744",
+   "address": "44 Barnsbury Street, London N1 1ER",
+   "website": "http://www.thedrapersarms.com/",
+   "wikidata": "Q26570177",
+   "image": {
+    "file": "Drapers Arms, Barnsbury, N1 (6189838793).jpg",
+    "path": "9/94/Drapers_Arms%2C_Barnsbury%2C_N1_%286189838793%29.jpg",
+    "w": 2165,
+    "h": 2886,
+    "by": "Ewan Munro from London, UK",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Drapers_Arms%2C_Barnsbury%2C_N1_(6189838793).jpg",
+    "label": "The Draper's Arms Public House"
+   }
+  },
+  "london/food/the-george-inn": {
+   "lng": -0.090021,
+   "lat": 51.504182,
+   "from": "wikidata",
+   "osm": "node/14181043737",
+   "address": "75-77 Borough High Street, London SE1 1NH",
+   "hours": "Mo-Th 11:00-23:00; Fr-Sa 11:00-00:00; Su 12:00-22:30",
+   "wheelchair": "no",
+   "website": "https://www.nationaltrust.org.uk/george-inn",
+   "wikidata": "Q12058464",
+   "wikipedia": "The George Inn, Southwark",
+   "image": {
+    "file": "The George Inn 1.jpg",
+    "path": "1/1c/The_George_Inn_1.jpg",
+    "w": 1280,
+    "h": 960,
+    "by": "Ewan Munro from London, UK",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:The_George_Inn_1.jpg",
+    "label": "The George Inn"
+   }
+  },
+  "london/food/the-golden-hind": {
+   "lng": -0.150966,
+   "lat": 51.51798,
+   "from": "osm",
+   "osm": "way/400735302",
+   "address": "73 Marylebone Lane, London W1U 2PN",
+   "hours": "Mo-Fr 12:00-22:00; Sa 18:00-22:00",
+   "wheelchair": "no",
+   "website": "https://www.goldenhindrestaurant.com/"
+  },
+  "london/food/the-grenadier": {
+   "lng": -0.154907,
+   "lat": 51.501484,
+   "from": "osm",
+   "osm": "node/13235500301",
+   "address": "18 Wilton Row, London SW1X 7NR",
+   "hours": "Mo-Sa 12:00-23:00; Su 12:00-22:00",
+   "website": "https://www.grenadierbelgravia.com"
+  },
+  "london/food/the-guinea-grill": {
+   "lng": -0.145003,
+   "lat": 51.511074,
+   "from": "osm",
+   "osm": "node/14229421747",
+   "address": "30 Bruton Place, London",
+   "wheelchair": "no",
+   "website": "https://www.theguinea.co.uk/"
+  },
+  "london/food/the-lamb-and-flag": {
+   "lng": -0.125675,
+   "lat": 51.511745,
+   "from": "osm",
+   "osm": "way/565171598",
+   "address": "33 Rose Street, London WC2E 9EB",
+   "hours": "Mo-Sa 11:00-23:00; Su 12:00-22:30",
+   "wheelchair": "no",
+   "website": "https://www.lambandflagcoventgarden.co.uk/",
+   "wikidata": "Q18353351",
+   "wikipedia": "Lamb and Flag, Covent Garden",
+   "image": {
+    "file": "Lamb and Flag, Covent Garden, WC2 (3578392482).jpg",
+    "path": "b/bc/Lamb_and_Flag%2C_Covent_Garden%2C_WC2_%283578392482%29.jpg",
+    "w": 2136,
+    "h": 2848,
+    "by": "Ewan Munro from London, UK",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Lamb_and_Flag%2C_Covent_Garden%2C_WC2_(3578392482).jpg",
+    "label": "Lamb and Flag"
+   }
+  },
+  "london/food/the-quality-chop-house": {
+   "lng": -0.110054,
+   "lat": 51.524771,
+   "from": "osm",
+   "osm": "node/581005278",
+   "address": "88-94 Farringdon Road, London EC1R 3EA",
+   "hours": "Mo-Sa 12:00-15:00, 18:00-23:00; Su 12:00-16:00",
+   "website": "https://thequalitychophouse.com/"
+  },
+  "london/food/the-spaniards-inn": {
+   "lng": -0.174106,
+   "lat": 51.569856,
+   "from": "wikidata",
+   "osm": "way/334243397",
+   "website": "http://www.thespaniardshampstead.co.uk/",
+   "wikidata": "Q15278847",
+   "wikipedia": "Spaniards Inn",
+   "image": {
+    "file": "The Spaniards Inn - panoramio.jpg",
+    "path": "2/24/The_Spaniards_Inn_-_panoramio.jpg",
+    "w": 3317,
+    "h": 2673,
+    "by": "T. Thielemans",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:The_Spaniards_Inn_-_panoramio.jpg",
+    "label": "Spaniards Inn"
+   }
+  },
+  "london/food/the-ten-bells": {
+   "lng": -0.074291,
+   "lat": 51.519355,
+   "from": "osm",
+   "osm": "way/157323000",
+   "address": "84 Commercial Street, London E1 6LY",
+   "hours": "Mo-We,Su 12:00-24:00; Th-Sa 12:00-01:00",
+   "wheelchair": "limited",
+   "website": "http://www.tenbells.com/",
+   "wikidata": "Q2414574",
+   "wikipedia": "Ten Bells"
+  },
+  "london/food/the-wolseley": {
+   "lng": -0.141,
+   "lat": 51.5074,
+   "from": "wikidata",
+   "osm": "way/289859695",
+   "address": "157-160 Piccadilly, London W1J 9EB",
+   "hours": "Mo-Fr 07:00-00:00; Sa 08:00-00:00; Su 08:00-23:00",
+   "wheelchair": "limited",
+   "website": "https://www.thewolseley.com/",
+   "wikidata": "Q7775450",
+   "wikipedia": "The Wolseley",
+   "image": {
+    "file": "1–3 Arlington Street and 157–160 Piccadilly.jpg",
+    "path": "1/14/1%E2%80%933_Arlington_Street_and_157%E2%80%93160_Piccadilly.jpg",
+    "w": 1936,
+    "h": 2592,
+    "by": "Jhsteel",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:1%E2%80%933_Arlington_Street_and_157%E2%80%93160_Piccadilly.jpg",
+    "label": "The Wolseley"
+   }
+  },
+  "london/food/trafalgar-tavern": {
+   "lng": -0.004274,
+   "lat": 51.484565,
+   "from": "wikidata",
+   "osm": "way/299668095",
+   "address": "Park Row, London SE10 9NW",
+   "hours": "Su-Th 11:00-23:00; Fr-Sa 11:00-24:00",
+   "wheelchair": "yes",
+   "website": "http://www.trafalgartavern.co.uk/",
+   "wikidata": "Q16331613",
+   "wikipedia": "Trafalgar Tavern",
+   "image": {
+    "file": "Trafalgar Tavern-358SFEC LONDON-20070917.JPG",
+    "path": "8/88/Trafalgar_Tavern-358SFEC_LONDON-20070917.JPG",
+    "w": 3861,
+    "h": 2565,
+    "by": "Steve F-E-Cameron",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Trafalgar_Tavern-358SFEC_LONDON-20070917.JPG",
+    "label": "Trafalgar Tavern"
+   }
+  },
+  "london/food/v-and-a-cafe": {
+   "lng": -0.172466,
+   "lat": 51.497348,
+   "from": "osm",
+   "osm": "node/3761984346",
+   "address": "Cromwell Road, London SW7 2RL"
+  },
+  "london/food/ye-olde-cheshire-cheese": {
+   "lng": -0.107211,
+   "lat": 51.514429,
+   "from": "wikidata",
+   "osm": "way/60186067",
+   "address": "145 Fleet Street, London EC4A 2BU",
+   "hours": "Mo-Su 11:30-23:00",
+   "wheelchair": "no",
+   "website": "https://ye-olde-cheshire-cheese.co.uk/",
+   "wikidata": "Q1771680",
+   "wikipedia": "Ye Olde Cheshire Cheese"
+  },
+  "london/food/ye-olde-mitre": {
+   "lng": -0.107399,
+   "lat": 51.518429,
+   "from": "osm",
+   "osm": "way/420644092",
+   "address": "1 Ely Court, London EC1N 6SJ",
+   "website": "http://yeoldemitreholborn.co.uk/",
+   "wikidata": "Q15979621",
+   "wikipedia": "Ye Olde Mitre"
+  },
+  "london/things-to-do/abbey-road": {
+   "lng": -0.178333,
+   "lat": 51.531944,
+   "from": "wikidata",
+   "osm": "way/396544249",
+   "address": "3 Abbey Road, London NW8 9AY",
+   "website": "http://www.abbeyroad.com/",
+   "wikidata": "Q209651",
+   "wikipedia": "Abbey Road Studios",
+   "image": {
+    "file": "Abbey road studios.jpg",
+    "path": "e/e9/Abbey_road_studios.jpg",
+    "w": 1512,
+    "h": 1134,
+    "by": "portum",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Abbey_road_studios.jpg",
+    "label": "Abbey Road Studios"
+   }
+  },
+  "london/things-to-do/barbican": {
+   "lng": -0.093756,
+   "lat": 51.519776,
+   "from": "osm",
+   "osm": "node/25474641",
+   "near": "Barbican Centre",
+   "website": "https://www.barbican.org.uk/",
+   "wikidata": "Q653858",
+   "wikipedia": "Barbican Centre"
+  },
+  "london/things-to-do/borough-market": {
+   "lng": -0.090833,
+   "lat": 51.505556,
+   "from": "wikidata",
+   "osm": "way/24282400",
+   "address": "Borough High Street, London SE1 9AH",
+   "hours": "Mo-Th 10:00-17:00; Fr 10:00-18:00; Sa 08:00-17:00; Su 10:00-14:00",
+   "wheelchair": "yes",
+   "website": "https://boroughmarket.org.uk/",
+   "wikidata": "Q894072",
+   "wikipedia": "Borough Market",
+   "image": {
+    "file": "Borough Market (4701274756).jpg",
+    "path": "b/bf/Borough_Market_%284701274756%29.jpg",
+    "w": 2272,
+    "h": 1704,
+    "by": "Jeremy Keith from Brighton & Hove, United Kingdom",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Borough_Market_(4701274756).jpg",
+    "label": "Borough Market"
+   }
+  },
+  "london/things-to-do/brick-lane": {
+   "lng": -0.071454,
+   "lat": 51.523397,
+   "from": "osm",
+   "osm": "way/372721775",
+   "near": "Brick Lane",
+   "wikidata": "Q1194528",
+   "wikipedia": "Brick Lane",
+   "image": {
+    "file": "Brick Lane London.JPG",
+    "path": "3/3e/Brick_Lane_London.JPG",
+    "w": 3648,
+    "h": 2736,
+    "by": "Gons",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Brick_Lane_London.JPG",
+    "label": "Brick Lane"
+   }
+  },
+  "london/things-to-do/british-library": {
+   "lng": -0.126944,
+   "lat": 51.529444,
+   "from": "wikidata",
+   "osm": "way/4680891",
+   "address": "96 Euston Road, London NW1 2DB",
+   "hours": "Mo-Th 09:30-20:00; Sa 09:30-17:00; Su 11:00-17:00; Fr 09:30-18:00",
+   "website": "https://bl.uk",
+   "wikidata": "Q23308",
+   "wikipedia": "British Library",
+   "image": {
+    "file": "British Library + St Pancras 7527-31hug.jpg",
+    "path": "e/e1/British_Library_%2B_St_Pancras_7527-31hug.jpg",
+    "w": 4419,
+    "h": 1839,
+    "by": "Patche99z",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:British_Library_%2B_St_Pancras_7527-31hug.jpg",
+    "label": "British Library"
+   }
+  },
+  "london/things-to-do/british-museum": {
+   "lng": -0.126944,
+   "lat": 51.519444,
+   "from": "wikidata",
+   "osm": "relation/177044",
+   "address": "Great Russell Street, London WC1B 3DG",
+   "hours": "Sa-Th 10:00-17:00; Fr 10:00-20:30",
+   "wheelchair": "yes",
+   "website": "https://www.britishmuseum.org/",
+   "wikidata": "Q6373",
+   "wikipedia": "British Museum",
+   "image": {
+    "file": "British Museum from NE 2 (cropped).JPG",
+    "path": "1/1b/British_Museum_from_NE_2_%28cropped%29.JPG",
+    "w": 2560,
+    "h": 1593,
+    "by": "Ham",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:British_Museum_from_NE_2_(cropped).JPG",
+    "label": "British Museum"
+   }
+  },
+  "london/things-to-do/buckingham-palace": {
+   "lng": -0.142,
+   "lat": 51.501,
+   "from": "wikidata",
+   "osm": "relation/5208404",
+   "address": "Buckingham Gate, London SW1A 1AA",
+   "hours": "Mo-Su 10:00-17:30",
+   "wheelchair": "limited",
+   "website": "https://www.royal.uk/royal-residences-buckingham-palace",
+   "wikidata": "Q42182",
+   "wikipedia": "Buckingham Palace",
+   "image": {
+    "file": "Buckingham Palace, London - April 2009.jpg",
+    "path": "b/b4/Buckingham_Palace%2C_London_-_April_2009.jpg",
+    "w": 3072,
+    "h": 2011,
+    "by": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Buckingham_Palace%2C_London_-_April_2009.jpg",
+    "label": "Buckingham Palace"
+   }
+  },
+  "london/things-to-do/camden": {
+   "lng": -0.146389,
+   "lat": 51.541389,
+   "from": "wikidata",
+   "osm": "node/3608653828",
+   "address": "56-56 Camden Lock Place, London NW1 8AF",
+   "hours": "10:00-18:00",
+   "website": "https://www.camdenmarket.com/",
+   "wikidata": "Q1028420",
+   "wikipedia": "Camden Market",
+   "image": {
+    "file": "London - Camden Town by Horst Michael Lechner.jpg",
+    "path": "0/02/London_-_Camden_Town_by_Horst_Michael_Lechner.jpg",
+    "w": 4272,
+    "h": 2848,
+    "by": "Horst Michael Lechner",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:London_-_Camden_Town_by_Horst_Michael_Lechner.jpg",
+    "label": "Camden Davidet"
+   }
+  },
+  "london/things-to-do/charles-dickens-museum": {
+   "lng": -0.116255,
+   "lat": 51.523632,
+   "from": "wikidata",
+   "osm": "node/334631276",
+   "address": "48-49 Doughty Street, London WC1N 2LX",
+   "hours": "We-Su 10:00-17:00",
+   "wheelchair": "yes",
+   "website": "http://www.dickensmuseum.com/",
+   "wikidata": "Q2723633",
+   "wikipedia": "Charles Dickens Museum",
+   "image": {
+    "file": "Charles Dickens Museum - geograph.org.uk - 7006672.jpg",
+    "path": "f/f5/Charles_Dickens_Museum_-_geograph.org.uk_-_7006672.jpg",
+    "w": 2320,
+    "h": 3480,
+    "by": "Peter Trimming",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Charles_Dickens_Museum_-_geograph.org.uk_-_7006672.jpg",
+    "label": "Charles Dickens Museum"
+   }
+  },
+  "london/things-to-do/chelsea-physic-garden": {
+   "lng": -0.162778,
+   "lat": 51.485,
+   "from": "wikidata",
+   "osm": "way/10806964",
+   "address": "66 Royal Hospital Road, London",
+   "hours": "Mo-Su 09:30-16:00",
+   "website": "https://www.chelseaphysicgarden.co.uk/",
+   "wikidata": "Q1069148",
+   "wikipedia": "Chelsea Physic Garden"
+  },
+  "london/things-to-do/chinatown": {
+   "lng": -0.131095,
+   "lat": 51.511787,
+   "from": "osm",
+   "osm": "way/4082553",
+   "near": "Gerrard Street",
+   "wikidata": "Q1988417",
+   "wikipedia": "Chinatown, London",
+   "image": {
+    "file": "Chinatown, London.jpg",
+    "path": "e/e5/Chinatown%2C_London.jpg",
+    "w": 5616,
+    "h": 3744,
+    "by": "Aurelien Guichard from London, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Chinatown%2C_London.jpg",
+    "label": "Chinatown"
+   }
+  },
+  "london/things-to-do/churchill-war-rooms": {
+   "lng": -0.1293,
+   "lat": 51.50222,
+   "from": "wikidata",
+   "osm": "way/197206542",
+   "address": "King Charles Street, London SW1A 2AQ",
+   "wheelchair": "yes",
+   "website": "https://www.iwm.org.uk/visits/churchill-war-rooms",
+   "wikidata": "Q1024854",
+   "wikipedia": "Churchill War Rooms",
+   "image": {
+    "file": "Cabinet war rooms.jpg",
+    "path": "8/82/Cabinet_war_rooms.jpg",
+    "w": 2448,
+    "h": 1632,
+    "by": "en:User:Jdhowens90",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Cabinet_war_rooms.jpg",
+    "label": "Churchill War Rooms"
+   }
+  },
+  "london/things-to-do/columbia-road-flower-market": {
+   "lng": -0.0694,
+   "lat": 51.5294,
+   "from": "wikidata",
+   "osm": "way/350349593",
+   "address": "Columbia Road, London E2 7RG",
+   "hours": "Su 08:00-14:00",
+   "website": "http://www.columbiaroad.info/",
+   "wikidata": "Q3683798",
+   "wikipedia": "Columbia Road Flower Market",
+   "image": {
+    "file": "London - Columbia Flower Market - 2164.jpg",
+    "path": "2/2b/London_-_Columbia_Flower_Market_-_2164.jpg",
+    "w": 2912,
+    "h": 4368,
+    "by": "Jorge Royan",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:London_-_Columbia_Flower_Market_-_2164.jpg",
+    "label": "Columbia Road market"
+   }
+  },
+  "london/things-to-do/courtauld-gallery": {
+   "lng": -0.117712,
+   "lat": 51.511568,
+   "from": "wikidata",
+   "osm": "node/2647639741",
+   "address": "Strand, London WC2R 1LA",
+   "hours": "Mo-Su 10:00-18:00",
+   "wheelchair": "yes",
+   "website": "https://courtauld.ac.uk/gallery",
+   "wikidata": "Q12110695",
+   "wikipedia": "Courtauld Gallery"
+  },
+  "london/things-to-do/covent-garden-piazza": {
+   "lng": -0.1225,
+   "lat": 51.5125,
+   "from": "wikidata",
+   "osm": "node/2290086954",
+   "address": "13A Covent Garden Piazza, London WC2E 8HD",
+   "website": "https://www.coventgarden.london/",
+   "wikidata": "Q55019",
+   "wikipedia": "Covent Garden",
+   "image": {
+    "file": "柯芬園 (40400019900).jpg",
+    "path": "6/6d/%E6%9F%AF%E8%8A%AC%E5%9C%92_%2840400019900%29.jpg",
+    "w": 6000,
+    "h": 4000,
+    "by": "Wei-Te Wong from Taipei City, Taiwan, Republic of China",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:%E6%9F%AF%E8%8A%AC%E5%9C%92_(40400019900).jpg",
+    "label": "Covent Garden"
+   }
+  },
+  "london/things-to-do/cutty-sark": {
+   "lng": -0.009722,
+   "lat": 51.482778,
+   "from": "wikidata",
+   "osm": "way/25608663",
+   "address": "43 King William Walk, London SE10 9HT",
+   "hours": "10:00-17:00",
+   "wheelchair": "limited",
+   "website": "https://www.rmg.co.uk/cutty-sark",
+   "wikidata": "Q171255",
+   "wikipedia": "Cutty Sark",
+   "image": {
+    "file": "Cutty Sark (16719233476).jpg",
+    "path": "2/27/Cutty_Sark_%2816719233476%29.jpg",
+    "w": 6000,
+    "h": 4000,
+    "by": "Krzysztof Belczyński from Warsaw, POLAND",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Cutty_Sark_(16719233476).jpg",
+    "label": "Cutty Sark"
+   }
+  },
+  "london/things-to-do/greenwich-market": {
+   "lng": -0.009045,
+   "lat": 51.481583,
+   "from": "osm",
+   "osm": "way/25696035",
+   "address": "King William Walk, London SE10 9HU",
+   "hours": "Mo-Su 10:00-17:30",
+   "website": "https://www.greenwichmarket.london",
+   "wheelchair": "yes"
+  },
+  "london/things-to-do/greenwich-park": {
+   "lng": 0.00013,
+   "lat": 51.4767,
+   "from": "wikidata",
+   "osm": "way/4483968",
+   "address": "Blackheath Avenue, London SE10 8EJ",
+   "hours": "Oct-Feb 06:00-18:00; Mar-Apr,Sep 06:00-20:00; May-Aug 06:00-21:00",
+   "wheelchair": "yes",
+   "website": "https://www.royalparks.org.uk/parks/greenwich-park",
+   "wikidata": "Q929586",
+   "wikipedia": "Greenwich Park",
+   "image": {
+    "file": "GreenwichParcRoyal.jpg",
+    "path": "4/4f/GreenwichParcRoyal.jpg",
+    "w": 937,
+    "h": 512,
+    "by": "Photograher and original uploader was Sebjarod at fr.wikipedia",
+    "license": "Public domain",
+    "href": "https://commons.wikimedia.org/wiki/File:GreenwichParcRoyal.jpg",
+    "label": "Greenwich Park"
+   }
+  },
+  "london/things-to-do/hampstead-heath": {
+   "lng": -0.161111,
+   "lat": 51.561111,
+   "from": "wikidata",
+   "osm": "relation/21255243",
+   "website": "https://www.cityoflondon.gov.uk/things-to-do/green-spaces/hampstead-heath",
+   "wikidata": "Q1570958",
+   "wikipedia": "Hampstead Heath"
+  },
+  "london/things-to-do/hampton-court-palace": {
+   "lng": -0.337499,
+   "lat": 51.4034,
+   "from": "wikidata",
+   "osm": "relation/21104",
+   "wheelchair": "limited",
+   "website": "https://www.hrp.org.uk/hampton-court-palace/",
+   "wikidata": "Q205666",
+   "wikipedia": "Hampton Court Palace",
+   "image": {
+    "file": "Hampton Court Palace (3).jpg",
+    "path": "c/c0/Hampton_Court_Palace_%283%29.jpg",
+    "w": 12000,
+    "h": 4683,
+    "by": "Ricardalovesmonuments",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Hampton_Court_Palace_(3).jpg",
+    "label": "Hampton Court Palace"
+   }
+  },
+  "london/things-to-do/highgate-cemetery": {
+   "lng": -0.147,
+   "lat": 51.567,
+   "from": "wikidata",
+   "osm": "relation/1612806",
+   "address": "Swain's Lane, London N6 6PJ",
+   "hours": "Mar-Oct 10:00-17:00; Nov-Feb 10:00-16:00; Dec 25,Dec 26 off",
+   "website": "http://highgatecemetery.org",
+   "wikidata": "Q533697",
+   "wikipedia": "Highgate Cemetery",
+   "image": {
+    "file": "Egyptian Avenue Highgate Cemetery.jpg",
+    "path": "7/77/Egyptian_Avenue_Highgate_Cemetery.jpg",
+    "w": 3072,
+    "h": 2304,
+    "by": "JohnArmagh",
+    "license": "Public domain",
+    "href": "https://commons.wikimedia.org/wiki/File:Egyptian_Avenue_Highgate_Cemetery.jpg",
+    "label": "Highgate Cemetery"
+   }
+  },
+  "london/things-to-do/houses-of-parliament": {
+   "lng": -0.124167,
+   "lat": 51.499444,
+   "from": "wikidata",
+   "osm": "relation/1567699",
+   "address": "The Terrace, London SW1A 0AA",
+   "wheelchair": "yes",
+   "website": "https://www.parliament.uk/about/living-heritage/building/palace/",
+   "wikidata": "Q62408",
+   "wikipedia": "Palace of Westminster",
+   "image": {
+    "file": "Houses of Parliament in 2022 (cropped).jpg",
+    "path": "3/3b/Houses_of_Parliament_in_2022_%28cropped%29.jpg",
+    "w": 5616,
+    "h": 2843,
+    "by": "Terry Ott from Washington, DC Metro Area, United States of America",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Houses_of_Parliament_in_2022_(cropped).jpg",
+    "label": "Palace of Westminster"
+   }
+  },
+  "london/things-to-do/hyde-park": {
+   "lng": -0.163611,
+   "lat": 51.508611,
+   "from": "wikidata",
+   "osm": "way/372975520",
+   "address": "Policeman's Path, London W2 2UH",
+   "wheelchair": "yes",
+   "website": "http://www.royalparks.org.uk/parks/hyde-park",
+   "wikidata": "Q123738",
+   "wikipedia": "Hyde Park, London",
+   "image": {
+    "file": "Hyde Park July 2015-1.jpg",
+    "path": "4/49/Hyde_Park_July_2015-1.jpg",
+    "w": 11414,
+    "h": 4317,
+    "by": "Alvesgaspar",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Hyde_Park_July_2015-1.jpg",
+    "label": "Hyde Park"
+   }
+  },
+  "london/things-to-do/imperial-war-museum": {
+   "lng": -0.108611,
+   "lat": 51.495833,
+   "from": "wikidata",
+   "osm": "way/8614496",
+   "address": "Lambeth Road, London SE1 6HZ",
+   "hours": "10:00-18:00; Dec 24-26 off",
+   "wheelchair": "yes",
+   "website": "https://www.iwm.org.uk/visits/iwm-london",
+   "wikidata": "Q749808",
+   "wikipedia": "Imperial War Museum",
+   "image": {
+    "file": "Imperial War Museum. London, UK.jpg",
+    "path": "6/61/Imperial_War_Museum._London%2C_UK.jpg",
+    "w": 5218,
+    "h": 3806,
+    "by": "Ввласенко",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Imperial_War_Museum._London%2C_UK.jpg",
+    "label": "Imperial War Museum London"
+   }
+  },
+  "london/things-to-do/kensington-gardens": {
+   "lng": -0.180278,
+   "lat": 51.507222,
+   "from": "wikidata",
+   "osm": "way/3986346",
+   "address": "Lancaster Walk, London W2 3XA",
+   "website": "https://www.royalparks.org.uk/parks/kensington-gardens",
+   "wikidata": "Q822607",
+   "wikipedia": "Kensington Gardens",
+   "image": {
+    "file": "Hyde Park Albert Memorial Jan 2006.jpg",
+    "path": "f/fc/Hyde_Park_Albert_Memorial_Jan_2006.jpg",
+    "w": 2047,
+    "h": 2393,
+    "by": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Hyde_Park_Albert_Memorial_Jan_2006.jpg",
+    "label": "Kensington Gardens"
+   }
+  },
+  "london/things-to-do/kensington-palace": {
+   "lng": -0.188333,
+   "lat": 51.505278,
+   "from": "wikidata",
+   "osm": "relation/904705",
+   "address": "Kensington Garen, London W8 4PX",
+   "hours": "Mo-Su 09:00-16:00",
+   "wheelchair": "yes",
+   "website": "http://www.hrp.org.uk/kensington-palace/",
+   "wikidata": "Q207385",
+   "wikipedia": "Kensington Palace",
+   "image": {
+    "file": "Kensington Palace.jpg",
+    "path": "e/eb/Kensington_Palace.jpg",
+    "w": 3264,
+    "h": 2448,
+    "by": "Steve Cadman from London, U.K.",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Kensington_Palace.jpg",
+    "label": "Kensington Palace"
+   }
+  },
+  "london/things-to-do/kew-gardens": {
+   "lng": -0.293611,
+   "lat": 51.478889,
+   "from": "wikidata",
+   "osm": "relation/8048808",
+   "website": "http://www.kew.org/",
+   "wikidata": "Q188617",
+   "wikipedia": "Kew Gardens",
+   "image": {
+    "file": "Kew Gardens Palm House, London - July 2009.jpg",
+    "path": "d/d1/Kew_Gardens_Palm_House%2C_London_-_July_2009.jpg",
+    "w": 7499,
+    "h": 4240,
+    "by": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Kew_Gardens_Palm_House%2C_London_-_July_2009.jpg",
+    "label": "Kew Gardens"
+   }
+  },
+  "london/things-to-do/leadenhall-market": {
+   "lng": -0.0835,
+   "lat": 51.5127,
+   "from": "wikidata",
+   "osm": "way/143113935",
+   "address": "Gracechurch Street, London EC3V 1LT",
+   "hours": "Mo-Su 10:00-18:00",
+   "wheelchair": "limited",
+   "website": "https://leadenhallmarket.co.uk/",
+   "wikidata": "Q961148",
+   "wikipedia": "Leadenhall Market",
+   "image": {
+    "file": "Leadenhall Market In London - Feb 2006 rotated.jpg",
+    "path": "4/46/Leadenhall_Market_In_London_-_Feb_2006_rotated.jpg",
+    "w": 2645,
+    "h": 1792,
+    "by": "Diliff",
+    "license": "CC BY 2.5",
+    "href": "https://commons.wikimedia.org/wiki/File:Leadenhall_Market_In_London_-_Feb_2006_rotated.jpg",
+    "label": "Leadenhall Market"
+   }
+  },
+  "london/things-to-do/london-eye": {
+   "lng": -0.119722,
+   "lat": 51.503333,
+   "from": "wikidata",
+   "osm": "way/204068874",
+   "address": "Westminster Bridge Road, London SE1 7PB",
+   "hours": "Mo-Su 11:00-18:00",
+   "wheelchair": "limited",
+   "website": "https://londoneye.com",
+   "wikidata": "Q160659",
+   "wikipedia": "London Eye",
+   "image": {
+    "file": "London Eye seen from the north bank of the Thames, London.jpg",
+    "path": "a/a8/London_Eye_seen_from_the_north_bank_of_the_Thames%2C_London.jpg",
+    "w": 6869,
+    "h": 5152,
+    "by": "Christian David",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:London_Eye_seen_from_the_north_bank_of_the_Thames%2C_London.jpg",
+    "label": "London Eye"
+   }
+  },
+  "london/things-to-do/london-museum-docklands": {
+   "lng": -0.023869,
+   "lat": 51.507634,
+   "from": "osm",
+   "osm": "way/140144139",
+   "address": "Hertsmere Road, London E14 4AL",
+   "hours": "Mo-Su 10:00-17:00",
+   "website": "https://www.londonmuseum.org.uk/docklands/",
+   "wheelchair": "yes"
+  },
+  "london/things-to-do/london-transport-museum": {
+   "lng": -0.121667,
+   "lat": 51.511944,
+   "from": "wikidata",
+   "osm": "way/44599803",
+   "address": "Covent Garden Piazza, London WC2E 7BB",
+   "hours": "Mo-Su 10:00-18:00",
+   "wheelchair": "yes",
+   "website": "https://www.ltmuseum.co.uk/",
+   "wikidata": "Q1541098",
+   "wikipedia": "London Transport Museum",
+   "image": {
+    "file": "London Transport Museum (42206944281).jpg",
+    "path": "d/d1/London_Transport_Museum_%2842206944281%29.jpg",
+    "w": 6000,
+    "h": 4000,
+    "by": "Wei-Te Wong from Taipei City, Taiwan, Republic of China",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:London_Transport_Museum_(42206944281).jpg",
+    "label": "London Transport Museum"
+   }
+  },
+  "london/things-to-do/lords-tour": {
+   "lng": -0.172038,
+   "lat": 51.529797,
+   "from": "osm",
+   "osm": "relation/9653407",
+   "near": "Lord's Cricket Ground",
+   "website": "https://www.lords.org/",
+   "wikidata": "Q331613",
+   "wikipedia": "Lord's",
+   "image": {
+    "file": "Lords-Cricket-Ground-Pavilion-06-08-2017.jpg",
+    "path": "7/77/Lords-Cricket-Ground-Pavilion-06-08-2017.jpg",
+    "w": 1788,
+    "h": 1073,
+    "by": "Yorkspotter",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Lords-Cricket-Ground-Pavilion-06-08-2017.jpg",
+    "label": "Lord's Cricket Ground"
+   }
+  },
+  "london/things-to-do/monument": {
+   "lng": -0.085944,
+   "lat": 51.510139,
+   "from": "wikidata",
+   "osm": "relation/3374550",
+   "address": "Fish Street Hill, London EC3R 8AH",
+   "hours": "Mo-Su 09:30-13:00,14:00-18:00 \"last admission 12:30 and 17:30\"; Dec 24-26 off",
+   "wheelchair": "no",
+   "website": "http://www.themonument.org.uk/",
+   "wikidata": "Q607700",
+   "wikipedia": "Monument to the Great Fire of London",
+   "image": {
+    "file": "The Monument to the Great Fire of London.JPG",
+    "path": "7/7f/The_Monument_to_the_Great_Fire_of_London.JPG",
+    "w": 1424,
+    "h": 2144,
+    "by": "Eluveitie",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:The_Monument_to_the_Great_Fire_of_London.JPG",
+    "label": "Monument to the Great Fire of London"
+   }
+  },
+  "london/things-to-do/museum-of-the-home": {
+   "lng": -0.076219,
+   "lat": 51.531739,
+   "from": "wikidata",
+   "osm": "way/706183718",
+   "address": "136 Kingsland Road, London E2 8EA",
+   "hours": "Mo off; Tu-Su,PH 10:00-17:00",
+   "wheelchair": "yes",
+   "website": "https://www.museumofthehome.org.uk/",
+   "wikidata": "Q2918086",
+   "wikipedia": "Museum of the Home",
+   "image": {
+    "file": "Cmglee London Geffrye Museum front.jpg",
+    "path": "c/c8/Cmglee_London_Geffrye_Museum_front.jpg",
+    "w": 3072,
+    "h": 2048,
+    "by": "Cmglee",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Cmglee_London_Geffrye_Museum_front.jpg",
+    "label": "Museum of the Home"
+   }
+  },
+  "london/things-to-do/national-gallery": {
+   "lng": -0.128333,
+   "lat": 51.508889,
+   "from": "wikidata",
+   "osm": "way/4372002",
+   "address": "Trafalgar Square, London WC2N 5DN",
+   "hours": "Sa-Th 10:00-18:00; Fr 10:00-21:00",
+   "wheelchair": "yes",
+   "website": "https://www.nationalgallery.org.uk",
+   "wikidata": "Q180788",
+   "wikipedia": "National Gallery",
+   "image": {
+    "file": "Galería Nacional, Londres, Inglaterra, 2014-08-07, DD 036.JPG",
+    "path": "f/f6/Galer%C3%ADa_Nacional%2C_Londres%2C_Inglaterra%2C_2014-08-07%2C_DD_036.JPG",
+    "w": 5023,
+    "h": 2662,
+    "by": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Galer%C3%ADa_Nacional%2C_Londres%2C_Inglaterra%2C_2014-08-07%2C_DD_036.JPG",
+    "label": "National Gallery"
+   }
+  },
+  "london/things-to-do/national-maritime-museum": {
+   "lng": -0.005556,
+   "lat": 51.4811,
+   "from": "wikidata",
+   "osm": "way/183090506",
+   "address": "Romney Road, London SE10 9NF",
+   "hours": "Mo-Su 10:00-17:00",
+   "wheelchair": "yes",
+   "website": "https://www.rmg.co.uk/national-maritime-museum",
+   "wikidata": "Q1199924",
+   "wikipedia": "National Maritime Museum",
+   "image": {
+    "file": "EH1211481 National Maritime Museum 10 (cropped).JPG",
+    "path": "4/48/EH1211481_National_Maritime_Museum_10_%28cropped%29.JPG",
+    "w": 4010,
+    "h": 3170,
+    "by": "Katie Chan",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:EH1211481_National_Maritime_Museum_10_(cropped).JPG",
+    "label": "National Maritime Museum"
+   }
+  },
+  "london/things-to-do/national-portrait-gallery": {
+   "lng": -0.128056,
+   "lat": 51.509444,
+   "from": "wikidata",
+   "osm": "way/59161723",
+   "address": "Charing Cross Road, London WC2H 0HF",
+   "hours": "Su-Th 10:30-18:00; Fr-Sa 10:30-21:00",
+   "wheelchair": "limited",
+   "website": "http://www.npg.org.uk/",
+   "wikidata": "Q238587",
+   "wikipedia": "National Portrait Gallery, London",
+   "image": {
+    "file": "National Portrait Gallery, London, June 2023 34.jpg",
+    "path": "1/19/National_Portrait_Gallery%2C_London%2C_June_2023_34.jpg",
+    "w": 4032,
+    "h": 3024,
+    "by": "No Swan So Fine",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:National_Portrait_Gallery%2C_London%2C_June_2023_34.jpg",
+    "label": "National Portrait Gallery"
+   }
+  },
+  "london/things-to-do/national-theatre": {
+   "lng": -0.11453,
+   "lat": 51.507039,
+   "from": "osm",
+   "osm": "relation/2023676",
+   "near": "National Theatre"
+  },
+  "london/things-to-do/natural-history": {
+   "lng": -0.176111,
+   "lat": 51.496111,
+   "from": "wikidata",
+   "osm": "way/24436446",
+   "address": "Cromwell Road, London SW7 5BD",
+   "hours": "10:00-17:30",
+   "wheelchair": "limited",
+   "website": "http://www.nhm.ac.uk",
+   "wikidata": "Q309388",
+   "wikipedia": "Natural History Museum, London"
+  },
+  "london/things-to-do/notting-hill-streets": {
+   "lng": -0.196198,
+   "lat": 51.508925,
+   "from": "osm",
+   "osm": "node/5207201516",
+   "near": "Notting Hill Gate station"
+  },
+  "london/things-to-do/old-royal-naval-college": {
+   "lng": -0.005944,
+   "lat": 51.483667,
+   "from": "wikidata",
+   "osm": "way/35535194",
+   "address": "The Grand Square, London SE10 9JF",
+   "wheelchair": "yes",
+   "website": "http://www.ornc.org",
+   "wikidata": "Q1753590",
+   "wikipedia": "Old Royal Naval College",
+   "image": {
+    "file": "RNCpano.jpg",
+    "path": "2/23/RNCpano.jpg",
+    "w": 3867,
+    "h": 850,
+    "by": "© Bill Bertram (Pixel8) 2007-08",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:RNCpano.jpg",
+    "label": "Old Royal Naval College"
+   }
+  },
+  "london/things-to-do/old-spitalfields-market": {
+   "lng": -0.075278,
+   "lat": 51.519444,
+   "from": "wikidata",
+   "osm": "way/16306646",
+   "address": "43 Brushfield Street, London E1 6AA",
+   "website": "http://www.oldspitalfieldsmarket.com",
+   "wikidata": "Q43470",
+   "wikipedia": "Old Spitalfields Market",
+   "image": {
+    "file": "Old Spitalfields Market Panorama, London, UK - Diliff.jpg",
+    "path": "1/1b/Old_Spitalfields_Market_Panorama%2C_London%2C_UK_-_Diliff.jpg",
+    "w": 6014,
+    "h": 2853,
+    "by": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Old_Spitalfields_Market_Panorama%2C_London%2C_UK_-_Diliff.jpg",
+    "label": "Old Spitalfields Market"
+   }
+  },
+  "london/things-to-do/portobello-road-market": {
+   "lng": -0.203889,
+   "lat": 51.51425,
+   "from": "wikidata",
+   "osm": "node/3976263603",
+   "address": "Portobello Road, London",
+   "hours": "Mo-We 09:00-18:00; Th 09:00-13:00; Fr,Sa 09:00-19:00",
+   "wheelchair": "yes",
+   "website": "https://www.portobelloroad.co.uk/",
+   "wikidata": "Q1813941",
+   "wikipedia": "Portobello Road",
+   "image": {
+    "file": "Portobello Road, Notting Hill.jpg",
+    "path": "5/51/Portobello_Road%2C_Notting_Hill.jpg",
+    "w": 1600,
+    "h": 1200,
+    "by": "Papertree at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Portobello_Road%2C_Notting_Hill.jpg",
+    "label": "Portobello Road"
+   }
+  },
+  "london/things-to-do/primrose-hill": {
+   "lng": -0.1608,
+   "lat": 51.5396,
+   "from": "wikidata",
+   "osm": "way/4082666",
+   "address": "Primrose Hill Road, London NW3 3AY",
+   "website": "https://www.primrosehill.com/",
+   "wikidata": "Q149942",
+   "wikipedia": "Primrose Hill",
+   "image": {
+    "file": "Primrose Hill, London -16Sept2010.jpg",
+    "path": "c/c6/Primrose_Hill%2C_London_-16Sept2010.jpg",
+    "w": 4288,
+    "h": 2848,
+    "by": "Louise Ireland",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Primrose_Hill%2C_London_-16Sept2010.jpg",
+    "label": "Primrose Hill"
+   }
+  },
+  "london/things-to-do/regents-canal-walk": {
+   "lng": -0.146192,
+   "lat": 51.541263,
+   "from": "osm",
+   "osm": "way/104240016",
+   "near": "Camden Lock"
+  },
+  "london/things-to-do/regents-park": {
+   "lng": -0.156667,
+   "lat": 51.532222,
+   "from": "wikidata",
+   "osm": "relation/1384127",
+   "address": "Outer Circle, London NW1 4RY",
+   "hours": "05:00-dusk",
+   "website": "https://www.royalparks.org.uk/parks/the-regents-park",
+   "wikidata": "Q739341",
+   "wikipedia": "Regent's Park",
+   "image": {
+    "file": "Regent's Park London.jpg",
+    "path": "2/2a/Regent%27s_Park_London.jpg",
+    "w": 3072,
+    "h": 2048,
+    "by": "Tom Page from London, UK",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Regent's_Park_London.jpg",
+    "label": "Regent's Park"
+   }
+  },
+  "london/things-to-do/ronnie-scotts": {
+   "lng": -0.131518,
+   "lat": 51.513451,
+   "from": "osm",
+   "osm": "node/14178896026",
+   "near": "Ronnie Scott's",
+   "website": "http://www.ronniescotts.co.uk",
+   "wikidata": "Q1296978",
+   "wikipedia": "Ronnie Scott's Jazz Club",
+   "image": {
+    "file": "Ronnie.scott.london.arp.jpg",
+    "path": "4/42/Ronnie.scott.london.arp.jpg",
+    "w": 2002,
+    "h": 1594,
+    "by": "Arpingstone",
+    "license": "Public domain",
+    "href": "https://commons.wikimedia.org/wiki/File:Ronnie.scott.london.arp.jpg",
+    "label": "Ronnie Scott's Jazz Club"
+   }
+  },
+  "london/things-to-do/royal-academy": {
+   "lng": -0.139444,
+   "lat": 51.509167,
+   "from": "wikidata",
+   "osm": "way/31510288",
+   "address": "Piccadilly, London W1J 0BD",
+   "wheelchair": "yes",
+   "website": "https://www.royalacademy.org.uk",
+   "wikidata": "Q270920",
+   "wikipedia": "Royal Academy of Arts",
+   "image": {
+    "file": "Burlington House.jpg",
+    "path": "b/bc/Burlington_House.jpg",
+    "w": 3888,
+    "h": 2592,
+    "by": "Photograph by Mike Peel ( www.mikepeel.net ).",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Burlington_House.jpg",
+    "label": "Royal Academy of Arts"
+   }
+  },
+  "london/things-to-do/royal-albert-hall": {
+   "lng": -0.177406,
+   "lat": 51.501007,
+   "from": "osm",
+   "osm": "way/372860405",
+   "near": "Royal Albert Hall",
+   "website": "http://www.royalalberthall.com",
+   "wikidata": "Q193639",
+   "wikipedia": "Royal Albert Hall"
+  },
+  "london/things-to-do/royal-hospital-chelsea": {
+   "lng": -0.157778,
+   "lat": 51.486389,
+   "from": "wikidata",
+   "osm": "way/901555513",
+   "address": "Royal Hospital Road, London SW3 4SR",
+   "website": "http://www.chelsea-pensioners.co.uk/",
+   "wikidata": "Q1628509",
+   "wikipedia": "Royal Hospital Chelsea",
+   "image": {
+    "file": "Royal Hospital Chelsea south front.JPG",
+    "path": "a/a5/Royal_Hospital_Chelsea_south_front.JPG",
+    "w": 3264,
+    "h": 1840,
+    "by": "Camster2",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Royal_Hospital_Chelsea_south_front.JPG",
+    "label": "Royal Hospital Chelsea"
+   }
+  },
+  "london/things-to-do/royal-observatory": {
+   "lng": -0.001389,
+   "lat": 51.477833,
+   "from": "wikidata",
+   "osm": "way/268533448",
+   "address": "Blackheath Avenue, London SE10 8XJ",
+   "hours": "closed",
+   "wheelchair": "yes",
+   "website": "https://www.rmg.co.uk/royal-observatory/",
+   "wikidata": "Q192988",
+   "wikipedia": "Royal Observatory, Greenwich"
+  },
+  "london/things-to-do/royal-opera-house": {
+   "lng": -0.122564,
+   "lat": 51.512873,
+   "from": "osm",
+   "osm": "way/33721672",
+   "near": "Royal Opera House",
+   "website": "https://www.roh.org.uk/",
+   "wikidata": "Q55018",
+   "wikipedia": "Royal Opera House",
+   "image": {
+    "file": "Royal Opera House and ballerina.jpg",
+    "path": "b/bb/Royal_Opera_House_and_ballerina.jpg",
+    "w": 2124,
+    "h": 1920,
+    "by": "Russ London ( talk )",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Royal_Opera_House_and_ballerina.jpg",
+    "label": "Royal Opera House"
+   }
+  },
+  "london/things-to-do/saatchi-gallery": {
+   "lng": -0.1589,
+   "lat": 51.4906,
+   "from": "wikidata",
+   "osm": "way/5317958",
+   "address": "King's Road, London SW3 4RY",
+   "hours": "Mo-Su 10:00-18:00",
+   "wheelchair": "yes",
+   "website": "http://www.saatchigallery.com/",
+   "wikidata": "Q1311497",
+   "wikipedia": "Saatchi Gallery",
+   "image": {
+    "file": "SaatchiGallery.jpg",
+    "path": "e/e6/SaatchiGallery.jpg",
+    "w": 1280,
+    "h": 852,
+    "by": "Jack Gavigan",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:SaatchiGallery.jpg",
+    "label": "Saatchi Gallery"
+   }
+  },
+  "london/things-to-do/science-museum": {
+   "lng": -0.174722,
+   "lat": 51.4975,
+   "from": "wikidata",
+   "osm": "way/27765411",
+   "address": "Observatory Road, London SW7 9FN",
+   "hours": "Mo-Su 10:00-18:00",
+   "wheelchair": "limited",
+   "website": "https://www.sciencemuseum.org.uk/",
+   "wikidata": "Q674773",
+   "wikipedia": "Science Museum, London",
+   "image": {
+    "file": "Science Museum, Exhibition Road (cropped).jpg",
+    "path": "b/b3/Science_Museum%2C_Exhibition_Road_%28cropped%29.jpg",
+    "w": 3748,
+    "h": 2811,
+    "by": "Shadowssettle",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Science_Museum%2C_Exhibition_Road_(cropped).jpg",
+    "label": "Science Museum"
+   }
+  },
+  "london/things-to-do/shakespeares-globe": {
+   "lng": -0.097186,
+   "lat": 51.508121,
+   "from": "osm",
+   "osm": "relation/1239793",
+   "near": "Shakespeare's Globe",
+   "website": "https://www.shakespearesglobe.com/",
+   "wikidata": "Q7725501",
+   "wikipedia": "Shakespeare's Globe",
+   "image": {
+    "file": "Restaurante The Swan, Londres, Inglaterra, 2014-08-11, DD 113.jpg",
+    "path": "7/77/Restaurante_The_Swan%2C_Londres%2C_Inglaterra%2C_2014-08-11%2C_DD_113.jpg",
+    "w": 4073,
+    "h": 3212,
+    "by": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Restaurante_The_Swan%2C_Londres%2C_Inglaterra%2C_2014-08-11%2C_DD_113.jpg",
+    "label": "Shakespeare's Globe"
+   }
+  },
+  "london/things-to-do/sir-john-soanes-museum": {
+   "lng": -0.116914,
+   "lat": 51.517103,
+   "from": "wikidata",
+   "osm": "way/61453261",
+   "address": "13 Lincoln's Inn Fields, London WC2A 3BP",
+   "hours": "Tu-Sa 10:00-16:30",
+   "wheelchair": "yes",
+   "website": "http://www.soane.org/",
+   "wikidata": "Q2060860",
+   "wikipedia": "Sir John Soane's Museum",
+   "image": {
+    "file": "Sir John Soane Museum (13952611347).jpg",
+    "path": "5/50/Sir_John_Soane_Museum_%2813952611347%29.jpg",
+    "w": 2724,
+    "h": 4728,
+    "by": "Tony Hisgett from Birmingham, UK",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Sir_John_Soane_Museum_(13952611347).jpg",
+    "label": "Sir John Soane's Museum"
+   }
+  },
+  "london/things-to-do/sky-garden": {
+   "lng": -0.083528,
+   "lat": 51.511278,
+   "from": "wikidata",
+   "osm": "way/201247295",
+   "address": "20 Fenchurch Street, London",
+   "wheelchair": "yes",
+   "website": "http://www.20fenchurchstreet.co.uk/",
+   "wikidata": "Q212834",
+   "wikipedia": "20 Fenchurch Street",
+   "image": {
+    "file": "Walkie-Talkie, Londres, Inglaterra, 2014-08-11, DD 098.JPG",
+    "path": "0/08/Walkie-Talkie%2C_Londres%2C_Inglaterra%2C_2014-08-11%2C_DD_098.JPG",
+    "w": 3663,
+    "h": 5494,
+    "by": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Walkie-Talkie%2C_Londres%2C_Inglaterra%2C_2014-08-11%2C_DD_098.JPG",
+    "label": "20 Fenchurch Street"
+   }
+  },
+  "london/things-to-do/soho-evening": {
+   "lng": -0.131227,
+   "lat": 51.513197,
+   "from": "osm",
+   "osm": "way/616192639",
+   "near": "Old Compton Street"
+  },
+  "london/things-to-do/south-bank-walk": {
+   "lng": -0.121785,
+   "lat": 51.500854,
+   "from": "osm",
+   "osm": "relation/19306462",
+   "near": "Westminster Bridge"
+  },
+  "london/things-to-do/southwark-cathedral": {
+   "lng": -0.089722,
+   "lat": 51.506111,
+   "from": "wikidata",
+   "osm": "way/26183417",
+   "address": "Cathedral Street, London",
+   "wheelchair": "limited",
+   "website": "http://cathedral.southwark.anglican.org/",
+   "wikidata": "Q922967",
+   "wikipedia": "Southwark Cathedral",
+   "image": {
+    "file": "Northwest View of Southwark Cathedral (01).jpg",
+    "path": "3/3b/Northwest_View_of_Southwark_Cathedral_%2801%29.jpg",
+    "w": 4592,
+    "h": 3448,
+    "by": "Ethan Doyle White",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Northwest_View_of_Southwark_Cathedral_(01).jpg",
+    "label": "Southwark Cathedral"
+   }
+  },
+  "london/things-to-do/st-bartholomew-the-great": {
+   "lng": -0.099658,
+   "lat": 51.518867,
+   "from": "wikidata",
+   "osm": "way/31755876",
+   "address": "Cloth Fair, London EC1A 9RQ",
+   "hours": "Mo-Su 10:00-16:00",
+   "wheelchair": "limited",
+   "website": "http://www.greatstbarts.com/",
+   "wikidata": "Q1093271",
+   "wikipedia": "St Bartholomew-the-Great"
+  },
+  "london/things-to-do/st-jamess-park": {
+   "lng": -0.135,
+   "lat": 51.5025,
+   "from": "wikidata",
+   "osm": "way/374960368",
+   "address": "Blue Bridge, London SW1A 1BJ",
+   "hours": "Mo-Su 05:00-00:00",
+   "wheelchair": "yes",
+   "website": "https://www.royalparks.org.uk/parks/st-jamess-park",
+   "wikidata": "Q216914",
+   "wikipedia": "St James's Park",
+   "image": {
+    "file": "Big Ben Parketik - panoramio.jpg",
+    "path": "2/29/Big_Ben_Parketik_-_panoramio.jpg",
+    "w": 1200,
+    "h": 1600,
+    "by": "Ugo Cuesta",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Big_Ben_Parketik_-_panoramio.jpg",
+    "label": "St James's Park"
+   }
+  },
+  "london/things-to-do/st-pauls-cathedral": {
+   "lng": -0.098306,
+   "lat": 51.513778,
+   "from": "wikidata",
+   "osm": "way/369161987",
+   "address": "St Paul's Churchyard, London EC4M 8AD",
+   "hours": "Mo-Sa 08:30-16:00",
+   "wheelchair": "limited",
+   "website": "http://www.stpauls.co.uk/",
+   "wikidata": "Q173882",
+   "wikipedia": "St Paul's Cathedral",
+   "image": {
+    "file": "St Pauls aerial (cropped).jpg",
+    "path": "c/cb/St_Pauls_aerial_%28cropped%29.jpg",
+    "w": 1833,
+    "h": 1259,
+    "by": "Mark Fosh",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:St_Pauls_aerial_(cropped).jpg",
+    "label": "St Paul's Cathedral"
+   }
+  },
+  "london/things-to-do/tate-britain": {
+   "lng": -0.1275,
+   "lat": 51.491111,
+   "from": "wikidata",
+   "osm": "way/24553580",
+   "address": "Millbank, London SW1P 4RG",
+   "hours": "Mo-Su 10:00-18:00",
+   "wheelchair": "yes",
+   "website": "https://www.tate.org.uk/visit/tate-britain",
+   "wikidata": "Q195436",
+   "wikipedia": "Tate Britain",
+   "image": {
+    "file": "Tate Britain, Millbank - panoramio (1).jpg",
+    "path": "4/46/Tate_Britain%2C_Millbank_-_panoramio_%281%29.jpg",
+    "w": 3648,
+    "h": 2048,
+    "by": "Carlos Cunha",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Tate_Britain%2C_Millbank_-_panoramio_(1).jpg",
+    "label": "Tate Britain"
+   }
+  },
+  "london/things-to-do/tate-modern": {
+   "lng": -0.099444,
+   "lat": 51.507778,
+   "from": "wikidata",
+   "osm": "way/24642569",
+   "address": "Bankside, London SE1 9TG",
+   "hours": "Su-Th 10:00-18:00; Fr-Sa 10:00-21:00",
+   "wheelchair": "yes",
+   "website": "https://www.tate.org.uk/visit/tate-modern",
+   "wikidata": "Q193375",
+   "wikipedia": "Tate Modern"
+  },
+  "london/things-to-do/thames-boat-to-greenwich": {
+   "lng": -0.123174,
+   "lat": 51.502254,
+   "from": "osm",
+   "osm": "relation/2739442",
+   "near": "Westminster Pier"
+  },
+  "london/things-to-do/tower": {
+   "lng": -0.076198,
+   "lat": 51.5082,
+   "from": "wikidata",
+   "osm": "way/370870741",
+   "address": "Tower Hill, London EC3N 4AB",
+   "wheelchair": "yes",
+   "website": "https://www.hrp.org.uk/tower-of-london/",
+   "wikidata": "Q62378",
+   "wikipedia": "Tower of London",
+   "image": {
+    "file": "Tower of London viewed from the River Thames.jpg",
+    "path": "2/2c/Tower_of_London_viewed_from_the_River_Thames.jpg",
+    "w": 3948,
+    "h": 2479,
+    "by": "Bob Collowan",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Tower_of_London_viewed_from_the_River_Thames.jpg",
+    "label": "Tower of London"
+   }
+  },
+  "london/things-to-do/tower-bridge": {
+   "lng": -0.075278,
+   "lat": 51.505556,
+   "from": "wikidata",
+   "osm": "relation/5641637",
+   "address": "Tower Bridge, London SE1 2LY",
+   "website": "https://www.towerbridge.org.uk/",
+   "wikidata": "Q83125",
+   "wikipedia": "Tower Bridge",
+   "image": {
+    "file": "London - London Tower Bridge - 140806 171049.jpg",
+    "path": "7/71/London_-_London_Tower_Bridge_-_140806_171049.jpg",
+    "w": 4828,
+    "h": 2716,
+    "by": "Barcex",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:London_-_London_Tower_Bridge_-_140806_171049.jpg",
+    "label": "Tower Bridge"
+   }
+  },
+  "london/things-to-do/trafalgar-square": {
+   "lng": -0.128056,
+   "lat": 51.508056,
+   "from": "wikidata",
+   "osm": "relation/3962877",
+   "wheelchair": "yes",
+   "website": "http://www.london.gov.uk/priorities/arts-culture/trafalgar-square",
+   "wikidata": "Q129143",
+   "wikipedia": "Trafalgar Square",
+   "image": {
+    "file": "Trafalgar Square, London 2 - Jun 2009.jpg",
+    "path": "a/a6/Trafalgar_Square%2C_London_2_-_Jun_2009.jpg",
+    "w": 4161,
+    "h": 2754,
+    "by": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Trafalgar_Square%2C_London_2_-_Jun_2009.jpg",
+    "label": "Trafalgar Square"
+   }
+  },
+  "london/things-to-do/v-and-a": {
+   "lng": -0.17162,
+   "lat": 51.49685,
+   "from": "wikidata",
+   "osm": "relation/29795",
+   "address": "Cromwell Road, London SW7 2RL",
+   "hours": "Sa-Th 10:00-17:45; Fr 10:00-22:00; Dec 24-26 off",
+   "wheelchair": "yes",
+   "website": "https://www.vam.ac.uk/",
+   "wikidata": "Q213322",
+   "wikipedia": "Victoria and Albert Museum",
+   "image": {
+    "file": "Victoria & Albert Museum Entrance, London, UK - Diliff.jpg",
+    "path": "a/ab/Victoria_%26_Albert_Museum_Entrance%2C_London%2C_UK_-_Diliff.jpg",
+    "w": 5312,
+    "h": 5128,
+    "by": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Victoria_%26_Albert_Museum_Entrance%2C_London%2C_UK_-_Diliff.jpg",
+    "label": "Victoria and Albert Museum"
+   }
+  },
+  "london/things-to-do/view-from-the-shard": {
+   "lng": -0.086667,
+   "lat": 51.504444,
+   "from": "wikidata",
+   "osm": "way/31110737",
+   "address": "32 London Bridge Street, London SE1 9SG",
+   "wheelchair": "yes",
+   "website": "http://www.theviewfromtheshard.com/",
+   "wikidata": "Q18536",
+   "wikipedia": "The Shard",
+   "image": {
+    "file": "The Shard from the Sky Garden 2015.jpg",
+    "path": "0/07/The_Shard_from_the_Sky_Garden_2015.jpg",
+    "w": 5472,
+    "h": 10986,
+    "by": "Colin",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:The_Shard_from_the_Sky_Garden_2015.jpg",
+    "label": "The Shard"
+   }
+  },
+  "london/things-to-do/wallace-collection": {
+   "lng": -0.153022,
+   "lat": 51.517454,
+   "from": "wikidata",
+   "osm": "way/83488820",
+   "address": "Manchester Square, London W1U 3BN",
+   "hours": "Mo-Su 10:00-17:00; Fr,Sa 10:00-23:00",
+   "wheelchair": "yes",
+   "website": "https://www.wallacecollection.org/",
+   "wikidata": "Q1327919",
+   "wikipedia": "Wallace Collection",
+   "image": {
+    "file": "Manchester House, home of the Wallace Collectiion.jpg",
+    "path": "2/23/Manchester_House%2C_home_of_the_Wallace_Collectiion.jpg",
+    "w": 3149,
+    "h": 1856,
+    "by": "Peter Clarke",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Manchester_House%2C_home_of_the_Wallace_Collectiion.jpg",
+    "label": "Wallace Collection"
+   }
+  },
+  "london/things-to-do/west-end-show": {
+   "lng": -0.130262,
+   "lat": 51.509965,
+   "from": "osm",
+   "osm": "way/49796165",
+   "near": "Leicester Square"
+  },
+  "london/things-to-do/westminster-abbey": {
+   "lng": -0.127367,
+   "lat": 51.4994,
+   "from": "wikidata",
+   "osm": "way/364313092",
+   "address": "20 Dean's Yard, London SW1P 3PA",
+   "hours": "Mo-Sa 09:30-16:00",
+   "wheelchair": "yes",
+   "website": "http://westminster-abbey.org",
+   "wikidata": "Q5933",
+   "wikipedia": "Westminster Abbey",
+   "image": {
+    "file": "Westminster-Abbey.JPG",
+    "path": "4/47/Westminster-Abbey.JPG",
+    "w": 3000,
+    "h": 4000,
+    "by": "Σπάρτακος",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Westminster-Abbey.JPG",
+    "label": "Westminster Abbey"
+   }
+  },
+  "london/things-to-do/westminster-cathedral": {
+   "lng": -0.139475,
+   "lat": 51.495825,
+   "from": "wikidata",
+   "osm": "way/10810446",
+   "address": "Francis Street, London SW1P 1QW",
+   "hours": "Mo-Fr 09:30-17:00; Sa-Su 09:00-18:00",
+   "website": "http://westminstercathedral.org.uk",
+   "wikidata": "Q739364",
+   "wikipedia": "Westminster Cathedral",
+   "image": {
+    "file": "Westminster Cathedral London, 4th May 2024 - 53708806889.jpg",
+    "path": "7/7b/Westminster_Cathedral_London%2C_4th_May_2024_-_53708806889.jpg",
+    "w": 2801,
+    "h": 3224,
+    "by": "Frank Kovalchek",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Westminster_Cathedral_London%2C_4th_May_2024_-_53708806889.jpg",
+    "label": "Westminster Cathedral"
+   }
+  },
+  "london/things-to-do/wigmore-hall": {
+   "lng": -0.148335,
+   "lat": 51.516892,
+   "from": "osm",
+   "osm": "way/149173487",
+   "near": "Wigmore Hall",
+   "website": "https://www.wigmore-hall.org.uk/",
+   "wikidata": "Q781834",
+   "wikipedia": "Wigmore Hall",
+   "image": {
+    "file": "London Wigmore Hall 2011 2.jpg",
+    "path": "7/70/London_Wigmore_Hall_2011_2.jpg",
+    "w": 2572,
+    "h": 4236,
+    "by": "Photo: Andreas Praefcke",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:London_Wigmore_Hall_2011_2.jpg",
+    "label": "Wigmore Hall"
+   }
+  },
+  "london/where-to-stay/artist-residence-london": {
+   "lng": -0.144899,
+   "lat": 51.490553,
+   "from": "osm",
+   "osm": "node/3223489422",
+   "address": "52 Cambridge Street, London SW1V 4QQ",
+   "website": "http://artistresidencelondon.co.uk/food-and-drink",
+   "wikidata": "Q111874388"
+  },
+  "london/where-to-stay/batty-langleys": {
+   "lng": -0.077969,
+   "lat": 51.520953,
+   "from": "osm",
+   "osm": "node/9691948117",
+   "address": "Folgate Street, London E1 6RS"
+  },
+  "london/where-to-stay/citadines-trafalgar-square": {
+   "lng": -0.124639,
+   "lat": 51.507185,
+   "from": "osm",
+   "osm": "way/38325257",
+   "address": "18-21 Northumberland Avenue, London WC2N 5EA",
+   "website": "http://www.citadines.com/uk/london/trafalgar_square.html"
+  },
+  "london/where-to-stay/citizenm-bankside": {
+   "lng": -0.098257,
+   "lat": 51.504958,
+   "from": "osm",
+   "osm": "way/753788713",
+   "address": "20 Lavington Street, London SE1 0NZ",
+   "wheelchair": "yes",
+   "website": "https://www.citizenm.com/destinations/london/london-bankside-hotel",
+   "wikidata": "Q111368980"
+  },
+  "london/where-to-stay/citizenm-tower-of-london": {
+   "lng": -0.076431,
+   "lat": 51.51016,
+   "from": "osm",
+   "osm": "way/90350956",
+   "address": "40 Trinity Square, London EC3N 4DJ",
+   "website": "https://www.citizenm.com/hotels/europe/london/tower-of-london-hotel",
+   "wikidata": "Q111368991",
+   "image": {
+    "file": "CitizenM Tower of London.jpg",
+    "path": "9/9b/CitizenM_Tower_of_London.jpg",
+    "w": 4032,
+    "h": 3024,
+    "by": "User83636835",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:CitizenM_Tower_of_London.jpg",
+    "label": "citizenM Tower of London"
+   }
+  },
+  "london/where-to-stay/claridges": {
+   "lng": -0.1475,
+   "lat": 51.5125,
+   "from": "wikidata",
+   "osm": "way/26707112",
+   "address": "47-57 Brook Street, London W1K 4HR",
+   "website": "http://www.claridges.co.uk/",
+   "wikidata": "Q2748565",
+   "wikipedia": "Claridge's"
+  },
+  "london/where-to-stay/covent-garden-hotel": {
+   "lng": -0.127198,
+   "lat": 51.514585,
+   "from": "osm",
+   "osm": "way/175156893",
+   "address": "10 Monmouth Street, London WC2H 9HB",
+   "wheelchair": "yes",
+   "website": "http://www.firmdale.com/index.php?page_id=9",
+   "wikidata": "Q5179030",
+   "wikipedia": "Covent Garden Hotel",
+   "image": {
+    "file": "Covent Garden Hotel1.jpg",
+    "path": "0/01/Covent_Garden_Hotel1.jpg",
+    "w": 2048,
+    "h": 1536,
+    "by": "Jeremiah Christopher",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Covent_Garden_Hotel1.jpg",
+    "label": "Covent Garden Hotel"
+   }
+  },
+  "london/where-to-stay/durrants-hotel": {
+   "lng": -0.153243,
+   "lat": 51.517988,
+   "from": "osm",
+   "osm": "way/350328137",
+   "address": "26-32 George Street, London W1H 5BJ",
+   "wikidata": "Q5316731",
+   "wikipedia": "Durrant's Hotel",
+   "image": {
+    "file": "Durrants Hotel 01.jpg",
+    "path": "d/dd/Durrants_Hotel_01.jpg",
+    "w": 4000,
+    "h": 3000,
+    "by": "Philafrenzy",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Durrants_Hotel_01.jpg",
+    "label": "Durrants"
+   }
+  },
+  "london/where-to-stay/generator-london": {
+   "lng": -0.124674,
+   "lat": 51.526327,
+   "from": "osm",
+   "osm": "way/100266489",
+   "address": "37 Tavistock Place, London WC1H 9SE",
+   "wheelchair": "yes",
+   "website": "https://generatorhostels.com/destinations/london",
+   "wikidata": "Q111119347"
+  },
+  "london/where-to-stay/great-northern-hotel": {
+   "lng": -0.124587,
+   "lat": 51.531102,
+   "from": "osm",
+   "osm": "way/46821177",
+   "address": "Pancras Road, London N1C 4TB",
+   "wheelchair": "yes",
+   "website": "https://gnhlondon.com/",
+   "wikidata": "Q26407124",
+   "image": {
+    "file": "Great Northern Hotel (16247872463).jpg",
+    "path": "a/a0/Great_Northern_Hotel_%2816247872463%29.jpg",
+    "w": 4272,
+    "h": 2848,
+    "by": "Richard Ash",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Great_Northern_Hotel_(16247872463).jpg",
+    "label": "Great Northern Hotel"
+   }
+  },
+  "london/where-to-stay/harlingford-hotel": {
+   "lng": -0.126142,
+   "lat": 51.526068,
+   "from": "osm",
+   "osm": "way/800089348",
+   "address": "61-63 Cartwright Gardens, London WC1H 9EL",
+   "website": "https://www.harlingfordhotel.com/"
+  },
+  "london/where-to-stay/hazlitts": {
+   "lng": -0.131848,
+   "lat": 51.514373,
+   "from": "osm",
+   "osm": "way/563775232",
+   "address": "6 Frith Street, London W1D 3JA",
+   "website": "https://www.hazlittshotel.com",
+   "wikidata": "Q5688352",
+   "wikipedia": "Hazlitt's",
+   "image": {
+    "file": "Hazlitt place of death.jpg",
+    "path": "c/c8/Hazlitt_place_of_death.jpg",
+    "w": 1037,
+    "h": 567,
+    "by": "Seth Anderson from Chicago, us",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Hazlitt_place_of_death.jpg",
+    "label": "Hazlitt's"
+   }
+  },
+  "london/where-to-stay/kimpton-fitzroy-london": {
+   "lng": -0.125021,
+   "lat": 51.52267,
+   "from": "osm",
+   "osm": "way/107014761",
+   "address": "1-8 Russell Square, London WC1B 5BE",
+   "website": "https://www.kimptonfitzroylondon.com/",
+   "wikidata": "Q5911940",
+   "wikipedia": "Kimpton Fitzroy London Hotel",
+   "image": {
+    "file": "Hotel Russell on Russell Square, London - April 2007.jpg",
+    "path": "e/e0/Hotel_Russell_on_Russell_Square%2C_London_-_April_2007.jpg",
+    "w": 4220,
+    "h": 3258,
+    "by": "Diliff",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Hotel_Russell_on_Russell_Square%2C_London_-_April_2007.jpg",
+    "label": "Kimpton Fitzroy London Hotel"
+   }
+  },
+  "london/where-to-stay/lime-tree-hotel": {
+   "lng": -0.149987,
+   "lat": 51.493349,
+   "from": "osm",
+   "osm": "node/677298825",
+   "address": "135-137 Ebury Street, London SW1W 9QU",
+   "website": "https://www.limetreehotel.co.uk/"
+  },
+  "london/where-to-stay/luna-simone-hotel": {
+   "lng": -0.138642,
+   "lat": 51.490746,
+   "from": "osm",
+   "osm": "node/276070737",
+   "address": "49 Belgrave Road, London SW1V 2BB",
+   "wheelchair": "no"
+  },
+  "london/where-to-stay/mandarin-oriental-hyde-park": {
+   "lng": -0.160017,
+   "lat": 51.502224,
+   "from": "osm",
+   "osm": "way/130376173",
+   "address": "66 Knightsbridge, London SW1X 7LA",
+   "wheelchair": "yes",
+   "website": "http://www.mandarinoriental.com/london/",
+   "wikidata": "Q6747863",
+   "wikipedia": "Mandarin Oriental Hyde Park, London",
+   "image": {
+    "file": "Mandarin Oriental Hyde Park, London Exteranal.jpg",
+    "path": "9/9b/Mandarin_Oriental_Hyde_Park%2C_London_Exteranal.jpg",
+    "w": 4961,
+    "h": 3307,
+    "by": "Jbamsey33",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Mandarin_Oriental_Hyde_Park%2C_London_Exteranal.jpg",
+    "label": "Mandarin Oriental Hyde Park"
+   }
+  },
+  "london/where-to-stay/number-sixteen": {
+   "lng": -0.175468,
+   "lat": 51.493133,
+   "from": "osm",
+   "osm": "way/868975259",
+   "address": "16 Sumner Place, London SW7 3EG",
+   "website": "https://www.firmdalehotels.com/hotels/london/number-sixteen/",
+   "wikidata": "Q111368920"
+  },
+  "london/where-to-stay/one-hundred-shoreditch": {
+   "lng": -0.077302,
+   "lat": 51.525636,
+   "from": "osm",
+   "osm": "way/164472102",
+   "address": "100 Shoreditch High Street, London E1 6JQ",
+   "website": "https://www.onehundredshoreditch.com/",
+   "wikidata": "Q111368934"
+  },
+  "london/where-to-stay/premier-inn-county-hall": {
+   "lng": -0.118253,
+   "lat": 51.502478,
+   "from": "osm",
+   "osm": "node/5172631222",
+   "address": "Belvedere Road, London SE1 7PB",
+   "website": "https://www.premierinn.com/gb/en/hotels/england/greater-london/london/london-county-hall.html"
+  },
+  "london/where-to-stay/royal-national-hotel": {
+   "lng": -0.127234,
+   "lat": 51.523473,
+   "from": "osm",
+   "osm": "node/431358138",
+   "address": "35-81 Bedford Way, London WC1H 0DG",
+   "wheelchair": "yes",
+   "website": "https://www.imperialhotels.co.uk/hotels/royal-national-hotel/46-2/",
+   "wikidata": "Q22101989",
+   "wikipedia": "Royal National Hotel"
+  },
+  "london/where-to-stay/sea-containers-london": {
+   "lng": -0.106781,
+   "lat": 51.508263,
+   "from": "osm",
+   "osm": "way/28967337",
+   "address": "18 The Queen's Walk, London SE1 9ZB",
+   "wheelchair": "yes",
+   "wikidata": "Q7439864",
+   "wikipedia": "Sea Containers House",
+   "image": {
+    "file": "Sea Containers building (Sea Containers House).jpg",
+    "path": "8/8a/Sea_Containers_building_%28Sea_Containers_House%29.jpg",
+    "w": 4000,
+    "h": 2667,
+    "by": "Acabashi",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Sea_Containers_building_(Sea_Containers_House).jpg",
+    "label": "Sea Containers House"
+   }
+  },
+  "london/where-to-stay/shangri-la-the-shard": {
+   "lng": -0.086676,
+   "lat": 51.504319,
+   "from": "osm",
+   "osm": "node/2843902493",
+   "address": "32 London Bridge Street, London SE1 9SG",
+   "wheelchair": "yes",
+   "website": "https://www.shangri-la.com/en/london/shangrila/",
+   "wikidata": "Q111368999",
+   "image": {
+    "file": "The Shard - geograph.org.uk - 2753780.jpg",
+    "path": "e/ef/The_Shard_-_geograph.org.uk_-_2753780.jpg",
+    "w": 1280,
+    "h": 960,
+    "by": "Stephen McKay",
+    "license": "CC BY-SA 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:The_Shard_-_geograph.org.uk_-_2753780.jpg",
+    "label": "Shangri-La The Shard, London"
+   }
+  },
+  "london/where-to-stay/st-christophers-village": {
+   "lng": -0.091694,
+   "lat": 51.502767,
+   "from": "osm",
+   "osm": "way/100799887",
+   "address": "161,165 Borough High Street, London SE1 1HR",
+   "wheelchair": "yes",
+   "website": "https://www.st-christophers.co.uk/london/london-bridge-hostel/",
+   "wikidata": "Q111084776"
+  },
+  "london/where-to-stay/the-ampersand-hotel": {
+   "lng": -0.175579,
+   "lat": 51.494313,
+   "from": "osm",
+   "osm": "way/697869266",
+   "address": "10 Harrington Road, London",
+   "website": "https://ampersandhotel.com/"
+  },
+  "london/where-to-stay/the-fielding-hotel": {
+   "lng": -0.12197,
+   "lat": 51.513946,
+   "from": "osm",
+   "osm": "way/80058708",
+   "address": "4 Broad Court, London WC2B 5QZ",
+   "website": "http://www.thefieldinghotel.co.uk/",
+   "wikidata": "Q111368913"
+  },
+  "london/where-to-stay/the-goring": {
+   "lng": -0.145582,
+   "lat": 51.497539,
+   "from": "osm",
+   "osm": "way/107160867",
+   "address": "Eaton Lane, London SW1W 0JW",
+   "website": "http://www.thegoring.com/",
+   "wikidata": "Q609981",
+   "wikipedia": "Goring Hotel",
+   "image": {
+    "file": "Goring Hotel Londres.jpg",
+    "path": "5/5e/Goring_Hotel_Londres.jpg",
+    "w": 4032,
+    "h": 3024,
+    "by": "CVB",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Goring_Hotel_Londres.jpg",
+    "label": "Goring Hotel"
+   }
+  },
+  "london/where-to-stay/the-hoxton-shoreditch": {
+   "lng": -0.083112,
+   "lat": 51.525456,
+   "from": "osm",
+   "osm": "way/155367368",
+   "address": "81 Great Eastern Street, London EC2A 3HU",
+   "wheelchair": "yes",
+   "website": "https://thehoxton.com/london/shoreditch/hotels"
+  },
+  "london/where-to-stay/the-portobello-hotel": {
+   "lng": -0.203441,
+   "lat": 51.51222,
+   "from": "osm",
+   "osm": "way/130395253",
+   "address": "22 Stanley Gardens, London W11 2NG",
+   "website": "https://www.portobellohotel.com/"
+  },
+  "london/where-to-stay/the-ritz-london": {
+   "lng": -0.141389,
+   "lat": 51.507222,
+   "from": "wikidata",
+   "osm": "way/26706806",
+   "address": "150 Piccadilly, London W1J 9BR",
+   "wheelchair": "limited",
+   "website": "http://www.theritzlondon.com/",
+   "wikidata": "Q1481002",
+   "wikipedia": "The Ritz Hotel, London",
+   "image": {
+    "file": "The Ritz (6902790412).jpg",
+    "path": "2/23/The_Ritz_%286902790412%29.jpg",
+    "w": 2580,
+    "h": 3918,
+    "by": "Tony Hisgett from Birmingham, UK",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:The_Ritz_(6902790412).jpg",
+    "label": "The Ritz London"
+   }
+  },
+  "london/where-to-stay/the-rookery": {
+   "lng": -0.102428,
+   "lat": 51.520317,
+   "from": "osm",
+   "osm": "way/61089994",
+   "address": "12 Peter's Lane, London EC1M 6DS"
+  },
+  "london/where-to-stay/the-savoy": {
+   "lng": -0.120215,
+   "lat": 51.509898,
+   "from": "wikidata",
+   "osm": "way/95199889",
+   "address": "105-109 Strand, London WC2R 0AA",
+   "website": "https://www.fairmont.com/savoy-london/",
+   "wikidata": "Q746639",
+   "wikipedia": "Savoy Hotel",
+   "image": {
+    "file": "Hôtel Savoy The Strand Londres - edited.jpg",
+    "path": "b/b1/H%C3%B4tel_Savoy_The_Strand_Londres_-_edited.jpg",
+    "w": 2437,
+    "h": 3795,
+    "by": "Photo by CVB , edited and cropped by Cart",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Savoy_The_Strand_Londres_-_edited.jpg",
+    "label": "Savoy Hotel"
+   }
+  },
+  "london/where-to-stay/the-standard-london": {
+   "lng": -0.12433,
+   "lat": 51.52947,
+   "from": "osm",
+   "osm": "node/6450459193",
+   "address": "10 Argyle Street, London WC1H 8EG",
+   "website": "https://www.standardhotels.com/london/properties/london",
+   "wikidata": "Q111874336"
+  },
+  "london/where-to-stay/yha-london-central": {
+   "lng": -0.14243,
+   "lat": 51.520588,
+   "from": "osm",
+   "osm": "way/432267241",
+   "address": "104 Bolsover Street, London W1W 5NU",
+   "hours": "24/7",
+   "wheelchair": "yes",
+   "website": "https://www.yha.org.uk/hostel/yha-london-central"
+  },
+  "london/where-to-stay/yha-london-st-pauls": {
+   "lng": -0.100574,
+   "lat": 51.51314,
+   "from": "osm",
+   "osm": "way/118722498",
+   "address": "36 Carter Lane, London EC4V 5AB",
+   "website": "https://www.yha.org.uk/hostel/london-st-pauls",
+   "wikidata": "Q27085936",
+   "image": {
+    "file": "Wikimania 2014 - 02 - Youth Hostel220929 (02).jpg",
+    "path": "0/07/Wikimania_2014_-_02_-_Youth_Hostel220929_%2802%29.jpg",
+    "w": 3456,
+    "h": 2592,
+    "by": "Rainer Halama",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Wikimania_2014_-_02_-_Youth_Hostel220929_(02).jpg",
+    "label": "YHA London St Pauls"
+   }
+  },
+  "rome/events/caracalla-opera": {
+   "lng": 12.492764,
+   "lat": 41.880264,
+   "from": "wikidata",
+   "osm": "relation/13476232",
+   "near": "Terme di Caracalla"
+  },
+  "rome/events/carnevale": {
+   "lng": 12.476317,
+   "lat": 41.910714,
+   "from": "wikidata",
+   "osm": "relation/318583",
+   "near": "Piazza del Popolo"
+  },
+  "rome/events/christmas-piazza-navona": {
+   "lng": 12.47316,
+   "lat": 41.89871,
+   "from": "wikidata",
+   "osm": "way/4247138",
+   "near": "Piazza Navona"
+  },
+  "rome/events/epiphany-befana": {
+   "lng": 12.47316,
+   "lat": 41.89871,
+   "from": "wikidata",
+   "osm": "way/4247138",
+   "near": "Piazza Navona"
+  },
+  "rome/events/estate-romana": {
+   "lng": 12.477222,
+   "lat": 41.890833,
+   "from": "wikidata",
+   "osm": "way/126146475",
+   "near": "Isola Tiberina"
+  },
+  "rome/events/ferragosto": {
+   "lng": 12.482985,
+   "lat": 41.893248,
+   "from": "osm",
+   "osm": "way/23055100",
+   "near": "Piazza del Campidoglio"
+  },
+  "rome/events/festa-de-noantri": {
+   "lng": 12.473516,
+   "lat": 41.889129,
+   "from": "osm",
+   "osm": "way/139900092",
+   "near": "Basilica di San Crisogono"
+  },
+  "rome/events/festa-della-repubblica": {
+   "lng": 12.48237,
+   "lat": 41.896245,
+   "from": "osm",
+   "osm": "way/713360712",
+   "near": "Piazza Venezia"
+  },
+  "rome/events/holy-week-easter": {
+   "lng": 12.457357,
+   "lat": 41.902235,
+   "from": "osm",
+   "osm": "relation/10044166",
+   "near": "Piazza San Pietro"
+  },
+  "rome/events/italian-open": {
+   "lng": 12.457074,
+   "lat": 41.932517,
+   "from": "osm",
+   "osm": "relation/17031902",
+   "near": "Foro Italico",
+   "website": "http://www.internazionalibnlditalia.com/en/",
+   "wikidata": "Q319496",
+   "wikipedia": "Italian Open (tennis)",
+   "image": {
+    "file": "Il Centrale (108607831).jpeg",
+    "path": "7/76/Il_Centrale_%28108607831%29.jpeg",
+    "w": 2048,
+    "h": 1381,
+    "by": "Stefano Cappa",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Il_Centrale_(108607831).jpeg",
+    "label": "Italian Open"
+   }
+  },
+  "rome/events/marino-grape-festival": {
+   "lng": 12.662385,
+   "lat": 41.768568,
+   "from": "osm",
+   "osm": "way/878965105",
+   "near": "Fontana dei Quattro Mori",
+   "website": "https://www.comune.marino.rm.it/",
+   "wikidata": "Q242926",
+   "wikipedia": "Marino, Lazio",
+   "image": {
+    "file": "Marino (Rm).jpg",
+    "path": "1/15/Marino_%28Rm%29.jpg",
+    "w": 4500,
+    "h": 3375,
+    "by": "Deblu68",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Marino_(Rm).jpg",
+    "label": "Marino"
+   }
+  },
+  "rome/events/miracle-of-the-snow": {
+   "lng": 12.49847,
+   "lat": 41.897628,
+   "from": "osm",
+   "osm": "way/131564482",
+   "near": "Basilica di Santa Maria Maggiore"
+  },
+  "rome/events/natale-di-roma": {
+   "lng": 12.4857,
+   "lat": 41.8859,
+   "from": "wikidata",
+   "osm": "relation/11384819",
+   "near": "Circo Massimo"
+  },
+  "rome/events/new-years-eve": {
+   "lng": 12.4857,
+   "lat": 41.8859,
+   "from": "wikidata",
+   "osm": "relation/11384819",
+   "near": "Circo Massimo"
+  },
+  "rome/events/night-of-museums": {
+   "lng": 12.482778,
+   "lat": 41.893056,
+   "from": "wikidata",
+   "osm": "relation/9909127",
+   "near": "Musei Capitolini"
+  },
+  "rome/events/pentecost-pantheon": {
+   "lng": 12.476944,
+   "lat": 41.898611,
+   "from": "wikidata",
+   "osm": "relation/3374342",
+   "near": "Pantheon"
+  },
+  "rome/events/piazza-di-siena": {
+   "lng": 12.486329,
+   "lat": 41.913699,
+   "from": "osm",
+   "osm": "relation/14025354",
+   "near": "Piazza di Siena"
+  },
+  "rome/events/romaeuropa-festival": {
+   "lng": 12.47363,
+   "lat": 41.876319,
+   "from": "osm",
+   "osm": "relation/7746789",
+   "near": "Piazza Orazio Giustiniani"
+  },
+  "rome/events/rome-film-fest": {
+   "lng": 12.474722,
+   "lat": 41.929167,
+   "from": "wikidata",
+   "osm": "way/1466703738",
+   "near": "Auditorium Parco della Musica"
+  },
+  "rome/events/rome-marathon": {
+   "lng": 12.483981,
+   "lat": 41.895032,
+   "from": "osm",
+   "osm": "way/203150441",
+   "near": "Via dei Fori Imperiali"
+  },
+  "rome/events/rose-garden": {
+   "lng": 12.485258,
+   "lat": 41.885051,
+   "from": "osm",
+   "osm": "node/1739836601",
+   "near": "Roseto Comunale"
+  },
+  "rome/events/saints-peter-and-paul": {
+   "lng": 12.453417,
+   "lat": 41.902222,
+   "from": "wikidata",
+   "osm": "way/244159210",
+   "near": "Basilica di San Pietro"
+  },
+  "rome/events/six-nations": {
+   "lng": 12.454771,
+   "lat": 41.933942,
+   "from": "osm",
+   "osm": "way/117457119",
+   "near": "Stadio Olimpico"
+  },
+  "rome/food/ai-marmi": {
+   "lng": 12.47379,
+   "lat": 41.888263,
+   "from": "osm",
+   "osm": "node/252440275",
+   "address": "Viale di Trastevere 53, 00153 Roma",
+   "hours": "Th-Tu 18:30-02:30",
+   "website": "http://m.facebook.com/aimarmi"
+  },
+  "rome/food/ai-tre-scalini": {
+   "lng": 12.490443,
+   "lat": 41.896277,
+   "from": "osm",
+   "osm": "node/264673865",
+   "address": "Via Panisperna 251, 00184 Roma",
+   "hours": "Mo-Su 12:30-01:00",
+   "wheelchair": "no",
+   "website": "https://www.aitrescalini.org/"
+  },
+  "rome/food/alle-carrette": {
+   "lng": 12.488717,
+   "lat": 41.893964,
+   "from": "osm",
+   "osm": "node/4937453321",
+   "address": "Via della Madonna dei Monti 95, 00184 Roma"
+  },
+  "rome/food/antico-forno-roscioli": {
+   "lng": 12.474585,
+   "lat": 41.894656,
+   "from": "osm",
+   "osm": "node/6920380585",
+   "address": "Via dei Chiavari 34, 00186 Roma",
+   "hours": "Mo-Sa 08:00-20:00; Su 08:30-18:00",
+   "website": "https://anticofornoroscioli.it/"
+  },
+  "rome/food/appia-antica-caffe": {
+   "lng": 12.523275,
+   "lat": 41.849948,
+   "from": "osm",
+   "osm": "way/158010954",
+   "address": "Via Appia Antica 175, 00179 Roma",
+   "hours": "Tu-Fr 08:00-20:00; Sa-Su 08:00-20:30",
+   "website": "https://www.appiaanticacaffe.it"
+  },
+  "rome/food/armando-al-pantheon": {
+   "lng": 12.476199,
+   "lat": 41.899061,
+   "from": "osm",
+   "osm": "node/2276143197",
+   "address": "Salita de' Crescenzi 31, Roma",
+   "hours": "Mo-Fr 12:30-15:00,19:00-23:00; Sa 12:30-15:00",
+   "website": "https://www.armandoalpantheon.it/"
+  },
+  "rome/food/babingtons": {
+   "lng": 12.482371,
+   "lat": 41.906039,
+   "from": "osm",
+   "osm": "node/1172691363",
+   "address": "Piazza di Spagna, 00187 Roma",
+   "website": "http://www.babingtons.com",
+   "wikidata": "Q2892984",
+   "wikipedia": "Babington's tea room",
+   "image": {
+    "file": "Babington's tea rooms.jpg",
+    "path": "2/2f/Babington%27s_tea_rooms.jpg",
+    "w": 1840,
+    "h": 1232,
+    "by": "Slayer",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Babington's_tea_rooms.jpg",
+    "label": "Babington's tea room"
+   }
+  },
+  "rome/food/bar-san-calisto": {
+   "lng": 12.470738,
+   "lat": 41.889055,
+   "from": "osm",
+   "osm": "node/257351831",
+   "address": "Piazza di San Calisto 3/4/5, 00153 Roma",
+   "hours": "Mo-Su 06:30-01:30",
+   "wheelchair": "yes",
+   "website": "https://barsancalisto.it"
+  },
+  "rome/food/campo-de-fiori-market": {
+   "lng": 12.472047,
+   "lat": 41.895664,
+   "from": "wikidata",
+   "osm": "way/4949430",
+   "wikidata": "Q28303",
+   "wikipedia": "Campo de' Fiori",
+   "image": {
+    "file": "Il Valle delle Rose ....JPG",
+    "path": "1/1f/Il_Valle_delle_Rose_....JPG",
+    "w": 4608,
+    "h": 3456,
+    "by": "Carlat82",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Il_Valle_delle_Rose_....JPG",
+    "label": "Campo de' Fiori"
+   }
+  },
+  "rome/food/casina-valadier": {
+   "lng": 12.479787,
+   "lat": 41.910198,
+   "from": "osm",
+   "osm": "node/259656018",
+   "address": "Piazza Bucarest, 00187 Roma",
+   "website": "https://www.casinavaladier.it/"
+  },
+  "rome/food/checchino-dal-1887": {
+   "lng": 12.473957,
+   "lat": 41.876417,
+   "from": "osm",
+   "osm": "node/4575776863",
+   "address": "Via di Monte Testaccio 30, 00153 Roma",
+   "website": "http://www.checchino-dal-1887.com/"
+  },
+  "rome/food/colline-emiliane": {
+   "lng": 12.487392,
+   "lat": 41.90298,
+   "from": "osm",
+   "osm": "node/4398730595",
+   "address": "Via degli Avignonesi 22, 00187 Roma",
+   "hours": "Tu-Sa 12:45-14:45, 19:30-22:45; Su 12:45-14:45",
+   "website": "https://www.collineemiliane.com/"
+  },
+  "rome/food/cul-de-sac": {
+   "lng": 12.472107,
+   "lat": 41.89769,
+   "from": "osm",
+   "osm": "node/2274114344",
+   "address": "Piazza di Pasquino 73, Roma",
+   "wheelchair": "no",
+   "website": "http://www.enotecaculdesac.com"
+  },
+  "rome/food/da-baffetto": {
+   "lng": 12.470351,
+   "lat": 41.898305,
+   "from": "osm",
+   "osm": "node/550325597",
+   "address": "Via del Governo Vecchio 114, 00186 Roma",
+   "hours": "Mo-Su 12:00-15:00, 18:00-00:30",
+   "wheelchair": "no",
+   "website": "https://www.pizzeriabaffetto.it/"
+  },
+  "rome/food/da-remo": {
+   "lng": 12.475329,
+   "lat": 41.880934,
+   "from": "osm",
+   "osm": "way/303538545",
+   "address": "Piazza di Santa Maria Liberatrice 44, 00153 Roma",
+   "hours": "Mo-Sa 19:00-01:00"
+  },
+  "rome/food/dar-filettaro": {
+   "lng": 12.473696,
+   "lat": 41.894671,
+   "from": "osm",
+   "osm": "node/257355946",
+   "address": "Largo dei Librari 88, 00186 Roma",
+   "hours": "Mo-Sa 17:30+"
+  },
+  "rome/food/eataly-roma": {
+   "lng": 12.486632,
+   "lat": 41.871233,
+   "from": "osm",
+   "osm": "relation/3304088",
+   "address": "Piazzale XII Ottobre 1492, 00100 Roma",
+   "hours": "Mo-Su 08:00-00:00",
+   "wheelchair": "yes",
+   "website": "https://www.eataly.net/it_it/negozi/roma/"
+  },
+  "rome/food/er-buchetto": {
+   "lng": 12.497379,
+   "lat": 41.90107,
+   "from": "osm",
+   "osm": "node/952321962",
+   "address": "Via di Villa Montalto, 00184 Roma"
+  },
+  "rome/food/fassi": {
+   "lng": 12.508025,
+   "lat": 41.893629,
+   "from": "osm",
+   "osm": "node/256592934",
+   "address": "Via Principe Eugenio 65, 00185 Roma",
+   "hours": "Mo-Th 12:00-22:00; Fr-Sa 12:00-00:00; Su 10:00-22:00",
+   "wheelchair": "yes",
+   "website": "https://www.gelateriafassi.com/"
+  },
+  "rome/food/fatamorgana-monti": {
+   "lng": 12.493245,
+   "lat": 41.895619,
+   "from": "osm",
+   "osm": "node/3412962045",
+   "address": "Piazza degli Zingari 5, 00184 Roma",
+   "website": "http://www.gelateriafatamorgana.com/"
+  },
+  "rome/food/felice-a-testaccio": {
+   "lng": 12.477466,
+   "lat": 41.878501,
+   "from": "osm",
+   "osm": "node/1572825942",
+   "address": "Via Mastro Giorgio 29, 00153 Roma",
+   "hours": "Mo-Su 12:30-15:30, 19:00-23:30",
+   "wheelchair": "no",
+   "website": "https://www.feliceatestaccio.com/"
+  },
+  "rome/food/flavio-al-velavevodetto": {
+   "lng": 12.476085,
+   "lat": 41.876633,
+   "from": "osm",
+   "osm": "node/2828718765",
+   "address": "Via di Monte Testaccio 97, 00153 Roma",
+   "website": "https://www.ristorantevelavevodetto.it/"
+  },
+  "rome/food/forno-campo-de-fiori": {
+   "lng": 12.47152,
+   "lat": 41.895802,
+   "from": "osm",
+   "osm": "node/10074889578",
+   "address": "Campo de' Fiori, Roma",
+   "hours": "Mo-Sa 08:00-14:30,16:30-19:30",
+   "website": "http://www.fornocampodefiori.com"
+  },
+  "rome/food/freni-e-frizioni": {
+   "lng": 12.47067,
+   "lat": 41.891284,
+   "from": "osm",
+   "osm": "node/4311365149",
+   "address": "Via del Politeama 4, 00153 Roma",
+   "hours": "Mo-Su 18:30-02:00"
+  },
+  "rome/food/gelateria-dei-gracchi": {
+   "lng": 12.46687,
+   "lat": 41.909188,
+   "from": "osm",
+   "osm": "node/2246354459",
+   "address": "Via dei Gracchi 272, 00192 Roma",
+   "hours": "Su-Th 12:00-24:00; Fr-Sa 12:00-00:30",
+   "wheelchair": "no",
+   "website": "http://www.gelateriadeigracchi.it"
+  },
+  "rome/food/giggetto": {
+   "lng": 12.478369,
+   "lat": 41.892659,
+   "from": "osm",
+   "osm": "node/1649662959",
+   "address": "Via Portico d'Ottavia 21/A - 22, 00186 Roma",
+   "wheelchair": "no",
+   "website": "https://www.giggetto.it/"
+  },
+  "rome/food/giolitti": {
+   "lng": 12.477248,
+   "lat": 41.901057,
+   "from": "osm",
+   "osm": "node/32631124",
+   "address": "Via degli Uffici del Vicario 40, 00186 Roma",
+   "hours": "Mo-Su 07:00-01:30",
+   "wheelchair": "limited",
+   "website": "http://www.giolitti.it/"
+  },
+  "rome/food/glass-hostaria": {
+   "lng": 12.469186,
+   "lat": 41.890511,
+   "from": "osm",
+   "osm": "node/2138746280",
+   "address": "Vicolo del Cinque 58, 00153 Roma",
+   "hours": "We-Fr 19:30-22:30; Sa-Su 12:30-15:00, 19:30-22:30",
+   "website": "https://glasshostaria.it/"
+  },
+  "rome/food/il-sorpasso": {
+   "lng": 12.461301,
+   "lat": 41.905494,
+   "from": "osm",
+   "osm": "node/4407697793",
+   "address": "Via Properzio 33, Roma",
+   "wheelchair": "yes"
+  },
+  "rome/food/jerry-thomas": {
+   "lng": 12.467919,
+   "lat": 41.897847,
+   "from": "osm",
+   "osm": "node/5137053421",
+   "address": "Vicolo Cellini 30, 00186 Roma"
+  },
+  "rome/food/l-arcangelo": {
+   "lng": 12.468639,
+   "lat": 41.906594,
+   "from": "osm",
+   "osm": "node/4783618324",
+   "address": "Via Giuseppe Gioachino Belli 59, 00193 Roma",
+   "hours": "Mo-Sa 17:00-19:15 \"Aperitivo\", 19:15-22:45 \"Cena\"; Su off",
+   "wheelchair": "no",
+   "website": "https://www.larcangelo.com/"
+  },
+  "rome/food/la-bottega-del-caffe": {
+   "lng": 12.491069,
+   "lat": 41.894955,
+   "from": "osm",
+   "osm": "node/500129236",
+   "address": "Piazza della Madonna dei Monti 5, 00184 Roma"
+  },
+  "rome/food/la-carbonara": {
+   "lng": 12.492026,
+   "lat": 41.896557,
+   "from": "osm",
+   "osm": "node/4225145890",
+   "address": "Via Panisperna 214, Roma",
+   "hours": "Mo-Su 12:30-14:30, 19:00-20:00, 22:00-23:00"
+  },
+  "rome/food/la-renella": {
+   "lng": 12.470718,
+   "lat": 41.890778,
+   "from": "osm",
+   "osm": "node/4812056222",
+   "address": "Via del Moro 15, Roma"
+  },
+  "rome/food/li-rioni": {
+   "lng": 12.497833,
+   "lat": 41.888688,
+   "from": "osm",
+   "osm": "node/3052495271",
+   "address": "Via dei Santi Quattro 24-24a, 00184 Roma",
+   "website": "http://lirioni.it"
+  },
+  "rome/food/ma-che-siete-venuti-a-fa": {
+   "lng": 12.469178,
+   "lat": 41.891729,
+   "from": "osm",
+   "osm": "node/2818358459",
+   "address": "Via Benedetta 25, 00153 Roma",
+   "hours": "Mo-Su 11:00-02:00",
+   "website": "https://www.football-pub.com/"
+  },
+  "rome/food/mercato-centrale-roma": {
+   "lng": 12.503797,
+   "lat": 41.898606,
+   "from": "osm",
+   "osm": "node/4578962983",
+   "address": "Via Giovanni Giolitti 36, 00185 Roma",
+   "hours": "Mo-Th 07:30-23:00; Fr-Sa 07:30-24:00; Su 07:30-23:00",
+   "website": "https://www.mercatocentrale.it/roma/"
+  },
+  "rome/food/mercato-trionfale": {
+   "lng": 12.452753,
+   "lat": 41.909298,
+   "from": "osm",
+   "osm": "relation/2939619",
+   "address": "Via Andrea Doria 41, 00192 Roma",
+   "hours": "Mo-Sa 07:00-14:00",
+   "website": "https://www.mercatotrionfale.store"
+  },
+  "rome/food/necci-dal-1924": {
+   "lng": 12.53029,
+   "lat": 41.889183,
+   "from": "osm",
+   "osm": "node/3964113658",
+   "address": "Via Fanfulla da Lodi 68, 00176 Roma",
+   "hours": "Su-Th 08:00-01:00; Fr-Sa 08:00-02:00",
+   "website": "https://www.necci1924.com/"
+  },
+  "rome/food/nuovo-mercato-esquilino": {
+   "lng": 12.506201,
+   "lat": 41.895751,
+   "from": "osm",
+   "osm": "way/97833535",
+   "address": "Via Ricasoli, 00185 Roma"
+  },
+  "rome/food/old-bridge": {
+   "lng": 12.456445,
+   "lat": 41.906386,
+   "from": "osm",
+   "osm": "node/6495412185",
+   "address": "Viale dei Bastioni di Michelangelo 5, 00192 Roma"
+  },
+  "rome/food/open-baladin": {
+   "lng": 12.474438,
+   "lat": 41.893572,
+   "from": "osm",
+   "osm": "node/2267137974",
+   "address": "Via degli Specchi 6, 00186 Roma",
+   "hours": "Mo-We 12:00-15:00,17:00-01:00, Th 12:00-01:00, Fr,Sa 12:00-02:00, Su 12:00-01:00",
+   "wheelchair": "limited",
+   "website": "https://www.baladin.it/it/i-locali/open-baladin-roma"
+  },
+  "rome/food/panella": {
+   "lng": 12.500837,
+   "lat": 41.894242,
+   "from": "osm",
+   "osm": "node/1159449587",
+   "address": "Via Merulana 54, 00185 Roma",
+   "hours": "Mo-Sa 08:00-24:00; Su 08:30-16:00",
+   "wheelchair": "limited",
+   "website": "https://panellaroma.com/"
+  },
+  "rome/food/pasticceria-boccione": {
+   "lng": 12.477017,
+   "lat": 41.893167,
+   "from": "osm",
+   "osm": "node/1987682661",
+   "address": "Via del Portico d'Ottavia 1, 00186 Roma",
+   "hours": "Su-Th 08:00-19:30; Fr 08:00-15:30",
+   "wheelchair": "limited"
+  },
+  "rome/food/pasticceria-linari": {
+   "lng": 12.474732,
+   "lat": 41.879441,
+   "from": "osm",
+   "osm": "node/3413991654",
+   "address": "Via Nicola Zabaglia 9/9A, 00153 Roma",
+   "website": "https://pasticcerialinari.com/"
+  },
+  "rome/food/pierluigi": {
+   "lng": 12.468535,
+   "lat": 41.896719,
+   "from": "osm",
+   "osm": "node/4375390989",
+   "address": "Piazza De' Ricci 144, Roma",
+   "hours": "Mo-Su 12:00-15:00, 19:00-23:30"
+  },
+  "rome/food/pizzarium": {
+   "lng": 12.446661,
+   "lat": 41.906698,
+   "from": "osm",
+   "osm": "node/761341454",
+   "address": "Via della Meloria 43, 00136 Roma",
+   "hours": "Mo-Sa 11:00-22:00; Su 12:00-16:00,18:00-22:00",
+   "website": "https://www.bonci.it/"
+  },
+  "rome/food/regoli": {
+   "lng": 12.500904,
+   "lat": 41.894857,
+   "from": "osm",
+   "osm": "node/1166822558",
+   "address": "Via dello Statuto 60;62, 00185 Roma",
+   "hours": "We-Mo 06:30-20:20",
+   "website": "https://www.pasticceriaregoli.com/"
+  },
+  "rome/food/roscioli": {
+   "lng": 12.47426,
+   "lat": 41.89422,
+   "from": "osm",
+   "osm": "node/2267121923",
+   "address": "Via dei Giubbonari 21, 00186 Roma",
+   "hours": "Mo-Sa 09:00-24:00",
+   "wheelchair": "no",
+   "website": "https://www.salumeriaroscioli.com/"
+  },
+  "rome/food/sant-eustachio-il-caffe": {
+   "lng": 12.475427,
+   "lat": 41.898252,
+   "from": "osm",
+   "osm": "node/261859088",
+   "address": "Piazza di Sant'Eustachio 82, 00186 Roma",
+   "hours": "Su-Th 07:30-01:00; Fr 07:30-01:30; Sa 07:30-02:00",
+   "wheelchair": "yes",
+   "website": "http://www.santeustachioilcaffe.it/"
+  },
+  "rome/food/sciascia-caffe": {
+   "lng": 12.461983,
+   "lat": 41.909797,
+   "from": "osm",
+   "osm": "node/2694602384",
+   "address": "Via Fabio Massimo 80a, 00192 Roma",
+   "wheelchair": "no"
+  },
+  "rome/food/suppli-roma": {
+   "lng": 12.471738,
+   "lat": 41.887137,
+   "from": "osm",
+   "osm": "node/4665498889",
+   "address": "Via di San Francesco a Ripa 137, 00153 Roma",
+   "hours": "Mo-Sa 10:00-22:00",
+   "website": "https://www.suppliroma.it/"
+  },
+  "rome/food/taverna-dei-fori-imperiali": {
+   "lng": 12.488381,
+   "lat": 41.893973,
+   "from": "osm",
+   "osm": "node/3101353149",
+   "address": "Via della Madonna dei Monti 9, 00184 Roma",
+   "website": "https://www.latavernadeiforiimperiali.com/"
+  },
+  "rome/food/tazza-d-oro": {
+   "lng": 12.477487,
+   "lat": 41.899593,
+   "from": "osm",
+   "osm": "node/261859476",
+   "address": "Via degli Orfani 84, 00186 Roma",
+   "hours": "Mo-Sa 07:00-20:00; Su 10:30-19:15",
+   "wheelchair": "no",
+   "website": "https://www.tazzadorocoffeeshop.com/"
+  },
+  "rome/food/trapizzino": {
+   "lng": 12.473764,
+   "lat": 41.879711,
+   "from": "osm",
+   "osm": "node/4665431291",
+   "address": "Via Giovanni Branca 88, 00153 Roma",
+   "hours": "Tu-Th 12:00-00:00; Fr-Sa 12:00-01:00",
+   "website": "https://trapizzino.it/"
+  },
+  "rome/food/trattoria-luzzi": {
+   "lng": 12.496624,
+   "lat": 41.889293,
+   "from": "osm",
+   "osm": "node/7082306423",
+   "address": "Via di San Giovanni in Laterano 88, Roma",
+   "hours": "Th-Tu 12:00-24:00",
+   "website": "https://trattorialuzzi.it/il-nostro-menu/"
+  },
+  "rome/food/trattoria-monti": {
+   "lng": 12.502029,
+   "lat": 41.895665,
+   "from": "osm",
+   "osm": "node/4812129521",
+   "address": "Via di San Vito 13/a, 00185 Roma"
+  },
+  "rome/things-to-do/aperitivo-evening": {
+   "lng": 12.470543,
+   "lat": 41.899419,
+   "from": "osm",
+   "osm": "way/27446112",
+   "near": "Piazza del Fico"
+  },
+  "rome/things-to-do/appian-way": {
+   "lng": 12.520874,
+   "lat": 41.852184,
+   "from": "osm",
+   "osm": "relation/5267846",
+   "near": "Mausoleo di Cecilia Metella"
+  },
+  "rome/things-to-do/ara-pacis": {
+   "lng": 12.475556,
+   "lat": 41.906389,
+   "from": "wikidata",
+   "osm": "way/201291264",
+   "address": "Lungotevere in Augusta, 00100 Roma",
+   "wikidata": "Q623612",
+   "wikipedia": "Ara Pacis",
+   "image": {
+    "file": "Ara Pacis (SW).jpg",
+    "path": "3/3c/Ara_Pacis_%28SW%29.jpg",
+    "w": 5417,
+    "h": 3450,
+    "by": "Rabax63",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Ara_Pacis_(SW).jpg",
+    "label": "Ara Pacis"
+   }
+  },
+  "rome/things-to-do/auditorium-parco-della-musica": {
+   "lng": 12.474722,
+   "lat": 41.929167,
+   "from": "wikidata",
+   "osm": "way/1466703738",
+   "address": "Viale Pietro de Coubertin 30, 00196 Roma",
+   "hours": "Oct-Mar: Mo-Sa 11:00-18:00, Su,PH 10:00-18:00; Apr-Oct: Mo-Sa 11:00-20:00, Su,PH 10:00-20:00",
+   "website": "https://www.auditorium.com/",
+   "wikidata": "Q570949",
+   "wikipedia": "Parco della Musica",
+   "image": {
+    "file": "Auditorium Parco della Musica a Parioli.JPG",
+    "path": "d/dc/Auditorium_Parco_della_Musica_a_Parioli.JPG",
+    "w": 3072,
+    "h": 2304,
+    "by": "LPLT",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Auditorium_Parco_della_Musica_a_Parioli.JPG",
+    "label": "Parco della Musica"
+   }
+  },
+  "rome/things-to-do/aventine-keyhole": {
+   "lng": 12.47855,
+   "lat": 41.882849,
+   "from": "osm",
+   "osm": "way/24534437",
+   "near": "Piazza dei Cavalieri di Malta"
+  },
+  "rome/things-to-do/baths-of-caracalla": {
+   "lng": 12.492764,
+   "lat": 41.880264,
+   "from": "wikidata",
+   "osm": "relation/13476232",
+   "address": "Via Antonina, 00154 Roma",
+   "hours": "Tu-Su 10:00-19:15",
+   "wheelchair": "limited",
+   "website": "https://www.coopculture.it/heritage.cfm?id=6",
+   "wikidata": "Q502098",
+   "wikipedia": "Baths of Caracalla",
+   "image": {
+    "file": "Baths of Caracalla, facing Caldarium.jpg",
+    "path": "5/53/Baths_of_Caracalla%2C_facing_Caldarium.jpg",
+    "w": 2592,
+    "h": 1552,
+    "by": "Ethan Doyle White",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Baths_of_Caracalla%2C_facing_Caldarium.jpg",
+    "label": "Baths of Caracalla"
+   }
+  },
+  "rome/things-to-do/baths-of-diocletian": {
+   "lng": 12.498333,
+   "lat": 41.902778,
+   "from": "wikidata",
+   "osm": "way/201568922",
+   "address": "Viale Luigi Einaudi, 00184 Roma",
+   "website": "https://museonazionaleromano.it/terme-di-diocleziano/",
+   "wikidata": "Q836108",
+   "wikipedia": "Baths of Diocletian"
+  },
+  "rome/things-to-do/bioparco": {
+   "lng": 12.485194,
+   "lat": 41.917472,
+   "from": "wikidata",
+   "osm": "relation/5657594",
+   "address": "Viale del Giardino Zoologico, 00197 Roma",
+   "website": "http://www.bioparco.it",
+   "wikidata": "Q864639",
+   "wikipedia": "Bioparco di Roma",
+   "image": {
+    "file": "Ingresso bioparco 2.JPG",
+    "path": "f/f8/Ingresso_bioparco_2.JPG",
+    "w": 2048,
+    "h": 1536,
+    "by": "Alinti",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Ingresso_bioparco_2.JPG",
+    "label": "bioparco"
+   }
+  },
+  "rome/things-to-do/borghese": {
+   "lng": 12.492144,
+   "lat": 41.91421,
+   "from": "wikidata",
+   "osm": "node/1440405490",
+   "address": "Piazzale Scipione Borghese 5, 00197 Roma",
+   "hours": "Tu-Su 09:00-19:00",
+   "wheelchair": "limited",
+   "website": "https://galleriaborghese.cultura.gov.it/",
+   "wikidata": "Q841506",
+   "wikipedia": "Galleria Borghese",
+   "image": {
+    "file": "Roma Museo Borghese.jpg",
+    "path": "5/50/Roma_Museo_Borghese.jpg",
+    "w": 2304,
+    "h": 1296,
+    "by": "Blackcat",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Roma_Museo_Borghese.jpg",
+    "label": "Galleria Borghese"
+   }
+  },
+  "rome/things-to-do/campo-de-fiori": {
+   "lng": 12.472047,
+   "lat": 41.895664,
+   "from": "wikidata",
+   "osm": "way/4949430",
+   "wikidata": "Q28303",
+   "wikipedia": "Campo de' Fiori",
+   "image": {
+    "file": "Il Valle delle Rose ....JPG",
+    "path": "1/1f/Il_Valle_delle_Rose_....JPG",
+    "w": 4608,
+    "h": 3456,
+    "by": "Carlat82",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Il_Valle_delle_Rose_....JPG",
+    "label": "Campo de' Fiori"
+   }
+  },
+  "rome/things-to-do/capitoline-museums": {
+   "lng": 12.482778,
+   "lat": 41.893056,
+   "from": "wikidata",
+   "osm": "relation/9909127",
+   "address": "Piazza del Campidoglio, 00187 Roma",
+   "hours": "Mo-Su 09:30-19:30; Dec 24,31 09:30-14:00; Jan 01 off; May 01 off; Dec 25 off",
+   "website": "https://museicapitolini.org/",
+   "wikidata": "Q333906",
+   "wikipedia": "Capitoline Museums",
+   "image": {
+    "file": "Palazzo dei Conservatori in Rome (2).jpg",
+    "path": "a/a7/Palazzo_dei_Conservatori_in_Rome_%282%29.jpg",
+    "w": 5617,
+    "h": 3361,
+    "by": "Tournasol7",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Palazzo_dei_Conservatori_in_Rome_(2).jpg",
+    "label": "Capitoline Museums"
+   }
+  },
+  "rome/things-to-do/capuchin-crypt": {
+   "lng": 12.488667,
+   "lat": 41.904639,
+   "from": "wikidata",
+   "address": "Via Vittorio Veneto 21, 00187 Roma",
+   "wikidata": "Q5037115",
+   "wikipedia": "Capuchin Crypt",
+   "image": {
+    "file": "Rom (IT), Kapuzinergruft -- 2024 -- 0657.jpg",
+    "path": "e/e7/Rom_%28IT%29%2C_Kapuzinergruft_--_2024_--_0657.jpg",
+    "w": 4507,
+    "h": 3004,
+    "by": "Anil Öztas",
+    "license": "CC BY 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Rom_(IT)%2C_Kapuzinergruft_--_2024_--_0657.jpg",
+    "label": "Capuchin Crypt"
+   }
+  },
+  "rome/things-to-do/castel-santangelo": {
+   "lng": 12.466307,
+   "lat": 41.903044,
+   "from": "wikidata",
+   "osm": "way/8035487",
+   "address": "Lungotevere Vaticano, 00193 Roma",
+   "hours": "Mo-Su 09:00-19:30",
+   "wheelchair": "yes",
+   "website": "http://www.castelsantangelo.beniculturali.it/",
+   "wikidata": "Q486382",
+   "wikipedia": "Castel Sant'Angelo",
+   "image": {
+    "file": "Castel Sant'Angelo at Night.jpg",
+    "path": "5/57/Castel_Sant%27Angelo_at_Night.jpg",
+    "w": 4301,
+    "h": 3852,
+    "by": "Livioandronico2013",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Castel_Sant'Angelo_at_Night.jpg",
+    "label": "Castel Sant'Angelo"
+   }
+  },
+  "rome/things-to-do/catacombs-san-callisto": {
+   "lng": 12.511058,
+   "lat": 41.858878,
+   "from": "wikidata",
+   "osm": "way/27351933",
+   "address": "Via Appia Antica 110, 00179 Roma",
+   "hours": "Th-Tu,PH 09:00-12:00,14:00-17:00; Jan 01 off; easter off; Dec 25 off",
+   "website": "https://www.catacombesancallisto.it/",
+   "wikidata": "Q1027069",
+   "wikipedia": "Catacomb of Callixtus",
+   "image": {
+    "file": "Catacombe.jpg",
+    "path": "0/08/Catacombe.jpg",
+    "w": 1600,
+    "h": 1200,
+    "by": "User GerardM on nl.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Catacombe.jpg",
+    "label": "Catacomb of Callixtus"
+   }
+  },
+  "rome/things-to-do/centrale-montemartini": {
+   "lng": 12.478015,
+   "lat": 41.866547,
+   "from": "osm",
+   "osm": "way/130039228",
+   "address": "Via Ostiense 106, 00154 Roma",
+   "hours": "Tu-Su 09:00-19:00; Dec 24,31 09:00-14:00; Mo off; Jan 01 off; May 01 off; Dec 25 off",
+   "website": "https://www.centralemontemartini.org/",
+   "wheelchair": "yes"
+  },
+  "rome/things-to-do/circus-maximus": {
+   "lng": 12.4857,
+   "lat": 41.8859,
+   "from": "wikidata",
+   "osm": "relation/11384819",
+   "address": "Belvedere Romolo e Remo, 00153 Roma",
+   "wheelchair": "limited",
+   "website": "http://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/circo_massimo",
+   "wikidata": "Q207808",
+   "wikipedia": "Circus Maximus",
+   "image": {
+    "file": "Circus Maximus 2025.jpg",
+    "path": "4/4a/Circus_Maximus_2025.jpg",
+    "w": 8981,
+    "h": 6222,
+    "by": "Rione Colonna",
+    "license": "CC BY 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Circus_Maximus_2025.jpg",
+    "label": "Circus Maximus"
+   }
+  },
+  "rome/things-to-do/colosseum": {
+   "lng": 12.492222,
+   "lat": 41.890278,
+   "from": "wikidata",
+   "osm": "relation/1834818",
+   "address": "Piazza del Colosseo, 00184 Roma",
+   "hours": "Mar 29-Sep 30 08:30-19:15; Oct 01-Oct 24 08:30-18:30; Oct 25-Feb 28 08:30-16:30; Jan 01 off; Dec 25 off",
+   "wheelchair": "limited",
+   "website": "https://colosseo.it/area/colosseo/",
+   "wikidata": "Q10285",
+   "wikipedia": "Colosseum",
+   "image": {
+    "file": "Colosseo 2020.jpg",
+    "path": "d/de/Colosseo_2020.jpg",
+    "w": 12051,
+    "h": 8442,
+    "by": "FeaturedPics",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+    "label": "Colosseum"
+   }
+  },
+  "rome/things-to-do/cooking-class": {
+   "lng": 12.472047,
+   "lat": 41.895664,
+   "from": "wikidata",
+   "osm": "way/4949430",
+   "near": "Campo de' Fiori"
+  },
+  "rome/things-to-do/doria-pamphilj": {
+   "lng": 12.481145,
+   "lat": 41.897669,
+   "from": "wikidata",
+   "osm": "node/706793341",
+   "address": "Via del Corso 305, Roma",
+   "hours": "Mo-Th 09:00-19:00; Fr-Su 10:00-20:00",
+   "wheelchair": "limited",
+   "website": "https://www.doriapamphilj.it/roma/",
+   "wikidata": "Q1203458",
+   "wikipedia": "Galleria Doria Pamphilj",
+   "image": {
+    "file": "Roma-palazzodoriapamphili.jpg",
+    "path": "5/51/Roma-palazzodoriapamphili.jpg",
+    "w": 2272,
+    "h": 1704,
+    "by": "antmoose",
+    "license": "CC BY 2.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Roma-palazzodoriapamphili.jpg",
+    "label": "Galleria Doria Pamphilj"
+   }
+  },
+  "rome/things-to-do/eur": {
+   "lng": 12.465124,
+   "lat": 41.836705,
+   "from": "osm",
+   "osm": "relation/1559654",
+   "near": "Palazzo della Civiltà Italiana",
+   "wikidata": "Q1368377",
+   "wikipedia": "EUR, Rome",
+   "image": {
+    "file": "EUR Piazza Guglielmo Marconi.jpg",
+    "path": "2/22/EUR_Piazza_Guglielmo_Marconi.jpg",
+    "w": 2848,
+    "h": 2134,
+    "by": "Blackcat",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:EUR_Piazza_Guglielmo_Marconi.jpg",
+    "label": "Esposizione Universale di Roma"
+   }
+  },
+  "rome/things-to-do/food-tour": {
+   "lng": 12.470041,
+   "lat": 41.891821,
+   "from": "osm",
+   "osm": "relation/13499483",
+   "near": "Piazza Trilussa"
+  },
+  "rome/things-to-do/hadrians-villa": {
+   "lng": 12.775278,
+   "lat": 41.941944,
+   "from": "wikidata",
+   "osm": "way/152327656",
+   "website": "https://villae.cultura.gov.it/",
+   "wikidata": "Q272777",
+   "wikipedia": "Hadrian's Villa"
+  },
+  "rome/things-to-do/janiculum": {
+   "lng": 12.461111,
+   "lat": 41.891667,
+   "from": "wikidata",
+   "address": "Piazzale Giuseppe Garibaldi, 00120 Roma",
+   "wikidata": "Q303001",
+   "wikipedia": "Janiculum",
+   "image": {
+    "file": "Janiculum.jpg",
+    "path": "6/66/Janiculum.jpg",
+    "w": 1280,
+    "h": 960,
+    "by": "Unknown author",
+    "license": "Public domain",
+    "href": "https://commons.wikimedia.org/wiki/File:Janiculum.jpg",
+    "label": "Janiculum"
+   }
+  },
+  "rome/things-to-do/jewish-ghetto": {
+   "lng": 12.478571,
+   "lat": 41.89252,
+   "from": "osm",
+   "osm": "way/123530471",
+   "near": "Portico d'Ottavia",
+   "wikidata": "Q527647",
+   "wikipedia": "Roman Ghetto"
+  },
+  "rome/things-to-do/largo-argentina": {
+   "lng": 12.47694,
+   "lat": 41.89528,
+   "from": "wikidata",
+   "osm": "way/23955329",
+   "address": "Via di San Nicola de' Cesarini, 00186 Roma",
+   "wheelchair": "yes",
+   "wikidata": "Q1541068",
+   "wikipedia": "Largo di Torre Argentina",
+   "image": {
+    "file": "Largo di Torre Argentina 4.jpg",
+    "path": "a/ac/Largo_di_Torre_Argentina_4.jpg",
+    "w": 3072,
+    "h": 2304,
+    "by": "Wknight94",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Largo_di_Torre_Argentina_4.jpg",
+    "label": "largo di Torre Argentina"
+   }
+  },
+  "rome/things-to-do/maxxi": {
+   "lng": 12.46648,
+   "lat": 41.92807,
+   "from": "wikidata",
+   "osm": "relation/8748353",
+   "address": "Via Guido Reni 4 A, 00196 Roma",
+   "hours": "Tu-Fr, Su 11:00-19:00; Sa 11:00-22:00; May 1 off; Dec 25 off",
+   "wheelchair": "yes",
+   "website": "http://www.fondazionemaxxi.it",
+   "wikidata": "Q1881229",
+   "wikipedia": "MAXXI"
+  },
+  "rome/things-to-do/monti-walk": {
+   "lng": 12.490882,
+   "lat": 41.894897,
+   "from": "osm",
+   "osm": "way/29702263",
+   "near": "Piazza della Madonna dei Monti"
+  },
+  "rome/things-to-do/mouth-of-truth": {
+   "lng": 12.481667,
+   "lat": 41.888056,
+   "from": "wikidata",
+   "osm": "node/497186177",
+   "address": "Via della Greca, 00153 Roma",
+   "hours": "Apr 15-Sep 15 Mo-Su 09:30-17:50; Sep 16-Apr 14 09:30-16:50",
+   "wheelchair": "limited",
+   "website": "http://www.dpsusa.com/bocca_verita_history.shtml",
+   "wikidata": "Q729490",
+   "wikipedia": "Bocca della Verità",
+   "image": {
+    "file": "Età imperiale, chiusino a forma di mascherone di divinità fluviale, detta bocca della verità, collocata qui nel 1632.jpg",
+    "path": "7/7b/Et%C3%A0_imperiale%2C_chiusino_a_forma_di_mascherone_di_divinit%C3%A0_fluviale%2C_detta_bocca_della_verit%C3%A0%2C_collocata_qui_nel_1632.jpg",
+    "w": 4208,
+    "h": 5592,
+    "by": "Sailko",
+    "license": "CC BY 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Et%C3%A0_imperiale%2C_chiusino_a_forma_di_mascherone_di_divinit%C3%A0_fluviale%2C_detta_bocca_della_verit%C3%A0%2C_collocata_qui_nel_1632.jpg",
+    "label": "Bocca della Verità"
+   }
+  },
+  "rome/things-to-do/orange-garden": {
+   "lng": 12.480451,
+   "lat": 41.884926,
+   "from": "osm",
+   "osm": "relation/8437974",
+   "address": "Piazza Fiorenzo Fiorentini, 00153 Roma"
+  },
+  "rome/things-to-do/orto-botanico": {
+   "lng": 12.463527,
+   "lat": 41.891427,
+   "from": "osm",
+   "osm": "relation/11487908",
+   "address": "Scalone monumentale, 00120 Roma",
+   "website": "https://web.uniroma1.it/ortobotanico/"
+  },
+  "rome/things-to-do/ostia-antica": {
+   "lng": 12.2875,
+   "lat": 41.754167,
+   "from": "wikidata",
+   "osm": "relation/15824763",
+   "hours": "Oct 29-Feb 15 08:30-16:30; Feb 16-Mar 15 08:30-17:00; Mar 16-24 08:30-17:30; Mar 25-Aug 31 08:30-19:15; Sep 01-30 08:30-19:00; Oct 01-28 08:30-18:30",
+   "wheelchair": "no",
+   "website": "https://www.ostiaantica.beniculturali.it/",
+   "wikidata": "Q1012797",
+   "wikipedia": "Ostia Antica",
+   "image": {
+    "file": "Frigidarium Terme del Foro Ostia Antica 2006-09-08.jpg",
+    "path": "6/68/Frigidarium_Terme_del_Foro_Ostia_Antica_2006-09-08.jpg",
+    "w": 2950,
+    "h": 1966,
+    "by": "Marie-Lan Nguyen ( User:Jastrow )",
+    "license": "CC BY 2.5",
+    "href": "https://commons.wikimedia.org/wiki/File:Frigidarium_Terme_del_Foro_Ostia_Antica_2006-09-08.jpg",
+    "label": "Ostia"
+   }
+  },
+  "rome/things-to-do/palazzo-barberini": {
+   "lng": 12.489856,
+   "lat": 41.903324,
+   "from": "wikidata",
+   "osm": "relation/2716050",
+   "address": "Via delle Quattro Fontane 13, 00184 Roma",
+   "wheelchair": "yes",
+   "website": "https://www.barberinicorsini.org/",
+   "wikidata": "Q1136614",
+   "wikipedia": "Palazzo Barberini",
+   "image": {
+    "file": "PalaisBarberini-Facade avant du palais.JPG",
+    "path": "7/7d/PalaisBarberini-Facade_avant_du_palais.JPG",
+    "w": 2938,
+    "h": 2203,
+    "by": "Mallowtek",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:PalaisBarberini-Facade_avant_du_palais.JPG",
+    "label": "Palazzo Barberini"
+   }
+  },
+  "rome/things-to-do/palazzo-massimo": {
+   "lng": 12.498358,
+   "lat": 41.90136,
+   "from": "wikidata",
+   "osm": "node/12707172364",
+   "address": "Via Giovanni Amendola 1, 00185 Roma",
+   "website": "http://www.museonazionaleromano.beniculturali.it/it/170/palazzo-massimo",
+   "wikidata": "Q510071",
+   "wikipedia": "National Roman Museum of Palazzo Massimo",
+   "image": {
+    "file": "Castro Pretorio - MNR Palazzo Massimo 1010397.JPG",
+    "path": "1/18/Castro_Pretorio_-_MNR_Palazzo_Massimo_1010397.JPG",
+    "w": 2816,
+    "h": 2112,
+    "by": "Lalupa",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Castro_Pretorio_-_MNR_Palazzo_Massimo_1010397.JPG",
+    "label": "Museum Palazzo Massimo alle Terme"
+   }
+  },
+  "rome/things-to-do/pantheon": {
+   "lng": 12.476944,
+   "lat": 41.898611,
+   "from": "wikidata",
+   "osm": "relation/3374342",
+   "address": "Piazza della Rotonda, 00186 Roma",
+   "hours": "Mo-Sa 08:30-19:15; Su 09:00-17:45",
+   "wheelchair": "yes",
+   "website": "https://pantheonroma.org/",
+   "wikidata": "Q99309",
+   "wikipedia": "Pantheon, Rome",
+   "image": {
+    "file": "Pantheon (Rome) - Right side and front.jpg",
+    "path": "7/7b/Pantheon_%28Rome%29_-_Right_side_and_front.jpg",
+    "w": 7512,
+    "h": 6048,
+    "by": "NikonZ7II",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg",
+    "label": "Pantheon"
+   }
+  },
+  "rome/things-to-do/parco-degli-acquedotti": {
+   "lng": 12.562,
+   "lat": 41.847,
+   "from": "wikidata",
+   "osm": "relation/11558912",
+   "website": "http://www.parcoappiaantica.it/",
+   "wikidata": "Q3895477",
+   "wikipedia": "Parco degli Acquedotti",
+   "image": {
+    "file": "The park of the aqueducts.jpg",
+    "path": "d/da/The_park_of_the_aqueducts.jpg",
+    "w": 4690,
+    "h": 3591,
+    "by": "Livioandronico2013",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:The_park_of_the_aqueducts.jpg",
+    "label": "Parco degli Acquedotti"
+   }
+  },
+  "rome/things-to-do/piazza-del-popolo": {
+   "lng": 12.476317,
+   "lat": 41.910714,
+   "from": "wikidata",
+   "osm": "relation/318583",
+   "address": "Piazza del Popolo, 00187 Roma",
+   "wikidata": "Q824997",
+   "wikipedia": "Piazza del Popolo",
+   "image": {
+    "file": "PIAZZA DEL POPOLO VISTA AEREA.jpg",
+    "path": "b/b4/PIAZZA_DEL_POPOLO_VISTA_AEREA.jpg",
+    "w": 4253,
+    "h": 3190,
+    "by": "DellaGherardesca",
+    "license": "CC BY 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:PIAZZA_DEL_POPOLO_VISTA_AEREA.jpg",
+    "label": "piazza del Popolo"
+   }
+  },
+  "rome/things-to-do/piazza-navona": {
+   "lng": 12.47316,
+   "lat": 41.89871,
+   "from": "wikidata",
+   "osm": "way/4247138",
+   "wheelchair": "yes",
+   "wikidata": "Q463400",
+   "wikipedia": "Piazza Navona"
+  },
+  "rome/things-to-do/pincio-terrace": {
+   "lng": 12.479653,
+   "lat": 41.911763,
+   "from": "wikidata",
+   "osm": "relation/14026944",
+   "address": "Largo Gioacchino Ersoch, 00187 Roma",
+   "wikidata": "Q550215",
+   "wikipedia": "Pincian Hill"
+  },
+  "rome/things-to-do/ponte-sant-angelo": {
+   "lng": 12.46645,
+   "lat": 41.901803,
+   "from": "wikidata",
+   "osm": "way/134399943",
+   "address": "Ponte Sant'Angelo, 00120 Roma",
+   "wheelchair": "yes",
+   "wikidata": "Q870476",
+   "wikipedia": "Ponte Sant'Angelo",
+   "image": {
+    "file": "Roma - Ponte s. Angelo.jpg",
+    "path": "8/88/Roma_-_Ponte_s._Angelo.jpg",
+    "w": 4608,
+    "h": 3072,
+    "by": "Blackcat",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Roma_-_Ponte_s._Angelo.jpg",
+    "label": "Ponte Sant'Angelo"
+   }
+  },
+  "rome/things-to-do/porta-portese": {
+   "lng": 12.474022,
+   "lat": 41.883898,
+   "from": "wikidata",
+   "address": "Piazza di Porta Portese, 00153 Roma",
+   "wikidata": "Q2266816",
+   "wikipedia": "Porta Portese",
+   "image": {
+    "file": "DSC08090 Portese Door.jpg",
+    "path": "5/5e/DSC08090_Portese_Door.jpg",
+    "w": 6577,
+    "h": 5629,
+    "by": "Borgo Pius",
+    "license": "CC BY 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:DSC08090_Portese_Door.jpg",
+    "label": "Porta Portese"
+   }
+  },
+  "rome/things-to-do/protestant-cemetery": {
+   "lng": 12.479944,
+   "lat": 41.876397,
+   "from": "wikidata",
+   "osm": "way/24575663",
+   "address": "Via Caio Cestio, 00153 Roma",
+   "hours": "Mo-Sa 09:00-17:00; Su,PH 09:00-13:00",
+   "website": "http://www.cemeteryrome.it/",
+   "wikidata": "Q1187723",
+   "wikipedia": "Protestant Cemetery, Rome",
+   "image": {
+    "file": "Cimitero Acattolico Roma.jpg",
+    "path": "e/e1/Cimitero_Acattolico_Roma.jpg",
+    "w": 949,
+    "h": 709,
+    "by": "LuciusCommons",
+    "license": "Public domain",
+    "href": "https://commons.wikimedia.org/wiki/File:Cimitero_Acattolico_Roma.jpg",
+    "label": "Protestant Cemetery, Rome"
+   }
+  },
+  "rome/things-to-do/quartiere-coppede": {
+   "lng": 12.502384,
+   "lat": 41.918693,
+   "from": "osm",
+   "osm": "way/585501757",
+   "near": "Piazza Mincio"
+  },
+  "rome/things-to-do/san-clemente": {
+   "lng": 12.497563,
+   "lat": 41.889295,
+   "from": "wikidata",
+   "osm": "relation/326080",
+   "address": "Via Labicana 95, 00184 Roma",
+   "hours": "Mo-Sa 09:00-12:00,14:00-17:30; Su 12:00-17:30",
+   "wheelchair": "no",
+   "website": "http://www.basilicasanclemente.com/",
+   "wikidata": "Q385910",
+   "wikipedia": "San Clemente, Rome",
+   "image": {
+    "file": "Basilica di San Clemente al Laterano - esterno.jpg",
+    "path": "c/cb/Basilica_di_San_Clemente_al_Laterano_-_esterno.jpg",
+    "w": 5706,
+    "h": 6434,
+    "by": "Labicanense",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Clemente_al_Laterano_-_esterno.jpg",
+    "label": "Basilica of San Clemente"
+   }
+  },
+  "rome/things-to-do/san-luigi-dei-francesi": {
+   "lng": 12.474667,
+   "lat": 41.899583,
+   "from": "wikidata",
+   "osm": "way/52335646",
+   "address": "Piazza di San Luigi De' Francesi, 00186 Roma",
+   "hours": "Mo-Fr 09:30-12:45,14:30-18:30; Sa 09:30-12:15,14:30-18:30; Su 11:30-12:45,14:30-18:30",
+   "website": "http://www.saintlouis-rome.net",
+   "wikidata": "Q638283",
+   "wikipedia": "San Luigi dei Francesi",
+   "image": {
+    "file": "Église San Luigi Francesi - Rome (IT62) - 2021-08-28 - 2.jpg",
+    "path": "9/94/%C3%89glise_San_Luigi_Francesi_-_Rome_%28IT62%29_-_2021-08-28_-_2.jpg",
+    "w": 5707,
+    "h": 5746,
+    "by": "Chabe01",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:%C3%89glise_San_Luigi_Francesi_-_Rome_(IT62)_-_2021-08-28_-_2.jpg",
+    "label": "San Luigi dei Francesi"
+   }
+  },
+  "rome/things-to-do/san-pietro-in-vincoli": {
+   "lng": 12.493069,
+   "lat": 41.893872,
+   "from": "wikidata",
+   "osm": "way/201882369",
+   "address": "Piazza di San Pietro in Vincoli 4/a, 00184 Roma",
+   "hours": "08:00-12:30,15:00-18:00; Mar Su[-1]-Oct Su[-1] -1 day 08:00-12:30,15:00-19:00",
+   "website": "http://www.lateranensi.org/sanpietroinvincoli/",
+   "wikidata": "Q542070",
+   "wikipedia": "San Pietro in Vincoli",
+   "image": {
+    "file": "San Pietro in Vincoli - Roma, facciata.jpg",
+    "path": "6/6e/San_Pietro_in_Vincoli_-_Roma%2C_facciata.jpg",
+    "w": 5226,
+    "h": 2940,
+    "by": "Luciano Tronati",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:San_Pietro_in_Vincoli_-_Roma%2C_facciata.jpg",
+    "label": "San Pietro in Vincoli"
+   }
+  },
+  "rome/things-to-do/sant-ignazio": {
+   "lng": 12.47973,
+   "lat": 41.89904,
+   "from": "wikidata",
+   "osm": "way/23840659",
+   "address": "Piazza di San Macuto, 00186 Roma",
+   "hours": "Mo-Sa 07:30-19:00; Su 11:30-18:00",
+   "wheelchair": "yes",
+   "website": "http://santignazio.gesuiti.it/",
+   "wikidata": "Q1465674",
+   "wikipedia": "Sant'Ignazio, Rome",
+   "image": {
+    "file": "Church of Sant'Ignazio di Loyola.jpg",
+    "path": "7/76/Church_of_Sant%27Ignazio_di_Loyola.jpg",
+    "w": 6094,
+    "h": 5086,
+    "by": "Fiat 500e",
+    "license": "CC BY 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Church_of_Sant'Ignazio_di_Loyola.jpg",
+    "label": "Sant'Ignazio Church"
+   }
+  },
+  "rome/things-to-do/santa-maria-in-trastevere": {
+   "lng": 12.469722,
+   "lat": 41.889444,
+   "from": "wikidata",
+   "osm": "way/51368975",
+   "address": "Piazza di Santa Maria in Trastevere, Roma",
+   "hours": "Mo-Su 07:30-20:30",
+   "wheelchair": "yes",
+   "website": "http://www.diocesidiroma.it/phpenti/ente/?ID=2",
+   "wikidata": "Q1137391",
+   "wikipedia": "Santa Maria in Trastevere",
+   "image": {
+    "file": "01 Santa Maria in Trastevere Facade.jpg",
+    "path": "6/63/01_Santa_Maria_in_Trastevere_Facade.jpg",
+    "w": 6000,
+    "h": 6000,
+    "by": "NateBergin",
+    "license": "CC BY 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:01_Santa_Maria_in_Trastevere_Facade.jpg",
+    "label": "Santa Maria in Trastevere"
+   }
+  },
+  "rome/things-to-do/santa-maria-maggiore": {
+   "lng": 12.498611,
+   "lat": 41.8975,
+   "from": "wikidata",
+   "osm": "way/131564482",
+   "address": "Piazza di Santa Maria Maggiore, 00185 Roma",
+   "hours": "Mo-Su 07:00-19:00",
+   "wheelchair": "yes",
+   "website": "https://www.basilicasantamariamaggiore.va/it.html",
+   "wikidata": "Q186282",
+   "wikipedia": "Santa Maria Maggiore",
+   "image": {
+    "file": "Basilica di Santa Maria Maggiore - Roma.jpg",
+    "path": "8/84/Basilica_di_Santa_Maria_Maggiore_-_Roma.jpg",
+    "w": 6906,
+    "h": 5358,
+    "by": "NikonZ7II",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Basilica_di_Santa_Maria_Maggiore_-_Roma.jpg",
+    "label": "Basilica di Santa Maria Maggiore"
+   }
+  },
+  "rome/things-to-do/santa-maria-sopra-minerva": {
+   "lng": 12.478333,
+   "lat": 41.898056,
+   "from": "wikidata",
+   "osm": "way/25400176",
+   "address": "Piazza della Minerva, 00186 Roma",
+   "hours": "Mo-Fr 08:00-20:00; Sa,Su,PH 10:30-13:00,14:00-19:30",
+   "website": "https://www.santamariasopraminerva.it",
+   "wikidata": "Q823685",
+   "wikipedia": "Santa Maria sopra Minerva",
+   "image": {
+    "file": "Santa Maria sopra Minerva.jpg",
+    "path": "6/6c/Santa_Maria_sopra_Minerva.jpg",
+    "w": 7074,
+    "h": 5034,
+    "by": "Merulana",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Santa_Maria_sopra_Minerva.jpg",
+    "label": "Santa Maria sopra Minerva"
+   }
+  },
+  "rome/things-to-do/santa-sabina": {
+   "lng": 12.479722,
+   "lat": 41.884444,
+   "from": "wikidata",
+   "osm": "relation/8437973",
+   "address": "Piazza Pietro d'Illiria, 00153 Roma",
+   "website": "https://basilicasantasabina.it/",
+   "wikidata": "Q592244",
+   "wikipedia": "Santa Sabina",
+   "image": {
+    "file": "Santa Sabina (Rome) - Esterno.jpg",
+    "path": "8/80/Santa_Sabina_%28Rome%29_-_Esterno.jpg",
+    "w": 7288,
+    "h": 5838,
+    "by": "Fiat 500e",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Santa_Sabina_(Rome)_-_Esterno.jpg",
+    "label": "Basilica of Saint Sabina"
+   }
+  },
+  "rome/things-to-do/spanish-steps": {
+   "lng": 12.48278,
+   "lat": 41.90611,
+   "from": "wikidata",
+   "osm": "way/134400816",
+   "address": "Piazza di Spagna, 00187 Roma",
+   "wheelchair": "no",
+   "wikidata": "Q848072",
+   "wikipedia": "Spanish Steps",
+   "image": {
+    "file": "Scalinata della Trinità dei Monti.jpg",
+    "path": "4/4b/Scalinata_della_Trinit%C3%A0_dei_Monti.jpg",
+    "w": 4833,
+    "h": 3633,
+    "by": "Hugo DK",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Scalinata_della_Trinit%C3%A0_dei_Monti.jpg",
+    "label": "Spanish Steps"
+   }
+  },
+  "rome/things-to-do/st-john-lateran": {
+   "lng": 12.506156,
+   "lat": 41.885906,
+   "from": "wikidata",
+   "osm": "relation/36444",
+   "address": "Piazza di San Giovanni in Laterano, 00184 Roma",
+   "hours": "Mo-Su 07:00-18:30",
+   "wheelchair": "yes",
+   "website": "https://www.basilicasangiovanni.va/",
+   "wikidata": "Q84090",
+   "wikipedia": "Archbasilica of Saint John Lateran",
+   "image": {
+    "file": "San Giovanni in Laterano 2021.jpg",
+    "path": "5/5f/San_Giovanni_in_Laterano_2021.jpg",
+    "w": 8874,
+    "h": 6651,
+    "by": "NikonZ7II",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:San_Giovanni_in_Laterano_2021.jpg",
+    "label": "Archbasilica of St. John Lateran"
+   }
+  },
+  "rome/things-to-do/st-paul-outside-the-walls": {
+   "lng": 12.477222,
+   "lat": 41.858611,
+   "from": "wikidata",
+   "osm": "way/23370510",
+   "address": "Piazzale San Paolo 1, 00146 Roma",
+   "hours": "07:00-18:30",
+   "wheelchair": "yes",
+   "website": "http://www.vatican.va/various/basiliche/san_paolo/index_en.html",
+   "wikidata": "Q231699",
+   "wikipedia": "Basilica of Saint Paul Outside the Walls",
+   "image": {
+    "file": "StPaul.jpg",
+    "path": "c/c0/StPaul.jpg",
+    "w": 8272,
+    "h": 5456,
+    "by": "StPaul.jpg",
+    "license": "CC BY 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:StPaul.jpg",
+    "label": "Basilica of Saint Paul outside the Walls"
+   }
+  },
+  "rome/things-to-do/st-peters": {
+   "lng": 12.453417,
+   "lat": 41.902222,
+   "from": "wikidata",
+   "osm": "way/244159210",
+   "address": "Piazza San Pietro, 00120 Roma",
+   "hours": "Mo-Su 07:00-20:00",
+   "wheelchair": "yes",
+   "website": "https://www.basilicasanpietro.va/",
+   "wikidata": "Q12512",
+   "wikipedia": "St. Peter's Basilica",
+   "image": {
+    "file": "Basilica di San Pietro in Vaticano September 2015-1a.jpg",
+    "path": "f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+    "w": 13066,
+    "h": 6823,
+    "by": "Alvesgaspar",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+    "label": "St. Peter's Basilica"
+   }
+  },
+  "rome/things-to-do/stadio-olimpico": {
+   "lng": 12.454771,
+   "lat": 41.933942,
+   "from": "osm",
+   "osm": "way/117457119",
+   "near": "Stadio Olimpico",
+   "website": "https://www.sportesalute.eu/stadioolimpicotour.html",
+   "wikidata": "Q159884",
+   "wikipedia": "Stadio Olimpico",
+   "image": {
+    "file": "Stadio Olimpico 2024.jpg",
+    "path": "5/5f/Stadio_Olimpico_2024.jpg",
+    "w": 3384,
+    "h": 1712,
+    "by": "Messapi , cropped by Blackcat",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Stadio_Olimpico_2024.jpg",
+    "label": "Stadio Olimpico"
+   }
+  },
+  "rome/things-to-do/teatro-dell-opera": {
+   "lng": 12.495469,
+   "lat": 41.900929,
+   "from": "osm",
+   "osm": "way/201389491",
+   "near": "Teatro dell'Opera di Roma",
+   "website": "https://operaroma.it",
+   "wikidata": "Q1050350",
+   "wikipedia": "Teatro dell'Opera di Roma",
+   "image": {
+    "file": "Teatro Costanzi - palchi.jpg",
+    "path": "e/ea/Teatro_Costanzi_-_palchi.jpg",
+    "w": 4032,
+    "h": 3024,
+    "by": "Udine2812",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Teatro_Costanzi_-_palchi.jpg",
+    "label": "Teatro dell'Opera di Roma"
+   }
+  },
+  "rome/things-to-do/testaccio-market": {
+   "lng": 12.473846,
+   "lat": 41.877598,
+   "from": "osm",
+   "osm": "relation/15258037",
+   "address": "Via Alessandro Volta, 00153 Roma",
+   "hours": "Mo-Sa 07:00-15:30, Su closed",
+   "website": "https://www.mercatoditestaccio.it/"
+  },
+  "rome/things-to-do/testaccio-nightlife": {
+   "lng": 12.475088,
+   "lat": 41.875935,
+   "from": "osm",
+   "osm": "way/23921018",
+   "near": "Monte Testaccio"
+  },
+  "rome/things-to-do/tiber-island": {
+   "lng": 12.477222,
+   "lat": 41.890833,
+   "from": "wikidata",
+   "osm": "way/126146475",
+   "address": "Via di Ponte Quattro Capi 39, 00186 Roma",
+   "website": "https://www.isolatiberina.org",
+   "wikidata": "Q545404",
+   "wikipedia": "Tiber Island",
+   "image": {
+    "file": "Isola Tiberina 2014.JPG",
+    "path": "0/02/Isola_Tiberina_2014.JPG",
+    "w": 6016,
+    "h": 4000,
+    "by": "Livioandronico2013",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Isola_Tiberina_2014.JPG",
+    "label": "Tiber Island"
+   }
+  },
+  "rome/things-to-do/trajans-market": {
+   "lng": 12.486194,
+   "lat": 41.895611,
+   "from": "wikidata",
+   "osm": "relation/13353039",
+   "address": "Via Biberatica, 00184 Roma",
+   "website": "http://www.mercatiditraiano.it/",
+   "wikidata": "Q478642",
+   "wikipedia": "Trajan's Market",
+   "image": {
+    "file": "Mercati di Traiano - Roma.jpg",
+    "path": "9/98/Mercati_di_Traiano_-_Roma.jpg",
+    "w": 8384,
+    "h": 5355,
+    "by": "NikonZ7II",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Mercati_di_Traiano_-_Roma.jpg",
+    "label": "Trajan's Market"
+   }
+  },
+  "rome/things-to-do/trastevere-evening": {
+   "lng": 12.470508,
+   "lat": 41.889564,
+   "from": "osm",
+   "osm": "relation/2736270",
+   "near": "Piazza di Santa Maria in Trastevere"
+  },
+  "rome/things-to-do/trevi": {
+   "lng": 12.483313,
+   "lat": 41.900932,
+   "from": "wikidata",
+   "osm": "relation/13448560",
+   "address": "Piazza di Trevi, 00187 Roma",
+   "wheelchair": "limited",
+   "website": "http://www.trevifountain.net/",
+   "wikidata": "Q185382",
+   "wikipedia": "Trevi Fountain",
+   "image": {
+    "file": "Trevi Fountain - Roma.jpg",
+    "path": "c/c7/Trevi_Fountain_-_Roma.jpg",
+    "w": 8734,
+    "h": 4738,
+    "by": "NikonZ7II",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma.jpg",
+    "label": "Trevi Fountain"
+   }
+  },
+  "rome/things-to-do/vatican-museums": {
+   "lng": 12.454444,
+   "lat": 41.906389,
+   "from": "wikidata",
+   "osm": "way/112137587",
+   "hours": "Mo-Sa 09:00-18:00; Su 09:00-14:00",
+   "wheelchair": "yes",
+   "website": "http://www.museivaticani.va",
+   "wikidata": "Q182955",
+   "wikipedia": "Vatican Museums",
+   "image": {
+    "file": "Mura vaticane - ingresso ai Musei 00410.JPG",
+    "path": "0/0e/Mura_vaticane_-_ingresso_ai_Musei_00410.JPG",
+    "w": 1536,
+    "h": 2048,
+    "by": "user:Lalupa",
+    "license": "CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Mura_vaticane_-_ingresso_ai_Musei_00410.JPG",
+    "label": "Vatican Museums"
+   }
+  },
+  "rome/things-to-do/vatican-necropolis": {
+   "lng": 12.453293,
+   "lat": 41.902301,
+   "from": "wikidata",
+   "osm": "way/205544570",
+   "wheelchair": "yes",
+   "wikidata": "Q2119637",
+   "wikipedia": "Vatican Necropolis"
+  },
+  "rome/things-to-do/via-condotti": {
+   "lng": 12.48046,
+   "lat": 41.90515,
+   "from": "wikidata",
+   "address": "Via dei Condotti 20a, 00187 Roma",
+   "wikidata": "Q1032122",
+   "wikipedia": "Via Condotti",
+   "image": {
+    "file": "Condotti da trinita dei monti 01.JPG",
+    "path": "f/ff/Condotti_da_trinita_dei_monti_01.JPG",
+    "w": 2272,
+    "h": 1704,
+    "by": "user:Lalupa",
+    "license": "Public domain",
+    "href": "https://commons.wikimedia.org/wiki/File:Condotti_da_trinita_dei_monti_01.JPG",
+    "label": "via Condotti"
+   }
+  },
+  "rome/things-to-do/villa-borghese-park": {
+   "lng": 12.485104,
+   "lat": 41.913647,
+   "from": "wikidata",
+   "osm": "relation/2985896",
+   "address": "Viale Leopoldo Torlonia, 00197 Roma",
+   "website": "http://www.sovraintendenzaroma.it/i_luoghi/ville_e_parchi_storici/ville_dei_nobili/villa_borghese",
+   "wikidata": "Q678313",
+   "wikipedia": "Villa Borghese gardens",
+   "image": {
+    "file": "Villa Borghese - entrata 2669.JPG",
+    "path": "3/39/Villa_Borghese_-_entrata_2669.JPG",
+    "w": 2187,
+    "h": 1581,
+    "by": "user:Lalupa",
+    "license": "Public domain",
+    "href": "https://commons.wikimedia.org/wiki/File:Villa_Borghese_-_entrata_2669.JPG",
+    "label": "Villa Borghese gardens"
+   }
+  },
+  "rome/things-to-do/villa-celimontana": {
+   "lng": 12.49435,
+   "lat": 41.88423,
+   "from": "wikidata",
+   "osm": "relation/1825719",
+   "address": "Largo della Società Geografica Italiana, 00184 Roma",
+   "wikidata": "Q3558489",
+   "wikipedia": "Villa Celimontana",
+   "image": {
+    "file": "Villa Celimontana (Rome) - Entrance in Via della Navicella.jpg",
+    "path": "f/fb/Villa_Celimontana_%28Rome%29_-_Entrance_in_Via_della_Navicella.jpg",
+    "w": 5674,
+    "h": 4916,
+    "by": "Fiat 500e",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Villa_Celimontana_(Rome)_-_Entrance_in_Via_della_Navicella.jpg",
+    "label": "Villa Celimontana"
+   }
+  },
+  "rome/things-to-do/villa-dei-quintili": {
+   "lng": 12.552482,
+   "lat": 41.831429,
+   "from": "wikidata",
+   "osm": "relation/2052753",
+   "address": "Via Appia Nuova 1092, Roma",
+   "hours": "Mo-Fr 09:00-18:00; Sa 09:00-14:00",
+   "website": "http://www.parcoarcheologicoappiaantica.it",
+   "wikidata": "Q1235515",
+   "wikipedia": "Villa of the Quintilii",
+   "image": {
+    "file": "Villa dei Quintili panoramica.jpg",
+    "path": "a/ae/Villa_dei_Quintili_panoramica.jpg",
+    "w": 9504,
+    "h": 6336,
+    "by": "PubblicUsername",
+    "license": "CC BY 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Villa_dei_Quintili_panoramica.jpg",
+    "label": "Villa of the Quintilii"
+   }
+  },
+  "rome/things-to-do/villa-deste": {
+   "lng": 12.796111,
+   "lat": 41.9625,
+   "from": "wikidata",
+   "website": "https://villae.cultura.gov.it/",
+   "wikidata": "Q746063",
+   "wikipedia": "Villa d'Este",
+   "image": {
+    "file": "Villa d'Este 01.jpg",
+    "path": "1/1d/Villa_d%27Este_01.jpg",
+    "w": 2272,
+    "h": 1704,
+    "by": "Unknown author",
+    "license": "Public domain",
+    "href": "https://commons.wikimedia.org/wiki/File:Villa_d'Este_01.jpg",
+    "label": "Villa d'Este"
+   }
+  },
+  "rome/things-to-do/villa-doria-pamphili": {
+   "lng": 12.450558,
+   "lat": 41.887769,
+   "from": "wikidata",
+   "osm": "relation/2985897",
+   "hours": "Oct-Feb 07:00-18:00; Apr-Aug 07:00-21:00; Mar 07:00-20:00; Sep 07:00-20:00",
+   "website": "http://www.villapamphili.it",
+   "wikidata": "Q774654",
+   "wikipedia": "Villa Doria Pamphili",
+   "image": {
+    "file": "Villa Doria Pamphilj in Rom.jpg",
+    "path": "b/b3/Villa_Doria_Pamphilj_in_Rom.jpg",
+    "w": 2592,
+    "h": 1944,
+    "by": "Burkhard Mücke",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Villa_Doria_Pamphilj_in_Rom.jpg",
+    "label": "Villa Doria Pamphili"
+   }
+  },
+  "rome/things-to-do/villa-farnesina": {
+   "lng": 12.4675,
+   "lat": 41.893611,
+   "from": "wikidata",
+   "osm": "way/86249135",
+   "address": "Via della Lungara 230, 00165 Roma",
+   "hours": "Mo-Sa 09:00-14:00",
+   "website": "http://www.villafarnesina.it",
+   "wikidata": "Q1126723",
+   "wikipedia": "Villa Farnesina",
+   "image": {
+    "file": "Βίλα Φαρνεζίνα 2025-10-12 6129.jpg",
+    "path": "2/20/%CE%92%CE%AF%CE%BB%CE%B1_%CE%A6%CE%B1%CF%81%CE%BD%CE%B5%CE%B6%CE%AF%CE%BD%CE%B1_2025-10-12_6129.jpg",
+    "w": 5114,
+    "h": 3836,
+    "by": "C messier",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:%CE%92%CE%AF%CE%BB%CE%B1_%CE%A6%CE%B1%CF%81%CE%BD%CE%B5%CE%B6%CE%AF%CE%BD%CE%B1_2025-10-12_6129.jpg",
+    "label": "Villa Farnesina"
+   }
+  },
+  "rome/things-to-do/villa-giulia": {
+   "lng": 12.476265,
+   "lat": 41.918636,
+   "from": "wikidata",
+   "osm": "node/13460785710",
+   "address": "Piazzale di Villa Giulia 9, 00196 Roma",
+   "hours": "Tu-Su 09:00-20:00; Mo off; Jan 01 off; Dec 25 off; easter +1 day open",
+   "wheelchair": "limited",
+   "website": "https://www.museoetru.it/",
+   "wikidata": "Q15055388",
+   "wikipedia": "National Etruscan Museum of Villa Giulia"
+  },
+  "rome/things-to-do/vittoriano": {
+   "lng": 12.483056,
+   "lat": 41.894722,
+   "from": "wikidata",
+   "osm": "relation/1849830",
+   "address": "La terrazza dell'Altare della Patria, 00187 Roma",
+   "website": "https://vive.cultura.gov.it/it/",
+   "wikidata": "Q506234",
+   "wikipedia": "Victor Emmanuel II Monument",
+   "image": {
+    "file": "Altare della Patria (Roma).jpg",
+    "path": "0/03/Altare_della_Patria_%28Roma%29.jpg",
+    "w": 8314,
+    "h": 5246,
+    "by": "ThePhotografer",
+    "license": "CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Altare_della_Patria_(Roma).jpg",
+    "label": "Altare della Patria"
+   }
+  },
+  "rome/where-to-stay/albergo-del-senato": {
+   "lng": 12.477278,
+   "lat": 41.899157,
+   "from": "osm",
+   "osm": "node/3056184800",
+   "address": "Piazza della Rotonda 73, 00186 Roma"
+  },
+  "rome/where-to-stay/casa-di-santa-brigida": {
+   "lng": 12.470619,
+   "lat": 41.895305,
+   "from": "osm",
+   "osm": "node/12504263089",
+   "address": "Piazza Farnese 96, 00186 Roma",
+   "wheelchair": "yes",
+   "website": "https://www.casabrigidaroma.it/"
+  },
+  "rome/where-to-stay/colors-hotel": {
+   "lng": 12.463406,
+   "lat": 41.906491,
+   "from": "osm",
+   "osm": "node/3512356839",
+   "address": "Via Boezio 31, 00192 Roma",
+   "wheelchair": "no",
+   "website": "https://www.colorshotel.com/"
+  },
+  "rome/where-to-stay/donna-camilla-savelli": {
+   "lng": 12.466345,
+   "lat": 41.889946,
+   "from": "osm",
+   "osm": "node/3984195002",
+   "address": "Via Garibaldi 27, 00153 Roma",
+   "website": "https://voihotels.com/en/hotels/voi-donna-camilla-savelli-hotel/hotel"
+  },
+  "rome/where-to-stay/generator-rome": {
+   "lng": 12.505758,
+   "lat": 41.895465,
+   "from": "osm",
+   "osm": "node/1589896094",
+   "address": "Via Principe Amedeo 257, 00185 Roma",
+   "website": "https://staygenerator.com/hostels/rome"
+  },
+  "rome/where-to-stay/hotel-abitart": {
+   "lng": 12.480684,
+   "lat": 41.871972,
+   "from": "osm",
+   "osm": "relation/13019848",
+   "address": "Via Pellegrino Matteucci 10, 00154 Roma",
+   "website": "https://abitarthotel.com/"
+  },
+  "rome/where-to-stay/hotel-artemide": {
+   "lng": 12.493607,
+   "lat": 41.900828,
+   "from": "osm",
+   "osm": "node/6782516460",
+   "address": "Via Nazionale 22, 00184 Roma",
+   "website": "https://www.hotelartemide.it/"
+  },
+  "rome/where-to-stay/hotel-atlante-star": {
+   "lng": 12.461863,
+   "lat": 41.904903,
+   "from": "osm",
+   "osm": "way/274223946",
+   "address": "Via Giovanni Vitelleschi 34, 00193 Roma",
+   "wheelchair": "no",
+   "website": "https://www.atlantehotels.com/atlantestar/"
+  },
+  "rome/where-to-stay/hotel-de-russie": {
+   "lng": 12.477512,
+   "lat": 41.909909,
+   "from": "osm",
+   "osm": "node/627053984",
+   "address": "Vicolo del Borghetto, 00187 Roma",
+   "wheelchair": "yes"
+  },
+  "rome/where-to-stay/hotel-dei-mellini": {
+   "lng": 12.472467,
+   "lat": 41.907395,
+   "from": "osm",
+   "osm": "node/4159479591",
+   "address": "Via Muzio Clementi 81, 00193 Roma",
+   "wheelchair": "yes"
+  },
+  "rome/where-to-stay/hotel-duca-d-alba": {
+   "lng": 12.49181,
+   "lat": 41.894789,
+   "from": "osm",
+   "osm": "node/4290115126",
+   "address": "Via Leonina 14, 00184 Roma",
+   "website": "https://www.hotelducadalba.com/"
+  },
+  "rome/where-to-stay/hotel-forum": {
+   "lng": 12.487863,
+   "lat": 41.89394,
+   "from": "osm",
+   "osm": "relation/1899640",
+   "address": "Via Tor de' Conti 25, 00184 Roma",
+   "website": "http://www.hotelforumrome.com/"
+  },
+  "rome/where-to-stay/hotel-hassler": {
+   "lng": 12.483692,
+   "lat": 41.905986,
+   "from": "osm",
+   "osm": "node/2442830197",
+   "address": "Piazza della Trinità dei Monti 6, Roma"
+  },
+  "rome/where-to-stay/hotel-lancelot": {
+   "lng": 12.497136,
+   "lat": 41.888261,
+   "from": "osm",
+   "osm": "node/10712669435",
+   "address": "Via Capo d'Africa 47, 00184 Roma",
+   "website": "https://www.lancelothotel.com"
+  },
+  "rome/where-to-stay/hotel-locarno": {
+   "lng": 12.474692,
+   "lat": 41.909709,
+   "from": "osm",
+   "osm": "node/1482347175",
+   "address": "Locarno, 00186 Roma"
+  },
+  "rome/where-to-stay/hotel-mediterraneo": {
+   "lng": 12.49876,
+   "lat": 41.900322,
+   "from": "osm",
+   "osm": "relation/2705997",
+   "address": "Via Cavour 15, 00185 Roma",
+   "website": "https://www.romehotelmediterraneo.it/"
+  },
+  "rome/where-to-stay/hotel-modigliani": {
+   "lng": 12.486869,
+   "lat": 41.905002,
+   "from": "osm",
+   "osm": "node/13665493801",
+   "address": "Via della Purificazione 42, 00187 Roma",
+   "hours": "24/7",
+   "website": "https://www.hotelmodigliani.com/en/"
+  },
+  "rome/where-to-stay/hotel-raphael": {
+   "lng": 12.472122,
+   "lat": 41.899898,
+   "from": "osm",
+   "osm": "node/1674751788",
+   "address": "Largo Febo 2, Roma"
+  },
+  "rome/where-to-stay/hotel-re-testa": {
+   "lng": 12.4738,
+   "lat": 41.876886,
+   "from": "osm",
+   "osm": "node/1572519961",
+   "address": "Via Beniamino Franklin, 00153 Roma"
+  },
+  "rome/where-to-stay/hotel-san-anselmo": {
+   "lng": 12.479418,
+   "lat": 41.882172,
+   "from": "osm",
+   "osm": "node/4187982801",
+   "address": "Piazza di Sant'Anselmo 2, Roma",
+   "website": "https://www.aventinohotels.com/"
+  },
+  "rome/where-to-stay/hotel-trastevere": {
+   "lng": 12.469806,
+   "lat": 41.887863,
+   "from": "osm",
+   "osm": "node/4810448799",
+   "address": "Via Luciano Manara 24, Roma",
+   "website": "http://www.hoteltrastevere.net"
+  },
+  "rome/where-to-stay/palazzo-manfredi": {
+   "lng": 12.495583,
+   "lat": 41.89013,
+   "from": "osm",
+   "osm": "relation/1894845",
+   "address": "Via Labicana, 00184 Roma"
+  },
+  "rome/where-to-stay/parco-dei-principi": {
+   "lng": 12.492015,
+   "lat": 41.917591,
+   "from": "osm",
+   "osm": "node/261733735",
+   "address": "Via Saverio Mercadante, 00198 Roma",
+   "website": "https://www.parcodeiprincipi.com/"
+  },
+  "rome/where-to-stay/st-regis-rome": {
+   "lng": 12.495091,
+   "lat": 41.904208,
+   "from": "osm",
+   "osm": "way/204019467",
+   "address": "Via Vittorio Emanuele Orlando 3, 00185 Roma",
+   "website": "http://www.stregisrome.com/"
+  },
+  "rome/where-to-stay/the-beehive": {
+   "lng": 12.504394,
+   "lat": 41.903102,
+   "from": "osm",
+   "osm": "node/4538921595",
+   "address": "Via Marghera 8, 00185 Roma"
+  },
+  "rome/where-to-stay/the-hoxton-rome": {
+   "lng": 12.497489,
+   "lat": 41.918279,
+   "from": "osm",
+   "osm": "node/2211576863",
+   "address": "Largo Benedetto Marcello, 00198 Roma"
+  },
+  "rome/where-to-stay/the-romehello": {
+   "lng": 12.494254,
+   "lat": 41.903364,
+   "from": "osm",
+   "osm": "node/6173351210",
+   "address": "Via Torino 45, 00184 Roma",
+   "wheelchair": "yes",
+   "website": "https://theromehello.com/"
+  },
+  "rome/where-to-stay/yellowsquare": {
+   "lng": 12.504454,
+   "lat": 41.904639,
+   "from": "osm",
+   "osm": "node/5612234838",
+   "address": "Via Palestro 51, 00185 Roma",
+   "website": "https://yellowsquare.it/"
+  }
+ }
+}

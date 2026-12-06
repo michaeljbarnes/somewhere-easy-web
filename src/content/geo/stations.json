@@ -1,0 +1,2320 @@
+{
+ "rome": [
+  {
+   "id": "node/1313285439",
+   "name": "Acqua Acetosa",
+   "kind": "station",
+   "lng": 12.487244,
+   "lat": 41.931599
+  },
+  {
+   "id": "node/1313285457",
+   "name": "Appiano",
+   "kind": "station",
+   "lng": 12.438885,
+   "lat": 41.911908
+  },
+  {
+   "id": "node/13183676217",
+   "name": "Arco di Travertino",
+   "kind": "metro",
+   "lng": 12.535801,
+   "lat": 41.866078,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/13183692877",
+   "name": "Baldo degli Ubaldi",
+   "kind": "metro",
+   "lng": 12.433584,
+   "lat": 41.899032,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/13183516521",
+   "name": "Barberini",
+   "kind": "metro",
+   "lng": 12.488617,
+   "lat": 41.90381,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/13255365659",
+   "name": "Battistini",
+   "kind": "metro",
+   "lng": 12.415184,
+   "lat": 41.90612
+  },
+  {
+   "id": "node/295228833",
+   "name": "Bologna",
+   "kind": "metro",
+   "lng": 12.520813,
+   "lat": 41.913637,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/1313285446",
+   "name": "Campi Sportivi",
+   "kind": "station",
+   "lng": 12.492504,
+   "lat": 41.933798
+  },
+  {
+   "id": "node/11599863855",
+   "name": "Castro Pretorio",
+   "kind": "metro",
+   "lng": 12.505865,
+   "lat": 41.906305,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/11599863857",
+   "name": "Cavour",
+   "kind": "metro",
+   "lng": 12.49334,
+   "lat": 41.894756,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/13183676216",
+   "name": "Cipro",
+   "kind": "metro",
+   "lng": 12.447687,
+   "lat": 41.907389,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/11599880399",
+   "name": "Circo Massimo",
+   "kind": "metro",
+   "lng": 12.488119,
+   "lat": 41.883427,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/13183632209",
+   "name": "Colli Albani",
+   "kind": "metro",
+   "lng": 12.529872,
+   "lat": 41.869488,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/11599863852",
+   "name": "Colosseo",
+   "kind": "metro",
+   "lng": 12.491309,
+   "lat": 41.891268,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/356699285",
+   "name": "Conca d'Oro",
+   "kind": "metro",
+   "lng": 12.528141,
+   "lat": 41.939768,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/13180241736",
+   "name": "Cornelia",
+   "kind": "metro",
+   "lng": 12.426428,
+   "lat": 41.90054,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/1313285464",
+   "name": "Euclide",
+   "kind": "station",
+   "lng": 12.481311,
+   "lat": 41.926569
+  },
+  {
+   "id": "node/11598771774",
+   "name": "EUR Fermi",
+   "kind": "metro",
+   "lng": 12.470857,
+   "lat": 41.828831,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/9267173281",
+   "name": "EUR Magliana",
+   "kind": "metro",
+   "lng": 12.463289,
+   "lat": 41.83955
+  },
+  {
+   "id": "node/11598771784",
+   "name": "EUR Palasport",
+   "kind": "metro",
+   "lng": 12.466712,
+   "lat": 41.830014,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/1313285452",
+   "name": "Flaminio",
+   "kind": "station",
+   "lng": 12.476464,
+   "lat": 41.913065
+  },
+  {
+   "id": "node/13183518903",
+   "name": "Flaminio",
+   "kind": "metro",
+   "lng": 12.477264,
+   "lat": 41.912753,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/13183609942",
+   "name": "Furio Camillo",
+   "kind": "metro",
+   "lng": 12.523039,
+   "lat": 41.87475,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/12343185884",
+   "name": "Garbatella",
+   "kind": "metro",
+   "lng": 12.483062,
+   "lat": 41.866339,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/1313285458",
+   "name": "Gemelli",
+   "kind": "station",
+   "lng": 12.427372,
+   "lat": 41.927808
+  },
+  {
+   "id": "node/1788363341",
+   "name": "Jonio",
+   "kind": "metro",
+   "lng": 12.527591,
+   "lat": 41.94687,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/11598771782",
+   "name": "Laurentina",
+   "kind": "metro",
+   "lng": 12.481299,
+   "lat": 41.827035,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/13183516522",
+   "name": "Lepanto",
+   "kind": "metro",
+   "lng": 12.466164,
+   "lat": 41.911375,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/623380963",
+   "name": "Libia",
+   "kind": "metro",
+   "lng": 12.519268,
+   "lat": 41.931779,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/1743120146",
+   "name": "Lodi",
+   "kind": "metro",
+   "lng": 12.518271,
+   "lat": 41.886827,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/1313285465",
+   "name": "Magliana",
+   "kind": "station",
+   "lng": 12.431034,
+   "lat": 41.834306
+  },
+  {
+   "id": "node/1743120163",
+   "name": "Malatesta",
+   "kind": "metro",
+   "lng": 12.54026,
+   "lat": 41.887391,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/13183475742",
+   "name": "Manzoni",
+   "kind": "metro",
+   "lng": 12.506817,
+   "lat": 41.89018,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/1313285476",
+   "name": "Monte Antenne",
+   "kind": "station",
+   "lng": 12.496373,
+   "lat": 41.939062
+  },
+  {
+   "id": "node/11601542986",
+   "name": "Monti Tiburtini",
+   "kind": "metro",
+   "lng": 12.548004,
+   "lat": 41.915758,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/13183692878",
+   "name": "Numidio Quadrato",
+   "kind": "metro",
+   "lng": 12.552644,
+   "lat": 41.862134,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/12415827824",
+   "name": "Nuovo Salario",
+   "kind": "station",
+   "lng": 12.510314,
+   "lat": 41.95543
+  },
+  {
+   "id": "node/13109049417",
+   "name": "Ottaviano",
+   "kind": "metro",
+   "lng": 12.458462,
+   "lat": 41.909464,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/1743120177",
+   "name": "Pigneto",
+   "kind": "metro",
+   "lng": 12.528208,
+   "lat": 41.888542,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/247716803",
+   "name": "Piramide",
+   "kind": "metro",
+   "lng": 12.482477,
+   "lat": 41.874862,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/11599863856",
+   "name": "Policlinico",
+   "kind": "metro",
+   "lng": 12.512134,
+   "lat": 41.908457,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/13183507434",
+   "name": "Ponte Lungo",
+   "kind": "metro",
+   "lng": 12.518939,
+   "lat": 41.877859,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/13183706724",
+   "name": "Porta Furba/Quadraro",
+   "kind": "metro",
+   "lng": 12.548224,
+   "lat": 41.863797,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/13381283680",
+   "name": "Porta Metronia",
+   "kind": "metro",
+   "lng": 12.503117,
+   "lat": 41.882866,
+   "serves": "Metro C"
+  },
+  {
+   "id": "node/13261254983",
+   "name": "Quattro Venti",
+   "kind": "station",
+   "lng": 12.45859,
+   "lat": 41.878672
+  },
+  {
+   "id": "node/295228832",
+   "name": "Quintiliani",
+   "kind": "metro",
+   "lng": 12.538611,
+   "lat": 41.915543,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/13183496361",
+   "name": "Re di Roma",
+   "kind": "metro",
+   "lng": 12.514075,
+   "lat": 41.881884,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/13183520675",
+   "name": "Repubblica",
+   "kind": "metro",
+   "lng": 12.496054,
+   "lat": 41.902828,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/5642370175",
+   "name": "Roma Balduina",
+   "kind": "station",
+   "lng": 12.436601,
+   "lat": 41.919762
+  },
+  {
+   "id": "node/1313285479",
+   "name": "Roma Monte Mario",
+   "kind": "station",
+   "lng": 12.421741,
+   "lat": 41.939064
+  },
+  {
+   "id": "node/12415854016",
+   "name": "Roma Nomentana",
+   "kind": "station",
+   "lng": 12.523289,
+   "lat": 41.932698
+  },
+  {
+   "id": "node/24694686",
+   "name": "Roma Prenestina",
+   "kind": "station",
+   "lng": 12.546052,
+   "lat": 41.89786
+  },
+  {
+   "id": "node/1313285460",
+   "name": "Roma San Filippo Neri",
+   "kind": "station",
+   "lng": 12.416304,
+   "lat": 41.946703
+  },
+  {
+   "id": "node/10689180905",
+   "name": "Roma San Pietro",
+   "kind": "station",
+   "lng": 12.454452,
+   "lat": 41.896049
+  },
+  {
+   "id": "node/1313285471",
+   "name": "Roma Tiburtina",
+   "kind": "station",
+   "lng": 12.53156,
+   "lat": 41.91119
+  },
+  {
+   "id": "node/1313285477",
+   "name": "Roma Tuscolana",
+   "kind": "station",
+   "lng": 12.523637,
+   "lat": 41.87926
+  },
+  {
+   "id": "node/251904108",
+   "name": "Rome",
+   "kind": "station",
+   "lng": 12.502527,
+   "lat": 41.900582
+  },
+  {
+   "id": "node/1381077891",
+   "name": "Sant'Agnese/Annibaliano",
+   "kind": "metro",
+   "lng": 12.515933,
+   "lat": 41.923864,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/13183475739",
+   "name": "Spagna",
+   "kind": "metro",
+   "lng": 12.484555,
+   "lat": 41.906792,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/5216453777",
+   "name": "Termini",
+   "kind": "metro",
+   "lng": 12.500786,
+   "lat": 41.901658,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/11601543001",
+   "name": "Tiburtina FS",
+   "kind": "metro",
+   "lng": 12.53006,
+   "lat": 41.910761,
+   "serves": "ATAC"
+  },
+  {
+   "id": "node/1158257603",
+   "name": "Tor di Quinto",
+   "kind": "station",
+   "lng": 12.490038,
+   "lat": 41.950366
+  },
+  {
+   "id": "node/1613066462",
+   "name": "Val d’Ala",
+   "kind": "station",
+   "lng": 12.51746,
+   "lat": 41.941376
+  },
+  {
+   "id": "node/1313285472",
+   "name": "Valle Aurelia",
+   "kind": "station",
+   "lng": 12.442154,
+   "lat": 41.902999
+  },
+  {
+   "id": "node/13183668822",
+   "name": "Valle Aurelia",
+   "kind": "metro",
+   "lng": 12.441371,
+   "lat": 41.902904,
+   "serves": "Metropolitana di Roma"
+  },
+  {
+   "id": "node/2015144901",
+   "name": "Vatican City",
+   "kind": "station",
+   "lng": 12.45093,
+   "lat": 41.90088
+  },
+  {
+   "id": "node/611749030",
+   "name": "Vigna Clara",
+   "kind": "station",
+   "lng": 12.471422,
+   "lat": 41.949348
+  },
+  {
+   "id": "node/1313285445",
+   "name": "Villa Bonelli",
+   "kind": "station",
+   "lng": 12.455119,
+   "lat": 41.847912
+  },
+  {
+   "id": "node/13183513091",
+   "name": "Vittorio Emanuele",
+   "kind": "metro",
+   "lng": 12.504539,
+   "lat": 41.894633,
+   "serves": "Metropolitana di Roma"
+  }
+ ],
+ "london": [
+  {
+   "id": "node/3788735981",
+   "name": "Aldgate",
+   "kind": "metro",
+   "lng": -0.075719,
+   "lat": 51.514248,
+   "serves": "Metropolitan"
+  },
+  {
+   "id": "node/4984999298",
+   "name": "Aldgate East",
+   "kind": "metro",
+   "lng": -0.070839,
+   "lat": 51.515619,
+   "serves": "District, Hammersmith & City"
+  },
+  {
+   "id": "node/1670707904",
+   "name": "Angel",
+   "kind": "metro",
+   "lng": -0.106036,
+   "lat": 51.532487,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/1389887370",
+   "name": "Archway",
+   "kind": "metro",
+   "lng": -0.134819,
+   "lat": 51.565312,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/186194628",
+   "name": "Arsenal",
+   "kind": "metro",
+   "lng": -0.107487,
+   "lat": 51.558384,
+   "serves": "Piccadilly"
+  },
+  {
+   "id": "node/1264468143",
+   "name": "Baker Street",
+   "kind": "metro",
+   "lng": -0.156743,
+   "lat": 51.522585,
+   "serves": "Circle, Hammersmith & City, Bakerloo, Jubilee, Metropolitan"
+  },
+  {
+   "id": "node/1637578440",
+   "name": "Bank",
+   "kind": "metro",
+   "lng": -0.089375,
+   "lat": 51.513105,
+   "serves": "Northern, Central, Waterloo & City"
+  },
+  {
+   "id": "node/3076573910",
+   "name": "Barbican",
+   "kind": "metro",
+   "lng": -0.098634,
+   "lat": 51.52018,
+   "serves": "Metropolitan, Circle, Hammersmith & City"
+  },
+  {
+   "id": "node/3671417635",
+   "name": "Barnes",
+   "kind": "station",
+   "lng": -0.241182,
+   "lat": 51.466783,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/1651498764",
+   "name": "Barons Court",
+   "kind": "metro",
+   "lng": -0.214405,
+   "lat": 51.490348,
+   "serves": "District, Piccadilly"
+  },
+  {
+   "id": "node/2324453845",
+   "name": "Battersea Park",
+   "kind": "station",
+   "lng": -0.147585,
+   "lat": 51.47761,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/9097860108",
+   "name": "Battersea Power Station",
+   "kind": "metro",
+   "lng": -0.142971,
+   "lat": 51.479615,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/6411776703",
+   "name": "Bayswater",
+   "kind": "metro",
+   "lng": -0.188385,
+   "lat": 51.512276,
+   "serves": "Circle, District"
+  },
+  {
+   "id": "node/5482891929",
+   "name": "Belsize Park",
+   "kind": "metro",
+   "lng": -0.164615,
+   "lat": 51.550309,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/6407565244",
+   "name": "Bermondsey",
+   "kind": "metro",
+   "lng": -0.064345,
+   "lat": 51.4977,
+   "serves": "Jubilee"
+  },
+  {
+   "id": "node/6831303077",
+   "name": "Bethnal Green",
+   "kind": "station",
+   "lng": -0.059592,
+   "lat": 51.523887,
+   "serves": "Weaver"
+  },
+  {
+   "id": "node/6932246807",
+   "name": "Bethnal Green",
+   "kind": "metro",
+   "lng": -0.054752,
+   "lat": 51.527245,
+   "serves": "Central"
+  },
+  {
+   "id": "node/3763522921",
+   "name": "Blackfriars",
+   "kind": "metro",
+   "lng": -0.103767,
+   "lat": 51.511585,
+   "serves": "Circle, District"
+  },
+  {
+   "id": "node/3076573913",
+   "name": "Bond Street",
+   "kind": "metro",
+   "lng": -0.149423,
+   "lat": 51.513981,
+   "serves": "Central, Jubilee"
+  },
+  {
+   "id": "node/9754536755",
+   "name": "Bond Street",
+   "kind": "station",
+   "lng": -0.14709,
+   "lat": 51.513535,
+   "serves": "Elizabeth"
+  },
+  {
+   "id": "node/6797794418",
+   "name": "Borough",
+   "kind": "metro",
+   "lng": -0.093293,
+   "lat": 51.501144,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/5469603372",
+   "name": "Bow Church",
+   "kind": "metro",
+   "lng": -0.020642,
+   "lat": 51.527441,
+   "serves": "Docklands Light Railway"
+  },
+  {
+   "id": "node/5178413115",
+   "name": "Bow Road",
+   "kind": "metro",
+   "lng": -0.024789,
+   "lat": 51.526854,
+   "serves": "District, Hammersmith & City"
+  },
+  {
+   "id": "node/8907391302",
+   "name": "Brent Cross West",
+   "kind": "station",
+   "lng": -0.226544,
+   "lat": 51.568819,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/26652919",
+   "name": "Brixton",
+   "kind": "metro",
+   "lng": -0.114705,
+   "lat": 51.46261,
+   "serves": "Victoria"
+  },
+  {
+   "id": "node/2961311554",
+   "name": "Brixton",
+   "kind": "station",
+   "lng": -0.113347,
+   "lat": 51.462895,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/6585461978",
+   "name": "Brockley",
+   "kind": "station",
+   "lng": -0.037612,
+   "lat": 51.464229,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/7147478680",
+   "name": "Brondesbury",
+   "kind": "station",
+   "lng": -0.202596,
+   "lat": 51.545049,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/7147511743",
+   "name": "Brondesbury Park",
+   "kind": "station",
+   "lng": -0.210336,
+   "lat": 51.540514,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/5585825355",
+   "name": "Caledonian Road",
+   "kind": "metro",
+   "lng": -0.118358,
+   "lat": 51.548482,
+   "serves": "Piccadilly"
+  },
+  {
+   "id": "node/6993522055",
+   "name": "Caledonian Road & Barnsbury",
+   "kind": "station",
+   "lng": -0.114886,
+   "lat": 51.543546,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/6997686912",
+   "name": "Cambridge Heath",
+   "kind": "station",
+   "lng": -0.057421,
+   "lat": 51.531954,
+   "serves": "Weaver"
+  },
+  {
+   "id": "node/6474389245",
+   "name": "Camden Road",
+   "kind": "station",
+   "lng": -0.139528,
+   "lat": 51.54195,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/1670707917",
+   "name": "Camden Town",
+   "kind": "metro",
+   "lng": -0.142696,
+   "lat": 51.53944,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/5700149213",
+   "name": "Canada Water",
+   "kind": "metro",
+   "lng": -0.04984,
+   "lat": 51.49793,
+   "serves": "Jubilee, Windrush"
+  },
+  {
+   "id": "node/5469508777",
+   "name": "Canary Wharf",
+   "kind": "metro",
+   "lng": -0.020985,
+   "lat": 51.505107,
+   "serves": "Docklands Light Railway"
+  },
+  {
+   "id": "node/3637449659",
+   "name": "Cannon Street",
+   "kind": "metro",
+   "lng": -0.090363,
+   "lat": 51.511381,
+   "serves": "Circle, District"
+  },
+  {
+   "id": "node/7147509511",
+   "name": "Canonbury",
+   "kind": "station",
+   "lng": -0.093024,
+   "lat": 51.548563,
+   "serves": "Windrush, Mildmay line"
+  },
+  {
+   "id": "node/5585857405",
+   "name": "Chalk Farm",
+   "kind": "metro",
+   "lng": -0.153481,
+   "lat": 51.544114,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/3076573915",
+   "name": "Chancery Lane",
+   "kind": "metro",
+   "lng": -0.111764,
+   "lat": 51.518174,
+   "serves": "Central"
+  },
+  {
+   "id": "node/3660442172",
+   "name": "Charing Cross",
+   "kind": "metro",
+   "lng": -0.126394,
+   "lat": 51.507966,
+   "serves": "Bakerloo, Northern"
+  },
+  {
+   "id": "node/7140186755",
+   "name": "Charing Cross",
+   "kind": "station",
+   "lng": -0.123689,
+   "lat": 51.507498,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/3637195703",
+   "name": "City Thameslink",
+   "kind": "station",
+   "lng": -0.103564,
+   "lat": 51.515126,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/4503057074",
+   "name": "Clapham Common",
+   "kind": "metro",
+   "lng": -0.137359,
+   "lat": 51.462075,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/2438288086",
+   "name": "Clapham High Street",
+   "kind": "station",
+   "lng": -0.132314,
+   "lat": 51.465485,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/5735001231",
+   "name": "Clapham Junction",
+   "kind": "station",
+   "lng": -0.170518,
+   "lat": 51.464459,
+   "serves": "Windrush, Mildmay line"
+  },
+  {
+   "id": "node/21507731",
+   "name": "Clapham North",
+   "kind": "metro",
+   "lng": -0.129639,
+   "lat": 51.465303,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/34006946",
+   "name": "Clapham South",
+   "kind": "metro",
+   "lng": -0.147552,
+   "lat": 51.452837,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/6137852387",
+   "name": "Clapton",
+   "kind": "station",
+   "lng": -0.056865,
+   "lat": 51.561652,
+   "serves": "Weaver"
+  },
+  {
+   "id": "node/6400752013",
+   "name": "Covent Garden",
+   "kind": "metro",
+   "lng": -0.124269,
+   "lat": 51.513094,
+   "serves": "Piccadilly"
+  },
+  {
+   "id": "node/7158881499",
+   "name": "Cricklewood",
+   "kind": "station",
+   "lng": -0.212975,
+   "lat": 51.558755,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/6694775794",
+   "name": "Crofton Park",
+   "kind": "station",
+   "lng": -0.03663,
+   "lat": 51.455215,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/21596119",
+   "name": "Dalston Junction",
+   "kind": "station",
+   "lng": -0.074968,
+   "lat": 51.545284,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/6991113897",
+   "name": "Dalston Kingsland",
+   "kind": "station",
+   "lng": -0.076053,
+   "lat": 51.548191,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/2438280276",
+   "name": "Denmark Hill",
+   "kind": "station",
+   "lng": -0.089603,
+   "lat": 51.468043,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/5575342411",
+   "name": "Deptford",
+   "kind": "station",
+   "lng": -0.026635,
+   "lat": 51.478982,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/6143744008",
+   "name": "Deptford Bridge",
+   "kind": "metro",
+   "lng": -0.022393,
+   "lat": 51.474164,
+   "serves": "Docklands Light Railway"
+  },
+  {
+   "id": "node/6439741490",
+   "name": "Dollis Hill",
+   "kind": "metro",
+   "lng": -0.239003,
+   "lat": 51.551933,
+   "serves": "Jubilee"
+  },
+  {
+   "id": "node/6419682398",
+   "name": "Drayton Park",
+   "kind": "station",
+   "lng": -0.10577,
+   "lat": 51.553106,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/6340616347",
+   "name": "Earl's Court",
+   "kind": "metro",
+   "lng": -0.193903,
+   "lat": 51.491612,
+   "serves": "District, Piccadilly"
+  },
+  {
+   "id": "node/7860903110",
+   "name": "East Dulwich",
+   "kind": "station",
+   "lng": -0.080798,
+   "lat": 51.461037,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/6367262958",
+   "name": "East Putney",
+   "kind": "metro",
+   "lng": -0.211243,
+   "lat": 51.458614,
+   "serves": "District"
+  },
+  {
+   "id": "node/2314512860",
+   "name": "Edgware Road",
+   "kind": "metro",
+   "lng": -0.166764,
+   "lat": 51.520194,
+   "serves": "Circle, District, Hammersmith & City"
+  },
+  {
+   "id": "node/3660623412",
+   "name": "Elephant & Castle",
+   "kind": "station",
+   "lng": -0.098717,
+   "lat": 51.494043,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/3660623413",
+   "name": "Elephant & Castle",
+   "kind": "metro",
+   "lng": -0.100573,
+   "lat": 51.494888,
+   "serves": "Bakerloo, Northern"
+  },
+  {
+   "id": "node/5207123395",
+   "name": "Embankment",
+   "kind": "metro",
+   "lng": -0.122241,
+   "lat": 51.507214,
+   "serves": "District, Bakerloo, Northern, Circle"
+  },
+  {
+   "id": "node/7158669749",
+   "name": "Essex Road",
+   "kind": "station",
+   "lng": -0.096186,
+   "lat": 51.540733,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/3663368461",
+   "name": "Euston",
+   "kind": "metro",
+   "lng": -0.133874,
+   "lat": 51.528287,
+   "serves": "Northern, Victoria"
+  },
+  {
+   "id": "node/6472516924",
+   "name": "Euston Square",
+   "kind": "metro",
+   "lng": -0.13557,
+   "lat": 51.525687,
+   "serves": "Metropolitan, Circle, Hammersmith & City"
+  },
+  {
+   "id": "node/3284103165",
+   "name": "Farringdon",
+   "kind": "metro",
+   "lng": -0.104555,
+   "lat": 51.519964,
+   "serves": "Metropolitan, Circle, Hammersmith & City, Elizabeth, Thameslink"
+  },
+  {
+   "id": "node/5183760375",
+   "name": "Finchley Road",
+   "kind": "metro",
+   "lng": -0.180696,
+   "lat": 51.547231,
+   "serves": "Metropolitan, Jubilee"
+  },
+  {
+   "id": "node/6878672847",
+   "name": "Finchley Road & Frognal",
+   "kind": "station",
+   "lng": -0.183584,
+   "lat": 51.550113,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/561297695",
+   "name": "Finsbury Park",
+   "kind": "metro",
+   "lng": -0.106414,
+   "lat": 51.564835,
+   "serves": "Piccadilly, Victoria"
+  },
+  {
+   "id": "node/5142610270",
+   "name": "Fulham Broadway",
+   "kind": "metro",
+   "lng": -0.194502,
+   "lat": 51.480827,
+   "serves": "District"
+  },
+  {
+   "id": "node/6411992668",
+   "name": "Gloucester Road",
+   "kind": "metro",
+   "lng": -0.18377,
+   "lat": 51.494527,
+   "serves": "Circle, District, Piccadilly"
+  },
+  {
+   "id": "node/6410165090",
+   "name": "Goldhawk Road",
+   "kind": "metro",
+   "lng": -0.226566,
+   "lat": 51.501756,
+   "serves": "Circle, Hammersmith & City"
+  },
+  {
+   "id": "node/6414100096",
+   "name": "Goodge Street",
+   "kind": "metro",
+   "lng": -0.134357,
+   "lat": 51.520598,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/6753787771",
+   "name": "Gospel Oak",
+   "kind": "station",
+   "lng": -0.151577,
+   "lat": 51.555487,
+   "serves": "Mildmay, Suffragette"
+  },
+  {
+   "id": "node/6414039764",
+   "name": "Great Portland Street",
+   "kind": "metro",
+   "lng": -0.143705,
+   "lat": 51.523815,
+   "serves": "Circle, Metropolitan, Hammersmith & City"
+  },
+  {
+   "id": "node/6407577779",
+   "name": "Green Park",
+   "kind": "metro",
+   "lng": -0.142944,
+   "lat": 51.506624,
+   "serves": "Piccadilly, Victoria, Jubilee"
+  },
+  {
+   "id": "node/6997712296",
+   "name": "Hackney Central",
+   "kind": "station",
+   "lng": -0.056875,
+   "lat": 51.547061,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/7147507684",
+   "name": "Hackney Downs",
+   "kind": "station",
+   "lng": -0.060686,
+   "lat": 51.548646,
+   "serves": "Weaver"
+  },
+  {
+   "id": "node/7147521855",
+   "name": "Hackney Wick",
+   "kind": "station",
+   "lng": -0.024154,
+   "lat": 51.543438,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/2438234411",
+   "name": "Haggerston",
+   "kind": "station",
+   "lng": -0.075583,
+   "lat": 51.538657,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/5474926328",
+   "name": "Hammersmith (Circle and Hammersmith & City lines)",
+   "kind": "metro",
+   "lng": -0.225061,
+   "lat": 51.494109,
+   "serves": "Circle, Hammersmith & City"
+  },
+  {
+   "id": "node/6195731433",
+   "name": "Hammersmith (District and Piccadilly lines)",
+   "kind": "metro",
+   "lng": -0.223247,
+   "lat": 51.49216,
+   "serves": "Piccadilly, District"
+  },
+  {
+   "id": "node/5482891928",
+   "name": "Hampstead",
+   "kind": "metro",
+   "lng": -0.178425,
+   "lat": 51.556597,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/6991113888",
+   "name": "Hampstead Heath",
+   "kind": "station",
+   "lng": -0.165391,
+   "lat": 51.55524,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/3831844357",
+   "name": "Herne Hill",
+   "kind": "station",
+   "lng": -0.102283,
+   "lat": 51.453469,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/7132027957",
+   "name": "Heron Quays",
+   "kind": "metro",
+   "lng": -0.021503,
+   "lat": 51.50293,
+   "serves": "Docklands Light Railway"
+  },
+  {
+   "id": "node/6411792033",
+   "name": "High Street Kensington",
+   "kind": "metro",
+   "lng": -0.19211,
+   "lat": 51.5003,
+   "serves": "Circle, District"
+  },
+  {
+   "id": "node/6414163635",
+   "name": "Highbury & Islington",
+   "kind": "metro",
+   "lng": -0.103654,
+   "lat": 51.546368,
+   "serves": "Mildmay line, Victoria, Windrush, Great Northern"
+  },
+  {
+   "id": "node/3693265703",
+   "name": "Holborn",
+   "kind": "metro",
+   "lng": -0.120066,
+   "lat": 51.517115,
+   "serves": "Central, Piccadilly"
+  },
+  {
+   "id": "node/6472438171",
+   "name": "Holland Park",
+   "kind": "metro",
+   "lng": -0.205464,
+   "lat": 51.507192,
+   "serves": "Central"
+  },
+  {
+   "id": "node/5482915472",
+   "name": "Holloway Road",
+   "kind": "metro",
+   "lng": -0.113009,
+   "lat": 51.552867,
+   "serves": "Piccadilly"
+  },
+  {
+   "id": "node/7147509462",
+   "name": "Homerton",
+   "kind": "station",
+   "lng": -0.043121,
+   "lat": 51.547079,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/5871218008",
+   "name": "Honor Oak Park",
+   "kind": "station",
+   "lng": -0.04502,
+   "lat": 51.450461,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/2441957067",
+   "name": "Hoxton",
+   "kind": "station",
+   "lng": -0.075654,
+   "lat": 51.531592,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/5182456574",
+   "name": "Hyde Park Corner",
+   "kind": "metro",
+   "lng": -0.154325,
+   "lat": 51.502726,
+   "serves": "Piccadilly"
+  },
+  {
+   "id": "node/3749159483",
+   "name": "Imperial Wharf",
+   "kind": "station",
+   "lng": -0.182927,
+   "lat": 51.475103,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/21507827",
+   "name": "Kennington",
+   "kind": "metro",
+   "lng": -0.105883,
+   "lat": 51.488286,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/6403994178",
+   "name": "Kensal Green",
+   "kind": "metro",
+   "lng": -0.224445,
+   "lat": 51.530606,
+   "serves": "Bakerloo, Lioness"
+  },
+  {
+   "id": "node/7147498859",
+   "name": "Kensal Rise",
+   "kind": "station",
+   "lng": -0.220224,
+   "lat": 51.534447,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/6091112768",
+   "name": "Kensington (Olympia)",
+   "kind": "metro",
+   "lng": -0.209495,
+   "lat": 51.497437,
+   "serves": "District, Mildmay line"
+  },
+  {
+   "id": "node/5359714471",
+   "name": "Kentish Town",
+   "kind": "metro",
+   "lng": -0.138865,
+   "lat": 51.550173,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/6993498103",
+   "name": "Kentish Town West",
+   "kind": "station",
+   "lng": -0.146755,
+   "lat": 51.546994,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/6436648511",
+   "name": "Kilburn",
+   "kind": "metro",
+   "lng": -0.205338,
+   "lat": 51.546989,
+   "serves": "Jubilee"
+  },
+  {
+   "id": "node/6993429382",
+   "name": "Kilburn High Road",
+   "kind": "station",
+   "lng": -0.191353,
+   "lat": 51.537748,
+   "serves": "Lioness line"
+  },
+  {
+   "id": "node/6411663490",
+   "name": "Kilburn Park",
+   "kind": "metro",
+   "lng": -0.193827,
+   "lat": 51.535017,
+   "serves": "Bakerloo"
+  },
+  {
+   "id": "node/119274464",
+   "name": "King's Cross St Pancras",
+   "kind": "metro",
+   "lng": -0.123949,
+   "lat": 51.530609,
+   "serves": "Metropolitan, Northern, Piccadilly, Circle, Victoria, Hammersmith & City"
+  },
+  {
+   "id": "node/5182384973",
+   "name": "Knightsbridge",
+   "kind": "metro",
+   "lng": -0.160937,
+   "lat": 51.501596,
+   "serves": "Piccadilly"
+  },
+  {
+   "id": "node/6460794385",
+   "name": "Ladbroke Grove",
+   "kind": "metro",
+   "lng": -0.211102,
+   "lat": 51.517264,
+   "serves": "Circle, Hammersmith & City"
+  },
+  {
+   "id": "node/3773122118",
+   "name": "Lambeth North",
+   "kind": "metro",
+   "lng": -0.112014,
+   "lat": 51.498933,
+   "serves": "Bakerloo"
+  },
+  {
+   "id": "node/5183350488",
+   "name": "Lancaster Gate",
+   "kind": "metro",
+   "lng": -0.175381,
+   "lat": 51.511843,
+   "serves": "Central"
+  },
+  {
+   "id": "node/6410209280",
+   "name": "Latimer Road",
+   "kind": "metro",
+   "lng": -0.217787,
+   "lat": 51.513475,
+   "serves": "Hammersmith & City, Circle"
+  },
+  {
+   "id": "node/7167219012",
+   "name": "Lea Bridge",
+   "kind": "station",
+   "lng": -0.037122,
+   "lat": 51.566751,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/3370671078",
+   "name": "Leicester Square",
+   "kind": "metro",
+   "lng": -0.128264,
+   "lat": 51.511464,
+   "serves": "Piccadilly, Northern"
+  },
+  {
+   "id": "node/5469620129",
+   "name": "Limehouse",
+   "kind": "metro",
+   "lng": -0.039466,
+   "lat": 51.51235,
+   "serves": "Docklands Light Railway"
+  },
+  {
+   "id": "node/5469622521",
+   "name": "Limehouse",
+   "kind": "station",
+   "lng": -0.039046,
+   "lat": 51.512871,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/3637436407",
+   "name": "Liverpool Street",
+   "kind": "metro",
+   "lng": -0.08252,
+   "lat": 51.517678,
+   "serves": "Central"
+  },
+  {
+   "id": "node/12286269903",
+   "name": "Liverpool Street",
+   "kind": "station",
+   "lng": -0.086441,
+   "lat": 51.517647
+  },
+  {
+   "id": "node/7159509695",
+   "name": "London Blackfriars",
+   "kind": "station",
+   "lng": -0.103242,
+   "lat": 51.510487,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/4290857012",
+   "name": "London Bridge",
+   "kind": "station",
+   "lng": -0.085147,
+   "lat": 51.504876,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/5182456569",
+   "name": "London Bridge",
+   "kind": "metro",
+   "lng": -0.088699,
+   "lat": 51.505412,
+   "serves": "Jubilee, Northern"
+  },
+  {
+   "id": "node/3637449660",
+   "name": "London Cannon Street",
+   "kind": "station",
+   "lng": -0.090605,
+   "lat": 51.510669,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/3663368460",
+   "name": "London Euston",
+   "kind": "station",
+   "lng": -0.134191,
+   "lat": 51.528853,
+   "serves": "Lioness line"
+  },
+  {
+   "id": "node/5114697934",
+   "name": "London Fenchurch Street",
+   "kind": "station",
+   "lng": -0.077419,
+   "lat": 51.511328,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/7147535476",
+   "name": "London Fields",
+   "kind": "station",
+   "lng": -0.057774,
+   "lat": 51.541052,
+   "serves": "Weaver"
+  },
+  {
+   "id": "node/7159162454",
+   "name": "London King's Cross",
+   "kind": "station",
+   "lng": -0.123022,
+   "lat": 51.532395,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/3637436408",
+   "name": "London Liverpool Street",
+   "kind": "station",
+   "lng": -0.081427,
+   "lat": 51.518211,
+   "serves": "Weaver, Elizabeth"
+  },
+  {
+   "id": "node/5766054217",
+   "name": "London Marylebone",
+   "kind": "station",
+   "lng": -0.163592,
+   "lat": 51.524371,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/7132105210",
+   "name": "London Paddington",
+   "kind": "station",
+   "lng": -0.177317,
+   "lat": 51.517095,
+   "serves": "Elizabeth"
+  },
+  {
+   "id": "node/3662847634",
+   "name": "London St. Pancras International",
+   "kind": "station",
+   "lng": -0.127003,
+   "lat": 51.53272,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/3768010552",
+   "name": "London Victoria",
+   "kind": "station",
+   "lng": -0.14458,
+   "lat": 51.494733,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/3638795617",
+   "name": "London Waterloo",
+   "kind": "station",
+   "lng": -0.112801,
+   "lat": 51.502838,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/6695079961",
+   "name": "Loughborough Junction",
+   "kind": "station",
+   "lng": -0.102161,
+   "lat": 51.466255,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/6758474986",
+   "name": "Maida Vale",
+   "kind": "metro",
+   "lng": -0.185745,
+   "lat": 51.529867,
+   "serves": "Bakerloo"
+  },
+  {
+   "id": "node/18395696",
+   "name": "Mansion House",
+   "kind": "metro",
+   "lng": -0.095223,
+   "lat": 51.511892,
+   "serves": "District, Circle"
+  },
+  {
+   "id": "node/6414013291",
+   "name": "Marble Arch",
+   "kind": "metro",
+   "lng": -0.158253,
+   "lat": 51.513435,
+   "serves": "Central"
+  },
+  {
+   "id": "node/5206785234",
+   "name": "Marylebone",
+   "kind": "metro",
+   "lng": -0.163505,
+   "lat": 51.522236,
+   "serves": "Bakerloo"
+  },
+  {
+   "id": "node/3076574236",
+   "name": "Mile End",
+   "kind": "metro",
+   "lng": -0.033435,
+   "lat": 51.525338,
+   "serves": "Central, District, Hammersmith & City"
+  },
+  {
+   "id": "node/3076574237",
+   "name": "Monument",
+   "kind": "metro",
+   "lng": -0.086127,
+   "lat": 51.510633,
+   "serves": "District, Circle"
+  },
+  {
+   "id": "node/5702714876",
+   "name": "Moorgate",
+   "kind": "metro",
+   "lng": -0.089062,
+   "lat": 51.518252,
+   "serves": "Metropolitan, Northern, Circle, Hammersmith & City"
+  },
+  {
+   "id": "node/5182424563",
+   "name": "Mornington Crescent",
+   "kind": "metro",
+   "lng": -0.138092,
+   "lat": 51.534061,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/5871218010",
+   "name": "New Cross",
+   "kind": "station",
+   "lng": -0.032624,
+   "lat": 51.476371,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/5871218009",
+   "name": "New Cross Gate",
+   "kind": "station",
+   "lng": -0.040429,
+   "lat": 51.475298,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/9097860107",
+   "name": "Nine Elms",
+   "kind": "metro",
+   "lng": -0.129694,
+   "lat": 51.480184,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/21669593",
+   "name": "North Dulwich",
+   "kind": "station",
+   "lng": -0.088329,
+   "lat": 51.454178,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/5207201516",
+   "name": "Notting Hill Gate",
+   "kind": "metro",
+   "lng": -0.196198,
+   "lat": 51.508925,
+   "serves": "District, Central, Circle"
+  },
+  {
+   "id": "node/6694775793",
+   "name": "Nunhead",
+   "kind": "station",
+   "lng": -0.052375,
+   "lat": 51.466835,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/70804547",
+   "name": "Old Street",
+   "kind": "metro",
+   "lng": -0.087609,
+   "lat": 51.525628,
+   "serves": "Northern City, Northern"
+  },
+  {
+   "id": "node/21507733",
+   "name": "Oval",
+   "kind": "metro",
+   "lng": -0.112395,
+   "lat": 51.481834,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/5614077964",
+   "name": "Oxford Circus",
+   "kind": "metro",
+   "lng": -0.141956,
+   "lat": 51.515442,
+   "serves": "Central, Bakerloo, Victoria"
+  },
+  {
+   "id": "node/1264482797",
+   "name": "Paddington",
+   "kind": "metro",
+   "lng": -0.175365,
+   "lat": 51.51548,
+   "serves": "District, Circle, Bakerloo"
+  },
+  {
+   "id": "node/12248739533",
+   "name": "Paddington",
+   "kind": "station",
+   "lng": -0.178008,
+   "lat": 51.51637
+  },
+  {
+   "id": "node/4635572117",
+   "name": "Paddington (Circle and Hammersmith & City lines)",
+   "kind": "metro",
+   "lng": -0.178755,
+   "lat": 51.518508,
+   "serves": "Circle, Hammersmith & City"
+  },
+  {
+   "id": "node/5107248193",
+   "name": "Parsons Green",
+   "kind": "metro",
+   "lng": -0.201549,
+   "lat": 51.475084,
+   "serves": "District"
+  },
+  {
+   "id": "node/6991125522",
+   "name": "Peckham Rye",
+   "kind": "station",
+   "lng": -0.069412,
+   "lat": 51.470006,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/3638779316",
+   "name": "Piccadilly Circus",
+   "kind": "metro",
+   "lng": -0.134548,
+   "lat": 51.509819,
+   "serves": "Piccadilly, Bakerloo"
+  },
+  {
+   "id": "node/273210309",
+   "name": "Pimlico",
+   "kind": "metro",
+   "lng": -0.135331,
+   "lat": 51.489158,
+   "serves": "Victoria"
+  },
+  {
+   "id": "node/7158651920",
+   "name": "Putney",
+   "kind": "station",
+   "lng": -0.215348,
+   "lat": 51.460934,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/5182424569",
+   "name": "Putney Bridge",
+   "kind": "metro",
+   "lng": -0.208795,
+   "lat": 51.4683,
+   "serves": "District"
+  },
+  {
+   "id": "node/6468357440",
+   "name": "Queen's Park",
+   "kind": "metro",
+   "lng": -0.205496,
+   "lat": 51.533873,
+   "serves": "Bakerloo, Lioness line"
+  },
+  {
+   "id": "node/2446751285",
+   "name": "Queens Road Peckham",
+   "kind": "station",
+   "lng": -0.057053,
+   "lat": 51.474112,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/3446641270",
+   "name": "Queenstown Road",
+   "kind": "station",
+   "lng": -0.146293,
+   "lat": 51.475216,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/6486933493",
+   "name": "Queensway",
+   "kind": "metro",
+   "lng": -0.187233,
+   "lat": 51.510473,
+   "serves": "Central"
+  },
+  {
+   "id": "node/3749079080",
+   "name": "Ravenscourt Park",
+   "kind": "metro",
+   "lng": -0.235793,
+   "lat": 51.494129,
+   "serves": "District"
+  },
+  {
+   "id": "node/6135938661",
+   "name": "Rectory Road",
+   "kind": "station",
+   "lng": -0.068617,
+   "lat": 51.559112,
+   "serves": "Weaver"
+  },
+  {
+   "id": "node/6758474985",
+   "name": "Regent's Park",
+   "kind": "metro",
+   "lng": -0.146636,
+   "lat": 51.523628,
+   "serves": "Bakerloo"
+  },
+  {
+   "id": "node/2438248384",
+   "name": "Rotherhithe",
+   "kind": "station",
+   "lng": -0.051967,
+   "lat": 51.500824,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/6411718929",
+   "name": "Royal Oak",
+   "kind": "metro",
+   "lng": -0.187444,
+   "lat": 51.519022,
+   "serves": "Circle, Hammersmith & City"
+  },
+  {
+   "id": "node/5585825335",
+   "name": "Russell Square",
+   "kind": "metro",
+   "lng": -0.124253,
+   "lat": 51.523053,
+   "serves": "Piccadilly"
+  },
+  {
+   "id": "node/3729401291",
+   "name": "Shadwell",
+   "kind": "station",
+   "lng": -0.056919,
+   "lat": 51.511289,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/7147489879",
+   "name": "Shadwell",
+   "kind": "metro",
+   "lng": -0.055487,
+   "lat": 51.511759,
+   "serves": "Docklands Light Railway"
+  },
+  {
+   "id": "node/6410181628",
+   "name": "Shepherd's Bush",
+   "kind": "metro",
+   "lng": -0.218325,
+   "lat": 51.504358,
+   "serves": "Central"
+  },
+  {
+   "id": "node/6991125994",
+   "name": "Shepherd's Bush",
+   "kind": "station",
+   "lng": -0.217922,
+   "lat": 51.505778,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/780856",
+   "name": "Shepherd's Bush Market",
+   "kind": "metro",
+   "lng": -0.226313,
+   "lat": 51.50607,
+   "serves": "Hammersmith & City, Circle"
+  },
+  {
+   "id": "node/6991130547",
+   "name": "Shoreditch High Street",
+   "kind": "station",
+   "lng": -0.074467,
+   "lat": 51.523253,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/15026054",
+   "name": "Sloane Square",
+   "kind": "metro",
+   "lng": -0.155877,
+   "lat": 51.492226,
+   "serves": "District, Circle"
+  },
+  {
+   "id": "node/6476798601",
+   "name": "South Bermondsey",
+   "kind": "station",
+   "lng": -0.054456,
+   "lat": 51.487951,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/7147537626",
+   "name": "South Hampstead",
+   "kind": "station",
+   "lng": -0.178801,
+   "lat": 51.541434,
+   "serves": "Lioness line"
+  },
+  {
+   "id": "node/5183897519",
+   "name": "South Kensington",
+   "kind": "metro",
+   "lng": -0.172907,
+   "lat": 51.49408,
+   "serves": "Piccadilly, District, Circle"
+  },
+  {
+   "id": "node/5350830014",
+   "name": "Southwark",
+   "kind": "metro",
+   "lng": -0.104966,
+   "lat": 51.503925,
+   "serves": "Jubilee"
+  },
+  {
+   "id": "node/5871218011",
+   "name": "St Johns",
+   "kind": "station",
+   "lng": -0.022185,
+   "lat": 51.469091,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/12254780537",
+   "name": "St Pancras International",
+   "kind": "station",
+   "lng": -0.127618,
+   "lat": 51.532211
+  },
+  {
+   "id": "node/25524263",
+   "name": "St. James's Park",
+   "kind": "metro",
+   "lng": -0.134594,
+   "lat": 51.499282,
+   "serves": "District, Circle"
+  },
+  {
+   "id": "node/6401499742",
+   "name": "St. John's Wood",
+   "kind": "metro",
+   "lng": -0.17421,
+   "lat": 51.535352,
+   "serves": "Jubilee"
+  },
+  {
+   "id": "node/5475675298",
+   "name": "St. Paul's",
+   "kind": "metro",
+   "lng": -0.097588,
+   "lat": 51.514914,
+   "serves": "Central"
+  },
+  {
+   "id": "node/5178413116",
+   "name": "Stepney Green",
+   "kind": "metro",
+   "lng": -0.046715,
+   "lat": 51.521703,
+   "serves": "District, Hammersmith & City"
+  },
+  {
+   "id": "node/181662604",
+   "name": "Stockwell",
+   "kind": "metro",
+   "lng": -0.122501,
+   "lat": 51.472211,
+   "serves": "Northern, Victoria"
+  },
+  {
+   "id": "node/6135938654",
+   "name": "Stoke Newington",
+   "kind": "station",
+   "lng": -0.072548,
+   "lat": 51.565039,
+   "serves": "Weaver"
+  },
+  {
+   "id": "node/2438262362",
+   "name": "Surrey Quays",
+   "kind": "station",
+   "lng": -0.047832,
+   "lat": 51.493421,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/5489114067",
+   "name": "Swiss Cottage",
+   "kind": "metro",
+   "lng": -0.174982,
+   "lat": 51.543722,
+   "serves": "Jubilee"
+  },
+  {
+   "id": "node/6368951709",
+   "name": "Temple",
+   "kind": "metro",
+   "lng": -0.114334,
+   "lat": 51.510966,
+   "serves": "District, Circle"
+  },
+  {
+   "id": "node/5462552522",
+   "name": "Tottenham Court Road",
+   "kind": "metro",
+   "lng": -0.130512,
+   "lat": 51.515972,
+   "serves": "Northern, Central"
+  },
+  {
+   "id": "node/9754554222",
+   "name": "Tottenham Court Road",
+   "kind": "station",
+   "lng": -0.13252,
+   "lat": 51.515335,
+   "serves": "Elizabeth"
+  },
+  {
+   "id": "node/6514289544",
+   "name": "Tower Gateway",
+   "kind": "metro",
+   "lng": -0.07395,
+   "lat": 51.510629,
+   "serves": "Docklands Light Railway"
+  },
+  {
+   "id": "node/6260922569",
+   "name": "Tower Hill",
+   "kind": "metro",
+   "lng": -0.076699,
+   "lat": 51.509848,
+   "serves": "District, Circle"
+  },
+  {
+   "id": "node/1670707975",
+   "name": "Tufnell Park",
+   "kind": "metro",
+   "lng": -0.138457,
+   "lat": 51.556801,
+   "serves": "Northern"
+  },
+  {
+   "id": "node/6724844050",
+   "name": "Upper Holloway",
+   "kind": "station",
+   "lng": -0.129647,
+   "lat": 51.563474,
+   "serves": "Suffragette"
+  },
+  {
+   "id": "node/3446663141",
+   "name": "Vauxhall",
+   "kind": "station",
+   "lng": -0.12275,
+   "lat": 51.485848,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/3817850257",
+   "name": "Vauxhall",
+   "kind": "metro",
+   "lng": -0.12486,
+   "lat": 51.486009,
+   "serves": "Victoria"
+  },
+  {
+   "id": "node/441947584",
+   "name": "Victoria",
+   "kind": "metro",
+   "lng": -0.143152,
+   "lat": 51.496369,
+   "serves": "District, Circle, Victoria"
+  },
+  {
+   "id": "node/2438286491",
+   "name": "Wandsworth Road",
+   "kind": "station",
+   "lng": -0.138435,
+   "lat": 51.46996,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/3627170668",
+   "name": "Wandsworth Town",
+   "kind": "station",
+   "lng": -0.188251,
+   "lat": 51.460963,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/2438276350",
+   "name": "Wapping",
+   "kind": "station",
+   "lng": -0.056021,
+   "lat": 51.504434,
+   "serves": "Windrush"
+  },
+  {
+   "id": "node/6414086721",
+   "name": "Warren Street",
+   "kind": "metro",
+   "lng": -0.13853,
+   "lat": 51.524718,
+   "serves": "Northern, Victoria"
+  },
+  {
+   "id": "node/5457046602",
+   "name": "Warwick Avenue",
+   "kind": "metro",
+   "lng": -0.183308,
+   "lat": 51.522983,
+   "serves": "Bakerloo"
+  },
+  {
+   "id": "node/3638795618",
+   "name": "Waterloo",
+   "kind": "metro",
+   "lng": -0.113981,
+   "lat": 51.503002,
+   "serves": "Jubilee, Northern, Bakerloo, Waterloo & City"
+  },
+  {
+   "id": "node/7159130435",
+   "name": "Waterloo East",
+   "kind": "station",
+   "lng": -0.108203,
+   "lat": 51.504217,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/5182384969",
+   "name": "West Brompton",
+   "kind": "metro",
+   "lng": -0.195185,
+   "lat": 51.486977,
+   "serves": "District, Mildmay line"
+  },
+  {
+   "id": "node/6404031521",
+   "name": "West Hampstead",
+   "kind": "metro",
+   "lng": -0.189965,
+   "lat": 51.546819,
+   "serves": "Jubilee"
+  },
+  {
+   "id": "node/6514252665",
+   "name": "West Hampstead",
+   "kind": "station",
+   "lng": -0.192013,
+   "lat": 51.547301,
+   "serves": "Mildmay line"
+  },
+  {
+   "id": "node/6522206880",
+   "name": "West Hampstead Thameslink",
+   "kind": "station",
+   "lng": -0.192322,
+   "lat": 51.548424,
+   "serves": "National Rail"
+  },
+  {
+   "id": "node/5469532954",
+   "name": "West India Quay",
+   "kind": "metro",
+   "lng": -0.020483,
+   "lat": 51.506742,
+   "serves": "Docklands Light Railway"
+  },
+  {
+   "id": "node/5182384968",
+   "name": "West Kensington",
+   "kind": "metro",
+   "lng": -0.205944,
+   "lat": 51.490702,
+   "serves": "District"
+  },
+  {
+   "id": "node/6440680616",
+   "name": "Westbourne Park",
+   "kind": "metro",
+   "lng": -0.20141,
+   "lat": 51.520927,
+   "serves": "Hammersmith & City, Circle"
+  },
+  {
+   "id": "node/7132098495",
+   "name": "Westferry",
+   "kind": "metro",
+   "lng": -0.026644,
+   "lat": 51.509403,
+   "serves": "Docklands Light Railway"
+  },
+  {
+   "id": "node/25534427",
+   "name": "Westminster",
+   "kind": "metro",
+   "lng": -0.12493,
+   "lat": 51.501356,
+   "serves": "District, Circle, Jubilee"
+  },
+  {
+   "id": "node/4514968602",
+   "name": "White City",
+   "kind": "metro",
+   "lng": -0.224236,
+   "lat": 51.511935,
+   "serves": "Central"
+  },
+  {
+   "id": "node/2426825788",
+   "name": "Whitechapel",
+   "kind": "metro",
+   "lng": -0.060087,
+   "lat": 51.519762,
+   "serves": "District, Hammersmith & City, Windrush, Elizabeth"
+  },
+  {
+   "id": "node/6436632903",
+   "name": "Willesden Green",
+   "kind": "metro",
+   "lng": -0.222223,
+   "lat": 51.549352,
+   "serves": "Jubilee"
+  },
+  {
+   "id": "node/6438961931",
+   "name": "Willesden Junction",
+   "kind": "metro",
+   "lng": -0.243504,
+   "lat": 51.532196,
+   "serves": "Bakerloo, Mildmay, Lioness"
+  },
+  {
+   "id": "node/5504917479",
+   "name": "Wood Lane",
+   "kind": "metro",
+   "lng": -0.223756,
+   "lat": 51.510107,
+   "serves": "Hammersmith & City, Circle"
+  }
+ ]
+}
