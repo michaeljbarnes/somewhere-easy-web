@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { allRankings } from "@/lib/rankings";
+import { Part, RowLink, Rows, Sheet, title } from "@/components/kit";
 
 export const metadata: Metadata = {
   title: "Best places to go",
@@ -11,30 +11,29 @@ export const metadata: Metadata = {
 export default function BestIndex() {
   const all = allRankings();
   const groups = [
-    ["By place", all.filter((r) => r.slug.startsWith("places-to-visit-in-"))],
-    ["By traveler", all.filter((r) => r.slug.startsWith("for-"))],
-    ["By month", all.filter((r) => r.slug.startsWith("in-"))],
+    ["place", "By place", all.filter((r) => r.slug.startsWith("places-to-visit-in-"))],
+    ["traveler", "By traveler", all.filter((r) => r.slug.startsWith("for-"))],
+    ["month", "By month", all.filter((r) => r.slug.startsWith("in-"))],
   ] as const;
   return (
-    <div className="space-y-10">
-      <div className="space-y-2">
-        <h1 className="text-4xl">Best places to go</h1>
-        <p className="text-muted">Rankings blend expert and traveler reviews with how well each place fits the trip.</p>
-      </div>
-      {groups.map(([title, list]) => (
-        <section key={title} className="space-y-3">
-          <h2 className="text-2xl">{title}</h2>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((r) => (
-              <li key={r.slug}>
-                <Link href={`/best/${r.slug}`} className="block rounded-lg border border-line bg-card px-4 py-3 hover:border-sea">
-                  {r.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+    <>
+      <header className="pt-8 pb-10 sm:pt-12 sm:pb-14">
+        <h1 className={title}>Best places to go</h1>
+        <p className="mt-4 max-w-[38rem] text-[1.25rem] leading-[1.45] text-pretty sm:text-[1.375rem]">
+          Short lists by place, by kind of traveler and by month. They draw on sample reviews for now, so read them as a preview.
+        </p>
+      </header>
+      <Sheet>
+        {groups.map(([id, heading, list]) => (
+          <Part key={id} id={id} title={heading}>
+            <Rows className="max-w-[46rem]">
+              {list.map((r) => (
+                <RowLink key={r.slug} href={`/best/${r.slug}`} title={r.title} />
+              ))}
+            </Rows>
+          </Part>
+        ))}
+      </Sheet>
+    </>
   );
 }

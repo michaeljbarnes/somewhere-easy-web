@@ -40,7 +40,8 @@ Changing the writer model (Gemini 4 Neon), the voice, or any prompt (he reviews 
 
 - All content in `src/content` is SAMPLE. Keep it labeled. Never present invented prices, hours or reviews as real.
 - Structure lives in the schema (`src/lib/types.ts`, `engine/schema.ts`), not in prompts. Prompts stay short and general and trust the model.
-- Voice is "the calm planner": speak to "you", lead with the practical answer, clear and spare, no hype.
+- Voice is a friendly, knowledgeable friend who has been there: warm, clear and helpful. Speak to "you", lead with the practical answer, no hype.
+- The brand means "get somewhere, easily": we take the hassle out of planning and booking. Never score, rate, rank or describe a place by how easy it is.
 - Estimated expert scores are always labeled as our estimate with a source link, never as the expert's own rating.
 - Levels are world-region / country / region / city. No city-area level; neighborhoods are a list in the city.
 - Every model call goes through AI Gateway as a `"provider/model"` string. Gateway ids use dots (`anthropic/claude-opus-5.5`).
@@ -60,6 +61,11 @@ briefly and continue with the best references you have. Never block on a missing
   themes instead of hand-rolling generic ones.
 - **Superdesign**: use it for canvas drafts or variations before building, when it is available.
 - **Figma** (MCP): read the design when a Figma link is given.
+
+The site design is the Field Guide (see `docs/HANDOFF.md` section 7). Keep pages simple and easy to
+use: one clear job per section, plenty of whitespace, at most two notebook devices per page (stamp,
+hand note, taped print, sketch map, highlighter), body text 16px or larger, tap targets 44px or
+larger, and no dense grids on phones.
 
 Match this app's design system and tokens in `src/app/globals.css`. Keep spacing, type scale, and
 states (empty, loading, error) consistent. Avoid generic, AI-looking layouts: no default purple

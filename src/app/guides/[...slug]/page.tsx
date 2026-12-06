@@ -1,26 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import type { Destination, TabKey } from "@/lib/types";
 import { TABS } from "@/lib/types";
-import {
-  ancestry,
-  bestMonths,
-  children,
-  continentOf,
-  descendants,
-  destinations,
-  getDestination,
-  guidePath,
-  isFullGuide,
-} from "@/lib/content";
-import { summarize } from "@/lib/ratings";
-import { allRankings, rankBadge } from "@/lib/rankings";
-import { Breadcrumbs, Card, Pill, RankBadge, TabNav } from "@/components/Chrome";
-import { KeyFacts } from "@/components/KeyFacts";
-import { TabContent } from "@/components/tabs";
-import { ChatPanel } from "@/components/ChatPanel";
-import { DestinationCard } from "@/components/DestinationCard";
+import { ancestry, destinations, getDestination, guidePath, isFullGuide } from "@/lib/content";
+import { pairLink } from "@/lib/compare";
+import { bookAheadPlaces, chapterFor, chapters, checkedOn, currencyName, fit, glance, neighbors, opening, ourNote, type Fact } from "@/lib/editorial";
+import { guidePhoto, tabPhoto } from "@/lib/photos";
+import { guidePins } from "@/lib/pins";
+import { fullGuides, hubChildren, shown, siblings } from "@/lib/shown";
+import { AskUs } from "@/components/AskUs";
+import { ChapterBody, chapterHasMap } from "@/components/chapters";
+import { Breadcrumbs, TabNav } from "@/components/Chrome";
+import { BigName, Bullets, button, buttonQuiet, Facts, label, Lead, Note, Part, Print, prose, RowLink, Rows, SampleNote, Sheet, tapLink, title } from "@/components/kit";
+import { hasMap, SketchMap } from "@/components/SketchMap";
 
 type Params = { slug: string[] };
 
@@ -65,129 +59,266 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-function HubPage({ d }: { d: Destination }) {
-  const kids = children(d);
-  const rankings = allRankings().filter((r) => r.slug === `places-to-visit-in-${d.slug}`);
-  const ranked = rankings[0]?.items;
+const summary = "mt-4 max-w-[38rem] text-[1.25rem] leading-[1.45] text-pretty sm:text-[1.375rem]";
+
+/** The top of a page: the words on the left, and at most one picture or map beside them. */
+function Hero({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
-    <div className="space-y-10">
-      <div className="space-y-3">
-        <Breadcrumbs d={d} />
-        <h1 className="text-4xl md:text-5xl">{d.name}</h1>
-        <p className="max-w-3xl text-lg text-muted">{d.summary}</p>
-      </div>
-      {d.advisory && (
-        <div className={`rounded-xl p-4 ${d.advisory.level >= 3 ? "bg-alert-soft" : "bg-sea-soft"}`}>
-          <span className="font-semibold">US travel advisory: Level {d.advisory.level}.</span> {d.advisory.summary}{" "}
-          <a href={d.advisory.url} className="text-sea underline" target="_blank" rel="noreferrer">
-            Details
-          </a>
-        </div>
-      )}
-      <Card className="max-w-3xl">
-        <h2 className="mb-2 text-2xl">Why go</h2>
-        <ul className="space-y-1">
-          {d.whyGo.map((w) => (
-            <li key={w} className="flex gap-2">
-              <span className="text-sea">✓</span>
-              {w}
-            </li>
-          ))}
-        </ul>
-      </Card>
-      {ranked && ranked.length > 1 && (
-        <section className="space-y-3">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-2xl">Best places to visit in {d.name}</h2>
-            <Link href={`/best/${rankings[0].slug}`} className="text-sm text-sea underline">
-              Full ranking
-            </Link>
-          </div>
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {ranked.slice(0, 6).map((x, i) => (
-              <DestinationCard key={x.destination.slug} d={x.destination} rank={i + 1} />
-            ))}
-          </div>
-        </section>
-      )}
-      {d.level === "world-region" && (
-        <section className="space-y-3">
-          <h2 className="text-2xl">Countries</h2>
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-            {kids.map((k) => (
-              <DestinationCard key={k.slug} d={k} note={`${descendants(k).length} places`} />
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
+    <header className={`grid gap-x-12 gap-y-9 pt-6 pb-10 sm:pt-9 sm:pb-14 ${aside ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start" : ""}`}>
+      <div>{children}</div>
+      {aside}
+    </header>
   );
 }
 
-function ComingSoon({ d }: { d: Destination }) {
-  const r = summarize(d);
+function Suits({ d }: { d: Destination }) {
+  const f = fit(d);
   return (
-    <div className="max-w-3xl space-y-6">
+    <Part id="suits" title="Who it suits">
+      <div className={`${prose} max-w-[42rem] space-y-3`}>
+        <p>
+          <strong>A good fit for:</strong> {f.good}.
+        </p>
+        {f.less && (
+          <p>
+            <strong>Think it through first:</strong> {f.less}. {f.note}
+          </p>
+        )}
+      </div>
+    </Part>
+  );
+}
+
+function Checked({ d }: { d: Destination }) {
+  return <SampleNote className="mt-8">Sample guide. Last checked {checkedOn(d.lastVerified)}.</SampleNote>;
+}
+
+function Overview({ d }: { d: Destination }) {
+  const list = chapters(d).slice(1);
+  const note = ourNote(d.slug);
+  const book = bookAheadPlaces(d.slug);
+  const others = fullGuides().filter((x) => x.slug !== d.slug);
+  const photo = guidePhoto(d.slug);
+  return (
+    <>
       <Breadcrumbs d={d} />
-      <h1 className="text-4xl md:text-5xl">{d.name}</h1>
-      <p className="text-lg text-muted">{d.summary}</p>
-      {r.overall !== null && <p>Overall rating {r.overall.toFixed(1)} from {r.count} reviews.</p>}
-      <Card>
-        <h2 className="mb-2 text-xl">Why go</h2>
-        <ul className="list-disc space-y-1 pl-5">
-          {d.whyGo.map((w) => (
-            <li key={w}>{w}</li>
-          ))}
-        </ul>
-      </Card>
-      <p className="text-muted">
-        The full {d.name} guide is on its way. <Pill tone="plain">Coming soon</Pill>
-      </p>
-      <ChatPanel slug={d.slug} name={d.name} />
-    </div>
+      <TabNav d={d} active="" />
+      <Hero aside={photo && <Print photo={photo} lead sizes="(min-width: 1024px) 26rem, 100vw" max={1280} />}>
+        <BigName name={d.name} />
+        <p className={summary}>{d.summary}</p>
+      </Hero>
+      <Sheet>
+        {note && (
+          <Part id="short" title="The short version">
+            <div className={`${prose} max-w-[42rem] space-y-4`}>
+              {note.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+            <Note className="mt-4">From us at Somewhere Easy</Note>
+          </Part>
+        )}
+        <Part id="glance" title="At a glance">
+          <Facts facts={glance(d)} className="max-w-[42rem]" />
+        </Part>
+        <Part id="why" title="Why go">
+          <Bullets items={d.whyGo} />
+        </Part>
+        <Part id="guide" title="In this guide">
+          <Rows className="max-w-[46rem]">
+            {list.map((c) => (
+              <RowLink key={c.tab} href={guidePath(d, c.tab)} title={c.label} text={opening(c.answer)[0]} />
+            ))}
+          </Rows>
+        </Part>
+        {book.length > 0 && (
+          <Part id="book" title="Book before you fly" intro="These sell out or need a timed ticket. Everything else can wait until you're there.">
+            <ul className={`${prose} max-w-[42rem] space-y-3`}>
+              {book.map((p) => (
+                <li key={p.id}>
+                  <strong>{p.name}.</strong> {p.bookAhead}
+                </li>
+              ))}
+            </ul>
+          </Part>
+        )}
+        <Suits d={d} />
+        {others.length > 0 && (
+          <Part id="compare" title="Still deciding?">
+            <Rows className="max-w-[46rem]">
+              {others.map((o) => (
+                <RowLink key={o.slug} {...pairLink(d.slug, o.slug)} text="The two side by side, on the questions people ask us most." />
+              ))}
+            </Rows>
+          </Part>
+        )}
+      </Sheet>
+      <AskUs d={d} />
+      <Checked d={d} />
+    </>
+  );
+}
+
+function Chapter({ d, tab }: { d: Destination; tab: TabKey }) {
+  const c = chapterFor(d, tab);
+  const { prev, next } = neighbors(d, tab);
+  const photo = chapterHasMap(d, tab) ? undefined : tabPhoto(d.slug, tab);
+  return (
+    <>
+      <Breadcrumbs d={d} tabLabel={c.label} />
+      <TabNav d={d} active={tab} />
+      <Hero aside={photo && <Print photo={photo} lead sizes="(min-width: 1024px) 26rem, 100vw" />}>
+        <p className={`${label} text-soft`}>
+          {d.name} · {c.label}
+        </p>
+        <h1 className={`${title} mt-3`}>{c.question}</h1>
+        <Lead text={c.answer} className="mt-5 max-w-[40rem]" />
+      </Hero>
+      <Sheet>
+        <ChapterBody d={d} tab={tab} />
+      </Sheet>
+      <nav aria-label="Previous and next section" className="mt-8 grid gap-3 sm:grid-cols-2">
+        {prev ? (
+          <Link href={guidePath(d, prev.tab)} className={buttonQuiet}>
+            <span aria-hidden>←</span> {prev.label}
+          </Link>
+        ) : (
+          <span className="max-sm:hidden" />
+        )}
+        {next && (
+          <Link href={guidePath(d, next.tab)} className={button}>
+            Next: {next.label} <span aria-hidden>→</span>
+          </Link>
+        )}
+      </nav>
+      <AskUs d={d} tab={tab} />
+      <Checked d={d} />
+    </>
+  );
+}
+
+function hubFacts(d: Destination): Fact[] {
+  const f = fit(d);
+  return [
+    ...(d.currency ? [{ label: "Money", value: currencyName(d) }] : []),
+    { label: "A good fit for", value: f.good },
+    ...(f.less ? [{ label: "Think it through first", value: f.less }] : []),
+  ];
+}
+
+function Hub({ d }: { d: Destination }) {
+  const places = hubChildren(d);
+  const region = d.level === "world-region";
+  const a = d.advisory;
+  const photo = guidePhoto(d.slug);
+  const map = hasMap(d.slug);
+  return (
+    <>
+      <Breadcrumbs d={d} />
+      <Hero
+        aside={
+          hasMap(d.slug) && (
+            <SketchMap
+              id={d.slug}
+              pins={guidePins(places, "numbered")}
+              alt={`Sketch map of ${d.name} with ${places.length} numbered pins: ${places.map((x) => x.name).join(", ")}.`}
+              caption={region ? "The numbers match the list of countries below." : "Red pins have a full guide. The numbers match the list below."}
+            />
+          )
+        }
+      >
+        <BigName name={d.name} />
+        <p className={summary}>{d.summary}</p>
+      </Hero>
+      <Sheet>
+        <Part id="places" title={region ? "Pick a country" : `Where to go in ${d.name}`}>
+          <Rows ordered className="max-w-[46rem]">
+            {places.map((x, i) => (
+              <RowLink
+                key={x.slug}
+                href={guidePath(x)}
+                n={map ? i + 1 : undefined}
+                tone={isFullGuide(x) ? "stamp" : "ink"}
+                title={x.name}
+                tag={x.level === "country" ? placeCount(x) : isFullGuide(x) ? "Full guide" : "In brief"}
+                text={x.summary}
+              />
+            ))}
+          </Rows>
+        </Part>
+        <Part id="why" title="Why go">
+          <div className="grid gap-x-12 gap-y-9 md:grid-cols-[minmax(0,1fr)_20rem] md:items-start">
+            <Bullets items={d.whyGo} />
+            {photo && <Print photo={photo} sizes="(min-width: 768px) 20rem, 100vw" />}
+          </div>
+        </Part>
+        <Part id="know" title="Good to know">
+          <Facts facts={hubFacts(d)} className="max-w-[42rem]" />
+          {a && (
+            <div className="mt-6 max-w-[42rem]">
+              <p className={prose}>
+                <strong>US travel advisory: Level {a.level} of 4.</strong> {a.summary}
+              </p>
+              <SampleNote className="mt-2">Checked {checkedOn(a.asOf)}.</SampleNote>
+              <a href={a.url} rel="noreferrer" className={`${tapLink} text-[1.0625rem] font-semibold`}>
+                Read the official advisory
+              </a>
+            </div>
+          )}
+        </Part>
+      </Sheet>
+      <AskUs d={d} />
+      <Checked d={d} />
+    </>
+  );
+}
+
+function placeCount(country: Destination): string {
+  const n = hubChildren(country).length;
+  return `${n} ${n === 1 ? "place" : "places"}`;
+}
+
+/** A place we have only a short record for. It says so, and points to the guides nearby. */
+function InBrief({ d }: { d: Destination }) {
+  const near = siblings(d);
+  const photo = guidePhoto(d.slug);
+  return (
+    <>
+      <Breadcrumbs d={d} />
+      <Hero aside={photo && <Print photo={photo} lead sizes="(min-width: 1024px) 26rem, 100vw" max={1280} />}>
+        <BigName name={d.name} />
+        <p className={summary}>{d.summary}</p>
+        <Note className="mt-5 max-w-[34rem]">
+          We&apos;re still writing the full {d.name} guide. Until it&apos;s ready, this is the short version, and we&apos;re happy to talk it through.
+        </Note>
+      </Hero>
+      <Sheet>
+        <Part id="why" title="Why go">
+          <Bullets items={d.whyGo} />
+        </Part>
+        <Suits d={d} />
+        {near.length > 0 && (
+          <Part id="near" title="More guides close by">
+            <Rows className="max-w-[46rem]">
+              {near.map((x) => (
+                <RowLink key={x.slug} href={guidePath(x)} title={x.name} tag={isFullGuide(x) ? "Full guide" : "In brief"} text={x.summary} />
+              ))}
+            </Rows>
+          </Part>
+        )}
+      </Sheet>
+      <AskUs d={d} />
+      <Checked d={d} />
+    </>
   );
 }
 
 export default async function GuidePage({ params }: { params: Promise<Params> }) {
   const r = resolve((await params).slug);
   if (!r) notFound();
-  const { d, tab } = r;
-
-  if (d.level === "world-region" || d.level === "country") return <HubPage d={d} />;
-  if (!isFullGuide(d)) return <ComingSoon d={d} />;
-
-  const ratings = summarize(d);
-  const badge = rankBadge(d);
-  const tabLabel = TABS.find((t) => t.key === tab)?.label;
-
-  return (
-    <div className="space-y-6">
-      <div className="space-y-3">
-        <Breadcrumbs d={d} tabLabel={tab ? tabLabel : undefined} />
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-4xl md:text-5xl">{d.name}</h1>
-          {badge && <RankBadge {...badge} />}
-        </div>
-        <p className="max-w-3xl text-lg text-muted">{d.summary}</p>
-      </div>
-
-      <KeyFacts
-        d={d}
-        ratings={ratings}
-        bestMonths={bestMonths(d)}
-        continent={continentOf(d)}
-        reviewsHref={guidePath(d, "reviews")}
-      />
-
-      <TabNav d={d} active={tab} />
-
-      <div className="pt-2">
-        {tab && <h2 className="mb-6 text-3xl">{tabLabel}</h2>}
-        <TabContent tab={tab} d={d} ratings={ratings} />
-      </div>
-
-      <p className="pt-6 text-sm text-muted">Last checked {d.lastVerified}.</p>
-      <ChatPanel slug={d.slug} name={d.name} />
-    </div>
-  );
+  const d = shown(r.d);
+  const { tab } = r;
+  if (d.level === "world-region" || d.level === "country") return <Hub d={d} />;
+  if (!isFullGuide(d)) return <InBrief d={d} />;
+  return tab ? <Chapter d={d} tab={tab} /> : <Overview d={d} />;
 }

@@ -1,6 +1,6 @@
 # Somewhere Easy: handoff for AI coding agents
 
-Last updated: 2026-12-05. Owner: Mike (GitHub `michaeljbarnes`).
+Last updated: 2026-12-06. Owner: Mike (GitHub `michaeljbarnes`).
 
 This is the full context for any agent (Claude, Grok, Cursor or a human) picking up work on the
 Somewhere Easy guide website. Read [`AGENTS.md`](../AGENTS.md) first for the short rules; this
@@ -18,19 +18,28 @@ document is the long version with the history and the reasons.
 2. **A structured source for recommendations.** Each guide is a typed record, so the app, the
    chatbot and Riva advisors can pull answers from the same data ("where should a family with young
    kids go in October?").
-3. **A funnel.** A "Chat about this place" button opens the Somewhere Easy planner chatbot. The first
-   conversation is free; continuing needs a free account. Riva can later sell the trips.
+3. **A funnel.** A small "Want us to plan this for you?" invitation at the end of a guide page
+   opens the Somewhere Easy planner chat. The first conversation is free; continuing needs a free
+   account. Riva can later sell the trips.
 
-**The brand angle is ease:** how easy is this trip, and for whom. Pages lead with what the traveler
-needs to decide or book.
+**This site is the content guides** people find on Google and read. The trip-planning app is
+separate: no planners, boards, trip drafts or itinerary builders here.
+
+**The brand:** "Somewhere Easy" means "get somewhere, easily". We take the hassle out of planning
+and booking travel. It does **not** mean places are easy. Never score, rate, rank or describe a
+place by how easy it is. (Mike, 2026-12-05. The first build read the name as "how easy is this
+trip" and gave each place an ease score; the pages and the chat no longer use it. The schema still
+has the `ease` field, see section 4.)
 
 **Audience:** structure everything for world travelers and multiple languages, but write content in
 English for US travelers for now. Only a few fields depend on where the traveler lives (entry rules,
 flights, currency); everything else is shared.
 
-**Voice:** "the calm planner." Speak to the traveler as "you". Clear, reassuring, spare. Lead with
-the practical answer, then the color. Say plainly when somewhere is hard work or not worth it. No
-hype, no clichés. (Mike picked this over "well-traveled friend" and "Riva advisor byline".)
+**Voice:** a friendly, knowledgeable friend who has been there. Warm, clear and helpful. Speak to
+the traveler as "you" and lead with the practical answer, then the color. Say plainly when
+something isn't worth it. No hype, no clichés. (Mike, 2026-12-05. This replaces "the calm planner"
+from the first build. The chat prompt and the engine prompts still use the old phrase; Mike reviews
+prompt changes, see section 10.)
 
 ### Where things live
 
@@ -47,43 +56,64 @@ different project.
 
 ---
 
-## 2. Current state (2026-12-05)
+## 2. Current state (2026-12-06)
 
-Shipped and deployed (PRs 1 to 4, all merged to `main`):
+**The site design is the Field Guide.** Mike picked it from three directions on 2026-12-05 (the
+other two, and the `/concepts` routes, are deleted). It is an illustrated notebook: a pale sea
+background, one sheet of paper per page, navy ink, a narrow heavy grotesque for names, a typewriter
+for labels, and a few notebook devices (a rubber stamp, a handwritten note, a taped print, a sketch
+map, a highlighter stroke). Section 7 has the rules.
 
-- **Guides.** Full sample guides for **Rome** and **London**, each with 10 tabs on their own URLs:
+- **Home** (`/`). "Get somewhere, easily." A sketch map of Europe with the places we cover, then
+  three short lists: full guides, countries, one comparison. Home to a country to a city to a tab
+  is one tap each.
+- **Guides.** Full sample guides for **Rome** and **London**, each with 10 pages on their own URLs:
   Overview, When to go, Things to do, Events, Stay, Food, Getting around, Costs, Safety, Reviews.
-  Example: `/guides/europe/italy/rome/when-to-go`. Hub pages for Europe, Italy and the UK. Short
-  "coming soon" records for Florence, Venice, Paris and others so hubs and rankings have content.
-- **Key-facts strip** at the top of each guide: overall rating (tap for the category breakdown),
-  rank badge ("#1 place to visit in Italy", links to the ranking), best months, mid budget in local
-  currency with a currency switcher, flight time from the airport the reader picks (plus drive time
-  when close), days needed.
-- **US advisory** sits at the top of the Safety tab. It shows as a banner on Overview only at
-  Level 3 or 4.
+  Example: `/guides/europe/italy/rome/when-to-go`. Each page asks one question in its heading
+  ("When is the best time to go to Rome?") and answers it in the first sentence. A sticky row of
+  tabs moves between them, with Previous and Next at the foot of each page.
+- **Hubs** for Europe, Italy, the UK, France and Portugal: a sketch map with numbered pins and the
+  places as a plain list. **Short "in brief" pages** for Florence, Venice, Paris and the others
+  that don't have a full guide yet.
+- **Comparisons.** `/compare/london-vs-rome` (place vs place) and
+  `/compare/neighborhoods/rome-monti-vs-london-shoreditch` (neighborhood vs neighborhood). A pair
+  is written as questions ("Which is kinder to your budget?") with each place's answer and a short
+  "our take", then "So, which one?". No score tables. Every pair is a static page.
 - **Rankings** at `/best` and `/best/[slug]`: by place within a hub, by traveler type, by month.
-- **Reviews.** Traveler reviews with 1 to 5 category ratings and trip context (traveler type, month,
-  days, verified badge). Expert reviews labeled either "Estimated by us" (we scored their published
-  review) or "Their own score" (claimed).
-- **Planner chat** (`/api/chat`, `ChatPanel`). Model switch in the panel between **Gemini 4 Neon**
-  and **GPT 6.2 Sol**; each answer is labeled with the model that wrote it. Mike is comparing the
-  two. Sign-up gate is turned off on Vercel for testing. **Live chat has not been verified end to
-  end** (the cloud agent could not POST to the protected site).
-- **Comparisons.** `/compare/rome-vs-london` (place vs place) and
-  `/compare/neighborhoods/rome-monti-vs-london-shoreditch` (neighborhood vs neighborhood, same city
-  or across cities). Every pair is a static page. Entry points: header, guide Overview, Stay tab.
+  Plain numbered lists. They are ordered by the sample reviews, traveler fit and month ratings,
+  never by ease.
+- **Reviews.** Traveler reviews with trip context (traveler type, month, days, verified or not).
+  Expert reviews say either "Our estimate: N out of 5" (we worked it out from their published
+  review; it is not the expert's own rating) or "The expert's rating" (claimed).
+- **Planner chat** (`/api/chat`, `src/components/Chat.tsx`). A small invitation at the end of
+  guide, hub and home pages opens the chat in a dialog (full screen on phones, a side panel on
+  wider screens). Model switch between **Gemini 4 Neon** and **GPT 6.2 Sol**; each answer is
+  labeled with the model that wrote it. Mike is comparing the two. After the first conversation
+  the dialog shows the sign-up gate, which links to `/signup`. The gate is turned off on Vercel
+  for testing. **Live chat has not been verified end to end** (the cloud agent could not POST to
+  the protected site). The guide data sent to the model no longer carries ease scores.
+- **Photos.** 65 freely licensed photographs from Wikimedia Commons, loaded from Wikimedia's image
+  server, credited beside each one and listed at `/credits`. Where we have no licensed picture the
+  page shows a dashed "Photo to come" square and says so (today: the Curry dish on London Food).
+- **Not shown any more:** the key-facts strip with the overall rating and rank badge, the currency
+  and home-airport switchers (prices show the local amount with an approximate dollar figure;
+  flight times are listed for US airports), star and dot score tables, and every ease score.
 - **Content engine** (`engine/`), a CLI that drafts a guide with several models. Not yet run for
   real content.
-- **Responsive.** Checked at 320 and 375 px with no sideways scrolling on any page. Wide tables
-  turn into stacked cards on phones.
-- **SEO basics.** Metadata, breadcrumbs, `sitemap.xml`. **Indexing is blocked on purpose** (robots
-  disallow and `robots: { index: false }` in the layout) because all content is sample data.
+- **Responsive and accessible.** Checked at 320 and 375 px with no sideways scrolling on any
+  sitemap URL. Body text is 16px or larger, anything tappable is at least 44px, and the axe scan
+  (WCAG 2.2 A and AA) is clean on every URL.
+- **SEO basics.** Metadata, breadcrumbs, JSON-LD and `sitemap.xml` are unchanged by the redesign.
+  **Indexing is blocked on purpose** (robots disallow and `robots: { index: false }` in the
+  layout) because all content is sample data.
 - **Pull request checks.** GitHub Actions runs `npm ci`, `npm run typecheck`, and `npm run build`
   on pull requests (`.github/workflows/pr-checks.yml`).
 - **ESLint.** `npm run lint` uses a flat config (`eslint.config.mjs`) and does not prompt.
 
 **All content in `src/content` is SAMPLE.** Prices, reviews, expert names and scores are
-placeholders until the fact check and Riva advisor review.
+placeholders until the fact check and Riva advisor review. A few sample lines still call a place
+easy or hard; pages show a reworded copy (`src/lib/shown.ts`) and the records themselves are
+untouched, so page titles and descriptions are exactly as before.
 
 ---
 
@@ -95,7 +125,12 @@ placeholders until the fact check and Riva advisor review.
   is statically generated (`generateStaticParams`). The only dynamic route is `/api/chat`.
 - All model calls go through **Vercel AI Gateway**. A model is just a `"provider/model"` string; no
   provider SDKs. Gateway ids use **dots**: `anthropic/claude-opus-5.5`, not dashes.
-- Reader preferences (currency, home airport) live in `localStorage` via `src/components/Prefs.tsx`.
+- Pages read guide records through `src/lib/shown.ts` (the display copy). Metadata, JSON-LD, the
+  sitemap and the chat read them from `src/lib/content.ts` as written.
+- The sentences on a page are built from the records in `src/lib/editorial.ts` and
+  `src/lib/compareStory.ts`. They restate the record; they add no facts.
+- The chat keeps one conversation per guide in `sessionStorage` and remembers that the free
+  conversation was used in `localStorage`.
 - No accounts, no Supabase yet. "Accounts later" is the plan.
 
 ### Repo map
@@ -113,11 +148,19 @@ src/
     guides/[...slug]/       Guide pages. /guides/<world-region>/<country>/[<region>/]<city>/[<tab>]
     best/                   Ranking pages
     compare/                Place vs place, and neighborhoods/ for neighborhood vs neighborhood
+    credits/page.tsx        Photo and map credits (noindex, not in the sitemap)
     api/chat/route.ts       Planner chat (streams text from the gateway)
     signup/page.tsx         Placeholder sign-up screen
     sitemap.ts, robots.ts   SEO (robots blocks everything for now)
-    layout.tsx, globals.css Shell, theme tokens
-  components/               ChatPanel, KeyFacts, tabs, CompareTable, Money, Stars, Prefs, Chrome (header/footer/sample banner) ...
+    layout.tsx, globals.css Shell, fonts, theme tokens
+  components/
+    kit.tsx                 The design's small parts: type classes, Sheet, Part, Rows, Facts, Stamp, Note, Print
+    Chrome.tsx              Sample banner, header, footer, breadcrumbs, the tab row
+    chapters.tsx            The body of each guide tab
+    SketchMap.tsx, Pic.tsx  Sketch maps; photographs with their credit
+    Chat.tsx, AskUs.tsx     The chat invitation, the chat dialog and the sign-up gate
+    usePlannerChat.ts       Chat state (messages, free-conversation limit, streaming)
+    SignupForm.tsx, ComparePicker.tsx, TabScroller.tsx, RichText.tsx
   content/
     destinations/hubs.ts    World regions, countries, short "coming soon" cities
     destinations/rome.ts    Full sample guide
@@ -126,6 +169,11 @@ src/
   lib/
     types.ts                THE SCHEMA: Destination, Place, reviews, tabs, traveler types
     content.ts              Registry: getDestination, ancestry, guidePath, placesFor, isFullGuide
+    shown.ts                The records as pages show them (rewords sample lines that call a place easy)
+    editorial.ts            Sentences and lists built from a record, for the guide pages
+    compareStory.ts         A comparison written as questions and answers
+    photos.ts               The photo library: Wikimedia Commons files, captions, authors, licenses
+    maps.ts, pins.ts        Sketch-map outlines (Natural Earth, OpenStreetMap rivers) and pins
     rankings.ts             Ranking pages and rank badges
     ratings.ts              Blends expert and traveler scores
     compare.ts              Pair URLs and lookups for comparisons
@@ -169,6 +217,10 @@ The schema lives in `src/lib/types.ts`. **Structure lives in the schema, not in 
   first-trip-abroad, luxury, budget.
 - **Rating categories (1 to 5):** atmosphere ("how did the place look and feel?", Mike's pick),
   ease, things to do, food and drink, value, safety, crowds, weather, friendliness, plus overall.
+- **`ease` is no longer shown or sent to the chat.** The field is still in the schema and
+  `isFullGuide` still depends on it. Pages use only the short practical notes that sit beside each
+  score ("Good to know"); reviewers' ease scores are left out. Removing the field is a schema
+  change to plan with Mike (section 10).
 - **Overall rating** (`src/lib/ratings.ts`): experts and travelers blend 50/50; travelers gain
   weight as their count passes five, capped at 80%.
 
@@ -277,16 +329,31 @@ Mike requires the site to be fully responsive. Before merging UI work, load ever
 
 - **TypeScript strict**; keep types in `src/lib/types.ts` when they're part of the content model.
 - **Server components by default.** `"use client"` only where there's state (chat, prefs, pickers).
-- **Tailwind 4 tokens** from `globals.css`: `paper`, `card`, `ink`, `muted`, `line`, `sea`,
-  `sea-soft`, `sun`, `sun-soft`, `alert`, `alert-soft`; serif headings, sans body. Use tokens, not
-  raw hex.
+- **Tailwind 4 tokens** from `globals.css`: `sea` (page), `shoal`, `land` (paper), `ink`, `soft`
+  (secondary text), `pencil` (dashed rules), `sun` (highlighter, hover), `stamp` (red), `moss`,
+  `tape`. Fonts: `font-display` (Bricolage Grotesque, the reading face and the big names),
+  `font-type` (Courier Prime, labels and captions), `font-hand` (Shantell Sans, the odd note).
+  Use tokens, not raw hex. Shared classes and parts are in `src/components/kit.tsx`.
+- **The Field Guide rules (Mike: simple, not cluttered, easy to use).**
+  - One sheet of paper per page, made of sections that each do one job, with plenty of space
+    between them. On a phone everything is one column: no dense grids.
+  - At most **two notebook devices per page**: stamp, handwritten note, taped print, sketch map,
+    highlighter. Most pages use a highlighter on the first sentence and one taped print.
+  - Body text is 16px or larger (17 to 18px in practice). Labels and captions are 14px, never
+    smaller. Anything you can tap is at least 44px tall and wide.
+  - Each guide page has one H1, written as the question it answers, and the answer comes first.
+  - Photographs: Wikimedia Commons or another properly licensed source, credited beside the
+    picture and listed at `/credits`. No scraping, no disguised or evasive requests to any site,
+    no datasets outside their terms. No good legitimate picture: use the "Photo to come"
+    placeholder and say so.
 - **URLs are content.** Guide tabs, rankings and compare pairs are static, readable URLs for SEO.
   Don't change a URL shape without a redirect.
 - **Sample content stays labeled.** Keep `SAMPLE` comments and the sample banner until content is
   fact checked. Don't present invented prices, hours or reviews as real.
 - **Never invent numbers in prompts or chat.** Chat system prompt tells the model not to invent
   prices or hours not in the guide.
-- **User-facing copy** follows the calm planner voice: plain, short, "you".
+- **User-facing copy** follows the voice in section 1: a friendly, knowledgeable friend who has
+  been there. Plain, short, "you".
 - **Keep changes small** and one purpose per PR.
 - Don't commit secrets, `.env.local`, `.vercel/` or `engine/output/`.
 
@@ -338,6 +405,14 @@ Mike does **not** want to manage PRs or merging. Agents own their work end to en
 | 2026-12-05 | Chatbot: test both Gemini 4 Neon and GPT 6.2 Sol side by side before picking. |
 | 2026-12-05 | Comparisons: city vs city and neighborhood vs neighborhood. |
 | 2026-12-05 | Hand off to Grok and Cursor alongside Claude; this doc and AGENTS.md added. |
+| 2026-12-05 | This website is the content guides people find on Google and read. The trip-planning app is separate: no planners, boards, trip drafts or itinerary builders here. The planner chat is only a light invitation on guide pages. |
+| 2026-12-05 | "Somewhere Easy" means "get somewhere, easily" (we take the hassle out of planning and booking). Never score, rate, rank or dial destinations by "ease". |
+| 2026-12-05 | Voice for the guide pages: a friendly, knowledgeable friend who has been there. Warm, clear and helpful, no hype. |
+| 2026-12-05 | Design work starts from real references. Three directions for the guide pages built at `/concepts/1` to `/concepts/3` for Mike to choose from. |
+| 2026-12-05 | Mike picked Cursor's Direction 2, **The Field Guide**, as the winner and the site design. In his words: "Neon, Muse and Grok are out." Directions 1 and 3 and the `/concepts` routes are deleted. |
+| 2026-12-05 | Keep the design simple, not cluttered, and easy to use: notebook devices at most one or two per screen, one clear job per section, plenty of whitespace, body text 16px or larger, tap targets 44px or larger, no dense grids on phones, and dead-simple navigation from Home to a country, a city and its tabs. |
+| 2026-12-05 | The chat no longer receives ease scores. The voice in `AGENTS.md` is the friendly, knowledgeable friend, not "the calm planner". Places are never scored by ease. |
+| 2026-12-05 | Photos: only Wikimedia Commons or other properly licensed sources, credited. Never disguised or automated-evasion requests to any site, and never datasets outside their terms. If there is no good legitimate image, use a tasteful placeholder and note it. |
 
 ---
 
@@ -372,6 +447,30 @@ Rough priority. Turn one into a GitHub Issue when you pick it up.
 - [ ] Chat tool use (e.g. Maps grounding) once a chat model is picked.
 - [ ] Riva call to action on guide pages (Mike hasn't decided placement).
 - [ ] Multi-language URLs later (structure is ready; content is English only).
+
+**Guide design (the Field Guide is live on every route)**
+- [ ] Mike reviews the chat prompt and the engine prompts: both still say "calm planner"
+      (`src/app/api/chat/route.ts`, `engine/prompts.ts`). Suggested wording is the voice line in
+      `AGENTS.md`. Don't change a prompt without him.
+- [ ] Old wording left in SEO metadata, because Mike asked for the metadata to stay exactly as it
+      was. Decide and fix together:
+      - The site's default title ("calm, clear travel guides") and description ("how to make it
+        easy") in `src/app/layout.tsx`.
+      - The `/compare` index and all 28 place-pair descriptions promise "ratings ... ease", which
+        the pages no longer show (`src/app/compare/page.tsx`, `src/app/compare/[pair]/page.tsx`).
+      - Page descriptions that come from sample summaries: London (all ten pages), the Italy and
+        Portugal hubs and the Amalfi Coast.
+- [ ] Rewrite the sample lines that call a place easy or hard in `src/content` (nine lines, listed
+      in `src/lib/shown.ts`), then delete the rewording table. Pages already show reworded copies;
+      the descriptions above and the chat's guide data still read the lines as written.
+- [ ] Remove `ease` from the schema (`src/lib/types.ts`, `engine/schema.ts`) and from
+      `isFullGuide`. Not additive, so plan it with Mike.
+- [ ] Licensed or commissioned photography, hosted by us. Today's photos load straight from
+      Wikimedia Commons, which can be slow or rate limited. One dish (Curry, London) has no photo.
+- [ ] Real editorial copy. The "From us at Somewhere Easy" notes on the Rome and London overviews
+      and the comparison prose only restate the sample records in sentences.
+- [ ] Decide whether to bring back a currency or home-airport choice. The redesign shows local
+      prices with approximate dollars and lists flight times from US airports.
 
 **Before launch**
 - [ ] Replace all sample content and the sample banner.
