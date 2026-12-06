@@ -12,6 +12,8 @@ export interface Pin {
   /** The side the name would like to sit on. It moves if it would run off the map. */
   side?: "l" | "r";
   tone?: "ink" | "stamp";
+  /** "none" letters the name alone, with no dot: for a neighborhood's name inside its outline. */
+  mark?: "dot" | "none";
 }
 
 export interface Numbered {

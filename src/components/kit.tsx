@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { opening, type Fact } from "@/lib/editorial";
 import type { Photo as PhotoData } from "@/lib/photos";
 import { Credit, Pic } from "./Pic";
+import { h2, hand, label, prose, small, wordmark } from "./styles";
 
 // The Field Guide's small parts. One grotesque does the reading and, squeezed
 // narrow and heavy, the big names. A typewriter labels things. A felt-tip hand
@@ -13,22 +14,7 @@ import { Credit, Pic } from "./Pic";
 // notebook devices (stamp, hand note, taped print, sketch map, highlighter).
 // Each device carries a `data-device` attribute so a page's count can be checked.
 
-export const label = "font-type text-[0.875rem] leading-snug tracking-[0.06em] uppercase";
-export const small = "font-type text-[0.875rem] leading-normal text-soft";
-export const hand = "font-hand leading-snug";
-export const prose = "text-[1.0625rem] leading-[1.65] sm:text-[1.125rem]";
-export const link = "underline decoration-[1.5px] underline-offset-[3px] hover:bg-sun";
-/** A link that stands on its own line: tall enough to tap. */
-export const tapLink = `${link} inline-flex min-h-11 items-center`;
-export const wordmark = "font-display font-extrabold uppercase [font-stretch:75%] leading-[0.86] tracking-[-0.01em]";
-export const title = "font-display text-[clamp(2rem,8.5vw,3.5rem)] leading-[1.02] font-extrabold tracking-[-0.02em] text-balance [font-stretch:80%]";
-export const h2 = "font-display text-[clamp(1.6rem,6vw,2.125rem)] leading-[1.1] font-bold tracking-[-0.02em] text-balance [font-stretch:88%]";
-export const h3 = "text-[1.25rem] leading-snug font-bold";
-export const button =
-  "inline-flex min-h-12 items-center justify-center gap-2 border-[1.5px] border-ink bg-ink px-5 text-base leading-tight font-semibold text-land hover:bg-sun hover:text-ink";
-export const buttonQuiet =
-  "inline-flex min-h-12 items-center justify-center gap-2 border-[1.5px] border-ink bg-land px-5 text-base leading-tight font-semibold hover:bg-sun";
-export const field = "min-h-12 w-full border-[1.5px] border-ink bg-land px-3 text-[1.0625rem] placeholder:text-soft";
+export { label, small, hand, prose, link, tapLink, wordmark, title, h2, h3, button, buttonQuiet, field } from "./styles";
 
 /**
  * A font size that makes a name fill its box. The box must be a container

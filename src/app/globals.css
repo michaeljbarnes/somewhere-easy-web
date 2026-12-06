@@ -74,6 +74,114 @@ html {
     -webkit-box-decoration-break: clone;
   }
 
+  /*
+   * The live map. These are the few layout rules MapLibre needs, written here
+   * so the page does not have to load the library's whole stylesheet.
+   */
+  .maplibregl-map {
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .maplibregl-canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan,
+  .maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan .maplibregl-canvas {
+    touch-action: none;
+  }
+  .maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures,
+  .maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures .maplibregl-canvas {
+    touch-action: pan-x pan-y;
+  }
+  .maplibregl-marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+  }
+  .maplibregl-cooperative-gesture-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: color-mix(in srgb, var(--color-ink) 78%, transparent);
+    color: var(--color-land);
+    font-size: 1.125rem;
+    line-height: 1.3;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s 0.8s;
+  }
+  .maplibregl-cooperative-gesture-screen.maplibregl-show {
+    opacity: 1;
+    transition: opacity 0.05s;
+  }
+  .maplibregl-cooperative-gesture-screen .maplibregl-mobile-message {
+    display: none;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .maplibregl-cooperative-gesture-screen .maplibregl-desktop-message {
+      display: none;
+    }
+    .maplibregl-cooperative-gesture-screen .maplibregl-mobile-message {
+      display: block;
+    }
+  }
+
+  /* A pin: a round dot inside a button big enough to tap. */
+  .map-pin {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 9999px;
+    cursor: pointer;
+  }
+  .map-pin-dot {
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    border: 1.5px solid var(--color-land);
+    border-radius: 9999px;
+    background: var(--color-ink);
+    color: var(--color-land);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .map-pin[data-tone="stamp"] .map-pin-dot {
+    background: var(--color-stamp);
+  }
+  .map-pin:hover .map-pin-dot,
+  .map-pin[aria-current] .map-pin-dot {
+    border-color: var(--color-ink);
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  .map-pin[aria-current] {
+    z-index: 5;
+  }
+  .map-pin[aria-current] .map-pin-dot {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .map-cluster .map-pin-dot {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1.5px solid var(--color-ink);
+    background: var(--color-land);
+    color: var(--color-ink);
+  }
+
   /* A row that scrolls sideways inside itself, never the page. */
   .no-scrollbar {
     scrollbar-width: none;
