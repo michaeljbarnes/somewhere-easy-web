@@ -46,7 +46,9 @@ Changing the writer model (Gemini 4 Neon), the voice, or any prompt (he reviews 
 - Levels are world-region / country / region / city. No city-area level; neighborhoods are a list in the city.
 - Every model call goes through AI Gateway as a `"provider/model"` string. Gateway ids use dots (`anthropic/claude-opus-5.5`).
 - Fully responsive is required. Use Tailwind tokens from `src/app/globals.css`, not raw hex.
-- Don't change URL shapes (guides, `/best`, `/compare`) without redirects.
+- Listings (`src/content/listings`) take their facts from open data only: OpenStreetMap, Wikidata and Wikimedia Commons, with attribution. Never scrape a site against its terms or send disguised requests. Never write an address, opening time or event date yourself. Pages read listings and map data through `repo()` (`src/lib/listings/repository.ts`).
+- One map system: `CityMap` in `src/components/map`. No Google Maps. No new map keys or sign-ups without Mike.
+- Don't change URL shapes (guides, listings, `/best`, `/compare`) without redirects.
 - Never commit secrets, `.env.local`, `.vercel/` or `engine/output/`. Refer to env vars by name only.
 
 ## Design work
